@@ -5590,3 +5590,9 @@ html:not(#ka) .subgrp tr.row-part td{font-size:.95rem}
 /* v199: Hellmodus – leichter Schatten hinter dem Porträt (Gegenstück zum Halo im Dunkelmodus) */
 html:not(#ka):root:not([data-theme="dark"]) .home-page .hero-v5 .hero-portrait .hero-photo{filter:drop-shadow(0 16px 30px rgba(1,34,101,.20)) drop-shadow(0 0 60px rgba(1,34,101,.10))!important}
 :root:not([data-theme="dark"]) #ueber-mich .pframe{filter:drop-shadow(0 16px 30px rgba(1,34,101,.22)) drop-shadow(0 0 64px rgba(1,34,101,.12))!important}
+
+/* v199: Über mich (Handy) – die graue Hinterlegung des geöffneten Werts schließt bündig mit der Liste ab: gerade Kanten, nur oben und unten die Rundung der Liste */
+@media (max-width:700px){
+html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vlist{overflow:hidden!important;border-radius:18px!important}
+html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vlist>.vrow{border-radius:0!important;box-shadow:none!important}
+}
