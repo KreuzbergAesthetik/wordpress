@@ -608,6 +608,10 @@ function ka_row_label( $s, $after = '' ) {
 	}
 	if ( preg_match( '/^(.*?)\s+(z\. B\. .*|e\.g\. .*|p\. ej\. .*|innerhalb\b.*|within\b.*|en un plazo\b.*|im Abstand\b.*|\([^()]*\))$/u', $s, $m ) ) {
 		$ex = trim( $m[2], '() ' );
+		/* Produktbeispiele (z. B. Radiesse®): der Info-Knopf steht hinter dem Beispiel in der zweiten Zeile */
+		if ( preg_match( '/^(z\. B\.|e\.g\.|p\. ej\.)/u', $ex ) ) {
+			return esc_html( $m[1] ) . '<small class="ex">' . esc_html( $ex ) . $after . '</small>';
+		}
 		return esc_html( $m[1] ) . $after . '<small class="ex">' . esc_html( $ex ) . '</small>';
 	}
 	return esc_html( $s ) . $after;
