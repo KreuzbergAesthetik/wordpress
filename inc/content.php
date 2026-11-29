@@ -449,6 +449,8 @@ function ka_js_data() {
 			'mail'    => ka_t( 'E-Mail' ),
 			'request' => ka_t( 'Ich möchte einen Termin anfragen' ),
 			'close'   => ka_t( 'Schließen' ),
+			'oneMore' => ka_t( 'Noch eine Frage' ),
+			'whatElse'=> ka_t( 'Gern. Was möchtest Du noch wissen?' ),
 			'nophoto' => ka_t( 'Bitte schicke in der Nachricht keine Fotos oder Gesundheitsdaten.' ),
 		),
 	);
