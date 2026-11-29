@@ -5574,3 +5574,6 @@ html:not(#ka) .home-page .sum-lei,html:not(#ka) .home-page .sum-abl{background:n
 .chat-top .chat-home{position:absolute;top:0;right:0;bottom:0;width:116px;z-index:2;border-radius:0 26px 0 0;-webkit-tap-highlight-color:transparent}
 .chat-top .chat-home:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 @media (max-width:700px){.chat-top .chat-home{width:84px}}
+
+/* v199: Über mich – mehr Abstand zwischen der Überschrift „Meine Philosophie“ und den drei Werten */
+html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vlist{margin-top:2.8rem!important}
