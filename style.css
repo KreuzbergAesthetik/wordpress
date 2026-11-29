@@ -5565,3 +5565,7 @@ html:not(#ka):root[data-theme="dark"] .side .seg-lang a:not(.on):hover{color:#ff
 :root[data-theme="dark"] .ka-bands i.b-d{--bc:#011749}
 :root[data-theme="dark"] .ka-bands i.b-l{display:block;--bc:#0a2f80}
 html:not(#ka) .home-page .sum-lei,html:not(#ka) .home-page .sum-abl{background:none!important}
+/* v199: Über mich, Dunkelmodus – helles Halo hinter dem Porträt wie im Startbereich; der Schatten liegt dafür am Bild selbst */
+:root[data-theme="dark"] #ueber-mich .pframe{filter:none!important;position:relative}
+:root[data-theme="dark"] #ueber-mich .pframe::before{content:"";position:absolute;left:-38%;right:-38%;top:-14%;height:82%;z-index:0;pointer-events:none;background:radial-gradient(closest-side at 50% 40%,rgba(170,198,245,.40) 0,rgba(150,182,236,.24) 38%,rgba(140,175,232,.09) 68%,rgba(140,175,232,0) 100%)}
+:root[data-theme="dark"] #ueber-mich .pframe img.portrait{position:relative;z-index:1;filter:grayscale(.22) contrast(1.03) drop-shadow(18px 22px 26px rgba(0,6,30,.55))!important}
