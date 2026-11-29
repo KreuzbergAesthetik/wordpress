@@ -66,16 +66,16 @@ function ka_icon( $name, $class = 'ico' ) {
 function ka_icon_for( $label ) {
 	$l   = mb_strtolower( $label );
 	$map = array(
-		'wave'      => array( 'falte', 'mimik', 'neuromod' ),
-		'drop'      => array( 'schwitz', 'zähne', 'hyperhidrose', 'bruxismus' ),
-		'syringe'   => array( 'fett', 'körper', 'lipolyse', 'pölster' ),
-		'layers'    => array( 'volumen', 'kontur', 'filler', 'hyaluron' ),
-		'leaf'      => array( 'longevity', 'langlebig' ),
-		'question'  => array( 'weiß', 'unsicher', 'frage' ),
-		'sparkle'   => array( 'haut', 'peel', 'needling', 'qualität' ),
-		'shield'    => array( 'professional' ),
-		'heart'     => array( 'authentiz' ),
-		'people'    => array( 'inklusiv' ),
+		'wave'      => array( 'falte', 'mimik', 'neuromod', 'wrinkle', 'arruga', 'expresi' ),
+		'drop'      => array( 'schwitz', 'zähne', 'hyperhidrose', 'bruxismus', 'sweat', 'teeth', 'grind', 'sudor', 'dientes', 'bruxism', 'hiperhidrosis' ),
+		'syringe'   => array( 'fett', 'körper', 'lipolyse', 'pölster', 'fat', 'body', 'lipolysis', 'grasa', 'cuerpo', 'lipólisis' ),
+		'layers'    => array( 'volumen', 'kontur', 'filler', 'hyaluron', 'volume', 'contour', 'relleno', 'contorno', 'hialur' ),
+		'leaf'      => array( 'longevity', 'langlebig', 'longevidad' ),
+		'question'  => array( 'weiß', 'unsicher', 'frage', 'not sure', "don't know", 'unsure', 'no lo sé', 'no sé', 'dudas' ),
+		'sparkle'   => array( 'haut', 'peel', 'needling', 'qualität', 'skin', 'piel', 'calidad', 'quality' ),
+		'shield'    => array( 'professional', 'profesional' ),
+		'heart'     => array( 'authentiz', 'authentic', 'autentic' ),
+		'people'    => array( 'inklusiv', 'inclusiv' ),
 	);
 	foreach ( $map as $icon => $words ) {
 		foreach ( $words as $w ) {

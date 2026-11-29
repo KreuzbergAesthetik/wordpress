@@ -80,3 +80,12 @@ Prüfen (vor jedem "fertig")
 - Größen: 390x844 (Handy), 768x1024 (Tablet hoch), 1024x768 (Tablet quer), 844x390 (Handy quer), 1440x900 (Desktop). Jeweils hell und dunkel.
 - uebergabe/audit.js prüft alle Seiten auf Überstand, Kontrast, zu kleine Schrift und zu kleine Tippflächen und legt Bilder ab. Es muss ohne Überstand und ohne Kontrastfehler durchlaufen.
 - Veröffentlicht wird nur auf Manuels ausdrücklichen Befehl. Ablauf siehe uebergabe/UEBERGABE.md.
+
+MEHRSPRACHIGKEIT (seit Version 196)
+- Deutsch ist die Hauptsprache. Englisch liegt unter /en/, Spanisch unter /es/ (z. B. /en/leistungen/, /es/ueber-mich/).
+- Die Sprachauswahl (DE · EN · ES) steht im Seitenmenü unter „Darstellung“. Sie führt auf dieselbe Seite in der anderen Sprache.
+- Die Übersetzungen stehen in inc/lang/en.json und inc/lang/es.json („fields“ = Texte aus „Inhalte“, „ui“ = feste Beschriftungen).
+- Wichtig: Änderungen im WordPress-Menü „Inhalte“ gelten nur für die deutsche Seite. Wer dort Texte oder Preise ändert, muss sie in den beiden JSON-Dateien nachziehen.
+- Spanisch duzt (tú), passend zum „Du“ der deutschen Seite.
+- Impressum und Datenschutz bleiben deutsch und sind von allen Sprachen aus verlinkt.
+- Nach dem ersten Hochladen schreibt das Theme die Adressregeln einmal neu. Falls /en/ trotzdem einen Fehler zeigt: Einstellungen > Permalinks einmal speichern.

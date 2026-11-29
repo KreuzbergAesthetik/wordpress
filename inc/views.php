@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-function ka_url( $slug ) { return home_url( '/' . $slug . '/' ); }
+function ka_url( $slug ) { return home_url( '/' . ( function_exists( 'ka_lang_prefix' ) ? ka_lang_prefix() : '' ) . $slug . '/' ); }
 
 /** Adresse einer bestehenden Seite (zum Beispiel Datenschutz), auch wenn die Seitenadresse leicht abweicht. */
 function ka_legal_url( $slugs ) {
@@ -30,12 +30,12 @@ function ka_chrome() {
 <div class="tint" id="tint" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
 
 <div class="mast" id="mast">
-  <nav class="mastnav" id="mastnav" aria-label="Hauptnavigation">
-    <a class="pl" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Zur Startseite"><span class="slot-hg"></span></a>
-    <button class="hb" id="hbbtn" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navmenu"><span></span></button>
-    <button class="logo-btn" id="logobtn" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navmenu"></button>
+  <nav class="mastnav" id="mastnav" aria-label="<?php echo esc_attr( ka_t( 'Hauptnavigation' ) ); ?>">
+    <a class="pl" href="<?php echo esc_url( ka_home() ); ?>" aria-label="<?php echo esc_attr( ka_t( 'Zur Startseite' ) ); ?>"><span class="slot-hg"></span></a>
+    <button class="hb" id="hbbtn" type="button" aria-label="<?php echo esc_attr( ka_t( 'Menü öffnen' ) ); ?>" aria-expanded="false" aria-controls="navmenu"><span></span></button>
+    <button class="logo-btn" id="logobtn" type="button" aria-label="<?php echo esc_attr( ka_t( 'Menü öffnen' ) ); ?>" aria-expanded="false" aria-controls="navmenu"></button>
   </nav>
-  <a class="wm" id="wm" href="<?php echo esc_url( home_url( '/' ) ); ?>"><span class="wm-in"><?php echo ka( 'brand' ); ?></span></a>
+  <a class="wm" id="wm" href="<?php echo esc_url( ka_home() ); ?>"><span class="wm-in"><?php echo ka( 'brand' ); ?></span></a>
   <div class="wmk" id="wmk" aria-hidden="true"><span class="lg-s"></span><span class="lg-f" id="lgf"></span><span class="ls" id="lgs"></span><span class="wst" id="lgt"></span></div>
 </div>
 <?php
@@ -48,21 +48,21 @@ function ka_footer() {
 	?>
 <footer>
   <div class="wrap ft3">
-    <a class="ft-l" href="<?php echo esc_url( ka_legal_url( array( 'impressum' ) ) ); ?>">Impressum</a>
-    <a class="ft-home" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Zur Startseite"><span class="logo-img footer-logo" aria-hidden="true"></span></a>
-    <a class="ft-r" href="<?php echo esc_url( ka_legal_url( array( 'datenschutz', 'datenschutzerklaerung', 'datenschutzerklarung' ) ) ); ?>">Datenschutz</a>
+    <a class="ft-l" href="<?php echo esc_url( ka_legal_url( array( 'impressum' ) ) ); ?>"><?php echo esc_html( ka_t( 'Impressum' ) ); ?></a>
+    <a class="ft-home" href="<?php echo esc_url( ka_home() ); ?>" aria-label="<?php echo esc_attr( ka_t( 'Zur Startseite' ) ); ?>"><span class="logo-img footer-logo" aria-hidden="true"></span></a>
+    <a class="ft-r" href="<?php echo esc_url( ka_legal_url( array( 'datenschutz', 'datenschutzerklaerung', 'datenschutzerklarung' ) ) ); ?>"><?php echo esc_html( ka_t( 'Datenschutz' ) ); ?></a>
   </div>
 </footer>
 </div>
 
 <div class="scrim" id="scrim"></div>
-<aside class="side" id="navmenu" role="dialog" aria-modal="true" aria-label="Menü" aria-hidden="true">
-  <div class="side-top"><div class="wmk wmk-side" id="sidehg" aria-hidden="true"><span class="lg-s"></span><span class="lg-f"></span><span class="ls"></span><span class="wst"></span></div><a class="side-home" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Zur Startseite"></a><button class="side-close" id="sideclose" type="button" aria-label="Menü schließen">&times;</button></div>
-  <nav class="side-links" aria-label="Menü">
+<aside class="side" id="navmenu" role="dialog" aria-modal="true" aria-label="<?php echo esc_attr( ka_t( 'Menü' ) ); ?>" aria-hidden="true">
+  <div class="side-top"><div class="wmk wmk-side" id="sidehg" aria-hidden="true"><span class="lg-s"></span><span class="lg-f"></span><span class="ls"></span><span class="wst"></span></div><a class="side-home" href="<?php echo esc_url( ka_home() ); ?>" aria-label="<?php echo esc_attr( ka_t( 'Zur Startseite' ) ); ?>"></a><button class="side-close" id="sideclose" type="button" aria-label="<?php echo esc_attr( ka_t( 'Menü schließen' ) ); ?>">&times;</button></div>
+  <nav class="side-links" aria-label="<?php echo esc_attr( ka_t( 'Menü' ) ); ?>">
     <?php
     $ka_cur = isset( $GLOBALS['ka_view'] ) ? $GLOBALS['ka_view'] : '';
     $ka_items = array(
-      array( 'home', home_url( '/' ), 'Start' ),
+      array( 'home', ka_home(), ka_t( 'Start' ) ),
       array( 'services', ka_url( 'leistungen' ), ka( 'lei_eyebrow' ) ),
       array( 'about', ka_url( 'ueber-mich' ), ka( 'about_eyebrow' ) ),
       array( 'process', ka_url( 'ablauf' ), ka( 'abl_eyebrow' ) ),
@@ -74,24 +74,30 @@ function ka_footer() {
   </nav>
   <div class="div side-div" aria-hidden="true"><span class="hgi"></span></div>
   <div class="appearance-control">
-    <span class="ac-label" id="ac-label">Darstellung</span>
+    <span class="ac-label" id="ac-label"><?php echo esc_html( ka_t( 'Darstellung' ) ); ?></span>
     <select id="ka-appearance" name="ka-appearance" aria-labelledby="ac-label" tabindex="-1">
-      <option value="auto">Wie auf Deinem Gerät</option>
-      <option value="light">Hell</option>
-      <option value="dark">Dunkel</option>
+      <option value="auto"><?php echo esc_html( ka_t( 'Wie auf Deinem Gerät' ) ); ?></option>
+      <option value="light"><?php echo esc_html( ka_t( 'Hell' ) ); ?></option>
+      <option value="dark"><?php echo esc_html( ka_t( 'Dunkel' ) ); ?></option>
     </select>
     <div class="seg" role="radiogroup" aria-labelledby="ac-label">
-      <button type="button" role="radio" aria-checked="false" data-v="light"><?php echo ka_icon( 'sun' ); ?><span>Hell</span></button>
-      <button type="button" role="radio" aria-checked="false" data-v="dark"><?php echo ka_icon( 'moon' ); ?><span>Dunkel</span></button>
-      <button type="button" role="radio" aria-checked="false" data-v="auto"><?php echo ka_icon( 'device' ); ?><span>Gerät</span></button>
+      <button type="button" role="radio" aria-checked="false" data-v="light"><?php echo ka_icon( 'sun' ); ?><span><?php echo esc_html( ka_t( 'Hell' ) ); ?></span></button>
+      <button type="button" role="radio" aria-checked="false" data-v="dark"><?php echo ka_icon( 'moon' ); ?><span><?php echo esc_html( ka_t( 'Dunkel' ) ); ?></span></button>
+      <button type="button" role="radio" aria-checked="false" data-v="auto"><?php echo ka_icon( 'device' ); ?><span><?php echo esc_html( ka_t( 'Gerät' ) ); ?></span></button>
     </div>
   </div>
-  <label class="calm-control"><span class="calm-t">Animationen</span><span class="calm-state" aria-hidden="true"></span><span class="calm-sw"><input type="checkbox" id="ka-calm" aria-label="Animationen reduzieren"><i class="sw" aria-hidden="true"></i></span></label>
+  <div class="lang-control">
+    <span class="ac-label" id="lang-label"><?php echo esc_html( ka_t( 'Sprache' ) ); ?></span>
+    <div class="seg seg-lang" role="group" aria-labelledby="lang-label">
+      <?php foreach ( ka_langs() as $lc => $ln ) : ?><a class="<?php echo ka_lang() === $lc ? 'on' : ''; ?>" href="<?php echo esc_url( ka_url_in( $lc, ka_current_slug() ) ); ?>" hreflang="<?php echo esc_attr( $lc ); ?>" lang="<?php echo esc_attr( $lc ); ?>" title="<?php echo esc_attr( $ln ); ?>"<?php echo ka_lang() === $lc ? ' aria-current="true"' : ''; ?>><?php echo esc_html( strtoupper( $lc ) ); ?></a><?php endforeach; ?>
+    </div>
+  </div>
+  <label class="calm-control"><span class="calm-t"><?php echo esc_html( ka_t( 'Animationen' ) ); ?></span><span class="calm-state" aria-hidden="true" data-on="<?php echo esc_attr( ka_t( 'An' ) ); ?>" data-off="<?php echo esc_attr( ka_t( 'Aus' ) ); ?>"></span><span class="calm-sw"><input type="checkbox" id="ka-calm" aria-label="<?php echo esc_attr( ka_t( 'Animationen reduzieren' ) ); ?>"><i class="sw" aria-hidden="true"></i></span></label>
   <div class="wmk side-wm" aria-hidden="true"><span class="lg-s"></span><span class="lg-f"></span></div>
   <div class="side-contact">
     <a class="btn btn-wa-ico side-form" href="<?php echo $sms; ?>" aria-label="<?php echo esc_attr( ka_raw( 'msg_label' ) ); ?>"><?php echo ka_icon( 'whatsapp' ); ?></a>
-    <a class="btn btn-wa-ico side-form" href="<?php echo $mail; ?>" aria-label="E-Mail schreiben an <?php echo esc_attr( wp_strip_all_tags( ka( 'email' ) ) ); ?>"><?php echo ka_icon( 'mail' ); ?></a>
-    <a class="btn btn-wa-ico side-form" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>" aria-label="Zum Kontaktformular"><?php echo ka_icon( 'document' ); ?></a>
+    <a class="btn btn-wa-ico side-form" href="<?php echo $mail; ?>" aria-label="<?php echo esc_attr( ka_t( 'E-Mail schreiben an' ) ); ?> <?php echo esc_attr( wp_strip_all_tags( ka( 'email' ) ) ); ?>"><?php echo ka_icon( 'mail' ); ?></a>
+    <a class="btn btn-wa-ico side-form" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>" aria-label="<?php echo esc_attr( ka_t( 'Zum Kontaktformular' ) ); ?>"><?php echo ka_icon( 'document' ); ?></a>
   </div>
 </aside>
 <a class="wa" id="wa-float" href="<?php echo $sms; ?>" aria-label="<?php echo esc_attr( ka_raw( 'msg_label' ) ); ?>"><?php echo ka_icon( 'whatsapp' ); ?><span class="wa-t"><?php echo ka( 'msg_label' ); ?></span></a>
@@ -123,10 +129,10 @@ function ka_next_link() {
 		'services' => array( ka_url( 'ueber-mich' ), ka_raw( 'about_eyebrow' ) ),
 		'about'    => array( ka_url( 'ablauf' ), ka_raw( 'abl_eyebrow' ) ),
 		'process'  => array( ka_url( 'kontakt' ), ka_raw( 'kon_eyebrow' ) ),
-		'contact'  => array( home_url( '/' ), 'Startseite' ),
-		'legal'    => array( home_url( '/' ), 'Startseite' ),
+		'contact'  => array( ka_home(), ka_t( 'Startseite' ) ),
+		'legal'    => array( ka_home(), ka_t( 'Startseite' ) ),
 	);
-	if ( isset( $next[ $view ] ) ) : $pre = ( 'contact' === $view || 'legal' === $view ) ? 'Hier geht&rsquo;s zur&uuml;ck zur' : 'Hier geht&rsquo;s weiter zu:'; ?>
+	if ( isset( $next[ $view ] ) ) : $pre = ( 'contact' === $view || 'legal' === $view ) ? esc_html( ka_t( 'Hier geht’s zurück zur' ) ) : esc_html( ka_t( 'Hier geht’s weiter zu:' ) ); ?>
 <p class="next-link"><a href="<?php echo esc_url( $next[ $view ][0] ); ?>"><span class="nl-pre"><?php echo $pre; ?></span> <span class="nl-t"><?php echo esc_html( $next[ $view ][1] ); ?></span> <span class="nl-arrow" aria-hidden="true">&rarr;</span></a></p>
 <?php endif;
 }
@@ -149,9 +155,9 @@ function ka_contact_band( $with_next = true ) {
       <?php endif; ?>
     </div>
     <p class="sum-more sum-contact">
-      <a class="btn deep" href="<?php echo $mail; ?>"><?php echo ka_icon( 'mail' ); ?>E-Mail</a>
+      <a class="btn deep" href="<?php echo $mail; ?>"><?php echo ka_icon( 'mail' ); ?><?php echo esc_html( ka_t( 'E-Mail' ) ); ?></a>
       <a class="btn deep btn-wa-ico" href="<?php echo $sms; ?>" aria-label="WhatsApp"><?php echo ka_icon( 'whatsapp' ); ?></a>
-      <a class="btn deep" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><?php echo ka_icon( 'document' ); ?>Formular</a>
+      <a class="btn deep" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><?php echo ka_icon( 'document' ); ?><?php echo esc_html( ka_t( 'Formular' ) ); ?></a>
     </p>
   </div>
 </section>
@@ -237,10 +243,10 @@ function ka_view_home() {
       <span class="lei-ico lei-ico-a"><?php echo ka_icon( 'document' ); ?></span>
       <span class="lei-ico lei-ico-b"><?php echo ka_icon( 'bubble' ); ?></span>
       <h3>Behandlungsübersicht</h3>
-      <p><?php echo ka( 'home_lei_intro' ); ?> Bist Du unsicher, was zu Dir passt? Im interaktiven Chat tippst Du ein paar Antworten an und siehst, was für Dich in Frage kommt.</p>
+      <p><?php echo ka( 'home_lei_intro' ); ?> <?php echo esc_html( ka_t( 'Bist Du unsicher, was zu Dir passt? Im interaktiven Chat tippst Du ein paar Antworten an und siehst, was für Dich in Frage kommt.' ) ); ?></p>
       <div class="lei-btns">
-        <a class="btn lei-btn lei-btn-main" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><?php echo ka_icon( 'list' ); ?><span>Zur Liste</span></a>
-        <a class="btn lei-btn lei-btn-line" href="<?php echo esc_url( ka_url( 'leistungen' ) . '#chat-hilfe' ); ?>"><?php echo ka_icon( 'bubble' ); ?><span>Zum Chat</span></a>
+        <a class="btn lei-btn lei-btn-main" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><?php echo ka_icon( 'list' ); ?><span><?php echo esc_html( ka_t( 'Zur Liste' ) ); ?></span></a>
+        <a class="btn lei-btn lei-btn-line" href="<?php echo esc_url( ka_url( 'leistungen' ) . '#chat-hilfe' ); ?>"><?php echo ka_icon( 'bubble' ); ?><span><?php echo esc_html( ka_t( 'Zum Chat' ) ); ?></span></a>
       </div>
     </div>
   </div>
@@ -362,7 +368,7 @@ function ka_view_about() {
       </ul>
       <?php endif; ?>
       <?php $pimg = ka_raw( 'about_practice_img' ); if ( '' !== $pimg ) : ?>
-      <figure class="practice-img"><img src="<?php echo esc_url( $pimg ); ?>" alt="Praxis Kreuzberg Ästhetik" loading="lazy"></figure>
+      <figure class="practice-img"><img src="<?php echo esc_url( $pimg ); ?>" alt="<?php echo esc_attr( ka_t( 'Praxis Kreuzberg Ästhetik' ) ); ?>" loading="lazy"></figure>
       <?php endif; ?>
       </div>
   </div>
@@ -408,21 +414,21 @@ function ka_view_services() {
     <details class="all" open>
       <summary><?php echo ka( 'all_summary' ); ?></summary>
       <div class="search" id="suche">
-        <button class="search-toggle" type="button" aria-label="Behandlung suchen" aria-expanded="false" aria-controls="preissuche"><?php echo ka_icon( 'search' ); ?></button>
-        <label for="preissuche" class="screen-reader-text">Behandlung suchen</label>
-        <input id="preissuche" type="search" placeholder="Behandlung suchen, z. B. Peeling oder Filler" autocomplete="off">
+        <button class="search-toggle" type="button" aria-label="<?php echo esc_attr( ka_t( 'Behandlung suchen' ) ); ?>" aria-expanded="false" aria-controls="preissuche"><?php echo ka_icon( 'search' ); ?></button>
+        <label for="preissuche" class="screen-reader-text"><?php echo esc_html( ka_t( 'Behandlung suchen' ) ); ?></label>
+        <input id="preissuche" type="search" placeholder="<?php echo esc_attr( ka_t( 'Behandlung suchen, z. B. Peeling oder Filler' ) ); ?>" autocomplete="off">
       </div>
-      <p id="nohit" role="status" hidden>Dazu finde ich nichts in der Liste. Schreibe mir gern, ich helfe Dir weiter.</p>
+      <p id="nohit" role="status" hidden><?php echo esc_html( ka_t( 'Dazu finde ich nichts in der Liste. Schreibe mir gern, ich helfe Dir weiter.' ) ); ?></p>
       <div class="groups">
       <?php $lon_grp = null; foreach ( ka_groups() as $g ) : if ( $g['deep'] && ! $g['rows'] ) { $lon_grp = $g; continue; } ?>
-        <article class="grp<?php echo $g['deep'] ? ' deep glow' : ''; ?><?php echo ( $g['wide'] && 'Pakete' !== $g['title'] ) ? ' wide' : ''; ?>">
+        <article class="grp<?php echo $g['deep'] ? ' deep glow' : ''; ?><?php echo ( $g['wide'] && ! ka_is_pkg( $g['title'] ) ) ? ' wide' : ''; ?>">
           
           <?php
           $ka_t = mb_strtolower( $g['title'] );
           $ka_ti = 'layers';
-          if ( false !== strpos( $ka_t, 'filler' ) ) { $ka_ti = 'face'; }
+          if ( preg_match( '/filler|relleno/u', $ka_t ) ) { $ka_ti = 'face'; }
           elseif ( false !== strpos( $ka_t, 'neuro' ) ) { $ka_ti = 'wave'; }
-          elseif ( false !== strpos( $ka_t, 'haut' ) ) { $ka_ti = 'leaf'; }
+          elseif ( preg_match( '/haut|skin|piel/u', $ka_t ) ) { $ka_ti = 'leaf'; }
           ?><span class="tag"><?php echo ka_icon( $ka_ti, 'ico tag-ico' ); ?><?php echo esc_html( $g['tag'] ); ?></span>
           <h3><?php echo esc_html( $g['title'] ); ?></h3>
           <?php if ( $g['desc'] ) : ?><p class="about-g"><?php echo ka_mark( esc_html( implode( ' ', $g['desc'] ) ) ); ?></p><?php endif; ?>
@@ -437,12 +443,12 @@ function ka_view_services() {
           foreach ( $blocks as $bl ) : ?>
           <?php $hinfo = $bl['h'] ? ka_treat_find( $bl['h'] ) : null; ?>
           <div class="subgrp<?php echo $bl['h'] ? ' has-h' : ''; ?>">
-            <?php if ( $bl['h'] ) : ?><h4 class="subgrp-h"><?php echo esc_html( $bl['h'] ); ?><?php if ( $hinfo ) : ?><button type="button" class="tinfo-btn" aria-expanded="false" aria-label="Infos zu <?php echo esc_attr( $bl['h'] ); ?>">i</button><template class="tinfo-tpl"><?php echo ka_treat_box( $hinfo ); ?></template><?php endif; ?></h4>
+            <?php if ( $bl['h'] ) : ?><h4 class="subgrp-h"><?php echo esc_html( $bl['h'] ); ?><?php if ( $hinfo ) : ?><button type="button" class="tinfo-btn" aria-expanded="false" aria-label="<?php echo esc_attr( ka_t( 'Infos zu' ) ); ?> <?php echo esc_attr( $bl['h'] ); ?>">i</button><template class="tinfo-tpl"><?php echo ka_treat_box( $hinfo ); ?></template><?php endif; ?></h4>
             <?php endif; ?>
-            <?php if ( ! $bl['h'] && 'Pakete' === $g['title'] ) : ?><p class="pk-note">Eine Auswahl:</p><?php endif; ?>
+            <?php if ( ! $bl['h'] && ka_is_pkg( $g['title'] ) ) : ?><p class="pk-note"><?php echo esc_html( ka_t( 'Eine Auswahl:' ) ); ?></p><?php endif; ?>
             <table><tbody>
             <?php foreach ( $bl['rows'] as $r ) : $rinfo = $hinfo ? null : ka_treat_find( $r[0] ); ?>
-            <tr<?php echo preg_match( '/^(jede\s+weitere|weitere)\b/iu', $r[0] ) ? ' class="row-sub"' : ''; ?>><td><?php echo ka_row_label( $r[0], $rinfo ? '<button type="button" class="tinfo-btn" aria-expanded="false" aria-label="Infos zu dieser Behandlung">i</button><template class="tinfo-tpl">' . ka_treat_box( $rinfo ) . '</template>' : '' ); ?></td><td class="pr<?php echo preg_match( '/\d/', $r[1] ) ? '' : ' pr-note'; ?>"><?php echo esc_html( $r[1] ); ?><?php echo $r[2] ? '<s>' . esc_html( $r[2] ) . '</s>' : ''; ?></td></tr>
+            <tr<?php echo preg_match( '/^(jede\s+weitere|weitere|each\s+additional|additional|more|cada\s+zona\s+adicional|m[aá]s)\b/iu', $r[0] ) ? ' class="row-sub"' : ''; ?>><td><?php echo ka_row_label( $r[0], $rinfo ? '<button type="button" class="tinfo-btn" aria-expanded="false" aria-label="' . esc_attr( ka_t( 'Infos zu dieser Behandlung' ) ) . '">i</button><template class="tinfo-tpl">' . ka_treat_box( $rinfo ) . '</template>' : '' ); ?></td><td class="pr<?php echo preg_match( '/\d/', $r[1] ) ? '' : ' pr-note'; ?>"><?php echo esc_html( $r[1] ); ?><?php echo $r[2] ? '<s>' . esc_html( $r[2] ) . '</s>' : ''; ?></td></tr>
             <?php endforeach; ?>
             </tbody></table>
           </div>
@@ -469,7 +475,7 @@ function ka_view_services() {
         <div class="chat-top"><span class="cav" aria-hidden="true"></span><span class="chat-who"><span class="chat-badge"><?php echo ka( 'brand' ); ?></span><a class="chat-name" href="<?php echo esc_url( ka_url( 'ueber-mich' ) ); ?>"><b><?php echo ka( 'chat_name' ); ?></b><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><small><?php echo ka( 'chat_role' ); ?></small></span></div>
         <p class="chat-auto"><?php echo ka( 'chat_auto' ); ?></p>
         <div class="chat" id="chat" role="log" aria-live="polite" aria-relevant="additions"></div>
-        <div class="chat-input"><div class="chat-chips" id="chat-chips"><span class="chat-ph">Wähle eine Antwort …</span></div><button type="button" class="chat-book" id="chat-book" aria-label="<?php echo ka( 'chat_book_label' ); ?>" title="<?php echo ka( 'chat_book_label' ); ?>"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="chat-tip"><?php echo ka( 'chat_book_label' ); ?></span></button></div>
+        <div class="chat-input"><div class="chat-chips" id="chat-chips"><span class="chat-ph"><?php echo esc_html( ka_t( 'Wähle eine Antwort …' ) ); ?></span></div><button type="button" class="chat-book" id="chat-book" aria-label="<?php echo ka( 'chat_book_label' ); ?>" title="<?php echo ka( 'chat_book_label' ); ?>"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="chat-tip"><?php echo ka( 'chat_book_label' ); ?></span></button></div>
       </div>
     </div>
   </div>
@@ -488,7 +494,7 @@ function ka_view_process() {
     </div>
     <ol class="steps">
       <?php $si = array( 'bubble', 'talk', 'clipboard', 'document' ); foreach ( ka_steps() as $i => $s ) : ?>
-      <li class="<?php echo ( 1 === $i || 2 === $i ) ? 'same-day-step' : ( 0 === $i ? 'step-card' : '' ); ?>"><span class="sico"><?php echo ka_icon( $si[ $i % count( $si ) ] ); ?></span><h3><?php echo esc_html( $s[0] ); ?></h3><?php if ( 0 === $i ) : ?><a class="step-cta" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><span class="cta-t">Kontakt</span> <span class="cta-arrow" aria-hidden="true">&rarr;</span></a><?php endif; ?><p><?php echo esc_html( $s[1] ); ?></p><?php if ( 1 === $i ) : ?><button type="button" class="tinfo-btn sd-i" aria-expanded="false" aria-label="Hinweis zu Erstgespräch und Behandlung">i</button><template class="tinfo-tpl"><div class="tinfo-in"><p class="tinfo-what"><?php echo ka( 'abl_same_day' ); ?></p></div></template><?php endif; ?></li>
+      <li class="<?php echo ( 1 === $i || 2 === $i ) ? 'same-day-step' : ( 0 === $i ? 'step-card' : '' ); ?>"><span class="sico"><?php echo ka_icon( $si[ $i % count( $si ) ] ); ?></span><h3><?php echo esc_html( $s[0] ); ?></h3><?php if ( 0 === $i ) : ?><a class="step-cta" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><span class="cta-t">Kontakt</span> <span class="cta-arrow" aria-hidden="true">&rarr;</span></a><?php endif; ?><p><?php echo esc_html( $s[1] ); ?></p><?php if ( 1 === $i ) : ?><button type="button" class="tinfo-btn sd-i" aria-expanded="false" aria-label="<?php echo esc_attr( ka_t( 'Hinweis zu Erstgespräch und Behandlung' ) ); ?>">i</button><template class="tinfo-tpl"><div class="tinfo-in"><p class="tinfo-what"><?php echo ka( 'abl_same_day' ); ?></p></div></template><?php endif; ?></li>
       <?php endforeach; ?>
     </ol>
     <div class="div step-check-div" aria-hidden="true"><span class="hgi"></span></div>
@@ -539,21 +545,22 @@ function ka_view_contact() {
       <h2><?php echo ka( 'kon_h2' ); ?></h2>
       <p><?php echo ka( 'kon_text' ); ?></p>
       <p class="sum-contact kon-page-btns">
-        <a class="btn hero-main" href="<?php echo esc_attr( ka_mail_href() ); ?>"><?php echo ka_icon( 'mail', 'ico fillable' ); ?><span>E-Mail</span></a>
+        <a class="btn hero-main" href="<?php echo esc_attr( ka_mail_href() ); ?>"><?php echo ka_icon( 'mail', 'ico fillable' ); ?><span><?php echo esc_html( ka_t( 'E-Mail' ) ); ?></span></a>
         <a class="btn hero-main kon-wa" href="<?php echo $sms; ?>"><?php echo ka_icon( 'whatsapp', 'ico fillable' ); ?><span>WhatsApp</span></a>
       </p>
     </div>
     <div class="div contact-div" aria-hidden="true"><span class="hgi"></span></div>
     <form id="contact-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
       <input type="hidden" name="action" value="ka_contact">
+      <input type="hidden" name="ka_lang" value="<?php echo esc_attr( ka_lang() ); ?>">
       <input type="hidden" name="ka_back" value="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>">
       <?php wp_nonce_field( 'ka_contact', 'ka_nonce' ); ?>
       <p id="note" class="form-note<?php echo 'sent' === $ka ? ' ok' : ( $ka ? ' err' : '' ); ?>" role="status" tabindex="-1"<?php echo $ka ? '' : ' hidden'; ?>><?php echo 'sent' === $ka ? ka( 'kon_ok' ) : ( $ka ? ka( 'kon_err' ) : '' ); ?></p>
-      <div class="hp" aria-hidden="true"><label>Bitte leer lassen<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <label for="vorname">Vorname<input id="vorname" name="vorname" autocomplete="given-name" required></label>
-      <label for="nachname">Nachname<input id="nachname" name="nachname" autocomplete="family-name" required></label>
-      <label class="full" for="email">E-Mail<input id="email" name="email" type="email" autocomplete="email" required></label>
-      <label class="full" for="nachricht">Deine Nachricht<textarea id="nachricht" name="nachricht" required></textarea></label>
+      <div class="hp" aria-hidden="true"><label><?php echo esc_html( ka_t( 'Bitte leer lassen' ) ); ?><input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label for="vorname"><?php echo esc_html( ka_t( 'Vorname' ) ); ?><input id="vorname" name="vorname" autocomplete="given-name" required></label>
+      <label for="nachname"><?php echo esc_html( ka_t( 'Nachname' ) ); ?><input id="nachname" name="nachname" autocomplete="family-name" required></label>
+      <label class="full" for="email"><?php echo esc_html( ka_t( 'E-Mail' ) ); ?><input id="email" name="email" type="email" autocomplete="email" required></label>
+      <label class="full" for="nachricht"><?php echo esc_html( ka_t( 'Deine Nachricht' ) ); ?><textarea id="nachricht" name="nachricht" required></textarea></label>
       <label class="full consent" for="consent"><input id="consent" name="consent" value="1" type="checkbox" required><span><?php echo ka( 'kon_consent' ); ?></span></label>
       <div class="full"><button class="btn deep" type="submit"><?php echo ka( 'kon_send' ); ?></button></div>
     </form>
@@ -595,12 +602,15 @@ function ka_view_legal() {
 /** Zeilenname der Preisliste: Erklärungen (Klammer am Ende, "innerhalb …") klein und grau darunter. */
 function ka_row_label( $s, $after = '' ) {
 	/* Zusätze wie ", pro Bereich" oder "/ Masseter" erscheinen klein und grau unter dem Namen */
-	if ( preg_match( '/^(.*?)\s*,\s*(pro\b.*)$/u', $s, $m ) || preg_match( '/^(.*?)\s+\/\s+(Masseter)$/u', $s, $m ) ) {
+	if ( preg_match( '/^(.*?)\s*,\s*((?:pro|per|por)\b.*)$/u', $s, $m ) || preg_match( '/^(.*?)\s+\/\s+(Masseter|Masetero)$/u', $s, $m ) ) {
 		return esc_html( $m[1] ) . $after . '<small class="ex">' . esc_html( $m[2] ) . '</small>';
 	}
-	if ( preg_match( '/^(.*?)\s+(z\. B\. .*|innerhalb\b.*|im Abstand\b.*|\([^()]*\))$/u', $s, $m ) ) {
+	if ( preg_match( '/^(.*?)\s+(z\. B\. .*|e\.g\. .*|p\. ej\. .*|innerhalb\b.*|within\b.*|en un plazo\b.*|im Abstand\b.*|\([^()]*\))$/u', $s, $m ) ) {
 		$ex = trim( $m[2], '() ' );
 		return esc_html( $m[1] ) . $after . '<small class="ex">' . esc_html( $ex ) . '</small>';
 	}
 	return esc_html( $s ) . $after;
 }
+
+/** Ist das die Paket-Gruppe? (alle Sprachen) */
+function ka_is_pkg( $title ) { return (bool) preg_match( '/^(pakete|packages|paquetes)$/iu', trim( $title ) ); }
