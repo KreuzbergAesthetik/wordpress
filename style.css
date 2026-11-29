@@ -5596,3 +5596,6 @@ html:not(#ka):root:not([data-theme="dark"]) .home-page .hero-v5 .hero-portrait .
 html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vlist{overflow:hidden!important;border-radius:18px!important}
 html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vlist>.vrow{border-radius:0!important;box-shadow:none!important}
 }
+
+/* v200: Startbereich (Handy hochkant) – der Kopf sitzt in der Bildschirmmitte */
+@media (max-width:700px){html:not(#ka) .home-page .hero-v5 .hero-portrait .hero-photo{transform:translateX(5.4%)}}
