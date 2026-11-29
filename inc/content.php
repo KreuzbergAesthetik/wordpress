@@ -103,9 +103,9 @@ Für eine bessere Hautqualität arbeite ich mit Peelings, Needling und Polynukle
 
 ## Volumen und Kontur
 Mit Hyaluron und Biostimulatoren lassen sich Kontur und Volumen sanft anpassen, Kieferlinie und Hals auch mit einem Neuromodulator. Ich wähle das Produkt passend zu Deiner Anatomie und erkläre Dir, warum.
-- Hyaluron-Filler 0,5 ml | ab 269,-
-- Hyaluron-Filler 0,7 ml | ab 329,-
-- Hyaluron-Filler 1,0 ml | ab 389,-
+- Hyaluron-Filler 0,5 ml | ab 249,-
+- Hyaluron-Filler 0,7 ml | ab 299,-
+- Hyaluron-Filler 1,0 ml | ab 349,-
 - Calciumhydroxylapatit 1,5 ml | ab 449,-
 - Poly-L-Milchsäure 1 Vial | ab 599,-
 - Nefertiti (Nofretete-Lift) | ab 399,-
