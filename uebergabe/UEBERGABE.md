@@ -1,6 +1,6 @@
 # Übergabe: Website Kreuzberg Ästhetik (WordPress-Theme)
 
-Stand: 27. November 2026. **Theme-Version 195 wird veröffentlicht** (Seitenmenü: Trennlinie unter der aktuellen Seite bleibt sichtbar). Nächste Version 196.
+Stand: 29. November 2026. **Theme-Version 196 wird veröffentlicht** (Website zusätzlich auf Englisch unter /en/ und Spanisch unter /es/: inc/i18n.php, Übersetzungen in inc/lang/en.json und es.json, Sprachauswahl DE · EN · ES im Seitenmenü; Änderungen in „Inhalte“ gelten nur für Deutsch; Rechtstexte bleiben deutsch mit Hinweis; Chat-Filler-Preise an die Preisliste angeglichen). Nach dem Hochladen ggf. Einstellungen > Permalinks einmal speichern. Nächste Version 197.
 
 ## ZUERST LESEN – Kurzfassung für die neue Sitzung
 
