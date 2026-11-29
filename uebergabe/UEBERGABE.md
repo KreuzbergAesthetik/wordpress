@@ -256,3 +256,6 @@ Wichtig: Der SFTP-Zugang beginnt im Ordner `wp-content`. Das Geheimnis `IONOS_TH
 
 ## Website-Symbol (seit Version 181)
 Logo (Sanduhr mit „MF“ und Schriftring) in Praxisblau. Dateien in `assets/`: `favicon.ico`, `favicon-32/48/96/192.png` (runde weiße Scheibe), `app-icon-180/192/512.png` (weißer Grund). Eingebunden in `functions.php` (`wp_head`, Priorität 1; das WordPress-Standard-Website-Symbol wird unterdrückt). Das Manifest kommt von `/?ka-manifest=1`. Google zeigt neue Symbole erst nach einiger Zeit.
+
+## Nach dem Veröffentlichen: Lauf selbst prüfen (Anweisung von Manuel)
+Nach dem Start von `ionos-deploy.yml` den Lauf mit `actions_list` (list_workflow_runs) selbst abfragen, bis er fertig ist. Ist er grün (success), nichts melden außer „veröffentlicht“, und kein Angebot „soll ich den Lauf prüfen?“. Nur bei Rot oder Handlungsbedarf (Fehler, Abbruch, etwas muss Manuel tun, etwa Permalinks speichern) sofort melden, mit Ursache aus dem Protokoll.
