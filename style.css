@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 197
+Version: 198
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -5556,3 +5556,12 @@ html:not(#ka):root[data-theme="dark"] .side .seg-lang a{color:#aebfe0}
 html:not(#ka):root[data-theme="dark"] .side .seg-lang a.on{background:rgba(220,232,248,.18);color:#fff;box-shadow:none}
 html:not(#ka):root[data-theme="dark"] .side .seg-lang a:not(.on):hover{color:#fff}
 @media (orientation:landscape) and (max-height:500px){html:not(#ka) .side>.lang-control{width:100%;margin:.15rem auto 0!important;padding:.1rem 0 0!important;gap:.25rem}html:not(#ka) .side .seg-lang a{height:30px}}
+/* v198: Hintergrund changiert weich zwischen hellerem und etwas dunklerem Blau, passend zu den Abschnitten (die Bänder legt script.js hinter die Abschnitte); hell und dunkel */
+.kview{position:relative;isolation:isolate}
+.ka-bands{position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ka-bands i{position:absolute;left:0;right:0;display:block;background:linear-gradient(180deg,rgba(0,0,0,0) 0,var(--bc) var(--p,20%),var(--bc) calc(100% - var(--p,20%)),rgba(0,0,0,0) 100%)}
+.ka-bands i.b-d{--bc:#d3e2f6}
+.ka-bands i.b-l{display:none}
+:root[data-theme="dark"] .ka-bands i.b-d{--bc:#011749}
+:root[data-theme="dark"] .ka-bands i.b-l{display:block;--bc:#0a2f80}
+html:not(#ka) .home-page .sum-lei,html:not(#ka) .home-page .sum-abl{background:none!important}
