@@ -1,6 +1,6 @@
 # Übergabe: Website Kreuzberg Ästhetik (WordPress-Theme)
 
-Stand: 29. November 2026. **Theme-Version 199 wird veröffentlicht** (neues Porträt, Preisliste überarbeitet: Nefertiti-Lift mit Jawline und Platysma eingerückt, Skinbooster ab 1 ml, Radiesse®/Sculptra®, Exosomen unter Microneedling, Zonen-Erklärung, Lachs-DNA; Chat-Logo als Link zur Startseite; Hintergrund hinter Longevity hell, hinter dem Chat dunkel; Kontaktband-Symbole grün; Schatten hinter dem Porträt im Hellmodus; EN-Korrekturen; Werte-Liste am Handy bündig). Nächste Version 200.
+Stand: 29. November 2026. **Theme-Version 200 wird veröffentlicht** (Porträt: neues Foto vom 26.11. freigestellt, Kopf am Handy in der Bildschirmmitte; Schatten hinter dem Porträt im Hellmodus als weicher Verlauf; Inhalte: Nefertiti-Lift/Jawline/Platysma, Skinbooster ab 1 ml, Zonen-Erklärung u. a. wie in 199). Nächste Version 201.
 
 ## ZUERST LESEN – Kurzfassung für die neue Sitzung
 
