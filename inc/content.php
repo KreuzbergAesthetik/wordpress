@@ -107,7 +107,7 @@ Mit Hyaluron und Biostimulatoren lassen sich Kontur und Volumen sanft anpassen, 
 - Hyaluron-Filler 1,0 ml | ab 349,-
 - Calciumhydroxylapatit 1,5 ml | ab 449,-
 - Poly-L-Milchsäure 1 Vial | ab 599,-
-- Nefertiti (Nofretete-Lift) | ab 399,-
+- Nefertiti-Lift (Jawline + Platysma) | ab 399,-
 - Jawline (Unterkiefer) | ab 269,-
 - Platysma (Hals-Straffung) | ab 269,-
 - Trapezius (Schulter-Nacken-Linie) | ab 399,-
@@ -143,7 +143,7 @@ Jede weitere Zone | ab 90,-
 Hyperhidrose, pro Bereich | ab 549,-
 Bruxismus / Masseter | ab 329,-
 ### Kontur
-Nefertiti (Nofretete-Lift) | ab 399,-
+Nefertiti-Lift (Kombination aus Jawline + Platysma:) | ab 399,-
 + Jawline (Unterkiefer) | ab 269,-
 + Platysma (Hals-Straffung) | ab 269,-
 Trapezius (Schulter-Nacken-Linie) | ab 399,-
