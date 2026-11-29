@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 195
+Version: 196
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -5541,3 +5541,18 @@ html:not(#ka):root[data-theme="dark"] .side .side-links a[aria-current="page"]::
 /* v195: Trennlinie unter der aktuellen Seite bleibt sichtbar (der Halo nutzt die Linie nicht mehr als Träger) */
 html:not(#ka):root:not([data-theme="dark"]) .side .side-links a[aria-current="page"]:not(:last-child){background:linear-gradient(90deg,rgba(1,34,101,0),rgba(1,34,101,.22) 20%,rgba(1,34,101,.22) 80%,rgba(1,34,101,0)) bottom/100% 1px no-repeat!important}
 html:not(#ka):root[data-theme="dark"] .side .side-links a[aria-current="page"]:not(:last-child){background:linear-gradient(90deg,rgba(220,232,248,0),rgba(220,232,248,.4) 20%,rgba(220,232,248,.4) 80%,rgba(220,232,248,0)) bottom/100% 1px no-repeat!important}
+/* v195: Sprachauswahl im Seitenmenü (DE · EN · ES) im Stil der Darstellungs-Knöpfe; An/Aus-Beschriftung des Schiebers aus der Seite (übersetzbar) */
+html:not(#ka) .side .calm-state::before{content:attr(data-on)!important}
+html:not(#ka) .side .calm-control:has(input:checked) .calm-state::before{content:attr(data-off)!important}
+html:not(#ka) .side .lang-control{display:grid;gap:.5rem;padding:.6rem 0 .1rem;position:relative}
+html:not(#ka) .side .lang-control .ac-label{font-size:.75rem;line-height:1.4;color:#5b6b8c;font-weight:500;text-align:center}
+html:not(#ka):root[data-theme="dark"] .side .lang-control .ac-label{color:#cfe0f3}
+html:not(#ka) .side .seg-lang a{display:flex;align-items:center;justify-content:center;height:34px;border-radius:999px;color:#5b6b8c;font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-decoration:none;position:relative;transition:background-color .3s cubic-bezier(.25,.8,.35,1),color .3s cubic-bezier(.25,.8,.35,1),transform .3s cubic-bezier(.25,.8,.35,1)}
+html:not(#ka) .side .seg-lang a::after{content:"";position:absolute;inset:-5px -1px}
+html:not(#ka) .side .seg-lang a.on{background:#fff;color:#012265;box-shadow:0 2px 8px -3px rgba(1,34,101,.35)}
+html:not(#ka) .side .seg-lang a:not(.on):hover{color:#012265}
+html:not(#ka):not(.calm) .side .seg-lang a:hover{transform:scale(1.04)}
+html:not(#ka):root[data-theme="dark"] .side .seg-lang a{color:#aebfe0}
+html:not(#ka):root[data-theme="dark"] .side .seg-lang a.on{background:rgba(220,232,248,.18);color:#fff;box-shadow:none}
+html:not(#ka):root[data-theme="dark"] .side .seg-lang a:not(.on):hover{color:#fff}
+@media (orientation:landscape) and (max-height:500px){html:not(#ka) .side>.lang-control{width:100%;margin:.15rem auto 0!important;padding:.1rem 0 0!important;gap:.25rem}html:not(#ka) .side .seg-lang a{height:30px}}

@@ -202,7 +202,7 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
 })();
 
 (function(){
-  var D=window.KA_DATA||{},WA=(D.phone||'').replace(/^\+/,''),MAIL=D.mail||'',IC=D.icons||{},chat=document.getElementById('chat');
+  var D=window.KA_DATA||{},L=D.t||{},WA=(D.phone||'').replace(/^\+/,''),MAIL=D.mail||'',IC=D.icons||{},chat=document.getElementById('chat');
   if(!chat)return;
   var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('calm');
   var T={},order=[];(D.topics||[]).forEach(function(t,i){var k='t'+i;T[k]=t;order.push(k)});
@@ -221,16 +221,16 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
   function pr(rows){return '<table class="cprices"><tbody>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('')+'</tbody></table><p class="cfine">'+(D.chatFine||'')+'</p>'}
   function menu(){chips(order.filter(function(k){return !asked[k]}).map(function(k){return{label:T[k].label,icon:T[k].icon,fn:function(){topic(k)}}}))}
   function after(){
-    var l=[{label:'Wie läuft ein Termin ab?',icon:IC.list,fn:flow},{label:'Was soll ich mitbringen?',icon:IC.clipboard,fn:bring}];
-    if(order.some(function(k){return !asked[k]}))l.push({label:'Noch ein anderes Thema',icon:IC.bubble,fn:function(){say(['Gern. Was noch?'],menu)}});
+    var l=[{label:L.flow||'Wie läuft ein Termin ab?',icon:IC.list,fn:flow},{label:L.bring||'Was soll ich mitbringen?',icon:IC.clipboard,fn:bring}];
+    if(order.some(function(k){return !asked[k]}))l.push({label:L.other||'Noch ein anderes Thema',icon:IC.bubble,fn:function(){say([L.more||'Gern. Was noch?'],menu)}});
     chips(l)}
   function topic(k){asked[k]=1;topics.push(dec(T[k].label));var t=T[k],parts=t.text.map(function(x){return '<p>'+x+'</p>'});if(t.prices)parts[parts.length-1]+=pr(t.prices);say(parts,after)}
   function flow(){say([(D.steps||[]).map(function(st,i){return '<p><b>'+(i+1)+'. '+st[0]+':</b> '+st[1]+'</p>'}).join('')],after)}
   function bring(){say(['<p>'+(D.checkIntro||'')+'</p><ul class="clist">'+(D.checks||[]).map(function(c){return '<li>'+c+'</li>'}).join('')+'</ul>'],after)}
-  function text(){var base=(D.smsText||'').replace(/\s+$/,'');var hasTail=/[:]$/.test(base);return topics.length?base.replace(/Mein Anliegen:?$/,'').trim()+' Mein Thema: '+topics.join(', ')+'.':(D.smsText||'')}
-  function book(){say(['<p>Sehr gern. Termine vergebe ich aktuell persönlich. Schreibe mir einfach'+(topics.length?'. Ich habe Deine Themen schon in die Nachricht geschrieben: '+topics.join(', ')+'.':'.')+'</p><p class="cbtn-wrap cbtn-two"><a class="cbtn cbtn-mail" href="mailto:'+MAIL+'?subject='+encodeURIComponent('Terminanfrage')+'&body='+encodeURIComponent(text())+'">'+(IC.mail||'')+'E-Mail</a><a class="cbtn cbtn-wa" href="https://wa.me/'+WA+'?text='+encodeURIComponent(text())+'" target="_blank" rel="noopener">'+(IC.whatsapp||'')+'WhatsApp</a></p><p class="cfine">Bitte schicke in der Nachricht keine Fotos oder Gesundheitsdaten.</p>'],function(){chips([{label:'Noch eine Frage',fn:function(){say(['Gern. Was möchtest Du noch wissen?'],menu)}}])})}
+  function text(){var base=(D.smsText||'').replace(/\s+$/,'');var hasTail=/[:]$/.test(base);return topics.length?base.replace(/(Mein Anliegen|My request|Mi consulta):?$/,'').trim()+' '+(L.topic||'Mein Thema:')+' '+topics.join(', ')+'.':(D.smsText||'')}
+  function book(){say(['<p>'+(L.book1||'Sehr gern. Termine vergebe ich aktuell persönlich. Schreibe mir einfach')+(topics.length?'. '+(L.book2||'Ich habe Deine Themen schon in die Nachricht geschrieben:')+' '+topics.join(', ')+'.':'.')+'</p><p class="cbtn-wrap cbtn-two"><a class="cbtn cbtn-mail" href="mailto:'+MAIL+'?subject='+encodeURIComponent(L.subject||'Terminanfrage')+'&body='+encodeURIComponent(text())+'">'+(IC.mail||'')+(L.mail||'E-Mail')+'</a><a class="cbtn cbtn-wa" href="https://wa.me/'+WA+'?text='+encodeURIComponent(text())+'" target="_blank" rel="noopener">'+(IC.whatsapp||'')+'WhatsApp</a></p><p class="cfine">'+(L.nophoto||'Bitte schicke in der Nachricht keine Fotos oder Gesundheitsdaten.')+'</p>'],function(){chips([{label:L.oneMore||'Noch eine Frage',fn:function(){say([L.whatElse||'Gern. Was möchtest Du noch wissen?'],menu)}}])})}
   var bookBtn=document.getElementById('chat-book');
-  if(bookBtn)bookBtn.addEventListener('click',function(){if(busy)return;ready=true;var cc=document.querySelector('#chat-chips .cchips');if(cc)cc.remove();me('Ich möchte einen Termin anfragen');show();book()});
+  if(bookBtn)bookBtn.addEventListener('click',function(){if(busy)return;ready=true;var cc=document.querySelector('#chat-chips .cchips');if(cc)cc.remove();me(L.request||'Ich möchte einen Termin anfragen');show();book()});
   manuel('<p>'+(D.chatIntro||'')+'</p>');
   menu();
   chat.firstElementChild&&0;
@@ -391,7 +391,7 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
     var ph=pop.offsetHeight,vh=window.innerHeight;if(r.bottom+10+ph>vh-10&&r.top-10-ph>70){pop.style.top=(r.top-10-ph+window.scrollY)+'px';pop.classList.add('up')}else pop.classList.remove('up')}
   btns.forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();
     if(cur===b){close();return}close();var t=b.parentNode.querySelector('.tinfo-tpl');if(!t)return;
-    pop.innerHTML='<button type="button" class="tinfo-x" aria-label="Schließen">&times;</button>'+t.innerHTML;pop.hidden=false;cur=b;b.setAttribute('aria-expanded','true');place(b);
+    pop.innerHTML='<button type="button" class="tinfo-x" aria-label="'+((window.KA_DATA&&KA_DATA.t&&KA_DATA.t.close)||'Schließen')+'">&times;</button>'+t.innerHTML;pop.hidden=false;cur=b;b.setAttribute('aria-expanded','true');place(b);
     pop.querySelector('.tinfo-x').addEventListener('click',close)})});
   document.addEventListener('click',function(e){if(cur&&!pop.contains(e.target))close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});

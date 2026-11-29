@@ -103,9 +103,9 @@ Für eine bessere Hautqualität arbeite ich mit Peelings, Needling und Polynukle
 
 ## Volumen und Kontur
 Mit Hyaluron und Biostimulatoren lassen sich Kontur und Volumen sanft anpassen, Kieferlinie und Hals auch mit einem Neuromodulator. Ich wähle das Produkt passend zu Deiner Anatomie und erkläre Dir, warum.
-- Hyaluron-Filler 0,5 ml | ab 269,-
-- Hyaluron-Filler 0,7 ml | ab 329,-
-- Hyaluron-Filler 1,0 ml | ab 389,-
+- Hyaluron-Filler 0,5 ml | ab 249,-
+- Hyaluron-Filler 0,7 ml | ab 299,-
+- Hyaluron-Filler 1,0 ml | ab 349,-
 - Calciumhydroxylapatit 1,5 ml | ab 449,-
 - Poly-L-Milchsäure 1 Vial | ab 599,-
 - Nefertiti (Nofretete-Lift) | ab 399,-
@@ -243,6 +243,10 @@ Ich dokumentiere jede Behandlung genau und sage Dir, worauf Du danach achten sol
 
 /** Wert eines Felds (gespeichert oder Vorgabe). */
 function ka_raw( $key ) {
+	if ( function_exists( 'ka_lang_field' ) ) {
+		$tr = ka_lang_field( $key );
+		if ( null !== $tr ) { return (string) $tr; }
+	}
 	$fields = ka_fields();
 	$opt    = get_option( 'ka_content', array() );
 	if ( is_array( $opt ) && isset( $opt[ $key ] ) && '' !== trim( (string) $opt[ $key ] ) ) {
@@ -315,7 +319,7 @@ function ka_treat_find( $label ) {
 	return null;
 }
 function ka_treat_box( $p ) {
-	$rows = array( 'Dauer' => $p[2], 'Ausfallzeit' => $p[3], 'Wirkung' => $p[4], 'Hält ca.' => $p[5], 'Produkt' => $p[6] );
+	$rows = array( ka_t( 'Dauer' ) => $p[2], ka_t( 'Ausfallzeit' ) => $p[3], ka_t( 'Wirkung' ) => $p[4], ka_t( 'Hält ca.' ) => $p[5], ka_t( 'Produkt' ) => $p[6] );
 	$h = '<div class="tinfo-in"><p class="tinfo-what">' . esc_html( $p[1] ) . '</p><dl>';
 	foreach ( $rows as $k => $v ) { if ( '' !== $v ) { $h .= '<dt>' . esc_html( $k ) . '</dt><dd>' . esc_html( $v ) . '</dd>'; } }
 	$h .= '</dl>';
@@ -324,7 +328,7 @@ function ka_treat_box( $p ) {
 }
 
 function ka_mail_href() {
-	return 'mailto:' . antispambot( ka_raw( 'email' ) ) . '?subject=' . rawurlencode( 'Terminanfrage' ) . '&body=' . rawurlencode( ka_raw( 'sms_text' ) );
+	return 'mailto:' . antispambot( ka_raw( 'email' ) ) . '?subject=' . rawurlencode( ka_t( 'Terminanfrage' ) ) . '&body=' . rawurlencode( ka_raw( 'sms_text' ) );
 }
 
 /** Schritte: array( array( Titel, Text ), … ) */
@@ -432,6 +436,23 @@ function ka_js_data() {
 		'steps'      => array_map( function ( $s ) { return array( esc_html( $s[0] ), esc_html( $s[1] ) ); }, ka_steps() ),
 		'checkIntro' => esc_html( ka_raw( 'check_intro' ) ),
 		'checks'     => array_map( 'esc_html', ka_lines( 'check_items' ) ),
+		't'          => array(
+			'flow'    => ka_t( 'Wie läuft ein Termin ab?' ),
+			'bring'   => ka_t( 'Was soll ich mitbringen?' ),
+			'other'   => ka_t( 'Noch ein anderes Thema' ),
+			'more'    => ka_t( 'Gern. Was noch?' ),
+			'topic'   => ka_t( 'Mein Thema:' ),
+			'anliegen'=> ka_t( 'Mein Anliegen:' ),
+			'book1'   => ka_t( 'Sehr gern. Termine vergebe ich aktuell persönlich. Schreibe mir einfach' ),
+			'book2'   => ka_t( 'Ich habe Deine Themen schon in die Nachricht geschrieben:' ),
+			'subject' => ka_t( 'Terminanfrage' ),
+			'mail'    => ka_t( 'E-Mail' ),
+			'request' => ka_t( 'Ich möchte einen Termin anfragen' ),
+			'close'   => ka_t( 'Schließen' ),
+			'oneMore' => ka_t( 'Noch eine Frage' ),
+			'whatElse'=> ka_t( 'Gern. Was möchtest Du noch wissen?' ),
+			'nophoto' => ka_t( 'Bitte schicke in der Nachricht keine Fotos oder Gesundheitsdaten.' ),
+		),
 	);
 }
 

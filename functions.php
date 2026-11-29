@@ -11,13 +11,15 @@ if ( ! defined( 'KA_LEGAL_BUNDLED' ) ) { define( 'KA_LEGAL_BUNDLED', true ); }
 /* Empfänger der Kontaktformular-Nachrichten */
 if ( ! defined( 'KA_MAIL_TO' ) ) { define( 'KA_MAIL_TO', 'info@kreuzberg-aesthetik.de' ); }
 
+require_once get_theme_file_path( 'inc/i18n.php' );
 require_once get_theme_file_path( 'inc/icons.php' );
 require_once get_theme_file_path( 'inc/content.php' );
 require_once get_theme_file_path( 'inc/views.php' );
 require_once get_theme_file_path( 'inc/admin.php' );
 
 add_filter( 'body_class', function ( $c ) {
-	$c[] = is_front_page() ? 'home-page' : 'sub';
+	$c[] = ( is_front_page() || ( 'de' !== ka_lang() && ! get_query_var( 'pagename' ) ) ) ? 'home-page' : 'sub';
+	$c[] = 'lang-' . ka_lang();
 	return $c;
 } );
 
@@ -86,14 +88,14 @@ add_action( 'wp_head', function () {
 }, 1 );
 
 add_action( 'wp_head', function () {
-	if ( ! is_front_page() ) { return; }
+	if ( ! is_front_page() && ! ( 'de' !== ka_lang() && ! get_query_var( 'pagename' ) ) ) { return; }
 	$desc = wp_strip_all_tags( ka_raw( 'hero_h1' ) ) . '. ' . ka_raw( 'hero_text' );
 	echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
 	$ld = array(
 		'@context'  => 'https://schema.org',
 		'@type'     => 'MedicalBusiness',
 		'name'      => ka_raw( 'brand' ),
-		'url'       => home_url( '/' ),
+		'url'       => ka_home(),
 		'telephone' => ka_digits( ka_raw( 'phone_link' ) ),
 		'email'     => ka_raw( 'email' ),
 		'description' => $desc,
@@ -127,7 +129,8 @@ function ka_contact_handler() {
 	if ( '' === $first || '' === $last || ! is_email( $email ) || '' === $msg || empty( $_POST['consent'] ) ) {
 		$fail();
 	}
-	$subject = 'Terminanfrage über die Website';
+	$lang    = isset( $_POST['ka_lang'] ) && in_array( $_POST['ka_lang'], array( 'en', 'es' ), true ) ? sanitize_key( wp_unslash( $_POST['ka_lang'] ) ) : 'de';
+	$subject = 'Terminanfrage über die Website' . ( 'de' !== $lang ? ' (' . strtoupper( $lang ) . ')' : '' );
 	$body    = "Name: $first $last\nE-Mail: $email\n\n$msg\n\nDie Person hat der Verarbeitung ihrer Angaben zur Beantwortung der Anfrage zugestimmt.";
 	$headers = array( 'Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . $first . ' ' . $last . ' <' . $email . '>' );
 	$ok = wp_mail( ka_raw( 'email' ), $subject, $body, $headers );
