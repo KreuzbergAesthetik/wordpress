@@ -144,8 +144,8 @@ Hyperhidrose, pro Bereich | ab 549,-
 Bruxismus / Masseter | ab 329,-
 ### Kontur
 Nefertiti (Nofretete-Lift) | ab 399,-
-Jawline (Unterkiefer) | ab 269,-
-Platysma (Hals-Straffung) | ab 269,-
++ Jawline (Unterkiefer) | ab 269,-
++ Platysma (Hals-Straffung) | ab 269,-
 Trapezius (Schulter-Nacken-Linie) | ab 399,-
 
 ## Filler und Booster | Volumen und Hautqualität

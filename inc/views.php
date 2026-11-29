@@ -447,8 +447,8 @@ function ka_view_services() {
             <?php endif; ?>
             <?php if ( ! $bl['h'] && ka_is_pkg( $g['title'] ) ) : ?><p class="pk-note"><?php echo esc_html( ka_t( 'Eine Auswahl:' ) ); ?></p><?php endif; ?>
             <table><tbody>
-            <?php foreach ( $bl['rows'] as $r ) : $rinfo = $hinfo ? null : ka_treat_find( $r[0] ); ?>
-            <tr<?php echo preg_match( '/^(jede\s+weitere|weitere|each\s+additional|additional|more|cada\s+zona\s+adicional|m[aá]s)\b/iu', $r[0] ) ? ' class="row-sub"' : ''; ?>><td><?php echo ka_row_label( $r[0], $rinfo ? '<button type="button" class="tinfo-btn" aria-expanded="false" aria-label="' . esc_attr( ka_t( 'Infos zu dieser Behandlung' ) ) . '">i</button><template class="tinfo-tpl">' . ka_treat_box( $rinfo ) . '</template>' : '' ); ?></td><td class="pr<?php echo preg_match( '/\d/', $r[1] ) ? '' : ' pr-note'; ?>"><?php echo esc_html( $r[1] ); ?><?php echo $r[2] ? '<s>' . esc_html( $r[2] ) . '</s>' : ''; ?></td></tr>
+            <?php foreach ( $bl['rows'] as $r ) : $part = 0 === strpos( $r[0], '+ ' ); if ( $part ) { $r[0] = substr( $r[0], 2 ); } $rinfo = $hinfo ? null : ka_treat_find( $r[0] ); ?>
+            <?php $cls = trim( ( $part ? 'row-part ' : '' ) . ( preg_match( '/^(jede\s+weitere|weitere|each\s+additional|additional|more|cada\s+zona\s+adicional|m[aá]s)\b/iu', $r[0] ) ? 'row-sub' : '' ) ); ?><tr<?php echo $cls ? ' class="' . $cls . '"' : ''; ?>><td><?php echo ka_row_label( $r[0], $rinfo ? '<button type="button" class="tinfo-btn" aria-expanded="false" aria-label="' . esc_attr( ka_t( 'Infos zu dieser Behandlung' ) ) . '">i</button><template class="tinfo-tpl">' . ka_treat_box( $rinfo ) . '</template>' : '' ); ?></td><td class="pr<?php echo preg_match( '/\d/', $r[1] ) ? '' : ' pr-note'; ?>"><?php echo esc_html( $r[1] ); ?><?php echo $r[2] ? '<s>' . esc_html( $r[2] ) . '</s>' : ''; ?></td></tr>
             <?php endforeach; ?>
             </tbody></table>
           </div>

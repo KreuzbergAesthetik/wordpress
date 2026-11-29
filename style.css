@@ -5581,3 +5581,8 @@ html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vlist{margin-top:2.8rem!im
 /* v199: Kontaktband (E-Mail, WhatsApp, Formular) – alle Symbole grün */
 html:not(#ka) section.sum-kon p.sum-contact .btn:not(.btn-wa-ico) :is(.ico,svg),html:not(#ka) section.sum-kon p.sum-contact .btn:not(.btn-wa-ico):is(:hover,:focus-visible) :is(.ico,svg){color:#a9dcb8!important}
 html:not(#ka) section.sum-kon p.sum-contact .btn.btn-wa-ico :is(.ico,svg),html:not(#ka) section.sum-kon p.sum-contact .btn.btn-wa-ico:is(:hover,:focus-visible) :is(.ico,svg){color:#004d17!important}
+
+/* v199: Behandlungsliste – Teilleistungen (z. B. Jawline und Platysma unter Nefertiti) eingerückt */
+html:not(#ka) .subgrp tr.row-part td:first-child{padding-left:1.35rem;position:relative}
+html:not(#ka) .subgrp tr.row-part td:first-child::before{content:"";position:absolute;left:.35rem;top:1.45rem;width:.55rem;height:1px;background:currentColor;opacity:.45}
+html:not(#ka) .subgrp tr.row-part td{font-size:.95rem}
