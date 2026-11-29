@@ -47,7 +47,7 @@
   "chat_fine": "Precios con 19 % de IVA incluido, facturación por honorarios.",
   "all_summary": "Todos los tratamientos",
   "lei_note": "Todos los precios en euros, con 19 % de IVA incluido. La facturación final se realiza por honorarios.",
-  "abl_eyebrow": "Proceso y preguntas frecuentes",
+  "abl_eyebrow": "Proceso y FAQ",
   "abl_h2": "Tu camino hacia el tratamiento",
   "abl_same_day": "La primera consulta y el tratamiento pueden tener lugar el mismo día, pero no es obligatorio.",
   "abl_steps": "Solicitud | Me escribes por WhatsApp, por correo electrónico o a través del formulario. Te respondo personalmente.\nPrimera con­sulta | Hablamos de tus deseos, enfermedades previas y de lo que es realista.\nInformación y trata­miento | Recibes toda la información con calma. Solo después decidimos sobre el tratamiento.\nDocumen­tación y segui­miento | Se registran el producto, la cantidad y la zona. Te explico a qué debes prestar atención después.",
@@ -134,6 +134,7 @@
   "Rechtlich verbindlich ist die deutsche Fassung.": "La versión alemana es la jurídicamente vinculante.",
   "Behandlungsübersicht": "Resumen de tratamientos",
   "Noch eine Frage": "Una pregunta más",
-  "Gern. Was möchtest Du noch wissen?": "Claro. ¿Qué más te gustaría saber?"
+  "Gern. Was möchtest Du noch wissen?": "Claro. ¿Qué más te gustaría saber?",
+  "Termin": "Cita"
  }
 }
