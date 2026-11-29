@@ -724,7 +724,7 @@ document.addEventListener('click',function(e){
 (function(){
   var SPEC={
     'home':[['.sum-lei','d'],['.sum-about','l'],['.sum-abl','d']],
-    'leistungen':[['.sub-sec .intro','l'],['details.all','d'],['.chat-help','l']],
+    'leistungen':[['.sub-sec .intro','l'],['.groups','d'],['.lon-services','l'],['.chat-help','d']],
     'ueber-mich':[['.wrap.about','l'],['.about-values','d']],
     'ablauf':[['ol.steps','d'],['.check','l'],['.faq','d']],
     'kontakt':[['.wrap.contact .txt','l'],['#contact-form','d']]

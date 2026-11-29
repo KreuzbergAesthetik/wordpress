@@ -447,8 +447,8 @@ function ka_view_services() {
             <?php endif; ?>
             <?php if ( ! $bl['h'] && ka_is_pkg( $g['title'] ) ) : ?><p class="pk-note"><?php echo esc_html( ka_t( 'Eine Auswahl:' ) ); ?></p><?php endif; ?>
             <table><tbody>
-            <?php foreach ( $bl['rows'] as $r ) : $rinfo = $hinfo ? null : ka_treat_find( $r[0] ); ?>
-            <tr<?php echo preg_match( '/^(jede\s+weitere|weitere|each\s+additional|additional|more|cada\s+zona\s+adicional|m[aá]s)\b/iu', $r[0] ) ? ' class="row-sub"' : ''; ?>><td><?php echo ka_row_label( $r[0], $rinfo ? '<button type="button" class="tinfo-btn" aria-expanded="false" aria-label="' . esc_attr( ka_t( 'Infos zu dieser Behandlung' ) ) . '">i</button><template class="tinfo-tpl">' . ka_treat_box( $rinfo ) . '</template>' : '' ); ?></td><td class="pr<?php echo preg_match( '/\d/', $r[1] ) ? '' : ' pr-note'; ?>"><?php echo esc_html( $r[1] ); ?><?php echo $r[2] ? '<s>' . esc_html( $r[2] ) . '</s>' : ''; ?></td></tr>
+            <?php foreach ( $bl['rows'] as $r ) : $part = 0 === strpos( $r[0], '+ ' ); if ( $part ) { $r[0] = substr( $r[0], 2 ); } $rinfo = $hinfo ? null : ka_treat_find( $r[0] ); ?>
+            <?php $cls = trim( ( $part ? 'row-part ' : '' ) . ( preg_match( '/^(jede\s+weitere|weitere|each\s+additional|additional|more|cada\s+zona\s+adicional|m[aá]s)\b/iu', $r[0] ) ? 'row-sub' : '' ) ); ?><tr<?php echo $cls ? ' class="' . $cls . '"' : ''; ?>><td><?php echo ka_row_label( $r[0], $rinfo ? '<button type="button" class="tinfo-btn" aria-expanded="false" aria-label="' . esc_attr( ka_t( 'Infos zu dieser Behandlung' ) ) . '">i</button><template class="tinfo-tpl">' . ka_treat_box( $rinfo ) . '</template>' : '' ); ?></td><td class="pr<?php echo preg_match( '/\d/', $r[1] ) ? '' : ' pr-note'; ?>"><?php echo esc_html( $r[1] ); ?><?php echo $r[2] ? '<s>' . esc_html( $r[2] ) . '</s>' : ''; ?></td></tr>
             <?php endforeach; ?>
             </tbody></table>
           </div>
@@ -472,7 +472,7 @@ function ka_view_services() {
     <div class="chat-help" id="chat-hilfe">
       <h3 class="chat-h"><?php echo ka( 'chat_h' ); ?></h3>
       <div class="chat-window">
-        <div class="chat-top"><span class="cav" aria-hidden="true"></span><span class="chat-who"><span class="chat-badge"><?php echo ka( 'brand' ); ?></span><a class="chat-name" href="<?php echo esc_url( ka_url( 'ueber-mich' ) ); ?>"><b><?php echo ka( 'chat_name' ); ?></b><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><small><?php echo ka( 'chat_role' ); ?></small></span></div>
+        <div class="chat-top"><span class="cav" aria-hidden="true"></span><span class="chat-who"><span class="chat-badge"><?php echo ka( 'brand' ); ?></span><a class="chat-name" href="<?php echo esc_url( ka_url( 'ueber-mich' ) ); ?>"><b><?php echo ka( 'chat_name' ); ?></b></a><small><?php echo ka( 'chat_role' ); ?></small></span><a class="chat-home" href="<?php echo esc_url( ka_home() ); ?>" aria-label="<?php echo esc_attr( ka_t( 'Zur Startseite' ) ); ?>"></a></div>
         <p class="chat-auto"><?php echo ka( 'chat_auto' ); ?></p>
         <div class="chat" id="chat" role="log" aria-live="polite" aria-relevant="additions"></div>
         <div class="chat-input"><div class="chat-chips" id="chat-chips"><span class="chat-ph"><?php echo esc_html( ka_t( 'Wähle eine Antwort …' ) ); ?></span></div><button type="button" class="chat-book" id="chat-book" aria-label="<?php echo ka( 'chat_book_label' ); ?>" title="<?php echo ka( 'chat_book_label' ); ?>"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="chat-tip"><?php echo ka( 'chat_book_label' ); ?></span></button></div>
@@ -608,6 +608,10 @@ function ka_row_label( $s, $after = '' ) {
 	}
 	if ( preg_match( '/^(.*?)\s+(z\. B\. .*|e\.g\. .*|p\. ej\. .*|innerhalb\b.*|within\b.*|en un plazo\b.*|im Abstand\b.*|\([^()]*\))$/u', $s, $m ) ) {
 		$ex = trim( $m[2], '() ' );
+		/* Produktbeispiele (z. B. Radiesse®): der Info-Knopf steht hinter dem Beispiel in der zweiten Zeile */
+		if ( preg_match( '/^(z\. B\.|e\.g\.|p\. ej\.)/u', $ex ) ) {
+			return esc_html( $m[1] ) . '<small class="ex">' . esc_html( $ex ) . $after . '</small>';
+		}
 		return esc_html( $m[1] ) . $after . '<small class="ex">' . esc_html( $ex ) . '</small>';
 	}
 	return esc_html( $s ) . $after;
