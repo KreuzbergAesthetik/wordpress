@@ -5569,3 +5569,8 @@ html:not(#ka) .home-page .sum-lei,html:not(#ka) .home-page .sum-abl{background:n
 :root[data-theme="dark"] #ueber-mich .pframe{filter:none!important;position:relative}
 :root[data-theme="dark"] #ueber-mich .pframe::before{content:"";position:absolute;left:-38%;right:-38%;top:-14%;height:82%;z-index:0;pointer-events:none;background:radial-gradient(closest-side at 50% 40%,rgba(170,198,245,.40) 0,rgba(150,182,236,.24) 38%,rgba(140,175,232,.09) 68%,rgba(140,175,232,0) 100%)}
 :root[data-theme="dark"] #ueber-mich .pframe img.portrait{position:relative;z-index:1;filter:grayscale(.22) contrast(1.03) drop-shadow(18px 22px 26px rgba(0,6,30,.55))!important}
+
+/* v199: Chat-Kopf – das Logo rechts ist ein Link zur Startseite */
+.chat-top .chat-home{position:absolute;top:0;right:0;bottom:0;width:116px;z-index:2;border-radius:0 26px 0 0;-webkit-tap-highlight-color:transparent}
+.chat-top .chat-home:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media (max-width:700px){.chat-top .chat-home{width:84px}}
