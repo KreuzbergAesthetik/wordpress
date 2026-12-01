@@ -358,6 +358,16 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
   var grps=[].slice.call(wrap.querySelectorAll('.grp'));
   function desk(){return window.innerWidth>700}
   function setOpen(g,o){g.classList.toggle('open',o);var hh=g.querySelector('h3');if(hh)hh.setAttribute('aria-expanded',o?'true':'false')}
+  /* Auf- und Zuklappen weich: die Kartenhöhe gleitet, der Inhalt blendet beim Zuklappen erst aus */
+  function anim(g,o){
+    if(document.documentElement.classList.contains('calm')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){setOpen(g,o);return}
+    if(g._kaT){clearTimeout(g._kaT);g.classList.remove('ka-closing');g.style.height='';g.style.overflow='';g.style.transition=''}
+    var h0=g.offsetHeight;setOpen(g,o);var h1=g.offsetHeight;
+    if(!o){setOpen(g,true);g.classList.add('ka-closing')}
+    g.style.setProperty('overflow','hidden','important');g.style.setProperty('transition','none','important');g.style.setProperty('height',h0+'px','important');void g.offsetHeight;
+    g.style.setProperty('transition','height .38s cubic-bezier(.25,.8,.35,1)','important');g.style.setProperty('height',h1+'px','important');
+    g._kaT=setTimeout(function(){if(!o){g.classList.remove('ka-closing');setOpen(g,false)}g.style.height='';g.style.overflow='';g.style.transition='';g._kaT=null},400);
+  }
   /* Desktop: alle Karten offen und einzeln zuklappbar. Handy: immer nur eine offen, die erste vorgeöffnet. */
   function initState(){grps.forEach(function(g,i){setOpen(g,desk()||i===0)})}
   grps.forEach(function(g){
@@ -365,9 +375,10 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
     h.setAttribute('role','button');h.setAttribute('tabindex','0');
     function tog(){
       var o=!g.classList.contains('open');
-      if(desk()){setOpen(g,o);return}
-      grps.forEach(function(x){setOpen(x,false)});
-      if(o){setOpen(g,true);var t=g.getBoundingClientRect().top;if(t<80)window.scrollBy({top:t-90,behavior:'smooth'})}
+      if(desk()){anim(g,o);return}
+      grps.forEach(function(x){if(x!==g&&x.classList.contains('open'))anim(x,false)});
+      anim(g,o);
+      if(o){setTimeout(function(){var t=g.getBoundingClientRect().top;if(t<80)window.scrollBy({top:t-90,behavior:'smooth'})},380)}
     }
     h.addEventListener('click',function(){tog()});
     h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});

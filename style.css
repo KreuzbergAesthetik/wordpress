@@ -5692,3 +5692,6 @@ html:not(#ka) .chat-window .chat-book .chat-book-t{font-size:8.5px!important}
 /* v201: „Alle Behandlungen“ – statt des Dreiecks dieselbe feine Spitze wie bei den Karten (zu: nach unten, offen: nach oben) */
 #leistungen details.all>summary::before{border:0!important;width:.42em!important;height:.42em!important;border-right:2px solid currentColor!important;border-bottom:2px solid currentColor!important;transform:rotate(45deg) translate(-.1em,-.1em)!important;margin-left:.6em!important;opacity:.7!important}
 #leistungen details.all[open]>summary::before{transform:rotate(-135deg) translate(-.1em,-.1em)!important}
+
+/* v201: Behandlungskarten – Inhalt blendet beim Zuklappen weich aus (Höhe gleitet per script.js) */
+html:not(.calm) #leistungen .grp.ka-closing>*:not(.tag):not(h3){opacity:0;transform:translateY(-4px);transition:opacity .2s ease,transform .2s ease;animation:none!important}
