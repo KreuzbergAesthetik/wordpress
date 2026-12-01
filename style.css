@@ -5704,3 +5704,9 @@ html:not(#ka):root:not([data-theme="dark"]) #leistungen article.grp{background-i
 /* v201: „Alle Behandlungen“ – Plus (zu) und Minus (offen) statt Spitze */
 #leistungen details.all>summary::before{border:0!important;width:.62em!important;height:.62em!important;transform:none!important;opacity:.75!important;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat!important;transition:background-size .25s ease!important}
 #leistungen details.all[open]>summary::before{transform:none!important;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 0 no-repeat!important}
+
+/* v201: Termin-Knopf im Chat – grün mit heller Schrift und hellem Symbol */
+html:not(#ka) .chat-window .chat-book,html:not(#ka) .chat-window .chat-book:hover{background:#0b6b2e!important;border-color:#0b6b2e!important}
+html:not(#ka) .chat-window .chat-book:hover{background:#0e7a36!important}
+html:not(#ka) .chat-window .chat-book>svg.ico{color:#fff!important}
+html:not(#ka) .chat-window .chat-book .chat-book-t{color:#fff!important}
