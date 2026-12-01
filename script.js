@@ -610,10 +610,17 @@ document.addEventListener('click',function(e){
   function measure(){
     if(!visible())return;var t0=tl.getBoundingClientRect().top,h=tl.offsetHeight,last=null;
     nodes.forEach(function(n,i){
-      var b=blocks.filter(function(x){return +x.getAttribute('data-st')===i})[0],y;
-      if(b){var hd=b.querySelector('.st-h')||b,r=hd.getBoundingClientRect();y=r.top-t0+r.height/2}
-      else y=(last===null?h*.12:last+Math.max(110,h*.07));
-      last=y;pos[i]=y;n.style.top=Math.round(Math.min(y,h-40))+'px';
+      var b=blocks.filter(function(x){return +x.getAttribute('data-st')===i})[0];
+      if(b){var hd=b.querySelector('.st-h')||b,r=hd.getBoundingClientRect();pos[i]=r.top-t0+r.height/2}else pos[i]=null;
+    });
+    /* Stationen ohne eigenen Textabschnitt (z. B. Valencia) sitzen gleichmäßig zwischen ihren Nachbarn und überlappen nicht */
+    nodes.forEach(function(n,i){
+      if(pos[i]===null){
+        var p=i-1,q=i+1;while(p>=0&&pos[p]===null)p--;while(q<nodes.length&&pos[q]===null)q++;
+        if(p>=0&&q<nodes.length)pos[i]=pos[p]+(pos[q]-pos[p])*(i-p)/(q-p);
+        else pos[i]=(last===null?h*.12:last+Math.max(110,h*.07));
+      }
+      last=pos[i];n.style.top=Math.round(Math.min(pos[i],h-40))+'px';
     });
     /* Linie nur von der ersten bis zur letzten Station; danach laufen verblassende Punkte aus */
     var fy=Math.round(pos[0]||0),ly=Math.round(Math.min(pos[pos.length-1]||0,h-40));
