@@ -5628,7 +5628,7 @@ html:not(#ka)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box .vrow[op
 }
 
 /* v201: Startseite – mehr Platz zwischen „Meine Philosophie“ und den drei Symbolen */
-html:not(#ka) .home-page .hero-v5 ul.hero-vals{margin-top:1.5rem!important}
+html:not(#ka) .home-page .hero-v5 ul.hero-vals{margin-top:2.3rem!important;margin-bottom:1.2rem!important}
 
 /* v201: Über mich (Handy) – weniger Abstand zwischen Kopfzeile und Porträt */
 @media (max-width:700px){html:not(#ka) .kview[data-view=ueber-mich] #ueber-mich .pframe{margin-top:-2.6rem!important}}
