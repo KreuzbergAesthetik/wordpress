@@ -63,7 +63,7 @@ function ka_footer() {
     $ka_cur = isset( $GLOBALS['ka_view'] ) ? $GLOBALS['ka_view'] : '';
     $ka_items = array(
       array( 'home', ka_home(), ka_t( 'Start' ) ),
-      array( 'services', ka_url( 'leistungen' ), ka( 'lei_eyebrow' ) ),
+      array( 'services', ka_url( 'leistungen' ), 'de' === ka_lang() ? ka( 'lei_eyebrow' ) : esc_html( ka_t( 'Behandlungen und Preise' ) ) ),
       array( 'about', ka_url( 'ueber-mich' ), ka( 'about_eyebrow' ) ),
       array( 'process', ka_url( 'ablauf' ), ka( 'abl_eyebrow' ) ),
       array( 'contact', ka_url( 'kontakt' ), ka( 'kon_eyebrow' ) ),
