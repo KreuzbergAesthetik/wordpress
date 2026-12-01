@@ -759,3 +759,22 @@ document.addEventListener('click',function(e){
     req();setTimeout(req,500);
   });
 })();
+
+/* Chat-Auswahl: Pfeile im ausgeblendeten Rand zeigen, dass es links bzw. rechts weitergeht; am Ende der Leiste kein Ausblenden und kein Pfeil */
+(function(){
+  var box=document.getElementById('chat-chips');if(!box)return;var wrap=box.parentNode;if(!wrap)return;
+  wrap.style.position='relative';
+  function mk(c,label,d){var b=document.createElement('button');b.type='button';b.className='chip-arr '+c;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(c==='l'?'M15 6l-6 6 6 6':'M9 6l6 6-6 6')+'"/></svg>';b.addEventListener('click',function(){box.scrollBy({left:d*Math.max(120,box.clientWidth*.6),behavior:'smooth'})});wrap.appendChild(b);return b}
+  var L=mk('l','Zurück',-1),R=mk('r','Weiter',1);
+  function upd(){
+    var max=box.scrollWidth-box.clientWidth,x=box.scrollLeft,l=max>2&&x>2,r=max>2&&x<max-2;
+    box.classList.toggle('more-l',l);box.classList.toggle('more-r',r);
+    var bl=box.offsetLeft,bt=box.offsetTop,bh=box.offsetHeight,bw=box.offsetWidth;
+    L.style.left=bl+'px';R.style.left=(bl+bw-56)+'px';L.style.top=R.style.top=bt+'px';L.style.setProperty('--ch',bh+'px');R.style.setProperty('--ch',bh+'px');
+    L.classList.toggle('on',l);R.classList.toggle('on',r);
+  }
+  box.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+  if('MutationObserver' in window)new MutationObserver(function(){setTimeout(upd,30)}).observe(box,{childList:true,subtree:true});
+  if('ResizeObserver' in window)new ResizeObserver(upd).observe(box);
+  setTimeout(upd,200);upd();
+})();
