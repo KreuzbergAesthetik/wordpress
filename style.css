@@ -5673,3 +5673,10 @@ html:not(#ka) .chat-window .chip-arr.l{justify-content:flex-start;padding-left:1
 html:not(#ka) .chat-window .chip-arr svg{width:18px;height:18px}
 html:not(#ka) .chat-window .chip-arr.on{opacity:1;pointer-events:auto}
 html:not(#ka) .chat-window .chip-arr:hover svg{transform:scale(1.15)}
+
+/* v201: „Alle Behandlungen“ – Ausklapp-Pfeil hinter dem Text; Suchsymbol auf Höhe der Überschrift */
+#leistungen details.all>summary{display:flex!important;flex-direction:row-reverse;justify-content:center;align-items:center}
+#leistungen details.all>summary::-webkit-details-marker{display:none}
+#leistungen details.all>summary::before{margin-right:0!important;margin-left:.5em!important;vertical-align:middle!important}
+@media (max-width:700px){#leistungen .search#suche{top:3px!important}}
+@media (min-width:701px){#leistungen .search#suche{top:2px!important}}
