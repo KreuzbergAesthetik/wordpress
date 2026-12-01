@@ -5697,3 +5697,6 @@ html:not(.calm) #leistungen .grp.ka-closing>*:not(.tag):not(h3){opacity:0;transf
 
 /* v201: Behandlungskarten (hell) – gleiche Färbung bei allen Karten: der Verlauf läuft über die ganze Kartenhöhe statt nur über die obersten 260 px */
 html:not(#ka):root:not([data-theme="dark"]) #leistungen article.grp{background-image:linear-gradient(180deg,#e3ebf9 0%,#eef3fc 30%,#f8fafe 65%,#fff 100%)!important;background-color:#fff!important}
+
+/* v201: Werte-Liste (Handy) – keine graue Hinterlegung des geöffneten Werts */
+@media (max-width:700px){html:not(#ka):root:not([data-theme="dark"]) .kview[data-view=ueber-mich] .phil-box .vlist>.vrow[open]{background:transparent!important}}
