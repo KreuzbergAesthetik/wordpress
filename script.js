@@ -150,7 +150,8 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
       var r=sv2.getBoundingClientRect(),h=Math.max(0,edge-r.top),m='linear-gradient(180deg,transparent '+h.toFixed(1)+'px,#000 '+(h+4).toFixed(1)+'px)';
       sv2.style.filter='';
       sv2.style.webkitMaskImage=sv2.style.maskImage=m})();
-    if(M.done&&M.G>0&&M.dockY){var gi=document.querySelector('.hero-intro');if(gi){var gv=Math.round(M.G*(1-Math.min(1,y/M.dockY)));if(M.gv!==gv){M.gv=gv;if(gv)gi.style.setProperty('margin-bottom',(-gv)+'px','important');else gi.style.removeProperty('margin-bottom')}}}
+    /* Das Porträt bewegt sich nie eigenständig nach unten oder oben: kein an den Scrollweg gekoppeltes Öffnen/Schließen des Abstands mehr (Porträt läuft immer 1:1 mit der Seite) */
+    if(M.gv){M.gv=0;var gi0=document.querySelector('.hero-intro');if(gi0)gi0.style.removeProperty('margin-bottom')}
     var cx,cy,kk;
     if(col){cx=M.W-12-28;cy=M.top+28;kk=38/M.hh}
     else{cx=(M.W-M.pw)/2+M.padL+22;cy=pc;kk=44/M.hh}
