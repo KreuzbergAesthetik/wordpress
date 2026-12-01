@@ -5654,9 +5654,11 @@ html:not(#ka)[data-theme="dark"] .sum-abl .steps li.step-card:hover h3 a.step-li
 @media (max-width:700px){#leistungen details.all>summary{font-size:1.5rem!important;padding-right:2.4rem!important;padding-left:2.4rem!important}}
 
 /* v201: Werte-Liste – Kopfzeile des geöffneten Werts dauerhaft abgesetzt: gerade Kanten, keine graue Rundung (auch nicht durch Antippen/Hover) */
+@media (max-width:700px){
 html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vrow>summary,html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vrow>summary:hover,html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vrow>summary:focus,html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vrow>summary:active{border-radius:0!important;background-color:transparent!important;outline:0}
 html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vrow[open]>summary{border-bottom:1px solid rgba(1,34,101,.2)!important;margin-bottom:.7rem!important;padding-bottom:.9rem!important}
 html:not(#ka)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box .vrow[open]>summary{border-bottom:1px solid rgba(190,212,248,.4)!important}
+}
 
 /* v201: Startseite Ablauf – Schritt-Titel einzeilig */
 .view-home .sum-abl .steps h3,.sum-abl .steps li:not(.step-card) h3{white-space:nowrap!important}
