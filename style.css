@@ -5688,3 +5688,7 @@ html:not(#ka) .chat-window .chat-input{gap:.5rem!important}
 html:not(#ka) .chat-window .chat-book,html:not(#ka) .chat-window .chat-book:hover{width:50px!important;height:50px!important;flex:none}
 html:not(#ka) .chat-window .chat-book>svg.ico{width:19px!important;height:19px!important}
 html:not(#ka) .chat-window .chat-book .chat-book-t{font-size:8.5px!important}
+
+/* v201: „Alle Behandlungen“ – statt des Dreiecks dieselbe feine Spitze wie bei den Karten (zu: nach unten, offen: nach oben) */
+#leistungen details.all>summary::before{border:0!important;width:.42em!important;height:.42em!important;border-right:2px solid currentColor!important;border-bottom:2px solid currentColor!important;transform:rotate(45deg) translate(-.1em,-.1em)!important;margin-left:.6em!important;opacity:.7!important}
+#leistungen details.all[open]>summary::before{transform:rotate(-135deg) translate(-.1em,-.1em)!important}
