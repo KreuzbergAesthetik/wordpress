@@ -5700,3 +5700,7 @@ html:not(#ka):root:not([data-theme="dark"]) #leistungen article.grp{background-i
 
 /* v201: Werte-Liste (Handy) – keine graue Hinterlegung des geöffneten Werts */
 @media (max-width:700px){html:not(#ka):root:not([data-theme="dark"]) .kview[data-view=ueber-mich] .phil-box .vlist>.vrow[open]{background:transparent!important}}
+
+/* v201: „Alle Behandlungen“ – Plus (zu) und Minus (offen) statt Spitze */
+#leistungen details.all>summary::before{border:0!important;width:.62em!important;height:.62em!important;transform:none!important;opacity:.75!important;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat!important;transition:background-size .25s ease!important}
+#leistungen details.all[open]>summary::before{transform:none!important;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 0 no-repeat!important}
