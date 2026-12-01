@@ -5609,7 +5609,7 @@ html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vlist>.vrow{border-radius:
 @media (max-width:700px){:root[data-theme]:not(.never) .chat-name b{font-size:1.2rem!important}}
 html:not(#ka) .chat-window .chat-book{flex-direction:column!important;gap:1px!important;width:58px!important;height:58px!important}
 html:not(#ka) .chat-window .chat-book>svg.ico{width:22px!important;height:22px!important}
-html:not(#ka) .chat-window .chat-book .chat-book-t{display:block;font:700 9.5px/1 Quicksand,"Segoe UI",system-ui,sans-serif;letter-spacing:.02em;color:#004d17!important;white-space:nowrap}
+html:not(#ka) .chat-window .chat-book .chat-book-t{display:block;font:700 9.5px/1 Quicksand,"Segoe UI",system-ui,sans-serif;letter-spacing:.02em;color:#0b6b2e!important;white-space:nowrap}
 
 /* v201: Kontaktformular (Dunkelmodus) – Kartenfarbe wie die übrigen Karten */
 :root[data-theme="dark"] #contact-form{background:linear-gradient(180deg,#1a45a6,#123a98)!important;border:1px solid rgba(190,212,248,.35)!important}
