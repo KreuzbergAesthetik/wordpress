@@ -651,11 +651,11 @@ document.addEventListener('click',function(e){
   if(/^#wert-\d+$/.test(location.hash||'')){window.addEventListener('load',function(){setTimeout(go,150);setTimeout(go,700)})}
 })();
 
-/* „Zur Liste": Das Symbol färbt sich grün, sobald der Knopf beim normalen Scrollen in den Bildschirm kommt (nicht erst beim Überfahren) und wird beim Zurückscrollen wieder hell bzw. dunkelblau */
+/* „Zur Liste": Das Symbol färbt sich grün, sobald es beim normalen Scrollen die Bildschirmmitte erreicht – genau dann beginnt auch die Füllung des Chat-Symbols (nicht erst beim Überfahren) und wird beim Zurückscrollen wieder hell bzw. dunkelblau */
 (function(){
   var btn=document.querySelector('.lei-btn-main');if(!btn)return;
   var tick=false;
-  function check(){tick=false;var r=btn.getBoundingClientRect(),vh=kaVH();if(!r.height)return;btn.classList.toggle('ico-on',r.top<vh*.7&&r.bottom>0)}
+  function check(){tick=false;var ic=btn.querySelector('svg')||btn,r=ic.getBoundingClientRect(),vh=kaVH();if(!r.height)return;/* gleiche Höhe wie die Füllung des Chat-Symbols: Bildschirmmitte */btn.classList.toggle('ico-on',r.top<vh*.5)}
   function req(){if(!tick){tick=true;requestAnimationFrame(check)}}
   window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);check();
 })();
