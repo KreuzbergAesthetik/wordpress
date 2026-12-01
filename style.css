@@ -5680,3 +5680,9 @@ html:not(#ka) .chat-window .chip-arr:hover svg{transform:scale(1.15)}
 #leistungen details.all>summary::before{margin-right:0!important;margin-left:.5em!important;vertical-align:middle!important}
 @media (max-width:700px){#leistungen .search#suche{top:3px!important}}
 @media (min-width:701px){#leistungen .search#suche{top:2px!important}}
+
+/* v201: Chat – Termin-Knopf so hoch wie die Auswahlleiste, die Leiste dafür etwas breiter */
+html:not(#ka) .chat-window .chat-input{gap:.5rem!important}
+html:not(#ka) .chat-window .chat-book,html:not(#ka) .chat-window .chat-book:hover{width:50px!important;height:50px!important;flex:none}
+html:not(#ka) .chat-window .chat-book>svg.ico{width:19px!important;height:19px!important}
+html:not(#ka) .chat-window .chat-book .chat-book-t{font-size:8.5px!important}
