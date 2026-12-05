@@ -5725,11 +5725,6 @@ html:not(#ka)[data-theme="dark"] .chat-window .crow:not(.me) .cbub{background:#2
 html:not(#ka) .chat-window .chat .crow .cav{box-shadow:0 0 0 2px #012265!important}
 html:not(#ka)[data-theme="dark"] .chat-window .chat .crow .cav{box-shadow:0 0 0 2px #7d9be0!important}
 html:not(#ka) .chat-window .chat-chips .cchip{min-height:30px!important;padding-top:.2rem!important;padding-bottom:.2rem!important}
-/* Notizen: feine Linie unter der Startbereich-Sektion (Nofretete) */
-.home-page .hero-v5{position:relative}
-.home-page .hero-v5::after{content:"";position:absolute;left:max(16px,6vw);right:max(16px,6vw);bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(1,34,101,.28) 18%,rgba(1,34,101,.28) 82%,transparent);pointer-events:none}
-:root[data-theme="dark"] .home-page .hero-v5::after{background:linear-gradient(90deg,transparent,rgba(190,210,250,.3) 18%,rgba(190,210,250,.3) 82%,transparent)}
-
 /* Notizen: Behandlungskarten mit blassem Symbol als Wasserzeichen, einheitlicher Hintergrund */
 article.grp{position:relative;overflow:hidden;isolation:isolate}
 article.grp>*:not(.grp-sym){position:relative;z-index:1}
