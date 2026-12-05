@@ -525,7 +525,7 @@ function ka_view_faq() {
     </div>
     <div class="faq">
       <?php foreach ( ka_faq() as $i => $qa ) : ?>
-      <details name="ka-faq"<?php echo 0 === $i ? ' open' : ''; ?>><summary><?php echo esc_html( $qa[0] ); ?></summary><p><?php echo ka_mark( esc_html( $qa[1] ) ); ?></p></details>
+      <details name="ka-faq"<?php echo 0 === $i ? ' open' : ''; ?>><summary><span class="faq-ico" aria-hidden="true"><?php echo ka_icon( array( 'question', 'shield', 'clipboard', 'heart', 'bubble', 'leaf' )[ $i % 6 ], 'ico' ); ?></span><span class="faq-q"><?php echo esc_html( $qa[0] ); ?></span></summary><p><?php echo ka_mark( esc_html( $qa[1] ) ); ?></p></details>
       <?php endforeach; ?>
     </div>
   </div>

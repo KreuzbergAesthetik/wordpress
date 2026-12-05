@@ -5731,3 +5731,16 @@ article.grp>*:not(.grp-sym){position:relative;z-index:1}
 article.grp .grp-sym{animation:none!important;position:absolute;right:-9%;bottom:-8%;width:min(230px,62%);aspect-ratio:1;color:#012265;opacity:.07;pointer-events:none;z-index:0}
 article.grp .grp-sym .ico{width:100%;height:100%;display:block;stroke-width:.9}
 html:not(#ka)[data-theme="dark"] article.grp .grp-sym,article.grp.deep .grp-sym{color:#fff;opacity:.09}
+
+/* Notizen: Gut zu wissen mit Symbolen, Klemmbrett-Wasserzeichen, Preise in Literata */
+.faq summary{display:flex;align-items:center;gap:.75rem}
+.faq summary .faq-ico{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e4ebf8;color:#012265}
+.faq summary .faq-ico .ico{width:18px;height:18px}
+.faq summary .faq-q{flex:1;min-width:0}
+:root[data-theme="dark"] .faq summary .faq-ico{background:rgba(255,255,255,.12);color:#dfe9fb}
+.check{position:relative;overflow:hidden;isolation:isolate}
+.check>*{position:relative;z-index:1}
+.check::after{content:"";position:absolute;right:-24px;bottom:-30px;width:230px;height:230px;z-index:0;pointer-events:none;opacity:.14;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23012265' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'><path d='M9 4h6v3H9zM7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1M9 14l2 2 4-4'/></svg>") center/contain no-repeat}
+:root[data-theme="dark"] .check::after{filter:invert(1);opacity:.12}
+article.grp td.pr,article.grp td:last-child:not(.pr-note),.cprices td:last-child{font-family:'Literata',Georgia,serif!important;font-size:1rem!important;font-variant-numeric:lining-nums tabular-nums}
+article.grp tr.row-sub td.pr{font-size:.9rem!important}
