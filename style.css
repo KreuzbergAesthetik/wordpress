@@ -5784,3 +5784,8 @@ html:not(#ka) article.grp table tr,html:not(#ka)[data-theme="dark"] article.grp 
 html:not(#ka) article.grp table td:first-child{padding-left:.7rem!important}
 html:not(#ka) article.grp table td:last-child{padding-right:.7rem!important}
 html:not(#ka) article.grp table td,html:not(#ka)[data-theme="dark"] article.grp table td{border-top:0!important}
+/* Notizen: Tabelle ohne Umrandung und ohne Zebra, nur ein etwas anderer Hintergrund */
+html:not(#ka) article.grp table tr:nth-child(odd) td,html:not(#ka)[data-theme="dark"] article.grp table tr:nth-child(odd) td{background:none!important}
+html:not(#ka):root:not([data-theme="dark"]) .grp:not(.deep) .subgrp,html:not(#ka):root:not([data-theme="dark"]) .grp:not(.deep) .subgrp:not(.has-h){background:rgba(1,34,101,.065)!important;border:0!important}
+html:not(#ka)[data-theme="dark"] .grp .subgrp,html:not(#ka)[data-theme="dark"] .grp .subgrp:not(.has-h){background:rgba(2,22,78,.34)!important;border:0!important}
+html:not(#ka) article.grp table td:first-child{padding-left:0!important}html:not(#ka) article.grp table td:last-child{padding-right:0!important}
