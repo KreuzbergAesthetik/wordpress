@@ -5831,3 +5831,11 @@ html:not(#ka) .chat-window .chat-auto,html:not(#ka)[data-theme="dark"] .chat-win
 /* Notizen: Lupe auf Höhe von „Alle Behandlungen“ */
 @media (max-width:700px){html:not(#ka) #leistungen .search#suche{top:-5px!important}}
 @media (min-width:701px){html:not(#ka) #leistungen .search#suche{top:-2px!important}}
+
+/* Notizen: Menü – erst blendet sich der Bildschirm aus, danach schwebt das Menü von rechts ein */
+html:not(#ka) .scrim.open{transition:opacity .4s ease!important}
+html:not(#ka) .side.open{transition:transform .9s cubic-bezier(.2,.8,.2,1) .38s,visibility 0s!important}
+html:not(#ka) .side:not(.open){transition:transform .55s cubic-bezier(.4,0,.6,1),visibility 0s .55s!important}
+html:not(#ka) .scrim:not(.open){transition:opacity .5s ease .2s,visibility 0s .7s!important}
+@media (prefers-reduced-motion:reduce){html:not(#ka) .side.open,html:not(#ka) .side:not(.open),html:not(#ka) .scrim.open,html:not(#ka) .scrim:not(.open){transition:none!important}}
+html.calm:not(#ka) .side.open,html.calm:not(#ka) .side:not(.open),html.calm:not(#ka) .scrim.open,html.calm:not(#ka) .scrim:not(.open){transition:none!important}
