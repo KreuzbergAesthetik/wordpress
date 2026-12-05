@@ -106,7 +106,7 @@ Mit Hyaluron und Biostimulatoren lassen sich Kontur und Volumen sanft anpassen, 
 - Hyaluron-Filler 0,7 ml | ab 299,-
 - Hyaluron-Filler 1,0 ml | ab 349,-
 - Calciumhydroxylapatit 1,5 ml | ab 449,-
-- Poly-L-Milchsäure 1 Vial | ab 599,-
+- Poly-L-Milchsäure (PLLA) 1 Vial | ab 599,-
 - Nefertiti-Lift (Jawline + Platysma) | ab 399,-
 - Jawline (Unterkiefer) | ab 269,-
 - Platysma (Hals-Straffung) | ab 269,-
@@ -159,7 +159,7 @@ Polynukleotide 2 ml | ab 349,-
 Skinbooster ab 1 ml | ab 219,-
 ### Biostimulatoren
 Calciumhydroxylapatit 1,5 ml (z. B. Radiesse®) | ab 449,-
-Poly-L-Milchsäure 1 Vial (z. B. Sculptra®) | ab 599,-
+Poly-L-Milchsäure (PLLA) 1 Vial (z. B. Sculptra®) | ab 599,-
 ### Korrektur
 Hyaluronidase (Auflösen von Hyaluron) | ab 149,-
 

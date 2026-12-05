@@ -390,6 +390,8 @@ function ka_view_about() {
         <details class="vrow" id="wert-<?php echo (int) $i; ?>"<?php echo 0 === $i ? ' open' : ''; ?>>
           <summary><span class="vrow-ico"><?php echo ka_icon( ka_icon_for( $v['name'] ) ); ?></span><span class="vrow-t"><?php echo esc_html( $v['name'] ); ?></span><i aria-hidden="true"></i></summary>
           <p><?php echo ka_mark( esc_html( $v['text'] ) ); ?></p>
+          <?php if ( 0 === $i ) : ?><svg class="vrow-wm vrow-wm-steth" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6h6M38 6h6M17 6v16a12 12 0 0 0 24 0V6M29 34v8a11 11 0 0 0 22 0v-6"/><circle cx="51" cy="31" r="5"/></svg>
+          <?php elseif ( 2 === $i ) : ?><svg class="vrow-wm vrow-wm-flag" viewBox="0 0 36 24" aria-hidden="true"><path fill="#e40303" d="M0 0h36v4H0z"/><path fill="#ff8c00" d="M0 4h36v4H0z"/><path fill="#ffed00" d="M0 8h36v4H0z"/><path fill="#008026" d="M0 12h36v4H0z"/><path fill="#004dff" d="M0 16h36v4H0z"/><path fill="#750787" d="M0 20h36v4H0z"/></svg><?php endif; ?>
         </details>
         <?php endforeach; ?>
       </div>
@@ -429,7 +431,7 @@ function ka_view_services() {
           if ( preg_match( '/filler|relleno/u', $ka_t ) ) { $ka_ti = 'face'; }
           elseif ( false !== strpos( $ka_t, 'neuro' ) ) { $ka_ti = 'wave'; }
           elseif ( preg_match( '/haut|skin|piel/u', $ka_t ) ) { $ka_ti = 'leaf'; }
-          ?><span class="tag"><?php echo ka_icon( $ka_ti, 'ico tag-ico' ); ?><?php echo esc_html( $g['tag'] ); ?></span>
+          ?><span class="grp-sym" aria-hidden="true"><?php echo ka_icon( $ka_ti, 'ico' ); ?></span><span class="tag"><?php echo ka_icon( $ka_ti, 'ico tag-ico' ); ?><?php echo esc_html( $g['tag'] ); ?></span>
           <h3><?php echo esc_html( $g['title'] ); ?></h3>
           <?php if ( $g['desc'] ) : ?><p class="about-g"><?php echo ka_mark( esc_html( implode( ' ', $g['desc'] ) ) ); ?></p><?php endif; ?>
           <?php if ( $g['rows'] ) : ?>
@@ -472,7 +474,7 @@ function ka_view_services() {
     <div class="chat-help" id="chat-hilfe">
       <h3 class="chat-h"><?php echo ka( 'chat_h' ); ?></h3>
       <div class="chat-window">
-        <div class="chat-top"><span class="cav" aria-hidden="true"></span><span class="chat-who"><span class="chat-badge"><?php echo ka( 'brand' ); ?></span><a class="chat-name" href="<?php echo esc_url( ka_url( 'ueber-mich' ) ); ?>"><b><?php echo ka( 'chat_name' ); ?></b></a><small><?php echo ka( 'chat_role' ); ?></small></span><a class="chat-home" href="<?php echo esc_url( ka_home() ); ?>" aria-label="<?php echo esc_attr( ka_t( 'Zur Startseite' ) ); ?>"></a></div>
+        <div class="chat-top"><span class="cav" aria-hidden="true"></span><span class="chat-who"><span class="chat-line"><a class="chat-name" href="<?php echo esc_url( ka_url( 'ueber-mich' ) ); ?>"><b><?php echo ka( 'chat_name' ); ?></b></a><span class="chat-von"> <?php echo esc_html( ka_t( 'von' ) ); ?> <?php echo ka( 'brand' ); ?></span></span><small><?php echo ka( 'chat_role' ); ?></small></span><a class="chat-home" href="<?php echo esc_url( ka_home() ); ?>" aria-label="<?php echo esc_attr( ka_t( 'Zur Startseite' ) ); ?>"></a></div>
         <p class="chat-auto"><?php echo ka( 'chat_auto' ); ?></p>
         <div class="chat" id="chat" role="log" aria-live="polite" aria-relevant="additions"></div>
         <div class="chat-input"><div class="chat-chips" id="chat-chips"><span class="chat-ph"><?php echo esc_html( ka_t( 'Wähle eine Antwort …' ) ); ?></span></div><button type="button" class="chat-book" id="chat-book" aria-label="<?php echo ka( 'chat_book_label' ); ?>" title="<?php echo ka( 'chat_book_label' ); ?>"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="chat-book-t" aria-hidden="true"><?php echo esc_html( ka_t( 'Termin' ) ); ?></span><span class="chat-tip"><?php echo ka( 'chat_book_label' ); ?></span></button></div>
@@ -525,7 +527,7 @@ function ka_view_faq() {
     </div>
     <div class="faq">
       <?php foreach ( ka_faq() as $i => $qa ) : ?>
-      <details name="ka-faq"<?php echo 0 === $i ? ' open' : ''; ?>><summary><?php echo esc_html( $qa[0] ); ?></summary><p><?php echo ka_mark( esc_html( $qa[1] ) ); ?></p></details>
+      <details name="ka-faq"<?php echo 0 === $i ? ' open' : ''; ?>><summary><span class="faq-ico" aria-hidden="true"><?php echo ka_icon( array( 'question', 'shield', 'clipboard', 'heart', 'bubble', 'leaf' )[ $i % 6 ], 'ico' ); ?></span><span class="faq-q"><?php echo esc_html( $qa[0] ); ?></span></summary><p><?php echo ka_mark( esc_html( $qa[1] ) ); ?></p></details>
       <?php endforeach; ?>
     </div>
   </div>
@@ -563,6 +565,7 @@ function ka_view_contact() {
       <label class="full" for="nachricht"><?php echo esc_html( ka_t( 'Deine Nachricht' ) ); ?><textarea id="nachricht" name="nachricht" required></textarea></label>
       <label class="full consent" for="consent"><input id="consent" name="consent" value="1" type="checkbox" required><span><?php echo ka( 'kon_consent' ); ?></span></label>
       <div class="full"><button class="btn deep" type="submit"><?php echo ka( 'kon_send' ); ?></button></div>
+      <p class="full form-srv"><?php echo esc_html( ka_t( 'Deine Angaben werden direkt über meinen eigenen Server übermittelt.' ) ); ?></p>
     </form>
   </div>
 </section>
