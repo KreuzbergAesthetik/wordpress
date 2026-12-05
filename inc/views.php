@@ -429,7 +429,7 @@ function ka_view_services() {
           if ( preg_match( '/filler|relleno/u', $ka_t ) ) { $ka_ti = 'face'; }
           elseif ( false !== strpos( $ka_t, 'neuro' ) ) { $ka_ti = 'wave'; }
           elseif ( preg_match( '/haut|skin|piel/u', $ka_t ) ) { $ka_ti = 'leaf'; }
-          ?><span class="tag"><?php echo ka_icon( $ka_ti, 'ico tag-ico' ); ?><?php echo esc_html( $g['tag'] ); ?></span>
+          ?><span class="grp-sym" aria-hidden="true"><?php echo ka_icon( $ka_ti, 'ico' ); ?></span><span class="tag"><?php echo ka_icon( $ka_ti, 'ico tag-ico' ); ?><?php echo esc_html( $g['tag'] ); ?></span>
           <h3><?php echo esc_html( $g['title'] ); ?></h3>
           <?php if ( $g['desc'] ) : ?><p class="about-g"><?php echo ka_mark( esc_html( implode( ' ', $g['desc'] ) ) ); ?></p><?php endif; ?>
           <?php if ( $g['rows'] ) : ?>

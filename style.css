@@ -5729,3 +5729,10 @@ html:not(#ka) .chat-window .chat-chips .cchip{min-height:30px!important;padding-
 .home-page .hero-v5{position:relative}
 .home-page .hero-v5::after{content:"";position:absolute;left:max(16px,6vw);right:max(16px,6vw);bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(1,34,101,.28) 18%,rgba(1,34,101,.28) 82%,transparent);pointer-events:none}
 :root[data-theme="dark"] .home-page .hero-v5::after{background:linear-gradient(90deg,transparent,rgba(190,210,250,.3) 18%,rgba(190,210,250,.3) 82%,transparent)}
+
+/* Notizen: Behandlungskarten mit blassem Symbol als Wasserzeichen, einheitlicher Hintergrund */
+article.grp{position:relative;overflow:hidden;isolation:isolate}
+article.grp>*:not(.grp-sym){position:relative;z-index:1}
+article.grp .grp-sym{animation:none!important;position:absolute;right:-9%;bottom:-8%;width:min(230px,62%);aspect-ratio:1;color:#012265;opacity:.07;pointer-events:none;z-index:0}
+article.grp .grp-sym .ico{width:100%;height:100%;display:block;stroke-width:.9}
+html:not(#ka)[data-theme="dark"] article.grp .grp-sym,article.grp.deep .grp-sym{color:#fff;opacity:.09}
