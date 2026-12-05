@@ -214,7 +214,7 @@ function ka_view_home() {
         <h3 class="hero-phil-h"><a class="eyebrow phil-pill" href="<?php echo esc_url( ka_url( 'ueber-mich' ) . '#philosophie' ); ?>"><?php echo rtrim( ka( 'hero_phil_h' ), ':' ); ?></a></h3>
         <ul class="hero-vals">
           <?php $vi = array( 'star', 'heart', 'people' ); foreach ( ka_lines( 'hero_vals' ) as $i => $hv ) : ?>
-          <li><a class="hv-link" href="<?php echo esc_url( ka_url( 'ueber-mich' ) . '#wert-' . (int) $i ); ?>"><?php echo ka_icon( $vi[ $i % 3 ] ); ?><span><?php echo esc_html( $hv ); ?></span></a></li>
+          <li><a class="hv-link" href="<?php echo esc_url( ka_url( 'ueber-mich' ) . '#wert-' . (int) $i ); ?>"><?php echo ka_icon( $vi[ $i % 3 ] ); ?><span><?php echo esc_html( $hv ); ?></span><?php if ( false !== mb_stripos( $hv, 'inklusiv' ) || false !== mb_stripos( $hv, 'inclus' ) ) : ?><svg class="pride-flag" viewBox="0 0 18 12" width="18" height="12" aria-hidden="true"><path fill="#e40303" d="M0 0h18v2H0z"/><path fill="#ff8c00" d="M0 2h18v2H0z"/><path fill="#ffed00" d="M0 4h18v2H0z"/><path fill="#008026" d="M0 6h18v2H0z"/><path fill="#004dff" d="M0 8h18v2H0z"/><path fill="#750787" d="M0 10h18v2H0z"/></svg><?php endif; ?></a></li>
           <?php endforeach; ?>
         </ul>
       </div>
@@ -563,6 +563,7 @@ function ka_view_contact() {
       <label class="full" for="nachricht"><?php echo esc_html( ka_t( 'Deine Nachricht' ) ); ?><textarea id="nachricht" name="nachricht" required></textarea></label>
       <label class="full consent" for="consent"><input id="consent" name="consent" value="1" type="checkbox" required><span><?php echo ka( 'kon_consent' ); ?></span></label>
       <div class="full"><button class="btn deep" type="submit"><?php echo ka( 'kon_send' ); ?></button></div>
+      <p class="full form-srv"><?php echo esc_html( ka_t( 'Deine Angaben werden direkt über meinen eigenen Server übermittelt.' ) ); ?></p>
     </form>
   </div>
 </section>

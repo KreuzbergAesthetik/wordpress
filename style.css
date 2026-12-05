@@ -5710,3 +5710,7 @@ html:not(#ka) .chat-window .chat-book,html:not(#ka) .chat-window .chat-book:hove
 html:not(#ka) .chat-window .chat-book:hover{background:#0e7a36!important}
 html:not(#ka) .chat-window .chat-book>svg.ico{color:#fff!important}
 html:not(#ka) .chat-window .chat-book .chat-book-t{color:#fff!important}
+
+/* Notizen: Flagge bei Inklusivität, Server-Hinweis, Linie unter dem Header */
+.hero-vals .pride-flag{display:block;margin:.35em auto 0;border-radius:2px;box-shadow:0 0 0 1px rgba(1,34,101,.12)}
+.form-srv{margin:.2rem 0 0;font-size:.82rem;opacity:.7;text-align:center}
