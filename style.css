@@ -5818,3 +5818,12 @@ html:not(#ka) .grp .subgrp-h+table tr:first-child td{border-top:0!important}
 /* Notizen: grüner Balken vor der Überschrift der Tabellenboxen entfernt */
 html:not(#ka) .grp .subgrp-h::before,html:not(#ka)[data-theme="dark"] .grp .subgrp-h::before{display:none!important}
 html:not(#ka) .grp .subgrp-h{gap:.3rem}
+/* Notizen Chat: Name in einer Zeile, Schrift in den Blasen lesbar (dunkel), kein Balken hinter „Automatische Antworten“ */
+html:not(#ka) .chat-window .chat-line{flex-wrap:nowrap;white-space:nowrap;align-items:baseline}
+html:not(#ka) .chat-window .chat-von{font-size:.9rem}
+@media (max-width:430px){html:not(#ka) .chat-window .chat-von{font-size:.8rem}}
+html:not(#ka)[data-theme="dark"] .chat-window .crow:not(.me) .cbub,html:not(#ka)[data-theme="dark"] .chat-window .crow:not(.me) .cbub *{color:#f2f6ff!important}
+html:not(#ka) .chat-window .chat-auto,html:not(#ka)[data-theme="dark"] .chat-window .chat-auto{background:transparent!important}
+@media (max-width:430px){html:not(#ka) .chat-window .chat-line .chat-name b{font-size:1.02rem!important}html:not(#ka) .chat-window .chat-von{font-size:.74rem}html:not(#ka) .chat-window .chat-line{gap:0 .25rem;margin-left:.5rem}}
+@media (max-width:430px){html:not(#ka) .chat-window .chat-top .cav{width:15vw!important;height:15vw!important}html:not(#ka) .chat-window .chat-line .chat-name b{font-size:4.2vw!important}html:not(#ka) .chat-window .chat-von{font-size:3.1vw}}
+@media (max-width:430px){html:not(#ka) .chat-window .chat-line .chat-name b{font-size:3.7vw!important}html:not(#ka) .chat-window .chat-von{font-size:2.7vw}html:not(#ka) .chat-window .chat-line{margin-left:0}}
