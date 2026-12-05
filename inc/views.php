@@ -214,7 +214,7 @@ function ka_view_home() {
         <h3 class="hero-phil-h"><a class="eyebrow phil-pill" href="<?php echo esc_url( ka_url( 'ueber-mich' ) . '#philosophie' ); ?>"><?php echo rtrim( ka( 'hero_phil_h' ), ':' ); ?></a></h3>
         <ul class="hero-vals">
           <?php $vi = array( 'star', 'heart', 'people' ); foreach ( ka_lines( 'hero_vals' ) as $i => $hv ) : ?>
-          <li><a class="hv-link" href="<?php echo esc_url( ka_url( 'ueber-mich' ) . '#wert-' . (int) $i ); ?>"><?php echo ka_icon( $vi[ $i % 3 ] ); ?><span><?php echo esc_html( $hv ); ?></span><?php if ( false !== mb_stripos( $hv, 'inklusiv' ) || false !== mb_stripos( $hv, 'inclus' ) ) : ?><svg class="pride-flag" viewBox="0 0 18 12" width="18" height="12" aria-hidden="true"><path fill="#e40303" d="M0 0h18v2H0z"/><path fill="#ff8c00" d="M0 2h18v2H0z"/><path fill="#ffed00" d="M0 4h18v2H0z"/><path fill="#008026" d="M0 6h18v2H0z"/><path fill="#004dff" d="M0 8h18v2H0z"/><path fill="#750787" d="M0 10h18v2H0z"/></svg><?php endif; ?></a></li>
+          <li><a class="hv-link" href="<?php echo esc_url( ka_url( 'ueber-mich' ) . '#wert-' . (int) $i ); ?>"><?php echo ka_icon( $vi[ $i % 3 ] ); ?><span><?php echo esc_html( $hv ); ?></span></a></li>
           <?php endforeach; ?>
         </ul>
       </div>
@@ -390,6 +390,8 @@ function ka_view_about() {
         <details class="vrow" id="wert-<?php echo (int) $i; ?>"<?php echo 0 === $i ? ' open' : ''; ?>>
           <summary><span class="vrow-ico"><?php echo ka_icon( ka_icon_for( $v['name'] ) ); ?></span><span class="vrow-t"><?php echo esc_html( $v['name'] ); ?></span><i aria-hidden="true"></i></summary>
           <p><?php echo ka_mark( esc_html( $v['text'] ) ); ?></p>
+          <?php if ( 0 === $i ) : ?><svg class="vrow-wm vrow-wm-steth" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6h6M38 6h6M17 6v16a12 12 0 0 0 24 0V6M29 34v8a11 11 0 0 0 22 0v-6"/><circle cx="51" cy="31" r="5"/></svg>
+          <?php elseif ( 2 === $i ) : ?><svg class="vrow-wm vrow-wm-flag" viewBox="0 0 36 24" aria-hidden="true"><path fill="#e40303" d="M0 0h36v4H0z"/><path fill="#ff8c00" d="M0 4h36v4H0z"/><path fill="#ffed00" d="M0 8h36v4H0z"/><path fill="#008026" d="M0 12h36v4H0z"/><path fill="#004dff" d="M0 16h36v4H0z"/><path fill="#750787" d="M0 20h36v4H0z"/></svg><?php endif; ?>
         </details>
         <?php endforeach; ?>
       </div>

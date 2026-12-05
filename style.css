@@ -5712,7 +5712,6 @@ html:not(#ka) .chat-window .chat-book>svg.ico{color:#fff!important}
 html:not(#ka) .chat-window .chat-book .chat-book-t{color:#fff!important}
 
 /* Notizen: Flagge bei Inklusivität, Server-Hinweis */
-.hero-vals .pride-flag{display:block;margin:.35em auto 0;border-radius:2px;box-shadow:0 0 0 1px rgba(1,34,101,.12)}
 .form-srv{margin:.2rem 0 0;font-size:.82rem;opacity:.7;text-align:center}
 
 /* Notizen Chat: Name statt grüner Pille, hellblaue Blasen, blauer Avatar-Ring, flachere Antwort-Pillen */
@@ -5753,3 +5752,13 @@ html:not(#ka)[data-theme="dark"] section.sum.sum-kon{border-top:1px solid rgba(1
 :root[data-theme="dark"] .lon-box>*:not(.lon-wm){position:relative;z-index:1}
 :root[data-theme="dark"] .lon-box .lon-wm{z-index:0!important;color:rgba(255,255,255,.1)!important}
 html:not(#ka)[data-theme="dark"] .home-page .hero-v5 .hero-portrait .hero-photo{filter:brightness(1.12) contrast(1.06) saturate(1.12)!important}
+
+/* Notizen: Wasserzeichen im aufgeklappten Wert (Stethoskop, Regenbogenflagge) */
+.vlist .vrow{position:relative;overflow:hidden;isolation:isolate}
+.vlist .vrow>*{position:relative;z-index:1}
+.vlist .vrow>.vrow-wm{position:absolute;z-index:0;right:-14px;bottom:-14px;width:150px;height:auto;pointer-events:none;display:none}
+.vlist .vrow[open]>.vrow-wm{display:block}
+.vlist .vrow-wm-steth{height:150px;color:#012265;opacity:.1}
+.vlist .vrow-wm-flag{opacity:.16;border-radius:6px;transform:rotate(-8deg);width:170px}
+:root[data-theme="dark"] .vlist .vrow-wm-steth{color:#fff;opacity:.12}
+:root[data-theme="dark"] .vlist .vrow-wm-flag{opacity:.22}
