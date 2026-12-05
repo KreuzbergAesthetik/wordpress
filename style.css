@@ -5794,3 +5794,9 @@ html:not(#ka) article.grp .grp-sym{opacity:.07!important}
 html:not(#ka)[data-theme="dark"] article.grp .grp-sym,html:not(#ka) article.grp.deep .grp-sym{opacity:.09!important}
 /* Notizen: Trenner unter dem Startbereich (Meine Philosophie): nur die Sanduhr, ohne Seitenlinien */
 .home-page .hero-only+.divwrap .div::before,.home-page .hero-only+.divwrap .div::after{display:none!important}
+/* Notizen: Tabellenbox mit weichem, ausfadendem Rand; feine Linien nur zwischen den Zeilen */
+html:not(#ka) .grp .subgrp,html:not(#ka) .grp .subgrp:not(.has-h),html:not(#ka):root:not([data-theme="dark"]) .grp:not(.deep) .subgrp,html:not(#ka):root:not([data-theme="dark"]) .grp:not(.deep) .subgrp:not(.has-h),html:not(#ka)[data-theme="dark"] .grp .subgrp,html:not(#ka)[data-theme="dark"] .grp .subgrp:not(.has-h){background:none!important;border:0!important;box-shadow:none!important;position:relative;isolation:isolate}
+html:not(#ka) .grp .subgrp::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:18px;background:rgba(1,34,101,.075);filter:blur(7px);pointer-events:none}
+html:not(#ka)[data-theme="dark"] .grp .subgrp::before{background:rgba(2,22,78,.4)}
+html:not(#ka) article.grp table tr+tr td,html:not(#ka)[data-theme="dark"] article.grp table tr+tr td{border-top:1px solid rgba(1,34,101,.12)!important}
+html:not(#ka)[data-theme="dark"] article.grp table tr+tr td{border-top-color:rgba(220,232,250,.18)!important}
