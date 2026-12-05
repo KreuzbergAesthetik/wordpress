@@ -5792,3 +5792,5 @@ html:not(#ka) article.grp table td:first-child{padding-left:0!important}html:not
 /* Notizen: Wasserzeichen in den Behandlungskarten blasser */
 html:not(#ka) article.grp .grp-sym{opacity:.07!important}
 html:not(#ka)[data-theme="dark"] article.grp .grp-sym,html:not(#ka) article.grp.deep .grp-sym{opacity:.09!important}
+/* Notizen: Trenner unter dem Startbereich (Meine Philosophie): nur die Sanduhr, ohne Seitenlinien */
+.home-page .hero-only+.divwrap .div::before,.home-page .hero-only+.divwrap .div::after{display:none!important}
