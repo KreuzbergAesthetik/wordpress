@@ -515,7 +515,7 @@ function ka_view_process() {
 <div class="wrap divwrap" aria-hidden="true"><div class="div"><span class="hgi"></span></div></div>
 <?php
 	ka_view_faq();
-	if ( 'de' === ka_lang() ) { ka_atlas(); }
+	ka_atlas();
 }
 
 function ka_view_faq() {

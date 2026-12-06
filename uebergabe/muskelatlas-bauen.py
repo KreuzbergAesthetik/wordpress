@@ -35,7 +35,27 @@ assert '<section' not in html and '</section>' not in html
 html=html.replace('<footer class="kafix-footer">','<div class="kafix-footer">').replace('</footer>','</div>')
 assert '<footer' not in html
 assert 'kafix-theme' not in html, 'theme button'
-html=html.replace('lang="de">','lang="de" data-mode="light">',1)
+html=html.replace('lang="de">','lang="<?php echo esc_attr( ka_lang() ); ?>" data-mode="light">',1)
+
+# ---- V2: Auswahl in die Karte, Schädel als Symbol, Fußnote
+vs=html.index('<div class="kafix-view"'); ve=html.index('<button type="button" id="kafix-skull"'); view=html[vs:ve]
+sk_end=html.index('</button>',ve)+9
+html=html[:vs]+html[sk_end:]
+view=view.replace('Muskeln der Behandlungen','Mögliche Behandlungen*').replace('Weitere Muskeln (nicht behandelt)','Nicht behandelt*')
+view=view.replace('<div class="kafix-view" role="group" aria-label="Anzeige der Muskeln">','<div class="kafix-bar" role="group" aria-label="Anzeige der Muskeln">')
+view=view.rstrip()
+assert view.endswith('</div>')
+view=view[:-6].rstrip()
+skull='<button type="button" id="kafix-skull" class="kafix-skulltoggle" aria-pressed="false" aria-label="Schädel einblenden" title="Schädel einblenden"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4.4 0-8 3.2-8 7.4 0 2.4 1.2 4.3 3 5.6V19a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.9c1.8-1.3 3-3.2 3-5.7C20 6.2 16.4 3 12 3z"/><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/><path d="M10 20v-2.5M12 20v-2.5M14 20v-2.5"/></svg></button>'
+bar=view+skull+'</div>'
+anchor='<div class="kafix-fig-top"><span>Gesicht und Hals</span><span>Vorderansicht</span></div>'
+assert anchor in html
+html=html.replace(anchor,anchor+bar,1)
+assert 'Hier ausgesparte Muskeln' in html
+html=html.replace('Hier ausgesparte Muskeln','Nicht behandelt*')
+a2='<div class="kafix-list"></div>'
+assert a2 in html
+html=html.replace(a2,a2+'<p class="kafix-foot">* Bezieht sich auf mein Behandlungsangebot in der Praxis.</p>',1)
 # ---- css
 css=css1+'\n'+css2
 css=css.replace(':root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}','')
@@ -48,6 +68,25 @@ css+='''.atlas-det{margin-top:1.6rem}.atlas-det>summary{list-style:none;display:
 '''
 assert re.search(r'(?m)^:root\{',css) is None
 open(T+'assets/muskelatlas.css','w').write(css.strip()+'\n')
+
+css+='''
+#kafix-mimik .kafix-bar{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin:2px 0 6px;position:relative;z-index:2}
+#kafix-mimik .kafix-bar .kafix-vrow{display:flex;align-items:center;justify-content:space-between;gap:8px;grid-column:1}
+#kafix-mimik .kafix-bar .kafix-vlabel{font:600 10.5px/1.2 var(--sans);letter-spacing:.07em}
+#kafix-mimik .kafix-bar .kafix-seg{display:inline-flex;width:auto;padding:2px;flex:none}
+#kafix-mimik .kafix-bar .kafix-seg button{flex:none;font:600 11.5px/1.1 var(--sans);padding:5px 9px;min-height:28px}
+#kafix-mimik .kafix-bar .kafix-skulltoggle{grid-column:2;grid-row:1/3;display:grid;place-items:center;width:42px;height:42px;padding:0;min-height:0;border-radius:50%}
+@media (max-width:520px){#kafix-mimik .kafix-bar .kafix-seg button{padding:5px 7px;font-size:11px}#kafix-mimik .kafix-bar .kafix-vlabel{font-size:10px}}
+#kafix-mimik .kafix-region h3{margin:0 0 2px;padding-left:0}
+#kafix-mimik .kafix-regbtn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:6px 7px;border-radius:8px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
+#kafix-mimik .kafix-regbtn:hover{background:light-dark(rgba(26,69,166,.06),rgba(138,174,234,.1))}
+#kafix-mimik .kafix-regbtn:focus-visible{outline:2px solid var(--jade);outline-offset:1px}
+#kafix-mimik .kafix-regbtn::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:-3px 4px 0 0;transition:transform .2s}
+#kafix-mimik .kafix-regbtn[aria-expanded=false]::after{transform:rotate(-45deg);margin:0 4px 0 0}
+#kafix-mimik .kafix-region.is-collapsed .kafix-row{display:none}
+#kafix-mimik .kafix-foot{margin:12px 7px 0;font:400 11.5px/1.4 var(--sans);color:var(--quiet)}
+'''
+open(T+'assets/muskelatlas.css','w').write(css.strip()+'\n')
 # ---- js
 i=js.index("(()=>{const b=document.getElementById('kafix-theme')")
 j=js.index('})();',js.index('app.showSkull=',i))+5
@@ -59,18 +98,81 @@ new MutationObserver(show).observe(r,{attributes:true,attributeFilter:['data-the
 mq.addEventListener&&mq.addEventListener('change',show);
 app.dataset.dk='a';show();
 const sb=document.getElementById('kafix-skull');app.dataset.skull='off';
-const setSkull=on=>{app.dataset.skull=on?'on':'off';sb.setAttribute('aria-pressed',String(on));sb.textContent=on?'Schädel ausblenden':'Schädel einblenden'};
+const setSkull=on=>{app.dataset.skull=on?'on':'off';sb.setAttribute('aria-pressed',String(on));const lb=on?'Schädel ausblenden':'Schädel einblenden';sb.setAttribute('aria-label',lb);sb.title=lb};
 sb.addEventListener('click',()=>setSkull(app.dataset.skull!=='on'));app.showSkull=()=>setSkull(true);
 })();"""
 js=js[:i]+new+js[j:]
 assert js.count("html('section','kafix-region'")==1
 js=js.replace("html('section','kafix-region'","html('div','kafix-region'")
+# ---- Übersetzung (EN/ES): Wörterbuch kommt als window.KA_ATLAS_T
+def rep1(a,b):
+    global js
+    assert js.count(a)==1,a
+    js=js.replace(a,b)
+rep1("const $=q=>app.querySelector(q);","const $=q=>app.querySelector(q);\nconst TX=window.KA_ATLAS_T||{},T=s=>TX[s]??s;\nconst tr=o=>{if(Array.isArray(o)){o.forEach((v,i)=>{if(typeof v==='string')o[i]=T(v);else tr(v)})}else if(o&&typeof o==='object'){for(const k in o){const v=o[k];if(typeof v==='string')o[k]=T(v);else tr(v)}}};")
+rep1("const treatments=regions.flatMap(r=>r[1]);","tr(regions);tr(additional);tr(treatmentDetails);tr(anatomyBands);\nconst treatments=regions.flatMap(r=>r[1]);")
+rep1("function makeDetail(t){","tr(rationale);\nfunction makeDetail(t){")
+for lit in ["So arbeitet der Muskel","Das macht der Neuromodulator","Alle Behandlungen im Überblick","Behandelte Muskeln im Gesicht und am Hals","Behandelte Anteile","Alle Behandlungen werden angezeigt.","Schädel ausblenden","Schädel einblenden"]:
+    assert js.count("'"+lit+"'")>=1,lit
+    js=js.replace("'"+lit+"'","T('"+lit+"')")
+rep1("'Dieser Muskel wird hier nicht behandelt.'","T('Dieser Muskel wird hier nicht behandelt.')")
+rep1("'Dieser Muskel wird hier nicht behandelt. '+","T('Dieser Muskel wird hier nicht behandelt.')+' '+")
+rep1("html('dt','','Nur nach strenger ärztlicher Prüfung',dl)","html('dt','',T('Nur nach strenger ärztlicher Prüfung'),dl)")
+i1=js.index("html('dd','','Dieser Bereich gehört");i2=js.index("',dl)",i1)
+lit=js[i1+len("html('dd','',"):i2+1]
+js=js[:i1]+"html('dd','',T("+lit+"),dl)"+js[i2+len("',dl)"):]
+rep1("'. Hervorgehoben: '","'. '+T('Hervorgehoben')+': '")
+rep1("'aria-label':label","'aria-label':T(label)")
+assert "const name=" not in js or True
+
+def rep2(a,b):
+    global js
+    assert js.count(a)==1,a
+    js=js.replace(a,b)
+rep2("regions[0][0]='Behandlungsbereiche';","regions[0][0]='Mögliche Behandlungen*';")
+rep2("['Hier ausgesparte Muskeln',","['Nicht behandelt*',")
+rep2("regions.forEach(([title,items])=>{","const regionOf=new Map();\nregions.forEach(([title,items],ri)=>{")
+rep2("html('h3','',title,region);","const h3=html('h3','',null,region);const hb=html('button','kafix-regbtn',title,h3);hb.type='button';region.classList.toggle('is-collapsed',ri!==0);hb.setAttribute('aria-expanded',String(ri===0));hb.addEventListener('click',()=>{const c=region.classList.toggle('is-collapsed');hb.setAttribute('aria-expanded',String(!c))});")
+rep2("detailsById.set(t.id,{row,btn,info});","detailsById.set(t.id,{row,btn,info});regionOf.set(t.id,[region,hb]);")
+rep2("const t=byId[id];selected=t?id:'';","const t=byId[id];selected=t?id:'';\n const g=t&&regionOf.get(id);if(g){g[0].classList.remove('is-collapsed');g[1].setAttribute('aria-expanded','true')}")
+js+="\n;(()=>{const d=document.querySelector('.atlas-det');if(!d)return;const o=()=>{if(location.hash==='#muskelatlas'){d.open=true;const e=document.getElementById('muskelatlas');e&&e.scrollIntoView()}};o();addEventListener('hashchange',o)})();\n"
+for o,n in (("Eine Behandlung kommt nur im Einzelfall in Frage, nach strenger ärztlicher Prüfung und ausführlicher Aufklärung.","Eine Behandlung kommt nur im Einzelfall in Frage und setzt eine ausführliche Aufklärung voraus."),("Nur nach strenger ärztlicher Prüfung","Nur im Einzelfall möglich")):
+    assert o in js,o
+    js=js.replace(o,n)
+assert 'Nur nach ärztlicher Prüfung' in html
+html=html.replace('Nur nach ärztlicher Prüfung','Nur im Einzelfall')
 open(T+'assets/muskelatlas.js','w').write(js.strip()+'\n')
 # ---- Markup-Datei
 open(T+'inc/atlas.php','w').write("""<?php
 /** Muskelatlas: Markup des Abschnitts (wird auf der Seite Behandlungen unter der Preisliste ausgegeben). */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
+function ka_atlas_dict() {
+	static $d = null;
+	if ( null === $d ) {
+		$d    = array();
+		$lang = function_exists( 'ka_lang' ) ? ka_lang() : 'de';
+		$file = get_theme_file_path( 'inc/lang/atlas-' . $lang . '.json' );
+		if ( 'de' !== $lang && file_exists( $file ) ) {
+			$j = json_decode( file_get_contents( $file ), true );
+			if ( is_array( $j ) ) { $d = $j; }
+		}
+	}
+	return $d;
+}
+/** Übersetzt Text und aria-label im Markup anhand des Wörterbuchs (nur ganze Texte, nie Teilwörter). */
+function ka_atlas_translate( $html ) {
+	$d = ka_atlas_dict();
+	if ( ! $d ) { return $html; }
+	$html = preg_replace_callback( '/>([^<>]+)</u', function ( $m ) use ( $d ) {
+		$t = trim( $m[1] );
+		return ( '' !== $t && isset( $d[ $t ] ) ) ? '>' . str_replace( $t, esc_html( $d[ $t ] ), $m[1] ) . '<' : $m[0];
+	}, $html );
+	return preg_replace_callback( '/aria-label="([^"]+)"/u', function ( $m ) use ( $d ) {
+		return isset( $d[ $m[1] ] ) ? 'aria-label="' . esc_attr( $d[ $m[1] ] ) . '"' : $m[0];
+	}, $html );
+}
 function ka_atlas() {
+	ob_start();
 	?>
 <div class="wrap divwrap" aria-hidden="true"><div class="div"><span class="hgi"></span></div></div>
 <section id="muskelatlas" class="atlas-sec" aria-labelledby="atlas-h2">
@@ -87,6 +189,7 @@ function ka_atlas() {
   </div>
 </section>
 <?php
+	echo ka_atlas_translate( ob_get_clean() );
 }
 """)
 print('tail after style:',repr(tail[:200]))
