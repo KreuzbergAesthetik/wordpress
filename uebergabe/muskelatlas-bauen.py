@@ -112,6 +112,13 @@ css+='''
 #kafix-mimik .kafix-region.is-collapsed .kafix-row{display:none}
 #kafix-mimik .kafix-foot{margin:12px 7px 0;font:400 11.5px/1.4 var(--sans);color:var(--quiet)}
 '''
+css+='''
+#kafix-mimik .kafix-paper .kafix-bar{left:0;right:0;top:auto;bottom:10px;padding:0 10px;flex-direction:row;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#kafix-mimik .kafix-paper .kafix-bar .kafix-vrow{pointer-events:auto;opacity:.6;transition:opacity .2s}
+#kafix-mimik .kafix-paper .kafix-bar .kafix-vrow:hover,#kafix-mimik .kafix-paper .kafix-bar .kafix-vrow:focus-within{opacity:1}
+#kafix-mimik .kafix-paper .kafix-bar .kafix-vrow:nth-child(2) .kafix-vlabel{left:auto;right:calc(100% + 8px)}
+#kafix-mimik .kafix-paper .kafix-skulltoggle{right:auto;left:50%;transform:translateX(-50%)}
+'''
 open(T+'assets/muskelatlas.css','w').write(css.strip()+'\n')
 # ---- js
 i=js.index("(()=>{const b=document.getElementById('kafix-theme')")
