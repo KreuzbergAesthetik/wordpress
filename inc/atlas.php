@@ -77,23 +77,10 @@ function ka_atlas() {
       <div class="kafix-mobile-detail"></div>
     </div>
   </div>
-  <footer class="kafix-footer">
+  <div class="kafix-footer">
     <div class="kafix-basics">Vereinfachte Darstellung zur Orientierung. Welche Muskeln bei Dir sinnvoll behandelt werden, besprechen wir im Erstgespräch. Neuromodulator: Wirkung nach 3–7 Tagen, voll nach etwa 2 Wochen, hält meist 3–6 Monate.</div>
-    <details class="kafix-sources"><summary class="cursor-interaction">Fachliche Grundlagen</summary>
-      <p>Die Grafik zeigt typische Muskelzüge in vereinfachter Vorderansicht. Welche Anwendung zugelassen ist, hängt vom jeweiligen Präparat und der Indikation ab.</p>
-      <ul>
-        <li><a href="https://www.kenhub.com/en/library/anatomy/the-facial-muscles" target="_blank" rel="noopener noreferrer">Anatomie der Gesichtsmuskulatur · Kenhub</a></li>
-        <li><a href="https://www.fachinfo.de/fi/detail/011879/azzalure-r" target="_blank" rel="noopener noreferrer">Fachinformation Azzalure</a> · Glabellafalten, seitliche Augenfalten und Wirkmechanismus</li>
-        <li><a href="https://www.fachinfo.de/fi/detail/009611/vistabel-r-4-allergan-einheiten-0-1-ml-pulver-zur-herstellung-einer-injektionsloesung" target="_blank" rel="noopener noreferrer">Fachinformation Vistabel</a> · Stirn, Glabella und Augenregion</li>
-        <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK574523/" target="_blank" rel="noopener noreferrer">StatPearls · Botulinum Toxin Treatment of the Upper Face</a> · Muskelzüge und Brauenposition</li>
-        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13709392/" target="_blank" rel="noopener noreferrer">Toxins · Anatomische Übersicht</a> · Nase, Mund, Kinn, Kiefer und Hals</li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/35577306/" target="_blank" rel="noopener noreferrer">Systematische Übersicht zum Zahnfleischlächeln</a></li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/40377719/" target="_blank" rel="noopener noreferrer">Systematische Übersicht zum Lip Flip</a></li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/35710887/" target="_blank" rel="noopener noreferrer">Evidenzübersicht zur Masseterbehandlung</a></li>
-        <li><a href="https://pubmed.ncbi.nlm.nih.gov/37171263/" target="_blank" rel="noopener noreferrer">Vektoranalyse zur Funktion des Platysmas</a></li>
-      </ul>
-    </details>
-  </footer>
+    <div class="kafix-basics kafix-notice" style="margin-top:8px">Hinweis: Dieses Modul dient ausschließlich der Information. Es stellt keine Werbung dar und erhebt weder Anspruch auf Vollständigkeit noch auf Richtigkeit.</div>
+  </div>
   <span class="kafix-sr" id="kafix-live" aria-live="polite"></span>
 </div>
   </div>

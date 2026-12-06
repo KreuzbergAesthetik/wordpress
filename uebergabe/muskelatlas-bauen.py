@@ -32,6 +32,8 @@ html=html[:j]+'</div></div></div>'+html[j+len('</div></div>'):]
 html=html.replace('<section class="kafix-panel" aria-label="Behandlungen und Muskelfunktionen">','<div class="kafix-panel" role="region" aria-label="Behandlungen und Muskelfunktionen">')
 k=html.index('<div class="kafix-panel"'); k2=html.index('</section>',k); html=html[:k2]+'</div>'+html[k2+10:]
 assert '<section' not in html and '</section>' not in html
+html=html.replace('<footer class="kafix-footer">','<div class="kafix-footer">').replace('</footer>','</div>')
+assert '<footer' not in html
 assert 'kafix-theme' not in html, 'theme button'
 html=html.replace('lang="de">','lang="de" data-mode="light">',1)
 # ---- css
