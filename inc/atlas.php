@@ -3,13 +3,16 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 function ka_atlas() {
 	?>
+<div class="wrap divwrap" aria-hidden="true"><div class="div"><span class="hgi"></span></div></div>
 <section id="muskelatlas" class="atlas-sec" aria-labelledby="atlas-h2">
   <div class="wrap">
     <div class="intro">
       <p class="eyebrow">Muskelatlas</p>
       <h2 id="atlas-h2">Was bei welcher Behandlung entspannt wird</h2>
-      <p>Wähle eine Behandlung. Die dabei behandelten Muskeln leuchten, alles andere tritt in den Hintergrund. Du kannst auch auf einen Muskel tippen.</p>
+      <p>Ein Blick auf die Gesichtsmuskeln: Wähle eine Behandlung, dann leuchten die dabei beteiligten Muskeln auf.</p>
     </div>
+    <details class="atlas-det">
+      <summary class="btn atlas-open"><span class="atlas-open-closed">Muskelatlas ansehen</span><span class="atlas-open-open">Muskelatlas schließen</span></summary>
 <div id="kafix-mimik" lang="de" data-mode="light">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 </defs></svg>
@@ -83,6 +86,7 @@ function ka_atlas() {
   </div>
   <span class="kafix-sr" id="kafix-live" aria-live="polite"></span>
 </div>
+    </details>
   </div>
 </section>
 <?php

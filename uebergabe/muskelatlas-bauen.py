@@ -44,6 +44,8 @@ for d in drop: css=re.sub(r'(?m)^'+d+r'\s*$','',css)
 css=css.replace(':root[data-theme=dark] body,:root[data-theme=dark] #kafix-mimik{color-scheme:dark}',':root[data-theme=dark] #kafix-mimik{color-scheme:dark}').replace(':root[data-theme=light] body,:root[data-theme=light] #kafix-mimik{color-scheme:light}',':root[data-theme=light] #kafix-mimik{color-scheme:light}')
 css=css.replace('--serif:"Libre Baskerville",Baskerville,Georgia,serif;--sans:Montserrat,"Avenir Next","Segoe UI",Arial,sans-serif;',"--serif:'Literata',Georgia,serif;--sans:'Quicksand','Segoe UI',system-ui,sans-serif;")
 css+='\n#kafix-mimik .kafix-dev{display:none!important}\n'
+css+='''.atlas-det{margin-top:1.6rem}.atlas-det>summary{list-style:none;display:table;margin:0 auto 1.6rem;text-align:center}.atlas-det>summary::-webkit-details-marker{display:none}.atlas-det .atlas-open-open{display:none}.atlas-det[open] .atlas-open-open{display:inline}.atlas-det[open] .atlas-open-closed{display:none}
+'''
 assert re.search(r'(?m)^:root\{',css) is None
 open(T+'assets/muskelatlas.css','w').write(css.strip()+'\n')
 # ---- js
@@ -70,14 +72,18 @@ open(T+'inc/atlas.php','w').write("""<?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 function ka_atlas() {
 	?>
+<div class="wrap divwrap" aria-hidden="true"><div class="div"><span class="hgi"></span></div></div>
 <section id="muskelatlas" class="atlas-sec" aria-labelledby="atlas-h2">
   <div class="wrap">
     <div class="intro">
       <p class="eyebrow">Muskelatlas</p>
       <h2 id="atlas-h2">Was bei welcher Behandlung entspannt wird</h2>
-      <p>Wähle eine Behandlung. Die dabei behandelten Muskeln leuchten, alles andere tritt in den Hintergrund. Du kannst auch auf einen Muskel tippen.</p>
+      <p>Ein Blick auf die Gesichtsmuskeln: Wähle eine Behandlung, dann leuchten die dabei beteiligten Muskeln auf.</p>
     </div>
+    <details class="atlas-det">
+      <summary class="btn atlas-open"><span class="atlas-open-closed">Muskelatlas ansehen</span><span class="atlas-open-open">Muskelatlas schließen</span></summary>
 """+html.strip()+"""
+    </details>
   </div>
 </section>
 <?php

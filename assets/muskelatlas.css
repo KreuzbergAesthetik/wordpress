@@ -320,3 +320,4 @@
 #kafix-mimik .kafix-skulltoggle[aria-pressed=true]{background:#8aaeea;color:#012265;border-color:transparent}
 
 #kafix-mimik .kafix-dev{display:none!important}
+.atlas-det{margin-top:1.6rem}.atlas-det>summary{list-style:none;display:table;margin:0 auto 1.6rem;text-align:center}.atlas-det>summary::-webkit-details-marker{display:none}.atlas-det .atlas-open-open{display:none}.atlas-det[open] .atlas-open-open{display:inline}.atlas-det[open] .atlas-open-closed{display:none}
