@@ -14,6 +14,7 @@ if ( ! defined( 'KA_MAIL_TO' ) ) { define( 'KA_MAIL_TO', 'info@kreuzberg-aesthet
 require_once get_theme_file_path( 'inc/i18n.php' );
 require_once get_theme_file_path( 'inc/icons.php' );
 require_once get_theme_file_path( 'inc/content.php' );
+require_once get_theme_file_path( 'inc/atlas.php' );
 require_once get_theme_file_path( 'inc/views.php' );
 require_once get_theme_file_path( 'inc/admin.php' );
 
@@ -37,6 +38,11 @@ add_action( 'wp_enqueue_scripts', function () {
 	{
 		wp_enqueue_script( 'ka-script', get_theme_file_uri( 'script.js' ), array(), $vf( 'script.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		wp_add_inline_script( 'ka-script', 'window.KA_DATA=' . wp_json_encode( ka_js_data(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . ';', 'before' );
+	}
+	// Muskelatlas: nur auf der deutschen Seite Ablauf und FAQ.
+	if ( 'ablauf' === get_query_var( 'pagename' ) && 'de' === ka_lang() ) {
+		wp_enqueue_style( 'ka-atlas', get_theme_file_uri( 'assets/muskelatlas.css' ), array( 'ka-style' ), $vf( 'assets/muskelatlas.css' ) );
+		wp_enqueue_script( 'ka-atlas', get_theme_file_uri( 'assets/muskelatlas.js' ), array(), $vf( 'assets/muskelatlas.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 	// Standard-Block-Styles werden nicht gebraucht.
 	wp_dequeue_style( 'wp-block-library' );

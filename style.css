@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 200
+Version: 201
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -5585,10 +5585,9 @@ html:not(#ka) section.sum-kon p.sum-contact .btn.btn-wa-ico :is(.ico,svg),html:n
 /* v199: Behandlungsliste – Teilleistungen (z. B. Jawline und Platysma unter Nefertiti) eingerückt */
 html:not(#ka) .subgrp tr.row-part td:first-child{padding-left:1.35rem;position:relative}
 html:not(#ka) .subgrp tr.row-part td:first-child::before{content:"";position:absolute;left:.35rem;top:1.45rem;width:.55rem;height:1px;background:currentColor;opacity:.45}
-html:not(#ka) .subgrp tr.row-part td{font-size:.95rem}
 
 /* v199: Hellmodus – leichter Schatten hinter dem Porträt (Gegenstück zum Halo im Dunkelmodus) */
-html:not(#ka):root:not([data-theme="dark"]) .home-page .hero-v5 .hero-portrait .hero-photo{filter:drop-shadow(0 10px 24px rgba(1,34,101,.20))!important}
+html:not(#ka):root:not([data-theme="dark"]) .home-page .hero-v5 .hero-portrait .hero-photo{filter:drop-shadow(0 12px 30px rgba(1,34,101,.09))!important}
 :root:not([data-theme="dark"]) #ueber-mich .pframe{filter:drop-shadow(0 10px 26px rgba(1,34,101,.20))!important}
 
 /* v199: Über mich (Handy) – die graue Hinterlegung des geöffneten Werts schließt bündig mit der Liste ab: gerade Kanten, nur oben und unten die Rundung der Liste */
@@ -5601,5 +5600,242 @@ html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vlist>.vrow{border-radius:
 @media (max-width:700px){html:not(#ka) .home-page .hero-v5 .hero-portrait .hero-photo{transform:translateX(5.4%)}}
 
 /* v200: Hellmodus – der Schatten hinter dem Porträt fadet weit nach außen aus (weicher Verlauf statt enger Kontur) */
-:root:not([data-theme="dark"]):not(.never) .home-page .hero-v5 .hero-portrait::before{content:""!important;display:block!important;position:absolute!important;left:-12%!important;right:-12%!important;top:0!important;bottom:0!important;z-index:0!important;pointer-events:none;background:radial-gradient(closest-side at 50% 44%,rgba(1,34,101,.32) 0%,rgba(1,34,101,.22) 28%,rgba(1,34,101,.13) 52%,rgba(1,34,101,.06) 76%,rgba(1,34,101,0) 100%)!important;-webkit-mask:none!important;mask:none!important;border-radius:0!important;opacity:1!important;filter:none!important;transform:none!important}
+:root:not([data-theme="dark"]):not(.never) .home-page .hero-v5 .hero-portrait::before{content:""!important;display:block!important;position:absolute!important;left:-12%!important;right:-12%!important;top:0!important;bottom:0!important;z-index:0!important;pointer-events:none;background:radial-gradient(closest-side at 50% 50%,rgba(1,34,101,.15) 0%,rgba(1,34,101,.10) 30%,rgba(1,34,101,.055) 56%,rgba(1,34,101,.02) 80%,rgba(1,34,101,0) 100%)!important;-webkit-mask:none!important;mask:none!important;border-radius:0!important;opacity:1!important;filter:none!important;transform:none!important}
 :root:not([data-theme="dark"]) #ueber-mich .pframe::before{content:"";position:absolute;left:-30%;right:-30%;top:-22%;height:94%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side at 50% 42%,rgba(1,34,101,.30) 0,rgba(1,34,101,.22) 28%,rgba(1,34,101,.13) 54%,rgba(1,34,101,.06) 78%,rgba(1,34,101,0) 100%)}
+
+/* v201: Chat – Name kleiner, Kalenderknopf mit Beschriftung „Termin“ */
+:root[data-theme]:not(.never) .chat-name b{font-size:1.55rem!important}
+@media (max-width:700px){:root[data-theme]:not(.never) .chat-name b{font-size:1.2rem!important}}
+html:not(#ka) .chat-window .chat-book{flex-direction:column!important;gap:1px!important;width:58px!important;height:58px!important}
+html:not(#ka) .chat-window .chat-book>svg.ico{width:22px!important;height:22px!important}
+html:not(#ka) .chat-window .chat-book .chat-book-t{display:block;font:700 9.5px/1 Quicksand,"Segoe UI",system-ui,sans-serif;letter-spacing:.02em;color:#0b6b2e!important;white-space:nowrap}
+
+/* v201: Kontaktformular (Dunkelmodus) – Kartenfarbe wie die übrigen Karten */
+:root[data-theme="dark"] #contact-form{background:linear-gradient(180deg,#1a45a6,#123a98)!important;border:1px solid rgba(190,212,248,.35)!important}
+
+/* v201: Über mich – Symbole in den Werte-Reitern größer (Tablet/Querformat/Desktop) */
+@media (min-width:701px){html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vrow-ico svg{width:24px!important;height:24px!important;padding:.3em!important}}
+
+/* v201: Chat-Fläche im Dunkelmodus – das Blau der übrigen Karten */
+:root[data-theme="dark"]:not(.never) .chat-window{background:linear-gradient(180deg,#1a45a6 0%,#123a98 100%)!important}
+:root[data-theme="dark"]:not(.never) .chat-window .chat{background:transparent!important}
+
+/* v201: Werte-Karte (Handy) – Kopfzeile klar vom Text getrennt */
+@media (max-width:700px){
+html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vrow[open]>summary{border-bottom:1px solid rgba(1,34,101,.16);padding-bottom:.9rem!important;margin-bottom:.7rem}
+html:not(#ka)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box .vrow[open]>summary{border-bottom:1px solid rgba(190,212,248,.38);background:rgba(1,20,70,.30)}
+}
+
+/* v201: Startseite – mehr Platz zwischen „Meine Philosophie“ und den drei Symbolen */
+html:not(#ka) .home-page .hero-v5 ul.hero-vals{margin-top:2.3rem!important;margin-bottom:1.2rem!important}
+
+/* v201: Über mich (Handy) – weniger Abstand zwischen Kopfzeile und Porträt */
+@media (max-width:700px){html:not(#ka) .kview[data-view=ueber-mich] #ueber-mich .pframe{margin-top:-2.6rem!important}}
+
+/* v201: Über mich – keine Linie zwischen Text und Zeitstrahl */
+html:not(#ka) .st-block,html:not(#ka) .st-block.on,html:not(#ka)[data-theme="dark"] .st-block.on{border-left-color:transparent!important}
+
+/* v201: Hellmodus – dunkle Knöpfe werden beim Überfahren nicht heller, dafür erscheint ein Schatten dahinter */
+html:not(#ka):root:not([data-theme="dark"]) :is(.hero-act-main,.lei-btn-main,.btn.deep,.kon-page-btns .btn.hero-main,.step-cta){transition:box-shadow .3s ease,transform .3s cubic-bezier(.25,.8,.35,1),color .3s ease}
+html:not(#ka):root:not([data-theme="dark"]) :is(.hero-act-main,.lei-btn-main,.btn.deep,.kon-page-btns .btn.hero-main):is(:hover,:focus-visible){background-color:#012265!important;background-image:none!important;box-shadow:0 12px 26px -6px rgba(1,34,101,.55),0 4px 10px -2px rgba(1,34,101,.3)!important}
+
+/* v201: Startseite, Schritt „Anfrage“ – keine Unterstreichung, statt des Pfeils ein dezentes Verlinkungs-Symbol */
+html:not(#ka) .sum-abl .steps li.step-card h3 a.step-link .sl-t{border-bottom:0!important}
+html:not(#ka) .sum-abl .steps li.step-card h3 a.step-link .cta-link{display:inline-block;width:.78em;height:.78em;margin-left:.35em;vertical-align:-.04em;color:#a9b5c9;transition:color .3s ease}
+html:not(#ka) .sum-abl .steps li.step-card h3 a.step-link .cta-link svg{display:block;width:100%;height:100%}
+html:not(#ka) .sum-abl .steps li.step-card:hover h3 a.step-link .cta-link{color:#7d8ca3}
+html:not(#ka)[data-theme="dark"] .sum-abl .steps li.step-card h3 a.step-link .cta-link{color:rgba(205,218,240,.5)}
+html:not(#ka)[data-theme="dark"] .sum-abl .steps li.step-card:hover h3 a.step-link .cta-link{color:rgba(225,234,250,.8)}
+
+/* v201: Behandlungsseite – Suchsymbol rechts außen; „Alle Behandlungen“ größer als Überschrift mit Dropdown */
+#leistungen .search#suche{left:auto!important;right:.1rem!important;flex-direction:row-reverse}
+#leistungen details.all>summary{font-family:Literata,Georgia,serif!important;font-weight:500!important;font-size:1.75rem!important;line-height:1.2!important;padding-top:.15rem!important}
+@media (max-width:700px){#leistungen details.all>summary{font-size:1.5rem!important;padding-right:2.4rem!important;padding-left:2.4rem!important}}
+
+/* v201: Werte-Liste – Kopfzeile des geöffneten Werts dauerhaft abgesetzt: gerade Kanten, keine graue Rundung (auch nicht durch Antippen/Hover) */
+@media (max-width:700px){
+html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vrow>summary,html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vrow>summary:hover,html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vrow>summary:focus,html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vrow>summary:active{border-radius:0!important;background-color:transparent!important;outline:0}
+html:not(#ka) .kview[data-view=ueber-mich] .phil-box .vrow[open]>summary{border-bottom:1px solid rgba(1,34,101,.2)!important;margin-bottom:.7rem!important;padding-bottom:.9rem!important}
+html:not(#ka)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box .vrow[open]>summary{border-bottom:1px solid rgba(190,212,248,.4)!important}
+}
+
+/* v201: Startseite Ablauf – Schritt-Titel einzeilig */
+.view-home .sum-abl .steps h3,.sum-abl .steps li:not(.step-card) h3{white-space:nowrap!important}
+
+/* v201: Über mich – Porträt blendet nach unten deutlich sanfter aus (lange, weich auslaufende Kurve) */
+html:not(#ka) #ueber-mich img.portrait{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 38%,rgba(0,0,0,.94) 46%,rgba(0,0,0,.8) 54%,rgba(0,0,0,.6) 62%,rgba(0,0,0,.4) 70%,rgba(0,0,0,.22) 78%,rgba(0,0,0,.09) 86%,rgba(0,0,0,.02) 94%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0%,#000 38%,rgba(0,0,0,.94) 46%,rgba(0,0,0,.8) 54%,rgba(0,0,0,.6) 62%,rgba(0,0,0,.4) 70%,rgba(0,0,0,.22) 78%,rgba(0,0,0,.09) 86%,rgba(0,0,0,.02) 94%,transparent 100%)!important}
+@media (min-width:701px){html:not(#ka) #ueber-mich img.portrait{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 38%,rgba(0,0,0,.94) 46%,rgba(0,0,0,.8) 54%,rgba(0,0,0,.6) 62%,rgba(0,0,0,.4) 70%,rgba(0,0,0,.22) 78%,rgba(0,0,0,.09) 86%,rgba(0,0,0,.02) 94%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0%,#000 38%,rgba(0,0,0,.94) 46%,rgba(0,0,0,.8) 54%,rgba(0,0,0,.6) 62%,rgba(0,0,0,.4) 70%,rgba(0,0,0,.22) 78%,rgba(0,0,0,.09) 86%,rgba(0,0,0,.02) 94%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important}}
+
+/* v201: Chat-Auswahl – Ausblenden nur dort, wo es weitergeht (weißer Verlauf über den Knöpfen), dort ein Pfeil; an den Enden kein Ausblenden */
+html:not(#ka) .chat-window .chat-chips,html:not(#ka) .chat-window .chat-chips.more-l,html:not(#ka) .chat-window .chat-chips.more-r{-webkit-mask-image:none!important;mask-image:none!important}
+html:not(#ka) .chat-window .chip-arr{position:absolute;z-index:3;width:56px;height:var(--ch,44px);padding:0;border:0;display:flex;align-items:center;color:#012265;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease}
+html:not(#ka) .chat-window .chip-arr.r{justify-content:flex-end;padding-right:10px;background:linear-gradient(90deg,rgba(255,255,255,0) 0,#fff 62%);border-radius:0 999px 999px 0}
+html:not(#ka) .chat-window .chip-arr.l{justify-content:flex-start;padding-left:10px;background:linear-gradient(270deg,rgba(255,255,255,0) 0,#fff 62%);border-radius:999px 0 0 999px}
+html:not(#ka) .chat-window .chip-arr svg{width:18px;height:18px}
+html:not(#ka) .chat-window .chip-arr.on{opacity:1;pointer-events:auto}
+html:not(#ka) .chat-window .chip-arr:hover svg{transform:scale(1.15)}
+
+/* v201: „Alle Behandlungen“ – Ausklapp-Pfeil hinter dem Text; Suchsymbol auf Höhe der Überschrift */
+#leistungen details.all>summary{display:flex!important;flex-direction:row-reverse;justify-content:center;align-items:center}
+#leistungen details.all>summary::-webkit-details-marker{display:none}
+#leistungen details.all>summary::before{margin-right:0!important;margin-left:.5em!important;vertical-align:middle!important}
+@media (max-width:700px){#leistungen .search#suche{top:3px!important}}
+@media (min-width:701px){#leistungen .search#suche{top:2px!important}}
+
+/* v201: Chat – Termin-Knopf so hoch wie die Auswahlleiste, die Leiste dafür etwas breiter */
+html:not(#ka) .chat-window .chat-input{gap:.5rem!important}
+html:not(#ka) .chat-window .chat-book,html:not(#ka) .chat-window .chat-book:hover{width:50px!important;height:50px!important;flex:none}
+html:not(#ka) .chat-window .chat-book>svg.ico{width:19px!important;height:19px!important}
+html:not(#ka) .chat-window .chat-book .chat-book-t{font-size:8.5px!important}
+
+/* v201: „Alle Behandlungen“ – statt des Dreiecks dieselbe feine Spitze wie bei den Karten (zu: nach unten, offen: nach oben) */
+#leistungen details.all>summary::before{border:0!important;width:.42em!important;height:.42em!important;border-right:2px solid currentColor!important;border-bottom:2px solid currentColor!important;transform:rotate(45deg) translate(-.1em,-.1em)!important;margin-left:.6em!important;opacity:.7!important}
+#leistungen details.all[open]>summary::before{transform:rotate(-135deg) translate(-.1em,-.1em)!important}
+
+/* v201: Behandlungskarten – Inhalt blendet beim Zuklappen weich aus (Höhe gleitet per script.js) */
+html:not(.calm) #leistungen .grp.ka-closing>*:not(.tag):not(h3){opacity:0;transform:translateY(-4px);transition:opacity .2s ease,transform .2s ease;animation:none!important}
+
+/* v201: Behandlungskarten (hell) – gleiche Färbung bei allen Karten: der Verlauf läuft über die ganze Kartenhöhe statt nur über die obersten 260 px */
+html:not(#ka):root:not([data-theme="dark"]) #leistungen article.grp{background-image:linear-gradient(180deg,#e3ebf9 0%,#eef3fc 30%,#f8fafe 65%,#fff 100%)!important;background-color:#fff!important}
+
+/* v201: Werte-Liste (Handy) – keine graue Hinterlegung des geöffneten Werts */
+@media (max-width:700px){html:not(#ka):root:not([data-theme="dark"]) .kview[data-view=ueber-mich] .phil-box .vlist>.vrow[open]{background:transparent!important}}
+
+/* v201: „Alle Behandlungen“ – Plus (zu) und Minus (offen) statt Spitze */
+#leistungen details.all>summary::before{border:0!important;width:.62em!important;height:.62em!important;transform:none!important;opacity:.75!important;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat!important;transition:background-size .25s ease!important}
+#leistungen details.all[open]>summary::before{transform:none!important;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 0 no-repeat!important}
+
+/* v201: Termin-Knopf im Chat – grün mit heller Schrift und hellem Symbol */
+html:not(#ka) .chat-window .chat-book,html:not(#ka) .chat-window .chat-book:hover{background:#0b6b2e!important;border-color:#0b6b2e!important}
+html:not(#ka) .chat-window .chat-book:hover{background:#0e7a36!important}
+html:not(#ka) .chat-window .chat-book>svg.ico{color:#fff!important}
+html:not(#ka) .chat-window .chat-book .chat-book-t{color:#fff!important}
+
+/* Notizen: Flagge bei Inklusivität, Server-Hinweis */
+.form-srv{margin:.2rem 0 0;font-size:.82rem;opacity:.7;text-align:center}
+
+/* Notizen Chat: Name statt grüner Pille, hellblaue Blasen, blauer Avatar-Ring, flachere Antwort-Pillen */
+html:not(#ka) .chat-window .chat-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .35rem;margin-left:.7rem}
+html:not(#ka) .chat-window .chat-line .chat-name{margin-left:0!important;text-decoration:none!important;display:inline-block;transition:transform .25s cubic-bezier(.25,.8,.35,1);transform-origin:left center}
+html:not(#ka) .chat-window .chat-line .chat-name:hover,html:not(#ka) .chat-window .chat-line .chat-name:focus-visible{transform:scale(1.08)}
+html:not(#ka) .chat-window .chat-von{font:600 .95rem/1.2 Quicksand,"Segoe UI",system-ui,sans-serif;color:rgba(255,255,255,.92)}
+html:not(#ka) .chat-window .crow:not(.me) .cbub{background:#e4ebf8!important;color:#012265!important;border-color:rgba(1,34,101,.14)!important}
+html:not(#ka)[data-theme="dark"] .chat-window .crow:not(.me) .cbub{background:#2a4a8f!important;color:#f2f6ff!important;border-color:rgba(160,185,235,.3)!important}
+html:not(#ka) .chat-window .chat .crow .cav{box-shadow:0 0 0 2px #012265!important}
+html:not(#ka)[data-theme="dark"] .chat-window .chat .crow .cav{box-shadow:0 0 0 2px #7d9be0!important}
+html:not(#ka) .chat-window .chat-chips .cchip{min-height:30px!important;padding-top:.2rem!important;padding-bottom:.2rem!important}
+/* Notizen: Behandlungskarten mit blassem Symbol als Wasserzeichen, einheitlicher Hintergrund */
+article.grp{position:relative;overflow:hidden;isolation:isolate}
+article.grp>*:not(.grp-sym){position:relative;z-index:1}
+article.grp .grp-sym{animation:none!important;position:absolute;right:-9%;bottom:-8%;width:min(230px,62%);aspect-ratio:1;color:#012265;opacity:.07;pointer-events:none;z-index:0}
+article.grp .grp-sym .ico{width:100%;height:100%;display:block;stroke-width:.9}
+html:not(#ka)[data-theme="dark"] article.grp .grp-sym,article.grp.deep .grp-sym{color:#fff;opacity:.09}
+
+/* Notizen: Gut zu wissen mit Symbolen, Klemmbrett-Wasserzeichen, Preise in Literata */
+.faq summary{display:flex;align-items:center;gap:.75rem}
+.faq summary .faq-ico{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e4ebf8;color:#012265}
+.faq summary .faq-ico .ico{width:18px;height:18px}
+.faq summary .faq-q{flex:1;min-width:0}
+:root[data-theme="dark"] .faq summary .faq-ico{background:rgba(255,255,255,.12);color:#dfe9fb}
+.check{position:relative;overflow:hidden;isolation:isolate}
+.check>*{position:relative;z-index:1}
+.check::after{content:"";position:absolute;right:-24px;bottom:-30px;width:230px;height:230px;z-index:0;pointer-events:none;opacity:.14;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23012265' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'><path d='M9 4h6v3H9zM7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1M9 14l2 2 4-4'/></svg>") center/contain no-repeat}
+:root[data-theme="dark"] .check::after{filter:invert(1);opacity:.12}
+article.grp td.pr,article.grp td:last-child:not(.pr-note),.cprices td:last-child{font-family:Lora,Georgia,serif!important;font-size:1rem!important;font-variant-numeric:lining-nums tabular-nums}
+article.grp tr.row-sub td.pr{font-size:.9rem!important}
+/* Notizen: Tabellen kontrastreicher, Dunkelmodus (Kontaktbereich, Blume, Porträt) */
+article.grp table td{border-bottom:1px solid rgba(1,34,101,.2)!important;color:#012265}
+article.grp table tr:last-child td{border-bottom:0!important}
+article.grp td.pr{font-weight:700}
+:root[data-theme="dark"] article.grp table td{border-bottom-color:rgba(220,232,250,.28)!important;color:#f2f6ff}
+html:not(#ka)[data-theme="dark"] section.sum.sum-kon{border-top:1px solid rgba(190,210,250,.3)!important;padding-top:2.2rem!important}
+:root[data-theme="dark"] .lon-box>*:not(.lon-wm){position:relative;z-index:1}
+:root[data-theme="dark"] .lon-box .lon-wm{z-index:0!important;color:rgba(255,255,255,.1)!important}
+html:not(#ka)[data-theme="dark"] .home-page .hero-v5 .hero-portrait .hero-photo{filter:brightness(1.12) contrast(1.06) saturate(1.12)!important}
+
+/* Notizen: Wasserzeichen im aufgeklappten Wert (Stethoskop, Regenbogenflagge) */
+.vlist .vrow{position:relative;overflow:hidden;isolation:isolate}
+.vlist .vrow>*{position:relative;z-index:1}
+.vlist .vrow>.vrow-wm{position:absolute;z-index:0;right:-14px;bottom:-14px;width:150px;height:auto;pointer-events:none;display:none}
+.vlist .vrow[open]>.vrow-wm{display:block}
+.vlist .vrow-wm-steth{height:150px;color:#012265;opacity:.1}
+.vlist .vrow-wm-flag{opacity:.16;border-radius:6px;transform:rotate(-8deg);width:170px}
+:root[data-theme="dark"] .vlist .vrow-wm-steth{color:#fff;opacity:.12}
+:root[data-theme="dark"] .vlist .vrow-wm-flag{opacity:.22}
+/* Notizen: Wasserzeichen in den Behandlungskarten sichtbar (Unterboxen durchscheinend), Tabellen kräftiger */
+html:not(#ka):root:not([data-theme="dark"]) .grp:not(.deep) .subgrp,html:not(#ka):root:not([data-theme="dark"]) .grp:not(.deep) .subgrp:not(.has-h){background:rgba(244,248,254,.5)!important;border:1px solid rgba(1,34,101,.14)!important}
+html:not(#ka)[data-theme="dark"] .grp .subgrp,html:not(#ka)[data-theme="dark"] .grp .subgrp:not(.has-h){background:rgba(2,22,78,.28)!important;border:1px solid rgba(190,212,248,.24)!important}
+html:not(#ka) article.grp .grp-sym{opacity:.13!important}
+html:not(#ka)[data-theme="dark"] article.grp .grp-sym,html:not(#ka) article.grp.deep .grp-sym{opacity:.16!important}
+html:not(#ka) article.grp table td{border-bottom:1px solid rgba(1,34,101,.32)!important;color:#012265!important;opacity:1}
+html:not(#ka)[data-theme="dark"] article.grp table td{border-bottom-color:rgba(220,232,250,.4)!important;color:#fff!important}
+html:not(#ka) article.grp table tr:last-child td{border-bottom:0!important}
+html:not(#ka) article.grp .subgrp tr.row-sub td,html:not(#ka) article.grp .subgrp tr.row-sub td.pr{color:#4a5a78!important}
+html:not(#ka)[data-theme="dark"] article.grp .subgrp tr.row-sub td,html:not(#ka)[data-theme="dark"] article.grp .subgrp tr.row-sub td.pr{color:rgba(235,241,252,.8)!important}
+/* Notizen: Tabellenzeilen ohne Linien, stattdessen abwechselnd leicht getönt */
+html:not(#ka) article.grp table td,html:not(#ka)[data-theme="dark"] article.grp table td{border-bottom:0!important}
+html:not(#ka) article.grp table{border-collapse:separate;border-spacing:0}
+html:not(#ka) article.grp table tr:nth-child(odd) td{background:rgba(1,34,101,.07)}
+html:not(#ka)[data-theme="dark"] article.grp table tr:nth-child(odd) td{background:rgba(255,255,255,.1)}
+html:not(#ka) article.grp table tr:nth-child(odd) td:first-child{border-radius:9px 0 0 9px}
+html:not(#ka) article.grp table tr:nth-child(odd) td:last-child{border-radius:0 9px 9px 0}
+html:not(#ka) article.grp table td{padding-top:.5rem;padding-bottom:.5rem}
+html:not(#ka) article.grp table tr,html:not(#ka)[data-theme="dark"] article.grp table tr{border:0!important;box-shadow:none!important}
+html:not(#ka) article.grp table td:first-child{padding-left:.7rem!important}
+html:not(#ka) article.grp table td:last-child{padding-right:.7rem!important}
+html:not(#ka) article.grp table td,html:not(#ka)[data-theme="dark"] article.grp table td{border-top:0!important}
+/* Notizen: Tabelle ohne Umrandung und ohne Zebra, nur ein etwas anderer Hintergrund */
+html:not(#ka) article.grp table tr:nth-child(odd) td,html:not(#ka)[data-theme="dark"] article.grp table tr:nth-child(odd) td{background:none!important}
+html:not(#ka):root:not([data-theme="dark"]) .grp:not(.deep) .subgrp,html:not(#ka):root:not([data-theme="dark"]) .grp:not(.deep) .subgrp:not(.has-h){background:rgba(1,34,101,.065)!important;border:0!important}
+html:not(#ka)[data-theme="dark"] .grp .subgrp,html:not(#ka)[data-theme="dark"] .grp .subgrp:not(.has-h){background:rgba(2,22,78,.34)!important;border:0!important}
+html:not(#ka) article.grp table td:first-child{padding-left:0!important}html:not(#ka) article.grp table td:last-child{padding-right:0!important}
+/* Notizen: Wasserzeichen in den Behandlungskarten blasser */
+html:not(#ka) article.grp .grp-sym{opacity:.07!important}
+html:not(#ka)[data-theme="dark"] article.grp .grp-sym,html:not(#ka) article.grp.deep .grp-sym{opacity:.09!important}
+/* Notizen: Trenner unter dem Startbereich (Meine Philosophie): nur die Sanduhr, ohne Seitenlinien */
+.home-page .hero-only+.divwrap .div::before,.home-page .hero-only+.divwrap .div::after{display:none!important}
+/* Notizen: Tabellenbox mit weichem, ausfadendem Rand; feine Linien nur zwischen den Zeilen */
+html:not(#ka) .grp .subgrp,html:not(#ka) .grp .subgrp:not(.has-h),html:not(#ka):root:not([data-theme="dark"]) .grp:not(.deep) .subgrp,html:not(#ka):root:not([data-theme="dark"]) .grp:not(.deep) .subgrp:not(.has-h),html:not(#ka)[data-theme="dark"] .grp .subgrp,html:not(#ka)[data-theme="dark"] .grp .subgrp:not(.has-h){background:none!important;border:0!important;box-shadow:none!important;position:relative;isolation:isolate}
+html:not(#ka) .grp .subgrp::before{content:"";position:absolute;inset:3px;z-index:-1;border-radius:18px;background:rgba(1,34,101,.075);filter:blur(7px);pointer-events:none}
+html:not(#ka)[data-theme="dark"] .grp .subgrp::before{background:rgba(2,22,78,.4)}
+html:not(#ka) article.grp table tr+tr td,html:not(#ka)[data-theme="dark"] article.grp table tr+tr td{border-top:1px solid rgba(1,34,101,.12)!important}
+html:not(#ka)[data-theme="dark"] article.grp table tr+tr td{border-top-color:rgba(220,232,250,.18)!important}
+/* Notizen: Tabellenbox ohne Ausfaden, einfach blasser */
+html:not(#ka) .grp .subgrp::before{inset:0;filter:none;border-radius:16px;background:rgba(1,34,101,.04)}
+html:not(#ka)[data-theme="dark"] .grp .subgrp::before{background:rgba(2,22,78,.2)}
+html:not(#ka) article.grp table tr+tr td{border-top-color:rgba(1,34,101,.09)!important}
+html:not(#ka)[data-theme="dark"] article.grp table tr+tr td{border-top-color:rgba(220,232,250,.14)!important}
+/* Notizen: Überschriften der Tabellenboxen deutlicher abgesetzt */
+html:not(#ka) .grp .subgrp-h{display:flex;align-items:center;gap:.55rem;font-size:.88rem!important;font-weight:800!important;letter-spacing:.09em!important;margin:0 0 .55rem!important;padding:.15rem 0 .6rem!important;color:#0b5a3c!important}
+html:not(#ka) .grp .subgrp-h::before{content:"";flex:none;width:4px;height:1.05em;border-radius:3px;background:#2f8f6a}
+html:not(#ka)[data-theme="dark"] .grp .subgrp-h{color:#cfe9da!important}
+html:not(#ka)[data-theme="dark"] .grp .subgrp-h::before{background:#7fc4a3}
+html:not(#ka) .grp .subgrp-h .tinfo-btn{margin-left:.15rem}
+/* Notizen: feine Linie unter der Überschrift der Tabellenboxen */
+html:not(#ka) .grp .subgrp-h{border-bottom:1px solid rgba(1,34,101,.16)!important;margin-bottom:.2rem!important}
+html:not(#ka)[data-theme="dark"] .grp .subgrp-h{border-bottom-color:rgba(220,232,250,.24)!important}
+html:not(#ka) .grp .subgrp-h+table tr:first-child td{border-top:0!important}
+/* Notizen: grüner Balken vor der Überschrift der Tabellenboxen entfernt */
+html:not(#ka) .grp .subgrp-h::before,html:not(#ka)[data-theme="dark"] .grp .subgrp-h::before{display:none!important}
+html:not(#ka) .grp .subgrp-h{gap:.3rem}
+/* Notizen Chat: Name in einer Zeile, Schrift in den Blasen lesbar (dunkel), kein Balken hinter „Automatische Antworten“ */
+html:not(#ka) .chat-window .chat-line{flex-wrap:nowrap;white-space:nowrap;align-items:baseline}
+html:not(#ka) .chat-window .chat-von{font-size:.9rem}
+@media (max-width:430px){html:not(#ka) .chat-window .chat-von{font-size:.8rem}}
+html:not(#ka)[data-theme="dark"] .chat-window .crow:not(.me) .cbub,html:not(#ka)[data-theme="dark"] .chat-window .crow:not(.me) .cbub *{color:#f2f6ff!important}
+html:not(#ka) .chat-window .chat-auto,html:not(#ka)[data-theme="dark"] .chat-window .chat-auto{background:transparent!important}
+@media (max-width:430px){html:not(#ka) .chat-window .chat-line .chat-name b{font-size:1.02rem!important}html:not(#ka) .chat-window .chat-von{font-size:.74rem}html:not(#ka) .chat-window .chat-line{gap:0 .25rem;margin-left:.5rem}}
+@media (max-width:430px){html:not(#ka) .chat-window .chat-top .cav{width:15vw!important;height:15vw!important}html:not(#ka) .chat-window .chat-line .chat-name b{font-size:4.2vw!important}html:not(#ka) .chat-window .chat-von{font-size:3.1vw}}
+@media (max-width:430px){html:not(#ka) .chat-window .chat-line .chat-name b{font-size:3.7vw!important}html:not(#ka) .chat-window .chat-von{font-size:2.7vw}html:not(#ka) .chat-window .chat-line{margin-left:0}}
+
+/* Notizen: Lupe auf Höhe von „Alle Behandlungen“ */
+@media (max-width:700px){html:not(#ka) #leistungen .search#suche{top:-5px!important}}
+@media (min-width:701px){html:not(#ka) #leistungen .search#suche{top:-2px!important}}
+
+/* Notizen: Menü – erst blendet sich der Bildschirm aus, danach schwebt das Menü von rechts ein */
+html:not(#ka) .scrim.open{transition:opacity .4s ease!important}
+html:not(#ka) .side.open{transition:transform .9s cubic-bezier(.2,.8,.2,1) .38s,visibility 0s!important}
+html:not(#ka) .side:not(.open){transition:transform .55s cubic-bezier(.4,0,.6,1),visibility 0s .55s!important}
+html:not(#ka) .scrim:not(.open){transition:opacity .5s ease .2s,visibility 0s .7s!important}
+@media (prefers-reduced-motion:reduce){html:not(#ka) .side.open,html:not(#ka) .side:not(.open),html:not(#ka) .scrim.open,html:not(#ka) .scrim:not(.open){transition:none!important}}
+html.calm:not(#ka) .side.open,html.calm:not(#ka) .side:not(.open),html.calm:not(#ka) .scrim.open,html.calm:not(#ka) .scrim:not(.open){transition:none!important}

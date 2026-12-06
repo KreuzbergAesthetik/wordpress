@@ -150,7 +150,8 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
       var r=sv2.getBoundingClientRect(),h=Math.max(0,edge-r.top),m='linear-gradient(180deg,transparent '+h.toFixed(1)+'px,#000 '+(h+4).toFixed(1)+'px)';
       sv2.style.filter='';
       sv2.style.webkitMaskImage=sv2.style.maskImage=m})();
-    if(M.done&&M.G>0&&M.dockY){var gi=document.querySelector('.hero-intro');if(gi){var gv=Math.round(M.G*(1-Math.min(1,y/M.dockY)));if(M.gv!==gv){M.gv=gv;if(gv)gi.style.setProperty('margin-bottom',(-gv)+'px','important');else gi.style.removeProperty('margin-bottom')}}}
+    /* Das Porträt bewegt sich nie eigenständig nach unten oder oben: kein an den Scrollweg gekoppeltes Öffnen/Schließen des Abstands mehr (Porträt läuft immer 1:1 mit der Seite) */
+    if(M.gv){M.gv=0;var gi0=document.querySelector('.hero-intro');if(gi0)gi0.style.removeProperty('margin-bottom')}
     var cx,cy,kk;
     if(col){cx=M.W-12-28;cy=M.top+28;kk=38/M.hh}
     else{cx=(M.W-M.pw)/2+M.padL+22;cy=pc;kk=44/M.hh}
@@ -357,6 +358,16 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
   var grps=[].slice.call(wrap.querySelectorAll('.grp'));
   function desk(){return window.innerWidth>700}
   function setOpen(g,o){g.classList.toggle('open',o);var hh=g.querySelector('h3');if(hh)hh.setAttribute('aria-expanded',o?'true':'false')}
+  /* Auf- und Zuklappen weich: die Kartenhöhe gleitet, der Inhalt blendet beim Zuklappen erst aus */
+  function anim(g,o){
+    if(document.documentElement.classList.contains('calm')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){setOpen(g,o);return}
+    if(g._kaT){clearTimeout(g._kaT);g.classList.remove('ka-closing');g.style.height='';g.style.overflow='';g.style.transition=''}
+    var h0=g.offsetHeight;setOpen(g,o);var h1=g.offsetHeight;
+    if(!o){setOpen(g,true);g.classList.add('ka-closing')}
+    g.style.setProperty('overflow','hidden','important');g.style.setProperty('transition','none','important');g.style.setProperty('height',h0+'px','important');void g.offsetHeight;
+    g.style.setProperty('transition','height .38s cubic-bezier(.25,.8,.35,1)','important');g.style.setProperty('height',h1+'px','important');
+    g._kaT=setTimeout(function(){if(!o){g.classList.remove('ka-closing');setOpen(g,false)}g.style.height='';g.style.overflow='';g.style.transition='';g._kaT=null},400);
+  }
   /* Desktop: alle Karten offen und einzeln zuklappbar. Handy: immer nur eine offen, die erste vorgeöffnet. */
   function initState(){grps.forEach(function(g,i){setOpen(g,desk()||i===0)})}
   grps.forEach(function(g){
@@ -364,9 +375,10 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
     h.setAttribute('role','button');h.setAttribute('tabindex','0');
     function tog(){
       var o=!g.classList.contains('open');
-      if(desk()){setOpen(g,o);return}
-      grps.forEach(function(x){setOpen(x,false)});
-      if(o){setOpen(g,true);var t=g.getBoundingClientRect().top;if(t<80)window.scrollBy({top:t-90,behavior:'smooth'})}
+      if(desk()){anim(g,o);return}
+      grps.forEach(function(x){if(x!==g&&x.classList.contains('open'))anim(x,false)});
+      anim(g,o);
+      if(o){setTimeout(function(){var t=g.getBoundingClientRect().top;if(t<80)window.scrollBy({top:t-90,behavior:'smooth'})},380)}
     }
     h.addEventListener('click',function(){tog()});
     h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
@@ -610,10 +622,17 @@ document.addEventListener('click',function(e){
   function measure(){
     if(!visible())return;var t0=tl.getBoundingClientRect().top,h=tl.offsetHeight,last=null;
     nodes.forEach(function(n,i){
-      var b=blocks.filter(function(x){return +x.getAttribute('data-st')===i})[0],y;
-      if(b){var hd=b.querySelector('.st-h')||b,r=hd.getBoundingClientRect();y=r.top-t0+r.height/2}
-      else y=(last===null?h*.12:last+Math.max(110,h*.07));
-      last=y;pos[i]=y;n.style.top=Math.round(Math.min(y,h-40))+'px';
+      var b=blocks.filter(function(x){return +x.getAttribute('data-st')===i})[0];
+      if(b){var hd=b.querySelector('.st-h')||b,r=hd.getBoundingClientRect();pos[i]=r.top-t0+r.height/2}else pos[i]=null;
+    });
+    /* Stationen ohne eigenen Textabschnitt (z. B. Valencia) sitzen gleichmäßig zwischen ihren Nachbarn und überlappen nicht */
+    nodes.forEach(function(n,i){
+      if(pos[i]===null){
+        var p=i-1,q=i+1;while(p>=0&&pos[p]===null)p--;while(q<nodes.length&&pos[q]===null)q++;
+        if(p>=0&&q<nodes.length)pos[i]=pos[p]+(pos[q]-pos[p])*(i-p)/(q-p);
+        else pos[i]=(last===null?h*.12:last+Math.max(110,h*.07));
+      }
+      last=pos[i];n.style.top=Math.round(Math.min(pos[i],h-40))+'px';
     });
     /* Linie nur von der ersten bis zur letzten Station; danach laufen verblassende Punkte aus */
     var fy=Math.round(pos[0]||0),ly=Math.round(Math.min(pos[pos.length-1]||0,h-40));
@@ -644,11 +663,11 @@ document.addEventListener('click',function(e){
   if(/^#wert-\d+$/.test(location.hash||'')){window.addEventListener('load',function(){setTimeout(go,150);setTimeout(go,700)})}
 })();
 
-/* „Zur Liste": Das Symbol färbt sich grün, sobald der Knopf beim normalen Scrollen in den Bildschirm kommt (nicht erst beim Überfahren) und wird beim Zurückscrollen wieder hell bzw. dunkelblau */
+/* „Zur Liste": Das Symbol färbt sich grün, sobald es beim normalen Scrollen die Bildschirmmitte erreicht – genau dann beginnt auch die Füllung des Chat-Symbols (nicht erst beim Überfahren) und wird beim Zurückscrollen wieder hell bzw. dunkelblau */
 (function(){
   var btn=document.querySelector('.lei-btn-main');if(!btn)return;
   var tick=false;
-  function check(){tick=false;var r=btn.getBoundingClientRect(),vh=kaVH();if(!r.height)return;btn.classList.toggle('ico-on',r.top<vh*.7&&r.bottom>0)}
+  function check(){tick=false;var ic=btn.querySelector('svg')||btn,r=ic.getBoundingClientRect(),vh=kaVH();if(!r.height)return;/* gleiche Höhe wie die Füllung des Chat-Symbols: Bildschirmmitte */btn.classList.toggle('ico-on',r.top<vh*.5)}
   function req(){if(!tick){tick=true;requestAnimationFrame(check)}}
   window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);check();
 })();
@@ -750,4 +769,23 @@ document.addEventListener('click',function(e){
     if('ResizeObserver' in window)new ResizeObserver(req).observe(kv);
     req();setTimeout(req,500);
   });
+})();
+
+/* Chat-Auswahl: Pfeile im ausgeblendeten Rand zeigen, dass es links bzw. rechts weitergeht; am Ende der Leiste kein Ausblenden und kein Pfeil */
+(function(){
+  var box=document.getElementById('chat-chips');if(!box)return;var wrap=box.parentNode;if(!wrap)return;
+  wrap.style.position='relative';
+  function mk(c,label,d){var b=document.createElement('button');b.type='button';b.className='chip-arr '+c;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(c==='l'?'M15 6l-6 6 6 6':'M9 6l6 6-6 6')+'"/></svg>';b.addEventListener('click',function(){box.scrollBy({left:d*Math.max(120,box.clientWidth*.6),behavior:'smooth'})});wrap.appendChild(b);return b}
+  var L=mk('l','Zurück',-1),R=mk('r','Weiter',1);
+  function upd(){
+    var max=box.scrollWidth-box.clientWidth,x=box.scrollLeft,l=max>2&&x>2,r=max>2&&x<max-2;
+    box.classList.toggle('more-l',l);box.classList.toggle('more-r',r);
+    var bl=box.offsetLeft,bt=box.offsetTop,bh=box.offsetHeight,bw=box.offsetWidth;
+    L.style.left=bl+'px';R.style.left=(bl+bw-56)+'px';L.style.top=R.style.top=bt+'px';L.style.setProperty('--ch',bh+'px');R.style.setProperty('--ch',bh+'px');
+    L.classList.toggle('on',l);R.classList.toggle('on',r);
+  }
+  box.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+  if('MutationObserver' in window)new MutationObserver(function(){setTimeout(upd,30)}).observe(box,{childList:true,subtree:true});
+  if('ResizeObserver' in window)new ResizeObserver(upd).observe(box);
+  setTimeout(upd,200);upd();
 })();
