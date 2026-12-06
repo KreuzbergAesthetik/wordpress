@@ -60,10 +60,9 @@ assert ft in html
 html=html.replace(ft,'',1)
 fc='<figcaption class="kafix-fig-caption">'
 assert fc in html
-html=html.replace(fc,skull+fc,1)
+html=html.replace(fc,bar+skull+fc,1)
 lg='<div class="kafix-legend">'
 assert html.count(lg)==1
-html=html.replace(lg,bar+lg,1)
 assert 'Hier ausgesparte Muskeln' in html
 html=html.replace('Hier ausgesparte Muskeln','Nicht behandelt*')
 a2='<div class="kafix-list"></div>'
@@ -87,6 +86,13 @@ css+='''
 #kafix-mimik .kafix-bar .kafix-vrow:hover .kafix-vlabel,#kafix-mimik .kafix-bar .kafix-vrow:focus-within .kafix-vlabel{opacity:1}
 #kafix-mimik .kafix-bar .kafix-seg button{display:grid;place-items:center;padding:5px 10px;min-height:32px}
 #kafix-mimik .kafix-bar .kafix-seg button svg{display:block}
+'''
+css+='''
+#kafix-mimik .kafix-paper .kafix-bar{position:absolute;left:10px;top:10px;z-index:3;margin:0;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:12px}
+#kafix-mimik .kafix-paper .kafix-bar .kafix-vrow{flex-direction:column;align-items:center;gap:5px}
+#kafix-mimik .kafix-paper .kafix-bar .kafix-seg{flex-direction:column;border-radius:20px;padding:2px}
+#kafix-mimik .kafix-paper .kafix-bar .kafix-seg button{min-height:30px;min-width:34px;padding:5px 6px}
+#kafix-mimik .kafix-paper .kafix-bar .kafix-vlabel{left:calc(100% + 8px);bottom:auto;top:50%;transform:translateY(-50%)}
 '''
 open(T+'assets/muskelatlas.css','w').write(css.strip()+'\n')
 

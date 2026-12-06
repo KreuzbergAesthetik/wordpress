@@ -81,12 +81,7 @@ function ka_atlas() {
             <g font-family="Arial,sans-serif" font-weight="600" font-size="12" fill="#155b50"><text x="48" y="133">A</text><text x="346" y="129">B</text></g>
           </g>
         </svg>
-        <button type="button" id="kafix-skull" class="kafix-skulltoggle" aria-pressed="false" aria-label="Schädel einblenden" title="Schädel einblenden"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4.4 0-8 3.2-8 7.4 0 2.4 1.2 4.3 3 5.6V19a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.9c1.8-1.3 3-3.2 3-5.7C20 6.2 16.4 3 12 3z"/><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/><path d="M10 20v-2.5M12 20v-2.5M14 20v-2.5"/></svg></button><figcaption class="kafix-fig-caption">
-          <span class="kafix-caption-title" id="kafix-caption-title">Alle Behandlungen im Überblick</span>
-          <span class="kafix-caption-name" id="kafix-caption-name">Mimische Muskeln und Kaumuskulatur</span>
-        </figcaption>
-      </div>
-      <div class="kafix-bar" role="group" aria-label="Anzeige der Muskeln">
+        <div class="kafix-bar" role="group" aria-label="Anzeige der Muskeln">
 <div class="kafix-vrow"><i class="kafix-swatch" aria-hidden="true"></i><span class="kafix-vlabel" id="kafix-l-t">Mögliche Behandlungen*</span><div class="kafix-seg" role="radiogroup" aria-labelledby="kafix-l-t" data-grp="t">
 <button type="button" role="radio" aria-checked="true" data-v="all" aria-label="Beide Seiten"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg></button>
 <button type="button" role="radio" aria-checked="false" data-v="half" aria-label="Eine Seite"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15z" fill="currentColor"/></svg></button>
@@ -96,7 +91,12 @@ function ka_atlas() {
 <button type="button" role="radio" aria-checked="true" data-v="all" aria-label="Beide Seiten"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg></button>
 <button type="button" role="radio" aria-checked="false" data-v="half" aria-label="Eine Seite"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15z" fill="currentColor"/></svg></button>
 <button type="button" role="radio" aria-checked="false" data-v="off" aria-label="Aus"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-</div></div></div><div class="kafix-legend"><span><i class="kafix-swatch"></i><span id="kafix-legend-label">Behandelte Anteile</span></span><span><i class="kafix-review-dot"></i>Nur im Einzelfall</span><span><i class="kafix-context-dot"></i>Nicht behandelt*</span><span class="kafix-skull-key"><i class="kafix-bone-dot"></i>Schädel</span><span><b aria-hidden="true">↗</b> Bewegungsrichtung</span><button type="button" class="kafix-reset cursor-interaction" hidden>Zur Übersicht</button></div>
+</div></div></div><button type="button" id="kafix-skull" class="kafix-skulltoggle" aria-pressed="false" aria-label="Schädel einblenden" title="Schädel einblenden"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4.4 0-8 3.2-8 7.4 0 2.4 1.2 4.3 3 5.6V19a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.9c1.8-1.3 3-3.2 3-5.7C20 6.2 16.4 3 12 3z"/><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/><path d="M10 20v-2.5M12 20v-2.5M14 20v-2.5"/></svg></button><figcaption class="kafix-fig-caption">
+          <span class="kafix-caption-title" id="kafix-caption-title">Alle Behandlungen im Überblick</span>
+          <span class="kafix-caption-name" id="kafix-caption-name">Mimische Muskeln und Kaumuskulatur</span>
+        </figcaption>
+      </div>
+      <div class="kafix-legend"><span><i class="kafix-swatch"></i><span id="kafix-legend-label">Behandelte Anteile</span></span><span><i class="kafix-review-dot"></i>Nur im Einzelfall</span><span><i class="kafix-context-dot"></i>Nicht behandelt*</span><span class="kafix-skull-key"><i class="kafix-bone-dot"></i>Schädel</span><span><b aria-hidden="true">↗</b> Bewegungsrichtung</span><button type="button" class="kafix-reset cursor-interaction" hidden>Zur Übersicht</button></div>
     <div id="kafix-inspect" aria-live="polite" hidden><strong id="kafix-inspect-name"></strong><span id="kafix-inspect-note"></span></div></figure>
     <div class="kafix-panel" role="region" aria-label="Behandlungen und Muskelfunktionen">
       <h3 class="kafix-panel-title">Behandlungen</h3>
