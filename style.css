@@ -3147,6 +3147,7 @@ footer .ft-home{display:inline-flex;justify-self:center}
 .tinfo dt{font-weight:700;color:#012265;white-space:nowrap}
 .tinfo dd{margin:0;color:var(--fg,#152b50)}
 .tinfo-note{margin:.6rem 0 0!important;font-size:.8rem!important;color:#5c6b82!important;font-style:italic;line-height:1.45!important}
+.tinfo-atlas{margin:.5rem 0 0!important;font-size:.82rem!important;font-weight:600}.tinfo-atlas a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
 .grp.deep .tinfo{color:#152b50}
 @media (max-width:700px){.tinfo dl{grid-template-columns:1fr;gap:0}.tinfo dt{margin-top:.35rem}}
 

@@ -12,7 +12,6 @@
  "Seitlicher Augenringmuskel": "Parte lateral del músculo anular del ojo",
  "Der Augenringmuskel schließt das Auge. Beim Lachen zieht sein äußerer Teil die Haut zum Auge hin und es bilden sich fächerförmige Fältchen.": "El músculo anular del ojo cierra el ojo. Al reír, su parte externa tira de la piel hacia el ojo y se forman pequeñas arrugas en abanico.",
  "Nur der äußere Rand wird entspannt. Die Fältchen werden weicher, das Lächeln bleibt, weil der große Jochbeinmuskel, der Hauptheber beim Lächeln, unberührt bleibt.": "Solo se relaja el borde externo. Las arrugas se suavizan y la sonrisa se mantiene, porque el cigomático mayor, el principal músculo de la sonrisa, no se toca.",
- "Nur nach strenger ärztlicher Prüfung": "Solo tras una estricta valoración médica",
  "Seitliches Brauenlifting": "Elevación lateral de la ceja",
  "Augenringmuskel am Brauenende": "Músculo anular del ojo en el extremo de la ceja",
  "Der Augenringmuskel zieht das äußere Brauenende abwärts. Der Stirnmuskel wirkt in die Gegenrichtung und hebt die Braue.": "El músculo anular del ojo tira del extremo externo de la ceja hacia abajo. El músculo frontal actúa en sentido contrario y eleva la ceja.",
@@ -125,7 +124,6 @@
  "Muskelatlas ansehen": "Ver atlas muscular",
  "Muskelatlas schließen": "Cerrar atlas muscular",
  "Muskeln der Behandlungen": "Músculos de los tratamientos",
- "Nur nach ärztlicher Prüfung": "Solo tras valoración médica",
  "Schädel": "Cráneo",
  "Schädel einblenden": "Mostrar cráneo",
  "Schädel ausblenden": "Ocultar cráneo",
@@ -139,6 +137,11 @@
  "Dieser Muskel wird hier nicht behandelt.": "Este músculo no se trata aquí.",
  "So arbeitet der Muskel": "Cómo funciona el músculo",
  "Das macht der Neuromodulator": "Qué hace el neuromodulador",
- "Dieser Bereich gehört nicht zu den zugelassenen Anwendungsgebieten. Eine Behandlung kommt nur im Einzelfall in Frage, nach strenger ärztlicher Prüfung und ausführlicher Aufklärung.": "Esta zona no forma parte de las indicaciones autorizadas. Un tratamiento solo es posible en casos individuales, tras una estricta valoración médica y una información detallada.",
- "Hervorgehoben": "Resaltado"
+ "Hervorgehoben": "Resaltado",
+ "Nur im Einzelfall möglich": "Solo posible en casos individuales",
+ "Nur im Einzelfall": "Solo en casos individuales",
+ "Dieser Bereich gehört nicht zu den zugelassenen Anwendungsgebieten. Eine Behandlung kommt nur im Einzelfall in Frage und setzt eine ausführliche Aufklärung voraus.": "Esta zona no forma parte de las indicaciones autorizadas. Un tratamiento solo es posible en casos individuales y requiere una información detallada previa.",
+ "Mögliche Behandlungen*": "Tratamientos posibles*",
+ "Nicht behandelt*": "No tratados*",
+ "* Bezieht sich auf mein Behandlungsangebot in der Praxis.": "* Se refiere a los tratamientos que ofrezco en mi consulta."
 }

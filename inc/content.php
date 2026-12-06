@@ -311,6 +311,9 @@ function ka_treat_box( $p ) {
 	foreach ( $rows as $k => $v ) { if ( '' !== $v ) { $h .= '<dt>' . esc_html( $k ) . '</dt><dd>' . esc_html( $v ) . '</dd>'; } }
 	$h .= '</dl>';
 	if ( '' !== $p[7] ) { $h .= '<p class="tinfo-note">' . esc_html( $p[7] ) . '</p>'; }
+	if ( false !== stripos( $p[1], 'Neuromodulator' ) || false !== stripos( $p[1], 'neuromodulator' ) ) {
+		$h .= '<p class="tinfo-atlas"><a href="' . esc_url( ka_url( 'ablauf' ) . '#muskelatlas' ) . '">' . esc_html( ka_t( 'Muskelatlas ansehen' ) ) . ' &rarr;</a></p>';
+	}
 	return $h . '</div>';
 }
 

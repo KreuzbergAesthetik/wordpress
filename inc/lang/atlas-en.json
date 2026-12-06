@@ -12,7 +12,6 @@
  "Seitlicher Augenringmuskel": "Lateral part of the eye ring muscle",
  "Der Augenringmuskel schließt das Auge. Beim Lachen zieht sein äußerer Teil die Haut zum Auge hin und es bilden sich fächerförmige Fältchen.": "The eye ring muscle closes the eye. When you laugh, its outer part pulls the skin toward the eye and fan-shaped fine lines form.",
  "Nur der äußere Rand wird entspannt. Die Fältchen werden weicher, das Lächeln bleibt, weil der große Jochbeinmuskel, der Hauptheber beim Lächeln, unberührt bleibt.": "Only the outer edge is relaxed. The lines soften and the smile stays, because the zygomaticus major, the main smile muscle, is left untouched.",
- "Nur nach strenger ärztlicher Prüfung": "Only after strict medical assessment",
  "Seitliches Brauenlifting": "Lateral brow lift",
  "Augenringmuskel am Brauenende": "Eye ring muscle at the end of the brow",
  "Der Augenringmuskel zieht das äußere Brauenende abwärts. Der Stirnmuskel wirkt in die Gegenrichtung und hebt die Braue.": "The eye ring muscle pulls the outer end of the brow downward. The frontalis acts in the opposite direction and lifts the brow.",
@@ -124,7 +123,6 @@
  "Muskelatlas ansehen": "View muscle atlas",
  "Muskelatlas schließen": "Close muscle atlas",
  "Muskeln der Behandlungen": "Muscles of the treatments",
- "Nur nach ärztlicher Prüfung": "Only after medical assessment",
  "Schädel": "Skull",
  "Schädel einblenden": "Show skull",
  "Schädel ausblenden": "Hide skull",
@@ -138,6 +136,11 @@
  "Dieser Muskel wird hier nicht behandelt.": "This muscle is not treated here.",
  "So arbeitet der Muskel": "How the muscle works",
  "Das macht der Neuromodulator": "What the neuromodulator does",
- "Dieser Bereich gehört nicht zu den zugelassenen Anwendungsgebieten. Eine Behandlung kommt nur im Einzelfall in Frage, nach strenger ärztlicher Prüfung und ausführlicher Aufklärung.": "This area is not one of the approved areas of use. Treatment is only possible in individual cases, after strict medical assessment and detailed information.",
- "Hervorgehoben": "Highlighted"
+ "Hervorgehoben": "Highlighted",
+ "Nur im Einzelfall möglich": "Possible only in individual cases",
+ "Nur im Einzelfall": "Individual cases only",
+ "Dieser Bereich gehört nicht zu den zugelassenen Anwendungsgebieten. Eine Behandlung kommt nur im Einzelfall in Frage und setzt eine ausführliche Aufklärung voraus.": "This area is not one of the approved areas of use. Treatment is only an option in individual cases and requires detailed information beforehand.",
+ "Mögliche Behandlungen*": "Possible treatments*",
+ "Nicht behandelt*": "Not treated*",
+ "* Bezieht sich auf mein Behandlungsangebot in der Praxis.": "* Refers to the treatments I offer in my practice."
 }
