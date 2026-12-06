@@ -1,8 +1,8 @@
 # Übergabe: Website Kreuzberg Ästhetik (WordPress-Theme)
 
-Stand: 29. November 2026. **Theme-Version 200 wird veröffentlicht** (Porträt: neues Foto vom 26.11. freigestellt, Kopf am Handy in der Bildschirmmitte; Schatten hinter dem Porträt im Hellmodus als weicher Verlauf; Inhalte: Nefertiti-Lift/Jawline/Platysma, Skinbooster ab 1 ml, Zonen-Erklärung u. a. wie in 199). Nächste Version 201.
+Stand: 6. Dezember 2026. **Theme-Version 201 wird veröffentlicht** (Muskelatlas auf der Seite Ablauf und FAQ, eingeklappt, nur Deutsch; Preisliste ohne Off-Label-Angebote, Hyperhidrose nur Achseln, Hinweis auf ärztliche Prüfung im Einzelfall; „Neuromodulator“ statt Wirkstoffname in den Infoboxen). Nächste Version 202.
 
-## Muskelatlas (neu, noch nicht veröffentlicht)
+## Muskelatlas (seit Version 201)
 
 Eingebaut auf der deutschen Seite Ablauf und FAQ, unter den Fragen, eingeklappt hinter „Muskelatlas ansehen“ (`inc/views.php`, Aufruf `ka_atlas()` in `ka_view_process()`; bewusst nicht auf der Behandlungsseite neben den Preisen). Dateien: `inc/atlas.php` (Markup), `assets/muskelatlas.css`, `assets/muskelatlas.js`, `assets/atlas-foto.jpg`, `assets/atlas-maske.png`; Laden nur auf `/ablauf/` (de) in `functions.php`. Hell/Dunkel folgt dem Theme (`data-theme` am `<html>`). Bearbeitungswerkzeuge sind im Theme ausgeblendet. **Quelle zum Weiterbearbeiten:** `uebergabe/muskelatlas-quelle.html` (Artifact-Fassung, Version 41), daraus erzeugt `uebergabe/muskelatlas-bauen.py` die Theme-Dateien (Pfade im Skript anpassen). Inhalt: Behandlungsbereiche (zugelassen), „Nur nach strenger ärztlicher Prüfung“ (Off-Label), ausgesparte Muskeln. Preisliste ohne Off-Label-Angebote (nur Hyperhidrose Achseln), „Neuromodulator“ statt Wirkstoffname. Vor Livegang juristisch prüfen lassen (HWG);
 
