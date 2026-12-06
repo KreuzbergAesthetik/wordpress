@@ -46,11 +46,23 @@ view=view.replace('<div class="kafix-view" role="group" aria-label="Anzeige der 
 view=view.rstrip()
 assert view.endswith('</div>')
 view=view[:-6].rstrip()
-skull='<button type="button" id="kafix-skull" class="kafix-skulltoggle" aria-pressed="false" aria-label="Schädel einblenden" title="Schädel einblenden"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4.4 0-8 3.2-8 7.4 0 2.4 1.2 4.3 3 5.6V19a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.9c1.8-1.3 3-3.2 3-5.7C20 6.2 16.4 3 12 3z"/><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/><path d="M10 20v-2.5M12 20v-2.5M14 20v-2.5"/></svg></button>'
-bar=view+skull+'</div>'
-anchor='<div class="kafix-fig-top"><span>Gesicht und Hals</span><span>Vorderansicht</span></div>'
-assert anchor in html
-html=html.replace(anchor,anchor+bar,1)
+skull='<button type="button" id="kafix-skull" class="kafix-skulltoggle" aria-pressed="false" aria-label="Schädel einblenden" title="Schädel einblenden"><svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="6" y="10" width="12" height="4" rx="1"/><circle cx="5.2" cy="9.2" r="2.6"/><circle cx="5.2" cy="14.8" r="2.6"/><circle cx="18.8" cy="9.2" r="2.6"/><circle cx="18.8" cy="14.8" r="2.6"/></g></svg></button>'
+
+SV='<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">%s</svg>'
+PIE={'Beide Seiten':SV%'<circle cx="10" cy="10" r="7.5" fill="currentColor" stroke="currentColor" stroke-width="1.6"/>','Eine Seite':SV%'<circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15z" fill="currentColor"/>','Aus':SV%'<circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/>'}
+for k,v in PIE.items():
+    n=view.count('>'+k+'</button>'); assert n==2,(k,n)
+    view=view.replace('>'+k+'</button>',' aria-label="'+k+'">'+v+'</button>')
+view=view.replace('<span class="kafix-vlabel" id="kafix-l-t">','<i class="kafix-swatch" aria-hidden="true"></i><span class="kafix-vlabel" id="kafix-l-t">').replace('<span class="kafix-vlabel" id="kafix-l-c">','<i class="kafix-context-dot" aria-hidden="true"></i><span class="kafix-vlabel" id="kafix-l-c">')
+bar=view+'</div>'
+ft='<div class="kafix-fig-top"><span>Gesicht und Hals</span><span>Vorderansicht</span></div>'
+assert ft in html
+html=html.replace(ft,'',1)
+fc='<figcaption class="kafix-fig-caption">'
+assert fc in html
+html=html.replace(fc,bar+skull+fc,1)
+lg='<div class="kafix-legend">'
+assert html.count(lg)==1
 assert 'Hier ausgesparte Muskeln' in html
 html=html.replace('Hier ausgesparte Muskeln','Nicht behandelt*')
 a2='<div class="kafix-list"></div>'
@@ -67,15 +79,29 @@ css+='\n#kafix-mimik .kafix-dev{display:none!important}\n'
 css+='''.atlas-det{margin-top:1.6rem}.atlas-det>summary{list-style:none;display:table;margin:0 auto 1.6rem;text-align:center}.atlas-det>summary::-webkit-details-marker{display:none}.atlas-det .atlas-open-open{display:none}.atlas-det[open] .atlas-open-open{display:inline}.atlas-det[open] .atlas-open-closed{display:none}
 '''
 assert re.search(r'(?m)^:root\{',css) is None
+css+='''
+#kafix-mimik .kafix-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px}
+#kafix-mimik .kafix-bar .kafix-vrow{position:relative;display:flex;align-items:center;gap:8px;justify-content:flex-start;flex:none;width:auto;grid-column:auto}
+#kafix-mimik .kafix-bar .kafix-vlabel{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:light-dark(#012265,#e7efff);color:light-dark(#fff,#012265);font:600 11.5px/1 var(--sans);letter-spacing:.02em;text-transform:none;padding:6px 9px;border-radius:7px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5}
+#kafix-mimik .kafix-bar .kafix-vrow:hover .kafix-vlabel,#kafix-mimik .kafix-bar .kafix-vrow:focus-within .kafix-vlabel{opacity:1}
+#kafix-mimik .kafix-bar .kafix-seg button{display:grid;place-items:center;padding:5px 10px;min-height:32px}
+#kafix-mimik .kafix-bar .kafix-seg button svg{display:block}
+'''
+css+='''
+#kafix-mimik .kafix-paper .kafix-bar{position:absolute;left:10px;top:10px;z-index:3;margin:0;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:12px}
+#kafix-mimik .kafix-paper .kafix-bar .kafix-vrow{flex-direction:column;align-items:center;gap:5px}
+#kafix-mimik .kafix-paper .kafix-bar .kafix-seg{flex-direction:column;border-radius:20px;padding:2px}
+#kafix-mimik .kafix-paper .kafix-bar .kafix-seg button{min-height:30px;min-width:34px;padding:5px 6px}
+#kafix-mimik .kafix-paper .kafix-bar .kafix-vlabel{left:calc(100% + 8px);bottom:auto;top:50%;transform:translateY(-50%)}
+'''
 open(T+'assets/muskelatlas.css','w').write(css.strip()+'\n')
 
 css+='''
-#kafix-mimik .kafix-bar{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin:2px 0 6px;position:relative;z-index:2}
-#kafix-mimik .kafix-bar .kafix-vrow{display:flex;align-items:center;justify-content:space-between;gap:8px;grid-column:1}
+#kafix-mimik .kafix-bar{margin:10px 3px 4px}#kafix-mimik .kafix-fig-caption{display:none}#kafix-mimik .kafix-paper{padding-bottom:12px}
 #kafix-mimik .kafix-bar .kafix-vlabel{font:600 10.5px/1.2 var(--sans);letter-spacing:.07em}
 #kafix-mimik .kafix-bar .kafix-seg{display:inline-flex;width:auto;padding:2px;flex:none}
 #kafix-mimik .kafix-bar .kafix-seg button{flex:none;font:600 11.5px/1.1 var(--sans);padding:5px 9px;min-height:28px}
-#kafix-mimik .kafix-bar .kafix-skulltoggle{grid-column:2;grid-row:1/3;display:grid;place-items:center;width:42px;height:42px;padding:0;min-height:0;border-radius:50%}
+#kafix-mimik .kafix-paper .kafix-skulltoggle{position:absolute;right:12px;bottom:12px;z-index:3;display:grid;place-items:center;width:40px;height:40px;padding:0;min-height:0;border-radius:50%;background:light-dark(#fff,#0d2f86)}#kafix-mimik .kafix-paper .kafix-skulltoggle[aria-pressed=true]{background:light-dark(#1a45a6,#8aaeea);color:light-dark(#fff,#012265)}
 @media (max-width:520px){#kafix-mimik .kafix-bar .kafix-seg button{padding:5px 7px;font-size:11px}#kafix-mimik .kafix-bar .kafix-vlabel{font-size:10px}}
 #kafix-mimik .kafix-region h3{margin:0 0 2px;padding-left:0}
 #kafix-mimik .kafix-regbtn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:6px 7px;border-radius:8px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
@@ -85,6 +111,13 @@ css+='''
 #kafix-mimik .kafix-regbtn[aria-expanded=false]::after{transform:rotate(-45deg);margin:0 4px 0 0}
 #kafix-mimik .kafix-region.is-collapsed .kafix-row{display:none}
 #kafix-mimik .kafix-foot{margin:12px 7px 0;font:400 11.5px/1.4 var(--sans);color:var(--quiet)}
+'''
+css+='''
+#kafix-mimik .kafix-paper .kafix-bar{left:0;right:0;top:auto;bottom:10px;padding:0 10px;flex-direction:row;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#kafix-mimik .kafix-paper .kafix-bar .kafix-vrow{pointer-events:auto;opacity:.6;transition:opacity .2s}
+#kafix-mimik .kafix-paper .kafix-bar .kafix-vrow:hover,#kafix-mimik .kafix-paper .kafix-bar .kafix-vrow:focus-within{opacity:1}
+#kafix-mimik .kafix-paper .kafix-bar .kafix-vrow:nth-child(2) .kafix-vlabel{left:auto;right:calc(100% + 8px)}
+#kafix-mimik .kafix-paper .kafix-skulltoggle{right:auto;left:50%;transform:translateX(-50%)}
 '''
 open(T+'assets/muskelatlas.css','w').write(css.strip()+'\n')
 # ---- js
@@ -135,12 +168,14 @@ rep2("regions.forEach(([title,items])=>{","const regionOf=new Map();\nregions.fo
 rep2("html('h3','',title,region);","const h3=html('h3','',null,region);const hb=html('button','kafix-regbtn',title,h3);hb.type='button';region.classList.toggle('is-collapsed',ri!==0);hb.setAttribute('aria-expanded',String(ri===0));hb.addEventListener('click',()=>{const c=region.classList.toggle('is-collapsed');hb.setAttribute('aria-expanded',String(!c))});")
 rep2("detailsById.set(t.id,{row,btn,info});","detailsById.set(t.id,{row,btn,info});regionOf.set(t.id,[region,hb]);")
 rep2("const t=byId[id];selected=t?id:'';","const t=byId[id];selected=t?id:'';\n const g=t&&regionOf.get(id);if(g){g[0].classList.remove('is-collapsed');g[1].setAttribute('aria-expanded','true')}")
-js+="\n;(()=>{const d=document.querySelector('.atlas-det');if(!d)return;const o=()=>{if(location.hash==='#muskelatlas'){d.open=true;const e=document.getElementById('muskelatlas');e&&e.scrollIntoView()}};o();addEventListener('hashchange',o)})();\n"
-for o,n in (("Eine Behandlung kommt nur im Einzelfall in Frage, nach strenger ärztlicher Prüfung und ausführlicher Aufklärung.","Eine Behandlung kommt nur im Einzelfall in Frage und setzt eine ausführliche Aufklärung voraus."),("Nur nach strenger ärztlicher Prüfung","Nur im Einzelfall möglich")):
+js+="\n;document.querySelectorAll('.kafix-seg button').forEach(b=>b.title=b.getAttribute('aria-label')||'');\n;(()=>{const d=document.querySelector('.atlas-det');if(!d)return;const o=()=>{if(location.hash==='#muskelatlas'){d.open=true;const e=document.getElementById('muskelatlas');e&&e.scrollIntoView()}};o();addEventListener('hashchange',o)})();\n"
+for o,n in (("Eine Behandlung kommt nur im Einzelfall in Frage, nach strenger ärztlicher Prüfung und ausführlicher Aufklärung.","Eine Behandlung kommt nur im Einzelfall in Frage und setzt eine ausführliche Aufklärung voraus."),("Nur nach strenger ärztlicher Prüfung","Nur im Einzelfall möglich"),("Schädel einblenden","Knochen einblenden"),("Schädel ausblenden","Knochen ausblenden")):
     assert o in js,o
     js=js.replace(o,n)
 assert 'Nur nach ärztlicher Prüfung' in html
 html=html.replace('Nur nach ärztlicher Prüfung','Nur im Einzelfall')
+assert '<i class="kafix-bone-dot"></i>Schädel<' in html
+html=html.replace('<i class="kafix-bone-dot"></i>Schädel<','<i class="kafix-bone-dot"></i>Knochen<').replace('Schädel einblenden','Knochen einblenden')
 open(T+'assets/muskelatlas.js','w').write(js.strip()+'\n')
 # ---- Markup-Datei
 open(T+'inc/atlas.php','w').write("""<?php

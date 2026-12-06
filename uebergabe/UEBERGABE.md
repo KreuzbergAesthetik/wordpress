@@ -1,6 +1,6 @@
 # Übergabe: Website Kreuzberg Ästhetik (WordPress-Theme)
 
-Stand: 6. Dezember 2026. **Theme-Version 202 wird veröffentlicht** (Muskelatlas auch auf Englisch und Spanisch; Anzeige-Auswahl unter der Karte, Schädel als Symbol in der Karte, Kategorien „Mögliche Behandlungen*“ / „Nur im Einzelfall möglich“ / „Nicht behandelt*“, Gruppen einklappbar; Link von den Neuromodulator-Infoboxen zum Atlas; Off-Label-Hinweise in der Preisliste mit „im Einzelfall“). Nächste Version 203.
+Stand: 6. Dezember 2026. **Theme-Version 203 wird veröffentlicht** (Muskelatlas: Anzeige-Auswahl als Tortendiagramm-Symbole, links und rechts unten in der Karte, Kategorienamen beim Überfahren; Knochen-Symbol statt Schädel, Texte „Knochen“). Nächste Version 204.
 
 ## Muskelatlas (seit Version 201)
 

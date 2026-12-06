@@ -438,9 +438,10 @@ new MutationObserver(show).observe(r,{attributes:true,attributeFilter:['data-the
 mq.addEventListener&&mq.addEventListener('change',show);
 app.dataset.dk='a';show();
 const sb=document.getElementById('kafix-skull');app.dataset.skull='off';
-const setSkull=on=>{app.dataset.skull=on?'on':'off';sb.setAttribute('aria-pressed',String(on));const lb=on?T('Schädel ausblenden'):T('Schädel einblenden');sb.setAttribute('aria-label',lb);sb.title=lb};
+const setSkull=on=>{app.dataset.skull=on?'on':'off';sb.setAttribute('aria-pressed',String(on));const lb=on?T('Knochen ausblenden'):T('Knochen einblenden');sb.setAttribute('aria-label',lb);sb.title=lb};
 sb.addEventListener('click',()=>setSkull(app.dataset.skull!=='on'));app.showSkull=()=>setSkull(true);
 })();
 })();
 
+;document.querySelectorAll('.kafix-seg button').forEach(b=>b.title=b.getAttribute('aria-label')||'');
 ;(()=>{const d=document.querySelector('.atlas-det');if(!d)return;const o=()=>{if(location.hash==='#muskelatlas'){d.open=true;const e=document.getElementById('muskelatlas');e&&e.scrollIntoView()}};o();addEventListener('hashchange',o)})();
