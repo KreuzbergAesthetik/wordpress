@@ -470,6 +470,10 @@ function ka_view_services() {
       </div>
       <?php endif; ?>
     </details>
+    <?php if ( 'de' === ka_lang() ) : ?>
+    <div class="wrap divwrap" aria-hidden="true"><div class="div"><span class="hgi"></span></div></div>
+    <?php ka_atlas(); ?>
+    <?php endif; ?>
     <div class="wrap divwrap" aria-hidden="true"><div class="div"><span class="hgi"></span></div></div>
     <div class="chat-help" id="chat-hilfe">
       <h3 class="chat-h"><?php echo ka( 'chat_h' ); ?></h3>

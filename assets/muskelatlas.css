@@ -1,0 +1,322 @@
+/* Dritte Kategorie: nur nach strenger ärztlicher Prüfung (Off-Label) */
+#kafix-mimik .kafix-review-dot{display:inline-block;width:12px;height:8px;border-radius:5px;background:light-dark(#6a5cae,#b9afe9)}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="review"] .kafix-body{fill:light-dark(#6a5cae,#b9afe9)!important}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="review"]:is(.is-on,.inspected) .kafix-body,#kafix-mimik .kafix-map.editing .kafix-muscle[data-anatomy="review"].edit-target .kafix-body{fill:#3d3184!important;fill-opacity:.92!important}
+#kafix-mimik .kafix-map.is-focusing .kafix-muscle[data-anatomy="review"].is-on .kafix-body{stroke:#3d3184!important}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="review"]:is(.is-on,.inspected) .kafix-fib-light{stroke:#e7e3f8!important}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="review"]:is(.is-on,.inspected) .kafix-fib-dark{stroke:#2a2163!important}
+
+
+#kafix-mimik{--navy:light-dark(#143458,#e2e8f4);--quiet:light-dark(#4e6575,#b6c4d2);--rule:light-dark(#d5dfe0,#405263);--wash:light-dark(#edf6f1,#1d3738);--jade:light-dark(#006a56,#78d0b1);--paper:#f6f2e8;--serif:'Literata',Georgia,serif;--sans:'Quicksand','Segoe UI',system-ui,sans-serif;color:var(--navy);font:400 15px/1.49 var(--sans);width:100%;min-width:0;container:ka / inline-size;color-scheme:light dark}
+#kafix-mimik *,#kafix-mimik *::before,#kafix-mimik *::after{box-sizing:border-box}
+#kafix-mimik [hidden]{display:none!important}
+#kafix-mimik h1,#kafix-mimik h2,#kafix-mimik h3,#kafix-mimik p,#kafix-mimik figure,#kafix-mimik dd{margin:0}
+#kafix-mimik .kafix-head{margin-bottom:22px}
+#kafix-mimik .kafix-wordmark{display:flex;align-items:center;gap:9px;color:var(--jade);font:600 10.5px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+#kafix-mimik .kafix-wordmark::before{content:"";width:21px;height:2px;background:#d3ad3d}
+#kafix-mimik h1{font:400 clamp(38px,6.8cqw,63px)/1.04 var(--serif);letter-spacing:-.05em;margin:8px 0 9px;color:var(--navy)}
+#kafix-mimik .kafix-head p{font-size:14px;color:var(--quiet)}
+#kafix-mimik .kafix-layout{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.92fr);gap:clamp(17px,3.8cqw,44px);align-items:start}
+#kafix-mimik .kafix-figure{min-width:0}
+#kafix-mimik .kafix-paper{isolation:isolate;position:relative;padding:16px 13px 15px;background:radial-gradient(ellipse at 49% 38%,#fffcf5 4%,#f6f2e8 66%,#eae8db 100%);border:1px solid #dadbcd;border-radius:20px;overflow:hidden;color:#163b50}
+#kafix-mimik .kafix-fig-top{display:flex;align-items:center;justify-content:space-between;margin:0 3px 4px;color:#425a5e;gap:5px;font:500 11px/1.2 var(--sans)}
+#kafix-mimik .kafix-fig-top span:first-child{color:#29545a}
+#kafix-mimik .kafix-map{display:block;width:100%;height:auto;max-height:558px;overflow:visible}
+#kafix-mimik .kafix-fig-caption{position:relative;text-align:center;display:grid;gap:2px;min-height:44px;align-content:center}
+#kafix-mimik .kafix-caption-title{font:400 clamp(21px,3.2cqw,28px)/1.2 var(--serif);letter-spacing:-.035em;color:#173c50}
+#kafix-mimik .kafix-caption-name{font:400 12px/1.4 var(--sans);color:#4b6269}
+#kafix-mimik .kafix-legend{display:flex;align-items:center;flex-wrap:wrap;gap:7px 17px;margin:9px 3px;color:var(--quiet);font:400 11.5px/1.3 var(--sans);min-height:27px}
+#kafix-mimik .kafix-legend>span{display:inline-flex;align-items:center;gap:5px}
+#kafix-mimik .kafix-swatch{display:inline-block;width:12px;height:8px;border-radius:5px;background:#1a776d}
+#kafix-mimik .kafix-legend b{font:600 18px/1 var(--sans);color:light-dark(#936e0e,#e9c65a)}
+#kafix-mimik .kafix-reset{appearance:none;display:inline-block;border:0;border-bottom:1px solid var(--rule);padding:3px 0;background:none;color:var(--jade);font:500 12px/1.3 var(--sans);margin-left:auto}
+#kafix-mimik .kafix-panel{min-width:0}
+#kafix-mimik .kafix-panel-title{font:400 29px/1.1 var(--serif);letter-spacing:-.035em;color:var(--navy);margin:0 0 15px}
+#kafix-mimik .kafix-region{margin:15px 0 0}
+#kafix-mimik .kafix-region:first-child{margin:0}
+#kafix-mimik .kafix-region h3{color:var(--quiet);font:600 10.5px/1.4 var(--sans);letter-spacing:.115em;text-transform:uppercase;margin:0 0 4px;padding-left:7px}
+#kafix-mimik .kafix-row{border-bottom:1px solid var(--rule)}
+#kafix-mimik .kafix-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;gap:9px;background:transparent;color:var(--navy);border:0;text-align:left;padding:9px 8px;min-height:38px;font:500 14px/1.35 var(--sans);border-radius:5px}
+#kafix-mimik .kafix-trigger:hover,#kafix-mimik .kafix-reset:hover{color:var(--jade)}
+#kafix-mimik .kafix-chevron{width:7px;height:7px;flex:none;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:rotate(45deg);margin:0 4px 4px 0}
+#kafix-mimik .kafix-row.open{background:var(--wash);border-radius:7px;border-color:transparent}
+#kafix-mimik .open .kafix-trigger{color:var(--jade)}
+#kafix-mimik .open .kafix-chevron{transform:rotate(225deg);margin-top:5px}
+#kafix-mimik .kafix-info{padding:1px 10px 12px;font-size:13px;color:var(--navy);line-height:1.45}
+#kafix-mimik .kafix-info dl{margin:8px 0 0;display:grid;gap:2px}
+#kafix-mimik .kafix-info dt{font-weight:600;color:var(--jade);margin-top:7px}
+#kafix-mimik .kafix-info dt:first-child{margin-top:0}
+#kafix-mimik .kafix-latin{font:italic 400 14px/1.35 var(--serif);color:var(--quiet)}
+#kafix-mimik .kafix-mobile-detail,#kafix-mimik .kafix-mobile-picker{display:none}
+#kafix-mimik .kafix-footer{margin:15px 0 2px;padding:12px 0 0;border-top:1px solid var(--rule);color:var(--quiet);font-size:12px;line-height:1.5}
+#kafix-mimik .kafix-basics strong{color:var(--navy);font-weight:600}
+#kafix-mimik .kafix-sources{margin-top:8px}
+#kafix-mimik .kafix-sources summary{display:list-item;width:fit-content;color:var(--jade);font-weight:500;padding:4px 0}
+#kafix-mimik .kafix-sources p{margin:6px 0}
+#kafix-mimik .kafix-sources ul{padding-left:18px;margin:6px 0}
+#kafix-mimik .kafix-sources a{color:var(--jade);text-decoration:underline}
+#kafix-mimik .kafix-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#kafix-mimik .kafix-muscle{--surf:#267b73;color:var(--surf)}
+#kafix-mimik .kafix-body{fill:currentColor;fill-opacity:.32;stroke:currentColor;stroke-opacity:.55;stroke-width:.7;stroke-linejoin:round}
+#kafix-mimik .kafix-fib-light{fill:none;stroke:#e6ead1;stroke-width:.56;opacity:.40;pointer-events:none}
+#kafix-mimik .kafix-fib-dark{fill:none;stroke:#214c4b;stroke-width:.42;opacity:.35;pointer-events:none}
+#kafix-mimik .kafix-arrows,#kafix-mimik .kafix-arrow-keyline{fill:none;stroke:#ffe28c;stroke-width:1.55;stroke-linecap:round;pointer-events:none}
+#kafix-mimik .kafix-arrow-keyline{stroke:#655329;stroke-width:2.5;opacity:.72}
+#kafix-mimik .kafix-map:not(.is-focusing) .kafix-muscle[data-part="eyeRing"] .kafix-body{fill-opacity:.18}
+#kafix-mimik .kafix-map:not(.is-focusing) .kafix-muscle[data-part="eyeRing"] .kafix-fib-light{opacity:.21}
+#kafix-mimik .kafix-map .kafix-muscle[data-pick]:hover .kafix-body{fill-opacity:.56;stroke-opacity:1}
+#kafix-mimik .kafix-map.is-focusing .kafix-muscle:not(.is-on){opacity:.12}
+#kafix-mimik .kafix-map.is-focusing .kafix-muscle:not(.is-on) .kafix-arrows,#kafix-mimik .kafix-map.is-focusing .kafix-muscle:not(.is-on) .kafix-arrow-keyline{visibility:hidden}
+#kafix-mimik .kafix-map.is-focusing .kafix-muscle.is-on{color:#00846c}
+#kafix-mimik .kafix-map.is-focusing .kafix-muscle.is-on .kafix-body{fill-opacity:.85;stroke:#185f52;stroke-opacity:.95;stroke-width:1}
+#kafix-mimik .kafix-map.is-focusing .kafix-muscle.is-on .kafix-fib-light{opacity:.68}
+#kafix-mimik .kafix-map.is-focusing .kafix-art{opacity:.61}
+#kafix-mimik .kafix-map .kafix-art,#kafix-mimik .kafix-map .kafix-muscle,#kafix-mimik .kafix-map .kafix-body{transition:opacity .2s,fill-opacity .2s,color .2s}
+@media (prefers-reduced-motion:reduce){#kafix-mimik .kafix-map .kafix-art,#kafix-mimik .kafix-map .kafix-muscle,#kafix-mimik .kafix-map .kafix-body{transition:none}}
+@container ka (max-width:570px){
+  #kafix-mimik .kafix-head{margin-bottom:13px}
+  #kafix-mimik .kafix-layout{display:flex;flex-direction:column;gap:10px}
+  #kafix-mimik .kafix-mobile-picker{width:100%;display:grid;gap:4px}
+  #kafix-mimik .kafix-mobile-picker label{font:500 12px/1.2 var(--sans);color:var(--quiet)}
+  #kafix-mimik .kafix-mobile-picker select{width:100%;min-height:43px;border:1px solid var(--rule);border-radius:9px;padding:7px 10px;color:var(--navy);background:light-dark(#fff,#203240);font:500 16px/1.2 var(--sans)}
+  #kafix-mimik .kafix-figure,#kafix-mimik .kafix-panel{width:100%}
+  #kafix-mimik .kafix-paper{padding:12px 12px 10px;border-radius:15px}
+  #kafix-mimik .kafix-map{max-height:355px}
+  #kafix-mimik .kafix-legend{margin-bottom:0}
+  #kafix-mimik .kafix-panel-title,#kafix-mimik .kafix-list{display:none}
+  #kafix-mimik .kafix-mobile-detail:not(:empty){display:block;background:var(--wash);border-radius:9px;padding:12px}
+  #kafix-mimik .kafix-mobile-detail .kafix-info{padding:0;font-size:14px}
+  #kafix-mimik .kafix-mobile-detail h3{font:400 23px/1.25 var(--serif);color:var(--navy);margin-bottom:2px}
+  #kafix-mimik .kafix-footer{margin-top:8px}
+}
+#kafix-mimik .kafix-tools{font:14px/1.4 var(--sans);margin-bottom:14px}
+#kafix-mimik .kafix-tools label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+#kafix-mimik .kafix-tools select,#kafix-mimik .kafix-tools button{padding:6px 9px;max-width:100%;min-width:0;font:inherit;color:var(--navy);background:var(--wash);border:1px solid var(--rule);border-radius:6px}
+#kafix-mimik .kafix-tools summary{color:var(--jade);padding:6px 0;cursor:pointer}
+#kafix-mimik .kafix-tools p{font-size:13px;margin:4px 0 8px}
+#kafix-mimik .kafix-tools textarea{width:100%;min-height:90px;margin:8px 0}
+#kafix-mimik #kafix-adjustments{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:0 14px}
+#kafix-adjustments input{width:65px;font:inherit}
+#kafix-mimik .kafix-scheme{--skin:#f6f4eb;--ink:#495d6e;--soft:#88959a;--hair:#a1a9ac;--lip:#e5d9cf;--plane:#bdc8ca}
+#kafix-mimik .kafix-scheme .skin,#kafix-mimik .kafix-scheme .eye,#kafix-mimik .kafix-scheme .hair,#kafix-mimik .kafix-scheme .lip{fill:var(--skin);stroke:var(--ink);stroke-width:1.05}
+#kafix-mimik .kafix-scheme .line,#kafix-mimik .kafix-scheme .faint{fill:none;stroke:var(--ink);stroke-width:.95}
+#kafix-mimik .kafix-scheme .faint{stroke:var(--soft);stroke-width:.7}
+#kafix-mimik .kafix-scheme .hair,#kafix-mimik .kafix-scheme .brow{fill:var(--hair)}
+#kafix-mimik .kafix-scheme .lip{fill:var(--lip)}
+#kafix-mimik .kafix-scheme .plane{fill:var(--plane);opacity:.08}
+#kafix-mimik .kafix-scheme .iris{fill:var(--soft)}#kafix-mimik .kafix-scheme .pupil{fill:var(--ink)}
+#kafix-mimik[data-look=flaeche] .kafix-scheme{--skin:#e7e4cc;--ink:#244b53;--plane:#83ab9c;--hair:#68847e;--lip:#d7b9a5}
+#kafix-mimik[data-look=flaeche] .plane{opacity:.65}#kafix-mimik[data-look=flaeche] .faint{opacity:.16}
+#kafix-mimik[data-look=blau] .kafix-paper{background:#112f53}
+#kafix-mimik[data-look=blau] .kafix-scheme{--skin:#16385b;--ink:#c9e4e6;--soft:#85afbe;--hair:#365775;--lip:#2c4b68;--plane:#60819c}
+#kafix-mimik[data-look=blau] .kafix-paper :is(.kafix-caption-title,.kafix-caption-name,.kafix-fig-top span){color:#e3f1f2}
+#kafix-mimik[data-look=blau] .kafix-body{fill-opacity:.67;stroke:#88c8bd}
+#kafix-mimik .kafix-map.editing{touch-action:none}
+#kafix-mimik .editing .kafix-muscle{cursor:move}
+#kafix-mimik .editing .kafix-muscle.edit-target .kafix-body{stroke:#a36b13;stroke-width:2;stroke-opacity:1;fill:#16a080;fill-opacity:.75}
+
+#kafix-mimik .kafix-throughlight{opacity:.36}
+#kafix-mimik .kafix-scheme .hair{fill-opacity:.28;stroke-opacity:.5}
+#kafix-mimik .kafix-scheme .brow{fill-opacity:.36}
+#kafix-mimik .kafix-scheme .eye{fill-opacity:.18;stroke-opacity:.67}
+#kafix-mimik .kafix-scheme .iris,#kafix-mimik .kafix-scheme .pupil{opacity:.38}
+#kafix-mimik .kafix-scheme .lip{fill-opacity:.24;stroke-opacity:.55}
+#kafix-mimik .kafix-scheme .line{opacity:.68}
+#kafix-mimik[data-look=flaeche] .kafix-throughlight{opacity:.31}
+#kafix-mimik[data-look=blau] .kafix-throughlight{opacity:.22}
+
+/* Die Muskelkonturen werden in jedem Darstellungs- und Bearbeitungszustand durch die Füllung definiert. */
+#kafix-mimik .kafix-map .kafix-muscle .kafix-body,
+#kafix-mimik .kafix-scheme :is(.skin,.hair,.eye,.lip,.brow,.iris,.pupil){stroke:none!important}
+#kafix-mimik .kafix-scheme :is(.line,.faint),#kafix-mimik .kafix-arrow-keyline{display:none}
+
+#kafix-mimik .kafix-map{--muskelblau:#012265}
+#kafix-mimik .kafix-map .kafix-muscle .kafix-body,#kafix-mimik .kafix-map.editing .kafix-muscle.edit-target .kafix-body{fill:var(--muskelblau);stroke:none}
+#kafix-mimik .kafix-swatch{background:#012265}
+#kafix-mimik .kafix-fib-light{stroke:#dbe5fa;fill:none}
+#kafix-mimik .kafix-fib-dark{stroke:#183d77;fill:none}
+#kafix-mimik[data-look=blau] .kafix-map{--muskelblau:#8aaeea}
+#kafix-mimik[data-look=blau] .kafix-swatch{background:#8aaeea}
+#kafix-mimik[data-look=flaeche] .kafix-throughlight{filter:grayscale(.7) contrast(1.17);opacity:.36}
+#kafix-mimik #kafix-adjustments{display:block}#kafix-mimik #kafix-adjustments label{display:grid;grid-template-columns:1fr 60px 42px 42px}#kafix-mimik #kafix-adjustments input{width:100%}#kafix-mimik .kafix-step{min-height:42px}#kafix-mimik #kafix-edit-mode,#kafix-mimik #kafix-bone-edit{min-height:44px;margin:6px 0}#kafix-mimik .kafix-map.editing,#kafix-mimik .kafix-map.editing *{touch-action:none}#kafix-mimik #kafix-edit-status{display:block;margin-top:5px}#kafix-mimik .kafix-context-dot{width:12px;height:8px;border-radius:5px;background:#009b77}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="context"] .kafix-body{fill:#009b77;fill-opacity:.51}
+#kafix-mimik .kafix-map .kafix-muscle[data-part="bucc"] .kafix-body{fill-opacity:.21}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="context"]:is(.is-on,.edit-target) .kafix-body{fill:#007b5f;fill-opacity:.92}
+
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="context"]{opacity:.5}
+#kafix-mimik .kafix-map.is-focusing .kafix-muscle[data-anatomy="context"]:not(.is-on){opacity:.12}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="context"].is-on{opacity:1}
+#kafix-mimik .kafix-map.inspecting .kafix-muscle:not(.inspected){opacity:.14}
+#kafix-mimik .kafix-map.inspecting .kafix-muscle.inspected{opacity:1}
+#kafix-mimik .kafix-map.inspecting .kafix-muscle.inspected .kafix-body{fill:var(--muskelblau);fill-opacity:.9}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="context"]:is(.inspected,.is-on,.edit-target) .kafix-body{fill:#009b77;fill-opacity:.92}
+#kafix-inspect{font-family:var(--sans);padding:.5em .25em;color:var(--ink)}
+#kafix-inspect strong,#kafix-inspect span{display:block}
+
+
+#kafix-mimik .kafix-throughlight{opacity:.25}
+#kafix-mimik[data-look=flaeche] .kafix-throughlight{opacity:.25}
+#kafix-mimik[data-look=blau] .kafix-throughlight{opacity:.16}
+/* Praxisfarben (hell und dunkel), Zeichnung in Praxisblau, nur ein Zeichenstil */
+
+
+
+#kafix-mimik{color-scheme:light dark;--navy:light-dark(#012265,#eef3fc);--quiet:light-dark(#4a5b80,#b9c8ea);--rule:light-dark(rgba(1,34,101,.12),rgba(214,227,250,.16));--wash:light-dark(#e3ebf9,#123a98);--jade:light-dark(#0b6b2e,#8fd6a6);--serif:Literata,Georgia,serif;--sans:Quicksand,system-ui,sans-serif;color:var(--navy)}
+#kafix-mimik .kafix-tools>label{display:none}
+#kafix-mimik .kafix-tools{display:block}
+#kafix-mimik h1{font-weight:600;letter-spacing:-.02em}
+#kafix-mimik .kafix-wordmark{color:var(--jade)}
+#kafix-mimik .kafix-wordmark::before{background:var(--jade)}
+#kafix-mimik .kafix-panel-title,#kafix-mimik .kafix-caption-title{font-weight:600;letter-spacing:-.01em;color:var(--navy)}
+#kafix-mimik .kafix-paper{background:linear-gradient(180deg,light-dark(#f8fafe,#123a98),light-dark(#fff,#0d2f86));border:0;border-radius:22px;box-shadow:0 0 16px 1px rgba(1,34,101,.1),0 18px 40px -24px rgba(1,34,101,.4);color:var(--navy)}
+#kafix-mimik .kafix-fig-top,#kafix-mimik .kafix-fig-top span:first-child,#kafix-mimik .kafix-caption-name,#kafix-mimik .kafix-basics{color:var(--quiet)}
+#kafix-mimik .kafix-swatch{background:light-dark(#1a45a6,#8aaeea)}
+#kafix-mimik .kafix-region h3{color:var(--jade)}
+#kafix-mimik .kafix-row{border-bottom-color:var(--rule)}
+#kafix-mimik .kafix-trigger{font-weight:700;color:var(--navy)}
+#kafix-mimik .kafix-row.open{background:light-dark(#fff,#0d2f86);box-shadow:0 0 0 2px light-dark(#1a45a6,#8aaeea);border-radius:14px}
+#kafix-mimik .open .kafix-trigger,#kafix-mimik .kafix-info dt,#kafix-mimik .kafix-reset,#kafix-mimik .kafix-trigger:hover{color:var(--jade)}
+#kafix-mimik .kafix-info{color:var(--navy)}
+#kafix-mimik .kafix-latin{color:var(--quiet)}
+#kafix-mimik .kafix-mobile-detail:not(:empty){background:var(--wash)}
+#kafix-mimik .kafix-mobile-picker select,#kafix-mimik select{background:light-dark(#fff,#0d2f86);color:var(--navy);border-color:var(--rule)}
+/* Zeichnung in Praxisblau */
+#kafix-mimik .kafix-scheme{--skin:light-dark(#eef3fc,#14409f);--ink:light-dark(#012265,#dbe5fa);--soft:light-dark(#5b6b8c,#9db6e3);--hair:light-dark(#8aa3d0,#4a6fc0);--lip:light-dark(#c9d8f2,#2a56b8);--plane:light-dark(#9db6e3,#5b82d6)}
+/* Das Foto steckt in einer Kopie (use): Regeln mit Eltern-Auswahl greifen dort nicht, darum Variablen */
+.kafix-throughlight{filter:var(--tl-f)!important;opacity:var(--tl-o)!important;mix-blend-mode:var(--tl-m,normal)}
+#kafix-mimik{--tl-o:.45;--tl-f:grayscale(1) sepia(1) hue-rotate(205deg) saturate(1.6) contrast(1.1) brightness(1.08) blur(.7px)}
+:root[data-theme=dark] #kafix-mimik{--tl-o:.6;--tl-m:normal;--tl-f:grayscale(1) sepia(1) hue-rotate(185deg) saturate(2.2) contrast(1.3) brightness(.42) blur(.8px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #kafix-mimik{--tl-o:.6;--tl-m:normal;--tl-f:grayscale(1) sepia(1) hue-rotate(185deg) saturate(2.2) contrast(1.3) brightness(.42) blur(.8px)}}
+#kafix-mimik .kafix-map{--muskelblau:#012265}
+#kafix-mimik .kafix-map .kafix-muscle .kafix-body,#kafix-mimik .kafix-map.editing .kafix-muscle.edit-target .kafix-body{fill:var(--muskelblau);stroke:none}
+#kafix-mimik .kafix-swatch{background:#012265}
+#kafix-mimik .kafix-fib-light{stroke:#dbe5fa;fill:none}
+#kafix-mimik .kafix-fib-dark{stroke:#183d77;fill:none}
+#kafix-mimik[data-look=blau] .kafix-map{--muskelblau:#8aaeea}
+#kafix-mimik[data-look=blau] .kafix-swatch{background:#8aaeea}
+#kafix-mimik[data-look=flaeche] .kafix-throughlight{filter:grayscale(.7) contrast(1.17);opacity:.36}
+#kafix-mimik #kafix-adjustments{display:block}#kafix-mimik #kafix-adjustments label{display:grid;grid-template-columns:1fr 60px 42px 42px}#kafix-mimik #kafix-adjustments input{width:100%}#kafix-mimik .kafix-step{min-height:42px}#kafix-mimik #kafix-edit-mode,#kafix-mimik #kafix-bone-edit{min-height:44px;margin:6px 0}#kafix-mimik .kafix-map.editing,#kafix-mimik .kafix-map.editing *{touch-action:none}#kafix-mimik #kafix-edit-status{display:block;margin-top:5px}#kafix-mimik .kafix-context-dot{width:12px;height:8px;border-radius:5px;background:#009b77}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="context"] .kafix-body{fill:#009b77;fill-opacity:.51}
+#kafix-mimik .kafix-map .kafix-muscle[data-part="bucc"] .kafix-body{fill-opacity:.21}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="context"]:is(.is-on,.edit-target) .kafix-body{fill:#007b5f;fill-opacity:.92}
+
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="context"]{opacity:.5}
+#kafix-mimik .kafix-map.is-focusing .kafix-muscle[data-anatomy="context"]:not(.is-on){opacity:.12}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="context"].is-on{opacity:1}
+#kafix-mimik .kafix-map.inspecting .kafix-muscle:not(.inspected){opacity:.14}
+#kafix-mimik .kafix-map.inspecting .kafix-muscle.inspected{opacity:1}
+#kafix-mimik .kafix-map.inspecting .kafix-muscle.inspected .kafix-body{fill:var(--muskelblau);fill-opacity:.9}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="context"]:is(.inspected,.is-on,.edit-target) .kafix-body{fill:#009b77;fill-opacity:.92}
+#kafix-inspect{font-family:var(--sans);padding:.5em .25em;color:var(--ink)}
+#kafix-inspect strong,#kafix-inspect span{display:block}
+
+
+#kafix-mimik .kafix-throughlight{opacity:.25}
+#kafix-mimik[data-look=flaeche] .kafix-throughlight{opacity:.25}
+#kafix-mimik[data-look=blau] .kafix-throughlight{opacity:.16}
+/* Praxisfarben (hell und dunkel), Zeichnung in Praxisblau, nur ein Zeichenstil */
+
+
+
+#kafix-mimik{color-scheme:light dark;--navy:light-dark(#012265,#eef3fc);--quiet:light-dark(#4a5b80,#b9c8ea);--rule:light-dark(rgba(1,34,101,.12),rgba(214,227,250,.16));--wash:light-dark(#e3ebf9,#123a98);--jade:light-dark(#0b6b2e,#8fd6a6);--serif:Literata,Georgia,serif;--sans:Quicksand,system-ui,sans-serif;color:var(--navy)}
+#kafix-mimik .kafix-tools>label{display:none}
+#kafix-mimik .kafix-tools{display:block}
+#kafix-mimik h1{font-weight:600;letter-spacing:-.02em}
+#kafix-mimik .kafix-wordmark{color:var(--jade)}
+#kafix-mimik .kafix-wordmark::before{background:var(--jade)}
+#kafix-mimik .kafix-panel-title,#kafix-mimik .kafix-caption-title{font-weight:600;letter-spacing:-.01em;color:var(--navy)}
+#kafix-mimik .kafix-paper{background:linear-gradient(180deg,light-dark(#f8fafe,#123a98),light-dark(#fff,#0d2f86));border:0;border-radius:22px;box-shadow:0 0 16px 1px rgba(1,34,101,.1),0 18px 40px -24px rgba(1,34,101,.4);color:var(--navy)}
+#kafix-mimik .kafix-fig-top,#kafix-mimik .kafix-fig-top span:first-child,#kafix-mimik .kafix-caption-name,#kafix-mimik .kafix-basics{color:var(--quiet)}
+#kafix-mimik .kafix-swatch{background:light-dark(#1a45a6,#8aaeea)}
+#kafix-mimik .kafix-region h3{color:var(--jade)}
+#kafix-mimik .kafix-row{border-bottom-color:var(--rule)}
+#kafix-mimik .kafix-trigger{font-weight:700;color:var(--navy)}
+#kafix-mimik .kafix-row.open{background:light-dark(#fff,#0d2f86);box-shadow:0 0 0 2px light-dark(#1a45a6,#8aaeea);border-radius:14px}
+#kafix-mimik .open .kafix-trigger,#kafix-mimik .kafix-info dt,#kafix-mimik .kafix-reset,#kafix-mimik .kafix-trigger:hover{color:var(--jade)}
+#kafix-mimik .kafix-info{color:var(--navy)}
+#kafix-mimik .kafix-latin{color:var(--quiet)}
+#kafix-mimik .kafix-mobile-detail:not(:empty){background:var(--wash)}
+#kafix-mimik .kafix-mobile-picker select,#kafix-mimik select{background:light-dark(#fff,#0d2f86);color:var(--navy);border-color:var(--rule)}
+/* Zeichnung in Praxisblau */
+#kafix-mimik .kafix-scheme{--skin:light-dark(#eef3fc,#14409f);--ink:light-dark(#012265,#dbe5fa);--soft:light-dark(#5b6b8c,#9db6e3);--hair:light-dark(#8aa3d0,#4a6fc0);--lip:light-dark(#c9d8f2,#2a56b8);--plane:light-dark(#9db6e3,#5b82d6)}
+#kafix-mimik .kafix-throughlight{filter:grayscale(1) sepia(1) hue-rotate(185deg) saturate(2.2) contrast(.95) blur(.9px)!important;opacity:.12!important}
+:root[data-theme=dark] #kafix-mimik .kafix-throughlight{filter:grayscale(1) sepia(1) hue-rotate(185deg) saturate(2) contrast(.95) brightness(.95) blur(.9px)!important;opacity:.14!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #kafix-mimik .kafix-throughlight{filter:grayscale(1) sepia(1) hue-rotate(185deg) saturate(2) contrast(.95) brightness(.95) blur(.9px)!important;opacity:.14!important}}
+#kafix-mimik[data-look] .kafix-throughlight{opacity:.12!important}
+#kafix-mimik .kafix-map{--muskelblau:light-dark(#012265,#8aaeea)}
+#kafix-mimik .kafix-fib-light{stroke:light-dark(#dbe5fa,#012265)}
+#kafix-mimik .kafix-fib-dark{stroke:light-dark(#183d77,#dbe5fa)}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="context"] .kafix-body{fill:light-dark(#0b6b2e,#8fd6a6);fill-opacity:.45}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="context"]:is(.inspected,.is-on,.edit-target) .kafix-body{fill:light-dark(#0b6b2e,#8fd6a6);fill-opacity:.9}
+#kafix-mimik .kafix-map.is-focusing .kafix-muscle.is-on .kafix-body{stroke:light-dark(#0b6b2e,#8fd6a6);stroke-width:1.4}
+
+/* Schalter: Muskeln reduzieren (Standard: alle Muskeln paarig) */
+#kafix-mimik .kafix-tools label.kafix-aux{display:inline-flex!important;width:fit-content;justify-content:flex-start!important;grid-template-columns:none!important;align-items:center;gap:10px;margin:6px 14px 6px 0;font:600 14px/1.2 var(--sans);color:var(--navy);cursor:pointer;min-height:44px;vertical-align:middle}
+#kafix-mimik .kafix-aux input{position:absolute;opacity:0;width:1px;height:1px}
+#kafix-mimik .kafix-reduce-track{position:relative;width:44px;height:26px;border-radius:999px;background:light-dark(#c9d8f2,#2a56b8);transition:background .2s;flex:none}
+#kafix-mimik .kafix-reduce-track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(1,34,101,.35);transition:transform .2s}
+#kafix-mimik .kafix-aux input:checked+.kafix-reduce-track{background:light-dark(#1a45a6,#8aaeea)}
+#kafix-mimik .kafix-aux input:checked+.kafix-reduce-track::after{transform:translateX(18px)}
+#kafix-mimik .kafix-aux input:focus-visible+.kafix-reduce-track{outline:2px solid var(--jade);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#kafix-mimik .kafix-reduce-track,#kafix-mimik .kafix-reduce-track::after{transition:none}}
+
+#kafix-mimik .kafix-view{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:4px 0 8px}
+#kafix-mimik .kafix-seg{display:inline-flex;max-width:100%;background:light-dark(#fff,#0d2f86);border:1px solid var(--rule);border-radius:999px;padding:4px}
+#kafix-mimik .kafix-seg button{font:600 13.5px/1.2 var(--sans);border:0;background:none;color:var(--quiet);padding:9px 13px;border-radius:999px;cursor:pointer;min-height:40px}
+#kafix-mimik .kafix-seg button[aria-checked=true]{background:light-dark(#1a45a6,#8aaeea);color:light-dark(#fff,#012265)}
+#kafix-mimik .kafix-seg button:focus-visible{outline:2px solid var(--jade);outline-offset:1px}
+#kafix-mimik .kafix-tools label.kafix-aux{margin:0}
+@media (max-width:520px){#kafix-mimik .kafix-seg{width:100%}#kafix-mimik .kafix-seg button{flex:1 1 0;padding:9px 6px;font-size:12.5px}}
+
+/* Zwei unabhängige Anzeigen: behandelbare / nicht behandelbare Muskeln */
+#kafix-mimik .kafix-map.t-half:not(.editing) .partnerseite:not([data-anatomy="context"]):not(.is-on):not(.peek){visibility:hidden;pointer-events:none;opacity:0}
+#kafix-mimik .kafix-map.t-off:not(.editing) .kafix-muscle:not([data-anatomy="context"]):not(.is-on):not(.inspected):not(.peek){visibility:hidden;pointer-events:none;opacity:0}
+#kafix-mimik .kafix-map.c-half:not(.editing) .partnerseite[data-anatomy="context"]:not(.is-on):not(.peek){visibility:hidden;pointer-events:none;opacity:0}
+#kafix-mimik .kafix-map.c-off:not(.editing) .kafix-muscle[data-anatomy="context"]:not(.is-on):not(.inspected):not(.peek){visibility:hidden;pointer-events:none;opacity:0}
+#kafix-mimik .kafix-view{display:grid;gap:8px;margin:4px 0 8px}
+#kafix-mimik .kafix-vrow{display:grid;gap:4px}
+#kafix-mimik .kafix-vlabel{font:600 12px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--jade)}
+#kafix-mimik .kafix-seg button{flex:1 1 0;white-space:nowrap}
+#kafix-mimik .kafix-seg{display:flex;width:100%}
+#kafix-mimik .kafix-map .kafix-muscle.peek .kafix-body{fill-opacity:.56}
+
+#kafix-mimik .kafix-wmrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#kafix-mimik .kafix-themebtn{font:600 12.5px/1 var(--sans);border:1px solid var(--rule);background:light-dark(#fff,#0d2f86);color:var(--navy);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+#kafix-mimik .kafix-themebtn:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+:root[data-theme=dark] #kafix-mimik{color-scheme:dark}
+:root[data-theme=light] #kafix-mimik{color-scheme:light}
+
+/* Dunkelmodus: Foto ohne Kasten (Silhouette), heller, drei Vorschläge */
+#kafix-mimik .kafix-wmrow{flex-wrap:wrap}
+#kafix-mimik[data-mode=dark][data-dk=a]{--tl-o:.9;--tl-m:normal;--tl-f:grayscale(1) contrast(1.1) brightness(1.3) sepia(1) hue-rotate(190deg) saturate(1.5) brightness(1.15) blur(.5px)}
+/* Dunkelmodus: ausgewählte Muskeln bleiben dunkel, das Gesicht ist hell */
+#kafix-mimik .kafix-map .kafix-muscle:is(.is-on,.inspected) .kafix-body,#kafix-mimik .kafix-map.editing .kafix-muscle.edit-target .kafix-body{fill:#012265!important;fill-opacity:.92!important}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="context"]:is(.is-on,.inspected) .kafix-body,#kafix-mimik .kafix-map.editing .kafix-muscle[data-anatomy="context"].edit-target .kafix-body{fill:#0a7d3c!important}
+#kafix-mimik .kafix-map.is-focusing .kafix-muscle.is-on .kafix-body{stroke:#012265!important}
+#kafix-mimik .kafix-map.is-focusing .kafix-muscle[data-anatomy="context"].is-on .kafix-body{stroke:#0a7d3c!important}
+#kafix-mimik .kafix-map .kafix-muscle:is(.is-on,.inspected) .kafix-fib-light{stroke:#dbe5fa!important}
+#kafix-mimik .kafix-map .kafix-muscle:is(.is-on,.inspected) .kafix-fib-dark{stroke:#183d77!important}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="context"]:is(.is-on,.inspected) .kafix-fib-light{stroke:#d9f3e2!important}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="context"]:is(.is-on,.inspected) .kafix-fib-dark{stroke:#0a4a24!important}
+
+/* Knöcherner Schädel als Overlay */
+#kafix-mimik .kafix-skull{pointer-events:none}
+#kafix-mimik .kafix-skull .kafix-bone-line,#kafix-mimik .kafix-skull .kafix-bone-dot2{display:none}
+#kafix-mimik .kafix-skull .kafix-bonepiece{opacity:1}
+#kafix-mimik .kafix-skull .kafix-zygoma{fill:light-dark(#e3d4b2,#efe5cd);opacity:1;stroke:none}
+#kafix-mimik .kafix-map.bone-edit .kafix-skull .kafix-zygoma.edit-target{stroke:#a36b13;stroke-width:1.4}
+#kafix-mimik .kafix-map.bone-edit .kafix-skull .kafix-bonepart{pointer-events:all;cursor:move}
+#kafix-mimik .kafix-map.bone-edit .kafix-muscle{pointer-events:none;opacity:.3}
+#kafix-mimik .kafix-map:not(.bone-edit) .kafix-edit-outline{display:none}
+#kafix-mimik .kafix-edit-outline{fill:transparent;stroke:#a36b13;stroke-width:.6;stroke-dasharray:2 2;stroke-opacity:.8}
+#kafix-mimik .kafix-map.bone-edit .kafix-skull .kafix-bonepart.edit-target.kafix-edit-outline,#kafix-mimik .kafix-map.bone-edit .kafix-skull .kafix-bonepart.edit-target .kafix-bonepiece{stroke:#a36b13;stroke-width:1.4;stroke-dasharray:none;stroke-opacity:1}
+#kafix-mimik:not([data-skull=on]) .kafix-skull,#kafix-mimik:not([data-skull=on]) .kafix-skull-key{display:none}
+#kafix-mimik .kafix-bonepiece{fill:light-dark(#e3d4b2,#efe5cd);stroke:none;stroke-linejoin:round}
+#kafix-mimik .kafix-bone-line{fill:none;stroke:light-dark(#7d6c46,#c8b98f);stroke-width:.5;stroke-opacity:.2;stroke-linecap:round}
+#kafix-mimik .kafix-bone-dot2{fill:light-dark(#7d6c46,#c8b98f);opacity:.3}
+#kafix-mimik .kafix-tooth{fill:light-dark(#fffaf0,#ffffff);stroke:light-dark(#7d6c46,#c8b98f);stroke-width:.5}
+#kafix-mimik .kafix-bone-dot{display:inline-block;width:.9em;height:.9em;border-radius:50%;margin-right:.45em;vertical-align:-.12em;background:light-dark(#e3d4b2,#efe5cd);border:1px solid light-dark(#7d6c46,#c8b98f)}
+#kafix-mimik .kafix-skulltoggle{font:600 14px/1 var(--sans);border:1px solid var(--rule);background:transparent;color:inherit;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+#kafix-mimik .kafix-skulltoggle[aria-pressed=true]{background:#8aaeea;color:#012265;border-color:transparent}
+
+#kafix-mimik .kafix-dev{display:none!important}

@@ -2,6 +2,10 @@
 
 Stand: 29. November 2026. **Theme-Version 200 wird veröffentlicht** (Porträt: neues Foto vom 26.11. freigestellt, Kopf am Handy in der Bildschirmmitte; Schatten hinter dem Porträt im Hellmodus als weicher Verlauf; Inhalte: Nefertiti-Lift/Jawline/Platysma, Skinbooster ab 1 ml, Zonen-Erklärung u. a. wie in 199). Nächste Version 201.
 
+## Muskelatlas (neu, noch nicht veröffentlicht)
+
+Eingebaut auf der deutschen Seite Behandlungen, unter der Preisliste (`inc/views.php`, Aufruf `ka_atlas()`). Dateien: `inc/atlas.php` (Markup), `assets/muskelatlas.css`, `assets/muskelatlas.js`, `assets/atlas-foto.jpg`, `assets/atlas-maske.png`; Laden nur auf `/leistungen/` (de) in `functions.php`. Hell/Dunkel folgt dem Theme (`data-theme` am `<html>`). Bearbeitungswerkzeuge sind im Theme ausgeblendet. **Quelle zum Weiterbearbeiten:** `uebergabe/muskelatlas-quelle.html` (Artifact-Fassung, Version 41), daraus erzeugt `uebergabe/muskelatlas-bauen.py` die Theme-Dateien (Pfade im Skript anpassen). Inhalt: Behandlungsbereiche (zugelassen), „Nur nach strenger ärztlicher Prüfung“ (Off-Label), ausgesparte Muskeln. Preisliste ohne Off-Label-Angebote (nur Hyperhidrose Achseln), „Neuromodulator“ statt Wirkstoffname. Vor Livegang juristisch prüfen lassen (HWG); Quellenliste im Atlas nennt noch Fachinformation Azzalure/Vistabel.
+
 ## ZUERST LESEN – Kurzfassung für die neue Sitzung
 
 **Wer/was:** Manuel Fella, Privatpraxis „Kreuzberg Ästhetik“ (Berlin-Kreuzberg). Er möchte **geduzt** werden und Antworten auf Deutsch, kurz und ohne Fachjargon. Eigenes klassisches PHP-Theme für kreuzberg-aesthetik.de (WordPress bei IONOS). Repo: `KreuzbergAesthetik/wordpress` (Theme liegt im Hauptordner des Repos). Arbeitszweig der Sitzung: `ccr-a91dd6cf-p9csol`. Feedback kommt als Kommentar in der Vorschau oder als markierter Screenshot im Chat.
