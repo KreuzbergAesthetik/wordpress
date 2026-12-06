@@ -46,7 +46,7 @@ view=view.replace('<div class="kafix-view" role="group" aria-label="Anzeige der 
 view=view.rstrip()
 assert view.endswith('</div>')
 view=view[:-6].rstrip()
-skull='<button type="button" id="kafix-skull" class="kafix-skulltoggle" aria-pressed="false" aria-label="Schädel einblenden" title="Schädel einblenden"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="6" y="10" width="12" height="4" rx="1"/><circle cx="5.2" cy="9.2" r="2.6"/><circle cx="5.2" cy="14.8" r="2.6"/><circle cx="18.8" cy="9.2" r="2.6"/><circle cx="18.8" cy="14.8" r="2.6"/></g></svg></button>'
+skull='<button type="button" id="kafix-skull" class="kafix-skulltoggle" aria-pressed="false" aria-label="Schädel einblenden" title="Schädel einblenden"><svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="6" y="10" width="12" height="4" rx="1"/><circle cx="5.2" cy="9.2" r="2.6"/><circle cx="5.2" cy="14.8" r="2.6"/><circle cx="18.8" cy="9.2" r="2.6"/><circle cx="18.8" cy="14.8" r="2.6"/></g></svg></button>'
 
 SV='<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">%s</svg>'
 PIE={'Beide Seiten':SV%'<circle cx="10" cy="10" r="7.5" fill="currentColor" stroke="currentColor" stroke-width="1.6"/>','Eine Seite':SV%'<circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15z" fill="currentColor"/>','Aus':SV%'<circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/>'}
@@ -169,11 +169,13 @@ rep2("html('h3','',title,region);","const h3=html('h3','',null,region);const hb=
 rep2("detailsById.set(t.id,{row,btn,info});","detailsById.set(t.id,{row,btn,info});regionOf.set(t.id,[region,hb]);")
 rep2("const t=byId[id];selected=t?id:'';","const t=byId[id];selected=t?id:'';\n const g=t&&regionOf.get(id);if(g){g[0].classList.remove('is-collapsed');g[1].setAttribute('aria-expanded','true')}")
 js+="\n;document.querySelectorAll('.kafix-seg button').forEach(b=>b.title=b.getAttribute('aria-label')||'');\n;(()=>{const d=document.querySelector('.atlas-det');if(!d)return;const o=()=>{if(location.hash==='#muskelatlas'){d.open=true;const e=document.getElementById('muskelatlas');e&&e.scrollIntoView()}};o();addEventListener('hashchange',o)})();\n"
-for o,n in (("Eine Behandlung kommt nur im Einzelfall in Frage, nach strenger ärztlicher Prüfung und ausführlicher Aufklärung.","Eine Behandlung kommt nur im Einzelfall in Frage und setzt eine ausführliche Aufklärung voraus."),("Nur nach strenger ärztlicher Prüfung","Nur im Einzelfall möglich")):
+for o,n in (("Eine Behandlung kommt nur im Einzelfall in Frage, nach strenger ärztlicher Prüfung und ausführlicher Aufklärung.","Eine Behandlung kommt nur im Einzelfall in Frage und setzt eine ausführliche Aufklärung voraus."),("Nur nach strenger ärztlicher Prüfung","Nur im Einzelfall möglich"),("Schädel einblenden","Knochen einblenden"),("Schädel ausblenden","Knochen ausblenden")):
     assert o in js,o
     js=js.replace(o,n)
 assert 'Nur nach ärztlicher Prüfung' in html
 html=html.replace('Nur nach ärztlicher Prüfung','Nur im Einzelfall')
+assert '<i class="kafix-bone-dot"></i>Schädel<' in html
+html=html.replace('<i class="kafix-bone-dot"></i>Schädel<','<i class="kafix-bone-dot"></i>Knochen<').replace('Schädel einblenden','Knochen einblenden')
 open(T+'assets/muskelatlas.js','w').write(js.strip()+'\n')
 # ---- Markup-Datei
 open(T+'inc/atlas.php','w').write("""<?php
