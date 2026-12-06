@@ -1,6 +1,6 @@
 # Übergabe: Website Kreuzberg Ästhetik (WordPress-Theme)
 
-Stand: 6. Dezember 2026. **Theme-Version 201 wird veröffentlicht** (Muskelatlas auf der Seite Ablauf und FAQ, eingeklappt, Deutsch, Englisch, Spanisch; Preisliste ohne Off-Label-Angebote, Hyperhidrose nur Achseln, Hinweis auf ärztliche Prüfung im Einzelfall; „Neuromodulator“ statt Wirkstoffname in den Infoboxen). Nächste Version 202.
+Stand: 6. Dezember 2026. **Theme-Version 202 wird veröffentlicht** (Muskelatlas auch auf Englisch und Spanisch; Anzeige-Auswahl unter der Karte, Schädel als Symbol in der Karte, Kategorien „Mögliche Behandlungen*“ / „Nur im Einzelfall möglich“ / „Nicht behandelt*“, Gruppen einklappbar; Link von den Neuromodulator-Infoboxen zum Atlas; Off-Label-Hinweise in der Preisliste mit „im Einzelfall“). Nächste Version 203.
 
 ## Muskelatlas (seit Version 201)
 
