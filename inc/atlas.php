@@ -87,15 +87,15 @@ function ka_atlas() {
         </figcaption>
       </div>
       <div class="kafix-bar" role="group" aria-label="Anzeige der Muskeln">
-<div class="kafix-vrow"><span class="kafix-vlabel" id="kafix-l-t">Mögliche Behandlungen*</span><div class="kafix-seg" role="radiogroup" aria-labelledby="kafix-l-t" data-grp="t">
-<button type="button" role="radio" aria-checked="true" data-v="all">Beide Seiten</button>
-<button type="button" role="radio" aria-checked="false" data-v="half">Eine Seite</button>
-<button type="button" role="radio" aria-checked="false" data-v="off">Aus</button>
+<div class="kafix-vrow"><i class="kafix-swatch" aria-hidden="true"></i><span class="kafix-vlabel" id="kafix-l-t">Mögliche Behandlungen*</span><div class="kafix-seg" role="radiogroup" aria-labelledby="kafix-l-t" data-grp="t">
+<button type="button" role="radio" aria-checked="true" data-v="all" aria-label="Beide Seiten"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-v="half" aria-label="Eine Seite"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15z" fill="currentColor"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-v="off" aria-label="Aus"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 </div></div>
-<div class="kafix-vrow"><span class="kafix-vlabel" id="kafix-l-c">Nicht behandelt*</span><div class="kafix-seg" role="radiogroup" aria-labelledby="kafix-l-c" data-grp="c">
-<button type="button" role="radio" aria-checked="true" data-v="all">Beide Seiten</button>
-<button type="button" role="radio" aria-checked="false" data-v="half">Eine Seite</button>
-<button type="button" role="radio" aria-checked="false" data-v="off">Aus</button>
+<div class="kafix-vrow"><i class="kafix-context-dot" aria-hidden="true"></i><span class="kafix-vlabel" id="kafix-l-c">Nicht behandelt*</span><div class="kafix-seg" role="radiogroup" aria-labelledby="kafix-l-c" data-grp="c">
+<button type="button" role="radio" aria-checked="true" data-v="all" aria-label="Beide Seiten"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-v="half" aria-label="Eine Seite"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15z" fill="currentColor"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-v="off" aria-label="Aus"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 </div></div></div><div class="kafix-legend"><span><i class="kafix-swatch"></i><span id="kafix-legend-label">Behandelte Anteile</span></span><span><i class="kafix-review-dot"></i>Nur im Einzelfall</span><span><i class="kafix-context-dot"></i>Nicht behandelt*</span><span class="kafix-skull-key"><i class="kafix-bone-dot"></i>Schädel</span><span><b aria-hidden="true">↗</b> Bewegungsrichtung</span><button type="button" class="kafix-reset cursor-interaction" hidden>Zur Übersicht</button></div>
     <div id="kafix-inspect" aria-live="polite" hidden><strong id="kafix-inspect-name"></strong><span id="kafix-inspect-note"></span></div></figure>
     <div class="kafix-panel" role="region" aria-label="Behandlungen und Muskelfunktionen">
