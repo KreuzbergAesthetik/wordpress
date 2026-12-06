@@ -1,7 +1,33 @@
 <?php
 /** Muskelatlas: Markup des Abschnitts (wird auf der Seite Behandlungen unter der Preisliste ausgegeben). */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
+function ka_atlas_dict() {
+	static $d = null;
+	if ( null === $d ) {
+		$d    = array();
+		$lang = function_exists( 'ka_lang' ) ? ka_lang() : 'de';
+		$file = get_theme_file_path( 'inc/lang/atlas-' . $lang . '.json' );
+		if ( 'de' !== $lang && file_exists( $file ) ) {
+			$j = json_decode( file_get_contents( $file ), true );
+			if ( is_array( $j ) ) { $d = $j; }
+		}
+	}
+	return $d;
+}
+/** Übersetzt Text und aria-label im Markup anhand des Wörterbuchs (nur ganze Texte, nie Teilwörter). */
+function ka_atlas_translate( $html ) {
+	$d = ka_atlas_dict();
+	if ( ! $d ) { return $html; }
+	$html = preg_replace_callback( '/>([^<>]+)</u', function ( $m ) use ( $d ) {
+		$t = trim( $m[1] );
+		return ( '' !== $t && isset( $d[ $t ] ) ) ? '>' . str_replace( $t, esc_html( $d[ $t ] ), $m[1] ) . '<' : $m[0];
+	}, $html );
+	return preg_replace_callback( '/aria-label="([^"]+)"/u', function ( $m ) use ( $d ) {
+		return isset( $d[ $m[1] ] ) ? 'aria-label="' . esc_attr( $d[ $m[1] ] ) . '"' : $m[0];
+	}, $html );
+}
 function ka_atlas() {
+	ob_start();
 	?>
 <div class="wrap divwrap" aria-hidden="true"><div class="div"><span class="hgi"></span></div></div>
 <section id="muskelatlas" class="atlas-sec" aria-labelledby="atlas-h2">
@@ -13,7 +39,7 @@ function ka_atlas() {
     </div>
     <details class="atlas-det">
       <summary class="btn atlas-open"><span class="atlas-open-closed">Muskelatlas ansehen</span><span class="atlas-open-open">Muskelatlas schließen</span></summary>
-<div id="kafix-mimik" lang="de" data-mode="light">
+<div id="kafix-mimik" lang="<?php echo esc_attr( ka_lang() ); ?>" data-mode="light">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 </defs></svg>
 
@@ -90,4 +116,5 @@ function ka_atlas() {
   </div>
 </section>
 <?php
+	echo ka_atlas_translate( ob_get_clean() );
 }
