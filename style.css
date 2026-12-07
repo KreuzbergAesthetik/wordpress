@@ -5934,3 +5934,19 @@ html:not(#ka)[data-theme="dark"] .sum-hello .h7-vals .hv-link{color:#dfe7f8!impo
   html:not(#ka) .sum-hello .h7-copy{text-align:center;justify-self:center}
   html:not(#ka) .sum-hello .h7-text{margin-inline:auto}
 }
+html:not(#ka) .sum-hello .h7-portrait{filter:drop-shadow(0 22px 28px rgba(1,34,101,.26)) drop-shadow(0 4px 8px rgba(1,34,101,.12))}
+html:not(#ka)[data-theme="dark"] .sum-hello .h7-portrait{filter:drop-shadow(0 0 26px rgba(190,210,250,.42)) drop-shadow(0 0 60px rgba(150,180,240,.25))}
+
+/* ===== Kopfleiste: Logo + Schriftzug links, Links rechts, Regler-Symbol (Theme 211) ===== */
+.mn-links,.hb .hb-sl{display:none}
+@media (min-width:1000px){
+  html:not(#ka) .mast .mastnav{--pw:min(1180px,calc(100% - 64px))!important;width:var(--pw)!important;right:calc((100% - var(--pw))/2)!important}
+  html:not(#ka) .mast.collapsed .mastnav{--pw:56px!important}
+  html:not(#ka) .mast .mn-links{display:flex;align-items:center;gap:clamp(1.2rem,2.2vw,2.2rem);margin-left:auto;margin-right:.4rem;white-space:nowrap;opacity:var(--na,1);transition:opacity .25s}
+  html:not(#ka) .mast.collapsed .mn-links{opacity:0;visibility:hidden}
+  html:not(#ka) .mast .mn-links a{font:400 15px/1 var(--serif);letter-spacing:.005em;color:var(--head);text-decoration:none;text-underline-offset:6px;text-decoration-thickness:1px;padding:.5rem 0}
+  html:not(#ka) .mast .mn-links a:hover,html:not(#ka) .mast .mn-links a:focus-visible,html:not(#ka) .mast .mn-links a[aria-current="page"]{text-decoration:underline}
+  html:not(#ka) .mast .hb{margin-left:.4rem}
+  html:not(#ka) .mast .hb>span{display:none!important}
+  html:not(#ka) .mast .hb .hb-sl{display:block;width:24px;height:24px;color:var(--head)}
+}

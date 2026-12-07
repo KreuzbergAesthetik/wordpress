@@ -32,7 +32,17 @@ function ka_chrome() {
 <div class="mast" id="mast">
   <nav class="mastnav" id="mastnav" aria-label="<?php echo esc_attr( ka_t( 'Hauptnavigation' ) ); ?>">
     <a class="pl" href="<?php echo esc_url( ka_home() ); ?>" aria-label="<?php echo esc_attr( ka_t( 'Zur Startseite' ) ); ?>"><span class="slot-hg"></span></a>
-    <button class="hb" id="hbbtn" type="button" aria-label="<?php echo esc_attr( ka_t( 'Menü öffnen' ) ); ?>" aria-expanded="false" aria-controls="navmenu"><span></span></button>
+    <div class="mn-links">
+      <?php
+      $ka_cur = isset( $GLOBALS['ka_view'] ) ? $GLOBALS['ka_view'] : '';
+      foreach ( array(
+        array( 'services', ka_url( 'leistungen' ), ka( 'lei_eyebrow' ) ),
+        array( 'about', ka_url( 'ueber-mich' ), ka( 'about_eyebrow' ) ),
+        array( 'process', ka_url( 'ablauf' ), ka( 'abl_eyebrow' ) ),
+        array( 'contact', ka_url( 'kontakt' ), ka( 'kon_eyebrow' ) ),
+      ) as $it ) : ?><a href="<?php echo esc_url( $it[1] ); ?>"<?php echo ( $ka_cur === $it[0] ) ? ' aria-current="page"' : ''; ?>><?php echo $it[2]; ?></a><?php endforeach; ?>
+    </div>
+    <button class="hb" id="hbbtn" type="button" aria-label="<?php echo esc_attr( ka_t( 'Menü öffnen' ) ); ?>" aria-expanded="false" aria-controls="navmenu"><span></span><svg class="hb-sl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h10M17 7h4M3 17h4M11 17h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <button class="logo-btn" id="logobtn" type="button" aria-label="<?php echo esc_attr( ka_t( 'Menü öffnen' ) ); ?>" aria-expanded="false" aria-controls="navmenu"></button>
   </nav>
   <a class="wm" id="wm" href="<?php echo esc_url( ka_home() ); ?>"><span class="wm-in"><?php echo ka( 'brand' ); ?></span></a>
