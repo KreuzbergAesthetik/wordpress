@@ -1,6 +1,6 @@
 # Übergabe: Website Kreuzberg Ästhetik (WordPress-Theme)
 
-Stand: 7. Dezember 2026. **Theme-Version 204 wird veröffentlicht** (Werte: Regenbogenflagge als Hintergrund der Texterklärung, ohne Aufblitzen; Muskelatlas: Knochen im Dunkelmodus deutlicher). Nächste Version 205.
+Stand: 7. Dezember 2026. **Theme-Version 205 wird veröffentlicht** (Muskelatlas: Knochen im Dunkelmodus ohne Kontur). Nächste Version 206.
 
 ## Muskelatlas (seit Version 201)
 
