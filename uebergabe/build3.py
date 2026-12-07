@@ -42,6 +42,6 @@ router='''
   route();
 })();
 '''
-page=headjs+'\n<title>Kreuzberg Ästhetik</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;1,400&family=Quicksand:wght@400;500;600;700&display=swap">\n<style>\n'+css+'</style>\n'+body+'\n<script>\n'+demo+data+'\n'+js+'\n'+router+'\n</script>\n<script>\n'+dayjs+'\n</script>\n'
+page=headjs+'\n<title>Kreuzberg Ästhetik</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,300;0,400;0,500;1,400&family=Lora:ital,wght@0,400;1,400&family=Quicksand:wght@400;500;600;700&display=swap">\n<style>\n'+css+'</style>\n'+body+'\n<script>\n'+demo+data+'\n'+js+'\n'+router+'\n</script>\n<script>\n'+dayjs+'\n</script>\n'
 open('kt3.html','w',encoding='utf8').write(page)
 print(len(page))
