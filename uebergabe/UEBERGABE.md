@@ -1,6 +1,6 @@
 # Übergabe: Website Kreuzberg Ästhetik (WordPress-Theme)
 
-Stand: 6. Dezember 2026. **Theme-Version 203 wird veröffentlicht** (Muskelatlas: Anzeige-Auswahl als Tortendiagramm-Symbole, links und rechts unten in der Karte, Kategorienamen beim Überfahren; Knochen-Symbol statt Schädel, Texte „Knochen“). Nächste Version 204.
+Stand: 7. Dezember 2026. **Theme-Version 204 wird veröffentlicht** (Werte: Regenbogenflagge als Hintergrund der Texterklärung, ohne Aufblitzen; Muskelatlas: Knochen im Dunkelmodus deutlicher). Nächste Version 205.
 
 ## Muskelatlas (seit Version 201)
 
