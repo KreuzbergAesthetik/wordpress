@@ -813,13 +813,6 @@ t.addEventListener("pointerup",function(e){var c=e.target.closest&&e.target.clos
 t.addEventListener("click",function(e){var cm=e.target.closest(".tl-cmp");if(cm&&cm._grab){cm._grab=false;return}var li=e.target.closest("li.ka-card");if(li&&(li.classList.contains("hit")||document.documentElement.classList.contains("calm")))f(li)});t.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches("li.ka-card")){e.preventDefault();f(e.target)}})})();
 (function(){var t=document.getElementById("tl");if(!t||!window.MutationObserver)return;var max=0,busy=false;function keep(){if(busy)return;busy=true;var v=parseFloat(t.style.getPropertyValue("--tlp"))||0;if(v>max)max=v;else if(v<max)t.style.setProperty("--tlp",max+"%");[].forEach.call(t.children,function(li){if(li.classList.contains("hit"))li.setAttribute("data-seen","1");else if(li.getAttribute("data-seen"))li.classList.add("hit")});busy=false}new MutationObserver(keep).observe(t,{subtree:true,attributes:true,attributeFilter:["class","style"]});keep()})();
 
-/* Erstgespräch-Liste: Formular ein- und ausklappen, Rückmeldung nach dem Senden zeigen */
-(function(){
-  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ck-send-open');if(!b)return;var f=b.closest('.check').querySelector('.ck-form');f.hidden=!f.hidden;b.setAttribute('aria-expanded',String(!f.hidden));if(!f.hidden){var i=f.querySelector('input[type=text]:not([tabindex]),input[type=email]');if(i)i.focus({preventScroll:false})}});
-  var n=document.getElementById('ck-note');
-  if(n&&!n.hidden)setTimeout(function(){n.scrollIntoView({behavior:'smooth',block:'center'});try{n.focus({preventScroll:true})}catch(e){}},300);
-})();
-
 
 /* Startseite (212): Zeile unter dem Praxisnamen so breit wie der Name (Buchstabenabstand), Unterzeile neben dem Porträt so breit wie der Satz darüber (Schriftgröße) */
 (function(){
