@@ -187,7 +187,7 @@ rep3("const offLabel=['braue',","const offLabel=[")
 K_OLD_N="Der Augenringmuskel schließt das Auge. Beim Lachen zieht sein äußerer Teil die Haut zum Auge hin und es bilden sich fächerförmige Fältchen."
 K_NEW_N=K_OLD_N+" Sein oberer äußerer Anteil zieht zudem das äußere Brauenende abwärts."
 K_OLD_E="das Lächeln bleibt, weil der große Jochbeinmuskel, der Hauptheber beim Lächeln, unberührt bleibt."
-K_NEW_E=K_OLD_E+" Lässt auch der abwärts gerichtete Zug am Brauenende nach, kann sich dieses leicht heben."
+K_NEW_E=K_OLD_E+" Lässt auch der abwärts gerichtete Zug am Brauenende nach, kann sich dieses leicht heben (Browlift)."
 rep3('"brief": "Seitlicher Augenringmuskel", "latin": "M. orbicularis oculi · seitlicher Anteil", "parts": ["outerEye"], "normal": "'+K_OLD_N,'"brief": "Seitlicher Augenringmuskel", "latin": "M. orbicularis oculi · seitlicher und oberer äußerer Anteil", "parts": ["outerEye", "browEye"], "normal": "'+K_NEW_N)
 rep3(K_OLD_E+'"}','' if False else K_NEW_E+'"}')
 for o,n in (("Eine Behandlung kommt nur im Einzelfall in Frage, nach strenger ärztlicher Prüfung und ausführlicher Aufklärung.","Eine Behandlung kommt nur im Einzelfall in Frage und setzt eine ausführliche Aufklärung voraus."),("Nur nach strenger ärztlicher Prüfung","Nur im Einzelfall möglich"),("Schädel einblenden","Knochen einblenden"),("Schädel ausblenden","Knochen ausblenden")):
