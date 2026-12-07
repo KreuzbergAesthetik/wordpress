@@ -5955,3 +5955,22 @@ html:not(#ka)[data-theme="dark"] .sum-hello .h7-img{filter:drop-shadow(18px 22px
 }
 html:not(#ka) .sum-hello .h7-portrait{width:100%;max-width:440px}
 html:not(#ka) .sum-hello .h7-portrait::before{background-position:center}
+
+/* ===== Seitenmenü: Einstellungen oben, Seiten darunter zum Aufklappen (nur wenn die Seiten in der Kopfleiste stehen, Theme 211) ===== */
+.side-pages-t{display:none}
+@media (min-width:1000px){
+  html:not(#ka) .side .side-top{order:0}
+  html:not(#ka) .side .appearance-control{order:1}
+  html:not(#ka) .side .lang-control{order:2}
+  html:not(#ka) .side .calm-control{order:3}
+  html:not(#ka) .side .side-div{order:4}
+  html:not(#ka) .side .side-pages-t{order:5;display:flex;align-items:center;justify-content:center;gap:.7rem;width:100%;margin:0;padding:.6rem 0;border:0;background:none;cursor:pointer;font:500 1.05rem/1.2 var(--serif);color:var(--head);text-align:left}
+  html:not(#ka) .side .side-pages-t i{position:relative;width:12px;height:12px;flex:none}
+  html:not(#ka) .side .side-pages-t i::before,html:not(#ka) .side .side-pages-t i::after{content:"";position:absolute;left:0;top:5.25px;width:12px;height:1.5px;border-radius:1px;background:currentColor;transition:transform .3s ease}
+  html:not(#ka) .side .side-pages-t i::after{transform:rotate(90deg)}
+  html:not(#ka) .side.pages-open .side-pages-t i::after{transform:rotate(0deg)}
+  html:not(#ka) .side .side-links{order:6;display:none!important}
+  html:not(#ka) .side.pages-open .side-links{display:flex!important}
+  html:not(#ka) .side .side-wm{order:7}
+  html:not(#ka) .side .side-contact{order:8}
+}

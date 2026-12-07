@@ -18,6 +18,7 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
   function closeMenu(back){if(!isOpen())return;menu.classList.remove('open');scrim.classList.remove('open');menu.setAttribute('aria-hidden','true');btn.setAttribute('aria-expanded','false');document.getElementById('hbbtn').setAttribute('aria-expanded','false');if(back)(mast.classList.contains('collapsed')?btn:document.getElementById('hbbtn')).focus()}
   [btn,document.getElementById('hbbtn')].forEach(function(b){b.addEventListener('click',function(){isOpen()?closeMenu(true):openMenu()})});
   sclose.addEventListener('click',function(){closeMenu(true)});
+  (function(){var t=document.getElementById('sidepages');if(!t)return;t.addEventListener('click',function(){var o=!menu.classList.contains('pages-open');menu.classList.toggle('pages-open',o);t.setAttribute('aria-expanded',o?'true':'false')})})();
   scrim.addEventListener('click',function(){closeMenu(true)});
   menu.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu(false)});
   document.addEventListener('keydown',function(e){

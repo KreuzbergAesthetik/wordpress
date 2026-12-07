@@ -68,7 +68,8 @@ function ka_footer() {
 <div class="scrim" id="scrim"></div>
 <aside class="side" id="navmenu" role="dialog" aria-modal="true" aria-label="<?php echo esc_attr( ka_t( 'Menü' ) ); ?>" aria-hidden="true">
   <div class="side-top"><div class="wmk wmk-side" id="sidehg" aria-hidden="true"><span class="lg-s"></span><span class="lg-f"></span><span class="ls"></span><span class="wst"></span></div><a class="side-home" href="<?php echo esc_url( ka_home() ); ?>" aria-label="<?php echo esc_attr( ka_t( 'Zur Startseite' ) ); ?>"></a><button class="side-close" id="sideclose" type="button" aria-label="<?php echo esc_attr( ka_t( 'Menü schließen' ) ); ?>">&times;</button></div>
-  <nav class="side-links" aria-label="<?php echo esc_attr( ka_t( 'Menü' ) ); ?>">
+  <button class="side-pages-t" id="sidepages" type="button" aria-expanded="false" aria-controls="sidelinks"><span><?php echo esc_html( ka_t( 'Seiten' ) ); ?></span><i aria-hidden="true"></i></button>
+  <nav class="side-links" id="sidelinks" aria-label="<?php echo esc_attr( ka_t( 'Menü' ) ); ?>">
     <?php
     $ka_cur = isset( $GLOBALS['ka_view'] ) ? $GLOBALS['ka_view'] : '';
     $ka_items = array(
