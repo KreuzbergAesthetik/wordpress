@@ -5865,3 +5865,6 @@ html:not(#ka) .scrim.open{opacity:1!important;visibility:visible;transition:opac
 html:not(#ka) .side.open{transition:transform .9s cubic-bezier(.2,.8,.2,1) .65s,visibility 0s!important}
 html:not(#ka) .side:not(.open){transition:transform .55s cubic-bezier(.4,0,.6,1),visibility 0s .55s!important}
 @media (prefers-reduced-motion:reduce){html:not(#ka) .scrim.open,html:not(#ka) .scrim:not(.open),html:not(#ka) .side.open,html:not(#ka) .side:not(.open){transition:none!important}}
+/* Dunkelmodus: Sprechblasen des Gastes hell mit dunkler Schrift */
+html:not(#ka)[data-theme="dark"] .chat-window .crow.me .cbub{background:#e8eef9!important;color:#012265!important;border:1px solid rgba(255,255,255,.55)!important}
+html:not(#ka)[data-theme="dark"] .chat-window .crow.me .cbub *{background:transparent!important;color:#012265!important}
