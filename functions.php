@@ -14,6 +14,7 @@ if ( ! defined( 'KA_MAIL_TO' ) ) { define( 'KA_MAIL_TO', 'info@kreuzberg-aesthet
 require_once get_theme_file_path( 'inc/i18n.php' );
 require_once get_theme_file_path( 'inc/icons.php' );
 require_once get_theme_file_path( 'inc/content.php' );
+require_once get_theme_file_path( 'inc/atlas.php' );
 require_once get_theme_file_path( 'inc/views.php' );
 require_once get_theme_file_path( 'inc/admin.php' );
 
@@ -37,6 +38,15 @@ add_action( 'wp_enqueue_scripts', function () {
 	{
 		wp_enqueue_script( 'ka-script', get_theme_file_uri( 'script.js' ), array(), $vf( 'script.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		wp_add_inline_script( 'ka-script', 'window.KA_DATA=' . wp_json_encode( ka_js_data(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . ';', 'before' );
+	}
+	// Muskelatlas: Seite Ablauf und FAQ (de, en, es). Texte für en/es kommen aus inc/lang/atlas-*.json.
+	if ( 'ablauf' === get_query_var( 'pagename' ) ) {
+		wp_enqueue_style( 'ka-atlas', get_theme_file_uri( 'assets/muskelatlas.css' ), array( 'ka-style' ), $vf( 'assets/muskelatlas.css' ) );
+		wp_enqueue_script( 'ka-atlas', get_theme_file_uri( 'assets/muskelatlas.js' ), array(), $vf( 'assets/muskelatlas.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		$ka_atlas_t = ka_atlas_dict();
+		if ( $ka_atlas_t ) {
+			wp_add_inline_script( 'ka-atlas', 'window.KA_ATLAS_T=' . wp_json_encode( $ka_atlas_t, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . ';', 'before' );
+		}
 	}
 	// Standard-Block-Styles werden nicht gebraucht.
 	wp_dequeue_style( 'wp-block-library' );
@@ -139,6 +149,44 @@ function ka_contact_handler() {
 }
 add_action( 'admin_post_nopriv_ka_contact', 'ka_contact_handler' );
 add_action( 'admin_post_ka_contact', 'ka_contact_handler' );
+
+
+/* Erstgespräch-Checkliste: online ausfüllen und senden */
+function ka_checklist_handler() {
+	$back = home_url( '/' );
+	if ( ! empty( $_POST['ka_back'] ) ) {
+		$back = wp_validate_redirect( esc_url_raw( wp_unslash( $_POST['ka_back'] ) ), $back );
+	}
+	$go = function ( $state ) use ( $back ) {
+		wp_safe_redirect( add_query_arg( 'ka', $state, $back ) . '#checkliste' );
+		exit;
+	};
+	if ( ! isset( $_POST['ka_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ka_nonce'] ) ), 'ka_checklist' ) ) {
+		$go( 'clerror' );
+	}
+	if ( ! empty( $_POST['website'] ) ) {
+		$go( 'clsent' );
+	}
+	$name  = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+	$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	if ( '' === $name || ! is_email( $email ) || empty( $_POST['consent'] ) ) {
+		$go( 'clerror' );
+	}
+	$items = ka_lines( 'check_items' );
+	$body  = "Name: $name\nE-Mail: $email\n";
+	foreach ( $items as $i => $label ) {
+		$val   = isset( $_POST[ 'f' . $i ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ 'f' . $i ] ) ) : '';
+		$body .= "\n" . $label . "\n" . ( '' === $val ? '(keine Angabe)' : $val ) . "\n";
+	}
+	$body   .= "\nDie Person hat der Verarbeitung ihrer Angaben zur Vorbereitung des Termins zugestimmt.";
+	$lang    = isset( $_POST['ka_lang'] ) && in_array( $_POST['ka_lang'], array( 'en', 'es' ), true ) ? sanitize_key( wp_unslash( $_POST['ka_lang'] ) ) : 'de';
+	$subject = 'Ausgefüllte Erstgespräch-Liste' . ( 'de' !== $lang ? ' (' . strtoupper( $lang ) . ')' : '' );
+	$headers = array( 'Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . $name . ' <' . $email . '>' );
+	$ok = wp_mail( ka_raw( 'email' ), $subject, $body, $headers );
+	$go( $ok ? 'clsent' : 'clerror' );
+}
+add_action( 'admin_post_nopriv_ka_checklist', 'ka_checklist_handler' );
+add_action( 'admin_post_ka_checklist', 'ka_checklist_handler' );
 
 
 /* Theme-Version sichtbar machen: oben in der schwarzen Admin-Leiste (nur für angemeldete Admins) und als Kommentar im Seitenquelltext. */
