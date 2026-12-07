@@ -6295,3 +6295,44 @@ html:not(#ka) body.intro-quiet .hero6 .h6-lead,html:not(#ka) body.intro-quiet .h
 .h6-flogo{position:fixed;left:0;top:0;width:44px;height:44px;z-index:41;pointer-events:none;transform-origin:50% 50%;background:var(--head,#012265);-webkit-mask:url(assets/logo-light.png) center/contain no-repeat;mask:url(assets/logo-light.png) center/contain no-repeat;will-change:transform,opacity}
 :root[data-theme="dark"] .h6-flogo{background:#dbe6f8}
 @media (prefers-reduced-motion:reduce){.h6-flogo{display:none}}
+
+/* ===== Erstgespräch-Liste: blasses Klemmbrett, PDF und Online-Formular ===== */
+html:not(#ka) .check{position:relative;overflow:hidden}
+html:not(#ka) .check>*:not(.ka-clip){position:relative;z-index:1}
+html:not(#ka) svg.ka-clip{position:absolute;right:-18px;top:18px;width:230px;height:auto;color:#012265;opacity:.07;z-index:0;transform:rotate(6deg);pointer-events:none}
+:root[data-theme="dark"] svg.ka-clip{color:#dfe9fb;opacity:.09}
+@media (max-width:700px){html:not(#ka) svg.ka-clip{width:170px;right:-30px;top:8px}}
+html:not(#ka) .ck-acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+html:not(#ka) .ck-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.2rem;border-radius:999px;font-size:.92rem;border:1px solid #012265;background:transparent;color:#012265;cursor:pointer;text-decoration:none;width:auto;height:auto;min-height:0}
+html:not(#ka) .ck-btn.ck-dl{background:#012265;color:#fff}
+:root[data-theme="dark"] .ck-btn{border-color:#fff!important;color:#fff!important}
+:root[data-theme="dark"] .ck-btn.ck-dl{background:#fff!important;color:#012265!important}
+html:not(#ka) .ck-hint{font-size:.82rem;opacity:.75;margin:.7rem 0 0}
+html:not(#ka) .ck-form{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid rgba(1,34,101,.14);display:grid;gap:.9rem}
+html:not(#ka) .ck-form[hidden],html:not(#ka) .ck-ok[hidden]{display:none}
+html:not(#ka) .ckf-two{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+@media (max-width:600px){html:not(#ka) .ckf-two{grid-template-columns:1fr}}
+html:not(#ka) .ckf-row{display:grid;gap:.3rem;font-size:.86rem}
+html:not(#ka) .ckf-row input,html:not(#ka) .ckf-row textarea{width:100%;box-sizing:border-box;border:1px solid rgba(1,34,101,.22);border-radius:12px;padding:.6rem .75rem;font:inherit;font-size:.95rem;background:#fff;color:#012265}
+:root[data-theme="dark"] .ckf-row input,:root[data-theme="dark"] .ckf-row textarea{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff}
+html:not(#ka) .ckf-consent{display:flex;gap:.6rem;font-size:.82rem;align-items:flex-start}
+html:not(#ka) .ck-form .btn.deep{justify-self:start}
+html:not(#ka) .ck-ok{font-size:.9rem;color:#0b6b2e;margin:1rem 0 0}
+html:not(#ka) .ck-ok.ck-err{color:#9b1c1c}
+:root[data-theme="dark"] .ck-ok{color:#8fd6a6}
+:root[data-theme="dark"] .ck-ok.ck-err{color:#ffb4b4}
+/* Erstgespräch-Formular: gegen die allgemeinen Formularregeln der Seite abgrenzen */
+html:not(#ka):not(#kb) .check .ck-form{display:grid;grid-template-columns:1fr;gap:.9rem;background:none!important;border:0!important;border-top:1px solid rgba(1,34,101,.14)!important;border-radius:0!important;box-shadow:none!important;padding:1.3rem 0 0!important;min-width:0}
+html:not(#ka):not(#kb) .check .ck-form[hidden]{display:none}
+html:not(#ka):not(#kb) .check .ck-form .ckf-two{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+@media (max-width:600px){html:not(#ka):not(#kb) .check .ck-form .ckf-two{grid-template-columns:1fr}}
+html:not(#ka):not(#kb) .check .ckf-row{display:grid;grid-template-columns:1fr;gap:.35rem;font-size:.86rem;line-height:1.4}
+html:not(#ka):not(#kb) .check .ckf-row input,html:not(#ka):not(#kb) .check .ckf-row textarea{width:100%;height:auto;margin:0;box-sizing:border-box;padding:.65rem .8rem;border-radius:12px}
+html:not(#ka):not(#kb) .check .ckf-row textarea{min-height:4.6rem;resize:vertical}
+html:not(#ka):not(#kb) .check .ckf-consent{display:flex;gap:.6rem;align-items:flex-start;font-size:.82rem;line-height:1.45}
+html:not(#ka):not(#kb) .check .ckf-consent input{width:18px;height:18px;margin:.1rem 0 0;flex:none}
+html:not(#ka):not(#kb) .check .ckf-consent input:checked + span{text-decoration:none!important;opacity:1!important}
+html:not(#ka):not(#kb) .check .ck-form .form-srv{margin:0;font-size:.78rem;opacity:.7}
+html:not(#ka):not(#kb) .check .ck-form .btn.deep{justify-self:start}
+html:not(#ka):not(#kb) .check .ck-btn{font-weight:500}
+@media (max-width:700px){html:not(#ka):not(#kb) .check .ck-acts{flex-direction:column;align-items:stretch}html:not(#ka):not(#kb) .check .ck-btn{justify-content:center}}
