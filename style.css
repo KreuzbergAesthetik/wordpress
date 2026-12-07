@@ -5844,3 +5844,26 @@ html:not(#ka) .side:not(.open){transition:transform .55s cubic-bezier(.4,0,.6,1)
 html:not(#ka) .scrim:not(.open){transition:opacity .5s ease .2s,visibility 0s .7s!important}
 @media (prefers-reduced-motion:reduce){html:not(#ka) .side.open,html:not(#ka) .side:not(.open),html:not(#ka) .scrim.open,html:not(#ka) .scrim:not(.open){transition:none!important}}
 html.calm:not(#ka) .side.open,html.calm:not(#ka) .side:not(.open),html.calm:not(#ka) .scrim.open,html.calm:not(#ka) .scrim:not(.open){transition:none!important}
+
+/* Menü-Übergang: Erst läuft der Unschärfe-Verlauf über den ganzen Bildschirm (von links nach rechts, rechts beinahe blickdicht), danach schwebt das Panel allein von rechts ein. Der Verlauf liegt nicht mehr am Panel, sondern auf der Abdeckung, und bewegt sich deshalb nicht mit. */
+@property --kamw{syntax:"<number>";inherits:false;initial-value:0}
+html:not(#ka) .side::before{content:none!important;display:none!important}
+html:not(#ka):root:not([data-theme="dark"]) .scrim,html:not(#ka):root:not([data-theme="dark"]) .scrim.open,html:not(#ka):root[data-theme="dark"] .scrim,html:not(#ka):root[data-theme="dark"] .scrim.open{
+ opacity:1!important;
+ -webkit-backdrop-filter:blur(20px) saturate(.8)!important;backdrop-filter:blur(20px) saturate(.8)!important;
+ -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(var(--kamw) * 1% - 30%),transparent calc(var(--kamw) * 1%)),linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,.3) calc((100% - min(320px,86vw)) * .47),rgba(0,0,0,.6) calc((100% - min(320px,86vw)) * .77),rgba(0,0,0,.99) calc(100% - min(320px,86vw)),rgba(0,0,0,.99) 100%)!important;
+ mask-image:linear-gradient(90deg,#000 0,#000 calc(var(--kamw) * 1% - 30%),transparent calc(var(--kamw) * 1%)),linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,.3) calc((100% - min(320px,86vw)) * .47),rgba(0,0,0,.6) calc((100% - min(320px,86vw)) * .77),rgba(0,0,0,.99) calc(100% - min(320px,86vw)),rgba(0,0,0,.99) 100%)!important;
+ -webkit-mask-composite:source-in;mask-composite:intersect}
+html:not(#ka):root:not([data-theme="dark"]) .scrim,html:not(#ka):root:not([data-theme="dark"]) .scrim.open{background:rgba(205,221,246,.95)!important}
+html:not(#ka):root[data-theme="dark"] .scrim,html:not(#ka):root[data-theme="dark"] .scrim.open{background:rgba(4,40,120,.95)!important}
+@media (max-width:700px) and (orientation:portrait){
+ html:not(#ka):root:not([data-theme="dark"]) .scrim,html:not(#ka):root:not([data-theme="dark"]) .scrim.open,html:not(#ka):root[data-theme="dark"] .scrim,html:not(#ka):root[data-theme="dark"] .scrim.open{
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(var(--kamw) * 1% - 30%),transparent calc(var(--kamw) * 1%))!important;mask-image:linear-gradient(90deg,#000 0,#000 calc(var(--kamw) * 1% - 30%),transparent calc(var(--kamw) * 1%))!important}
+ html:not(#ka):root:not([data-theme="dark"]) .scrim,html:not(#ka):root:not([data-theme="dark"]) .scrim.open{background:rgba(205,221,246,.74)!important}
+ html:not(#ka):root[data-theme="dark"] .scrim,html:not(#ka):root[data-theme="dark"] .scrim.open{background:rgba(4,40,120,.74)!important}
+}
+html:not(#ka) .scrim:not(.open){--kamw:0;visibility:hidden;transition:--kamw .7s cubic-bezier(.4,0,.6,1) .25s,visibility 0s .95s!important}
+html:not(#ka) .scrim.open{--kamw:130;visibility:visible;transition:--kamw .8s cubic-bezier(.45,0,.2,1)!important}
+html:not(#ka) .side.open{transition:transform .9s cubic-bezier(.2,.8,.2,1) .65s,visibility 0s!important}
+html:not(#ka) .side:not(.open){transition:transform .55s cubic-bezier(.4,0,.6,1),visibility 0s .55s!important}
+@media (prefers-reduced-motion:reduce){html:not(#ka) .scrim.open,html:not(#ka) .scrim:not(.open),html:not(#ka) .side.open,html:not(#ka) .side:not(.open){transition:none!important}}
