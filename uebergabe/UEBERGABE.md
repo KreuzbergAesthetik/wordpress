@@ -1,6 +1,6 @@
 # Übergabe: Website Kreuzberg Ästhetik (WordPress-Theme)
 
-Stand: 7. Dezember 2026. **Theme-Version 208 wird veröffentlicht** (Menü-Übergang: Unschärfe-Verlauf läuft zuerst von links nach rechts über den Bildschirm, danach schwebt das Panel allein von rechts ein; Verlauf liegt auf der Abdeckung `.scrim`, nicht mehr am Panel). Nächste Version 209.
+Stand: 7. Dezember 2026. **Theme-Version 209 wird veröffentlicht** (Werte: Regenbogenflagge im Dunkelmodus kräftiger, 34 %). Nächste Version 210.
 
 ## Muskelatlas (seit Version 201)
 
