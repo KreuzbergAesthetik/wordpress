@@ -5974,3 +5974,10 @@ html:not(#ka) .sum-hello .h7-portrait::before{background-position:center}
   html:not(#ka) .side .side-wm{order:7}
   html:not(#ka) .side .side-contact{order:8}
 }
+
+/* Startseite: Karte „Behandlungsübersicht“ mit Büste (Nofretete) als Wasserzeichen */
+html:not(#ka) .lei-sum{isolation:isolate}
+html:not(#ka) .lei-sum::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:url(assets/hero-bust.webp) 50% 40%/auto 118% no-repeat;opacity:.1}
+html:not(#ka) .lei-sum>h3,html:not(#ka) .lei-sum>p,html:not(#ka) .lei-sum>.lei-btns{position:relative;z-index:1}
+:root[data-theme="dark"] .lei-sum::before{background-image:url(assets/hero-bust-dark.webp);opacity:.2;mix-blend-mode:screen}
+@media (max-width:700px){html:not(#ka) .lei-sum::before{background-size:auto 105%;opacity:.09}}
