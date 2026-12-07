@@ -6277,3 +6277,17 @@ html:not(#ka) .hero6 .h6-lead,html:not(#ka) .hero6 .h6-brand{will-change:opacity
 @keyframes h6-back{0%{opacity:0;transform:scale(.93);filter:blur(7px)}100%{opacity:1;transform:none;filter:none}}
 body.intro-quiet .hero6 .h6-lead,body.intro-quiet .hero6 .h6-brand{animation:h6-back .9s cubic-bezier(.3,.7,.25,1) both}
 @media (prefers-reduced-motion:reduce){body.intro-quiet .hero6 .h6-lead,body.intro-quiet .hero6 .h6-brand{animation:none}}
+
+/* ===== Einflug v3: Begrüßung in der Leiste, Karte blendet ein, Logo fliegt links oben in die Leiste, danach fällt alles von hinten wieder ein ===== */
+html:not(#ka) .hero6 .h6-bust::before{translate:var(--lx,0px) var(--ly,0px);scale:var(--ls,1);opacity:var(--lo,1)}
+html:not(#ka)[data-theme="dark"] .hero6 .h6-bust::before{opacity:calc(.92*var(--lo,1))}
+.h6-hello{position:fixed;left:0;right:0;top:0;z-index:40;text-align:center;white-space:nowrap;color:var(--head);pointer-events:none;margin:0}
+@keyframes h6-in{from{opacity:0}to{opacity:1}}
+@keyframes h6-logo-back{from{opacity:0;scale:.9;filter:blur(8px)}}
+body.intro-seq .hero6 .h6-lead{visibility:hidden}
+body.intro-seq .hero6 .h6-card{animation:h6-in 1.2s .5s cubic-bezier(.3,.7,.25,1) backwards}
+body.intro-seq #wm{animation:h6-in 1.2s .5s backwards}
+body.intro-seq .h6-hello{animation:h6-in .9s .1s backwards}
+body.intro-quiet .hero6 .h6-bust::before{animation:h6-logo-back 1.6s cubic-bezier(.3,.7,.25,1) backwards}
+html:not(#ka) body.intro-quiet .hero6 .h6-lead,html:not(#ka) body.intro-quiet .hero6 .h6-brand{animation-duration:1.6s}
+@media (prefers-reduced-motion:reduce){body.intro-quiet .hero6 .h6-bust::before{animation:none}.h6-hello{display:none}}
