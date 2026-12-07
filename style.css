@@ -6432,3 +6432,7 @@ html:not(#ka):not(#kb) body #tl>li:last-child{position:relative}
 
 /* Version 212: Büste im Behandlungskarten-Wasserzeichen sitzt bündig auf der unteren Kante */
 html:not(#ka) .lei-sum::before{background-position:50% 100%!important;background-size:auto 92%!important}
+
+/* Version 212: Preise in den Behandlungstabellen nicht fett */
+html:not(#ka) article.grp td.pr,html:not(#ka) article.grp td.pr *,html:not(#ka) article.grp td:last-child:not(.pr-note),html:not(#ka) .cprices td:last-child{font-weight:400!important}
+html:not(#ka) article.grp td.pr s{font-weight:400!important}
