@@ -6291,3 +6291,7 @@ body.intro-seq .h6-hello{animation:h6-in .9s .1s backwards}
 body.intro-quiet .hero6 .h6-bust::before{animation:h6-logo-back 1.6s cubic-bezier(.3,.7,.25,1) backwards}
 html:not(#ka) body.intro-quiet .hero6 .h6-lead,html:not(#ka) body.intro-quiet .hero6 .h6-brand{animation-duration:1.6s}
 @media (prefers-reduced-motion:reduce){body.intro-quiet .hero6 .h6-bust::before{animation:none}.h6-hello{display:none}}
+
+.h6-flogo{position:fixed;left:0;top:0;width:44px;height:44px;z-index:41;pointer-events:none;transform-origin:50% 50%;background:var(--head,#012265);-webkit-mask:url(assets/logo-light.png) center/contain no-repeat;mask:url(assets/logo-light.png) center/contain no-repeat;will-change:transform,opacity}
+:root[data-theme="dark"] .h6-flogo{background:#dbe6f8}
+@media (prefers-reduced-motion:reduce){.h6-flogo{display:none}}
