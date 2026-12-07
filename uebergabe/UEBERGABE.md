@@ -1,6 +1,6 @@
 # Übergabe: Website Kreuzberg Ästhetik (WordPress-Theme)
 
-Stand: 7. Dezember 2026. **Theme-Version 210 wird veröffentlicht** (Menü-Übergang: Unschärfe blendet ein statt einzuschieben, Verlauf links→rechts bleibt, Panel schwebt danach von rechts ein). Nächste Version 211.
+Stand: 7. Dezember 2026. **Theme-Version 211 wird veröffentlicht** (Intro v3 mit Karten-Logo als Header-Logo, Erstgespräch-Checkliste zum Ausfüllen und Senden, alle Änderungen seit 210; vorher: Version 210 = (Menü-Übergang: Unschärfe blendet ein statt einzuschieben, Verlauf links→rechts bleibt, Panel schwebt danach von rechts ein). Nächste Version 211.
 
 ## OFFENER STAND (Übergabe, 7. Dezember 2026) – ZUERST LESEN
 
