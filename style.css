@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 211
+Version: 212
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -5942,7 +5942,7 @@ html:not(#ka)[data-theme="dark"] .sum-hello .h7-img{filter:drop-shadow(18px 22px
 
 /* ===== Kopfleiste: Logo + Schriftzug links, Links rechts, Regler-Symbol (Theme 211) ===== */
 .mn-links,.hb .hb-sl{display:none}
-@media (min-width:1000px){
+@media (min-width:960px){
   html:not(#ka) .mast .mastnav{--pw:min(1180px,calc(100% - 64px))!important;width:var(--pw)!important;right:calc((100% - var(--pw))/2)!important}
   html:not(#ka) .mast.collapsed .mastnav{--pw:56px!important}
   html:not(#ka) .mast .mn-links{display:flex;align-items:center;gap:clamp(1.2rem,2.2vw,2.2rem);margin-left:auto;margin-right:.4rem;white-space:nowrap;opacity:var(--na,1);transition:opacity .25s}
@@ -5958,7 +5958,7 @@ html:not(#ka) .sum-hello .h7-portrait::before{background-position:center}
 
 /* ===== Seitenmenü: Einstellungen oben, Seiten darunter zum Aufklappen (nur wenn die Seiten in der Kopfleiste stehen, Theme 211) ===== */
 .side-pages-t{display:none}
-@media (min-width:1000px){
+@media (min-width:960px){
   html:not(#ka) .side .side-top{order:0}
   html:not(#ka) .side .appearance-control{order:1}
   html:not(#ka) .side .lang-control{order:2}
@@ -6336,3 +6336,109 @@ html:not(#ka):not(#kb) .check .ck-form .form-srv{margin:0;font-size:.78rem;opaci
 html:not(#ka):not(#kb) .check .ck-form .btn.deep{justify-self:start}
 html:not(#ka):not(#kb) .check .ck-btn{font-weight:500}
 @media (max-width:700px){html:not(#ka):not(#kb) .check .ck-acts{flex-direction:column;align-items:stretch}html:not(#ka):not(#kb) .check .ck-btn{justify-content:center}}
+
+/* ===== Version 212: Startkarte und Porträt feiner abgestimmt ===== */
+/* „Willkommen bei“ erscheint nur noch in der Leiste beim Einflug, nie wieder in der Karte (bleibt für Vorlese-Programme erhalten) */
+html:not(#ka) .hero6 .h6-lead{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;animation:none!important}
+/* Praxisname in normaler Schrift, Zeile darunter in Praxisgrün (Breite und Buchstabenabstand setzt script.js) */
+html:not(#ka):not(#kb) .hero6 .h6-brand{font-weight:400!important}
+html:not(#ka) .hero6 .h6-tag{color:#004d17;white-space:nowrap;font-size:clamp(1rem,1.55vw,1.3rem)}
+html:not(#ka)[data-theme="dark"] .hero6 .h6-tag{color:#9be8b0}
+@media (min-width:701px){
+  /* Büste kleiner: Sockel steht genau auf der unteren Kante der Karte, keine Ausblendung mehr */
+  html:not(#ka) .hero6 .h6-bust{--bt:10px;--bh:calc(100% - 10px)}
+  html:not(#ka) .hero6 .h6-img{-webkit-mask-image:none!important;mask-image:none!important}
+  /* Porträt: unten bündig mit dem Ende der Werte, oben ragt der Kopf nur wenig über „Hallo, ich bin Manuel!“ hinaus, unten blendet es aus */
+  html:not(#ka) .sum-hello .h7-name{text-align:right}
+  html:not(#ka) .sum-hello .h7{align-items:stretch}
+  html:not(#ka) .sum-hello .h7-copy{align-self:center}
+  html:not(#ka) .sum-hello .h7-portrait{align-self:stretch;container-type:inline-size;height:auto;max-width:440px;width:100%;justify-self:start}
+  html:not(#ka) .sum-hello .h7-img{position:absolute;left:0;bottom:0;width:100%;max-width:none;height:calc(100% + 22px + min(10cqw,44px));object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 56%,transparent 100%);mask-image:linear-gradient(180deg,#000 56%,transparent 100%)}
+  html:not(#ka) .sum-hello .h7-portrait::before{top:calc(-1 * (22px + min(10cqw,44px)) - 14cqw);height:min(130cqw,572px)}
+}
+/* Einflug: Das Logo hinter der Büste schrumpft um seinen eigenen Mittelpunkt (vorher wanderte es beim Hochfahren zur Seite und sprang beim Überblenden) */
+html:not(#ka) .hero6 .h6-bust::before{transform-origin:0 0}
+
+/* ===== Version 212 (2): Praxisname dünner (Literata 300, liegt lokal im Theme), Startkarte schmaler ===== */
+/* latin-ext */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(assets/fonts/literata-normal-300-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(assets/fonts/literata-normal-300-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Beim Einflug ist der sichtbare Name der fliegende Schriftzug (#wm), danach der in der Karte: beide gleich dünn */
+html:not(#ka):not(#kb) .hero6 .h6-brand,html:not(#ka):not(#kb) .mast .wm,html:not(#ka):not(#kb) .mast .wm .wm-in{font-weight:300!important}
+@media (min-width:701px){
+  html:not(#ka) .hero6{max-width:900px}
+  html:not(#ka) .hero6 .h6-card{grid-template-columns:minmax(0,42%) minmax(0,1fr)}
+  html:not(#ka) .hero6 .h6-bust{margin-left:40px}
+  html:not(#ka):not(#kb) .hero6 .h6-brand{font-size:clamp(1.9rem,3.45vw,3.1rem)!important}
+}
+
+/* ===== Version 212 (3): Sockel ragt über die Karte hinaus und blendet nach unten aus; Behandlungskarte schmaler mit Büste ohne Sockel ===== */
+/* Das Bild ist unten um 16 % verlängert (--bk = Bildhöhe / sichtbare Höhe); Büste, Größe und Position bleiben gleich */
+html:not(#ka) .hero6 .h6-bust{--bk:1.1597}
+html:not(#ka):not(#kb) .hero6 .h6-img{height:calc(var(--bh) * var(--bk))!important}
+@media (min-width:701px){
+  html:not(#ka):not(#kb) .hero6 .h6-img{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% / var(--bk)),transparent 100%)!important;mask-image:linear-gradient(180deg,#000 calc(100% / var(--bk)),transparent 100%)!important}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#kb) .hero6 .h6-img{clip-path:inset(0 0 calc(100% - 100% / var(--bk)) 0);-webkit-mask-image:linear-gradient(180deg,#000 calc(78% / var(--bk)),transparent calc(100% / var(--bk)))!important;mask-image:linear-gradient(180deg,#000 calc(78% / var(--bk)),transparent calc(100% / var(--bk)))!important}
+}
+/* Behandlungskarte: nur die Büste ohne Sockel, Karte schmaler (Wasserzeichen rücken zusammen) */
+html:not(#ka) .lei-sum{max-width:620px}
+html:not(#ka) .lei-sum::before{background:url(assets/hero-bust-nobase.webp) 50% 55%/auto 86% no-repeat}
+:root[data-theme="dark"] html:not(#ka) .lei-sum::before,html:not(#ka)[data-theme="dark"] .lei-sum::before{background-image:url(assets/hero-bust-nobase.webp)}
+
+/* ===== Version 212 (4): Zeitstrahl „Mein Weg“ ===== */
+/* Umgedrehte Karte (Bild): Symbole nur noch ganz schwach, damit das Foto frei bleibt */
+html:not(#ka) #tl>li.ka-card>.node{transition:opacity .5s cubic-bezier(.25,.8,.35,1)}
+html:not(#ka) #tl>li.ka-card.ka-flip>.node{opacity:.14!important}
+/* Vergleichsregler: nur der Regler ist ziehbar, ein Klick aufs Bild dreht die Karte zurück */
+html:not(#ka) .tl-cmp{cursor:pointer;touch-action:pan-y}
+html:not(#ka) .cmp-range{pointer-events:none!important}
+/* Schmale Tablets: Karten höher, damit die letzte Textzeile nicht ins Dreh-Symbol unten rechts läuft */
+@media (min-width:701px) and (max-width:900px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) body #tl>li.ka-card>.tl-front,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) body #tl>li.ka-card>.tl-back{height:164px!important;aspect-ratio:auto!important}
+}
+
+/* ===== Version 212: gleich große Hero-Knöpfe + grünes Symbol, auslaufende Zeitleiste, Navigation ab 860 px in der Leiste ===== */
+html:not(#ka) .hero6 .h6-actions .h6-btn{width:11.6em!important;min-width:11.6em!important;justify-content:center!important}
+html:not(#ka) .hero6 .h6-btn .h6-spk{color:#9be8b0!important}
+html:not(#ka)[data-theme="dark"] .hero6 .h6-btn .h6-spk{color:#004d17!important}
+/* Zeitleiste: Punkte nach der letzten Station, blenden aus */
+html:not(#ka):not(#kb) body #tl>li:last-child{position:relative}
+@media (max-width:700px) and (orientation:portrait){
+  html:not(#ka):not(#kb) body #tl{margin-bottom:64px!important}
+  html:not(#ka):not(#kb) body #tl>li:last-child::after{content:"";display:block;position:absolute;left:50%;margin-left:-3px;top:calc(100% + 8px);width:6px;height:56px;background:radial-gradient(circle,var(--head) 1.6px,transparent 2.2px) 50% 0/6px 14px repeat-y;-webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent);opacity:.8;pointer-events:none}
+}
+@media (min-width:1180px){
+  html:not(#ka):not(#kb) body #tl>li:last-child::after{content:"";display:block;position:absolute;left:calc(100% + 10px);top:35px;width:84px;height:6px;background:radial-gradient(circle,var(--head) 1.6px,transparent 2.2px) 0 50%/14px 6px repeat-x;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent);opacity:.8;pointer-events:none}
+}
+
+/* Version 212: Büste im Behandlungskarten-Wasserzeichen sitzt bündig auf der unteren Kante */
+html:not(#ka) .lei-sum::before{background-position:50% 100%!important;background-size:auto 92%!important}
+
+/* Version 212: Preise in den Behandlungstabellen nicht fett */
+html:not(#ka) article.grp td.pr,html:not(#ka) article.grp td.pr *,html:not(#ka) article.grp td:last-child:not(.pr-note),html:not(#ka) .cprices td:last-child{font-weight:400!important}
+html:not(#ka) article.grp td.pr s{font-weight:400!important}
+
+/* Version 212: "Hallo, ich bin Manuel!" im Querformat rechtsbündig wie Unterzeile und Text (war mittig, dadurch verschoben) */
+@media (min-width:701px){html:not(#ka) .sum-hello .h7-name{text-align:right!important}}
+/* Dahlie als blasses Foto-Wasserzeichen im Longevity-Block */
+html:not(#ka) .lon-box .lon-wm{width:300px;height:300px;background:url(assets/dahlia.webp) 50% 50%/contain no-repeat;opacity:.3;filter:saturate(1.5) contrast(1.15)}
+html:not(#ka) .lon-box .lon-wm .ico{display:none}
+:root[data-theme="dark"] html:not(#ka) .lon-box .lon-wm,html:not(#ka)[data-theme="dark"] .lon-box .lon-wm{opacity:.16;mix-blend-mode:screen;filter:grayscale(.4) brightness(1.1)}
+@media (max-width:700px){html:not(#ka) .lon-box .lon-wm{width:240px;height:240px}}

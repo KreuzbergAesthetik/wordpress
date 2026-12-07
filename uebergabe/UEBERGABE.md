@@ -1,6 +1,6 @@
 # Übergabe: Website Kreuzberg Ästhetik (WordPress-Theme)
 
-Stand: 7. Dezember 2026. **Theme-Version 211 wird veröffentlicht** (Intro v3 mit Karten-Logo als Header-Logo, Erstgespräch-Checkliste zum Ausfüllen und Senden, alle Änderungen seit 210; vorher: Version 210 = (Menü-Übergang: Unschärfe blendet ein statt einzuschieben, Verlauf links→rechts bleibt, Panel schwebt danach von rechts ein). Nächste Version 211.
+Stand: 7. Dezember 2026. **Theme-Version 212 ist veröffentlicht** (neue Startseite/Hero, Header-Navigation, Zeitleiste mit Bildern, Dahlie im Longevity-Block, Online-Ausfüllformular der Checkliste wieder entfernt; Basis war 211). Nächste Version 213.
 
 ## OFFENER STAND (Übergabe, 7. Dezember 2026) – ZUERST LESEN
 
@@ -13,7 +13,7 @@ Wunsch von Manuel (wörtlich sinngemäß): Dort, wo später der Header sitzt, st
 - Unklar: Ob „Willkommen bei“ am Ende wieder in der Karte über dem Schriftzug stehen soll (aktuell ja, per CSS-Fade) – Manuel hat widersprochen; nachfragen.
 
 **2. Erstgespräch-Checkliste (Ablauf-Seite, `inc/views.php` Block `.check`, id `checkliste`)**
-Manuel: „die gesamte Checkliste mit den ausfüllbaren Optionen einbauen“. Fertig: Klemmbrett-Wasserzeichen, Checkbox-Liste, Button „Liste als PDF“ (`assets/erstgespraech-checkliste.pdf`), Button „Online ausfüllen und senden“ (klappt `form.ck-form` auf, Toggle-Skript am Ende von script.js), Formular mit Name, E-Mail, Feld je Punkt, Einwilligung, Honeypot, Nonce. Versand: `ka_checklist_handler()` in `functions.php` (admin-post `ka_checklist`, `wp_mail` an `ka_raw('email')`, Rücksprung `?ka=clsent|clerror#checkliste`). Texte in `inc/lang/en.json`/`es.json`. CSS-Block `.ck-*` plus Überschreibung gegen die globalen `form{}`-Regeln (Ende von style.css) – Layout bei 1440 und 390 hell geprüft, **Dark noch nicht gesehen**. **Noch offen:** echter Mail-Test auf dem Server nach der Veröffentlichung; Bildvorschlag-Thread 8e824efc („Das einbauen“) beantworten und auflösen.
+Manuel (7. Dezember): „Nimm das Online-Ausfüllformular wieder von der Seite.“ Entfernt: Button „Online ausfüllen und senden“, Formular, Rückmeldung, Handler `ka_checklist_handler` und Skript. Geblieben: Klemmbrett-Wasserzeichen, Checkbox-Liste, Button „Liste als PDF“ (`assets/erstgespraech-checkliste.pdf`). Die `.ck-*`-Formular-CSS und die Übersetzungsstrings sind ungenutzt und dürfen später weg.
 
 **3. Weitere ungeveröffentlichte Änderungen seit 210** (alle bleiben für 211): Krähenfüße/(Browlift), Atlas-Opener, mobile drei Kategorie-Selects, dunkle Gast-Chat-Blasen, neue Startseite (Hero/Hallo-Bereich), Headerleiste, Seitenmenü, Porträt-Halo/Schatten, Büsten-Wasserzeichen in der Behandlungskarte, Zeitleiste mit Bildern, flaches Logo.
 

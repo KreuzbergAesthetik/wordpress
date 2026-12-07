@@ -12,7 +12,7 @@ $GLOBALS['lp']=0; $GLOBALS['lt']='Impressum';
 function get_page_by_path($s){return null;} function apply_filters($t,$c){return $c;} function get_the_content(){return '';} function get_the_title(){return $GLOBALS['lt'];}
 function have_posts(){ if($GLOBALS['lp']<1){return true;} return false;} function the_post(){$GLOBALS['lp']++;}
 function the_title(){echo $GLOBALS['lt'];} function the_content(){}
-require 'inc/icons.php'; require 'inc/content.php'; require 'inc/views.php';
+require 'inc/i18n.php'; require 'inc/icons.php'; require 'inc/content.php'; require 'inc/atlas.php'; require 'inc/views.php';
 ka_chrome();
 echo '<div class="kview" data-view="home"><main class="view view-home">'; $GLOBALS['ka_view']='home'; ka_view_home(); echo '</main></div>';
 foreach ([['ueber-mich','about'],['leistungen','services'],['ablauf','process'],['kontakt','contact']] as $v){

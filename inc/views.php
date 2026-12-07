@@ -197,8 +197,8 @@ function ka_view_home() {
   <header class="hero6" id="start">
     <div class="h6-card">
       <figure class="h6-bust" aria-hidden="true">
-        <img class="h6-img h6-img-l" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust.webp' ) ); ?>" width="940" height="1252" alt="" fetchpriority="high">
-        <img class="h6-img h6-img-d" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust-dark.webp' ) ); ?>" width="940" height="1252" alt="" loading="lazy">
+        <img class="h6-img h6-img-l" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust.webp' ) ); ?>" width="1120" height="1452" alt="" fetchpriority="high">
+        <img class="h6-img h6-img-d" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust-dark.webp' ) ); ?>" width="1120" height="1452" alt="" loading="lazy">
       </figure>
       <div class="h6-copy">
         <p class="hero-greeting h6-lead"><?php echo ka( 'lead_in' ); ?></p>
@@ -207,7 +207,7 @@ function ka_view_home() {
         <p class="h6-loc"><?php echo ka( 'hero_loc' ); ?></p>
         <div class="div h6-div" aria-hidden="true"><span class="hgi"></span></div>
         <p class="h6-actions">
-          <a class="btn hero-act h6-btn h6-btn-main" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><span><?php echo ka( 'lei_eyebrow' ); ?></span></a>
+          <a class="btn hero-act h6-btn h6-btn-main" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><?php echo ka_icon( 'sparkle', 'ico fillable h6-spk' ); ?><span><?php echo ka( 'lei_eyebrow' ); ?></span></a>
           <a class="btn hero-act h6-btn h6-btn-line" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><?php echo ka_icon( 'mail', 'ico fillable' ); ?><span><?php echo ka( 'kon_eyebrow' ); ?></span></a>
         </p>
       </div>
@@ -513,7 +513,7 @@ function ka_view_services() {
       <?php if ( $lon_grp ) : ?>
       <div class="div lon-div" aria-hidden="true"><span class="hgi"></span></div>
       <div class="lon-box lon-services">
-        <span class="lon-wm" aria-hidden="true"><?php echo ka_icon( 'leaf' ); ?></span>
+        <span class="lon-wm" aria-hidden="true"></span>
         <h3 class="lon-h"><?php echo esc_html( $lon_grp['title'] ); ?></h3>
         <?php if ( $lon_grp['desc'] ) : ?><p><?php echo ka_mark( esc_html( implode( ' ', $lon_grp['desc'] ) ) ); ?></p><?php endif; ?>
         <p class="lon-cta"><?php echo ka( 'about_lon_cta' ); ?></p>
@@ -550,7 +550,7 @@ function ka_view_process() {
       <?php endforeach; ?>
     </ol>
     <div class="div step-check-div" aria-hidden="true"><span class="hgi"></span></div>
-    <?php $cka = isset( $_GET['ka'] ) ? sanitize_key( wp_unslash( $_GET['ka'] ) ) : ''; $cl_items = ka_lines( 'check_items' ); ?>
+    <?php $cl_items = ka_lines( 'check_items' ); ?>
     <div class="check" id="checkliste">
       <svg class="ka-clip" viewBox="0 0 200 260" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="26" width="156" height="222" rx="14"/><rect x="38" y="46" width="124" height="188" rx="4"/><path d="M74 26v-6a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8v6"/><rect x="66" y="22" width="68" height="26" rx="7"/><circle cx="100" cy="17" r="3.4"/><path d="M54 80l7 7 12-14M84 80h60M54 114l7 7 12-14M84 114h52M54 148l7 7 12-14M84 148h58M58 182h11M84 182h40"/><path d="M148 214l38-62 10 6-38 62-13 7z"/><path d="M182 158l10 6M145 226l3-12"/></svg>
       <h3><?php echo ka( 'check_h3' ); ?></h3>
@@ -562,27 +562,8 @@ function ka_view_process() {
       </ul>
       <div class="ck-acts">
         <a class="btn ck-btn ck-dl" download href="<?php echo esc_url( get_theme_file_uri( 'assets/erstgespraech-checkliste.pdf' ) ); ?>"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><?php echo esc_html( ka_t( 'Liste als PDF' ) ); ?></a>
-        <button type="button" class="btn ck-btn ck-send-open" aria-expanded="<?php echo $cka && 0 === strpos( $cka, 'cl' ) ? 'true' : 'false'; ?>"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg><?php echo esc_html( ka_t( 'Online ausfüllen und senden' ) ); ?></button>
       </div>
       <p class="ck-hint"><?php echo esc_html( ka_t( 'Das PDF kannst Du am Computer ausfüllen oder ausdrucken und von Hand ausfüllen.' ) ); ?></p>
-      <p id="ck-note" class="ck-ok<?php echo 'clsent' === $cka ? '' : ' ck-err'; ?>" role="status" tabindex="-1"<?php echo 0 === strpos( $cka, 'cl' ) ? '' : ' hidden'; ?>><?php echo 'clsent' === $cka ? esc_html( ka_t( 'Danke, Deine Liste ist bei mir angekommen. Ich melde mich bei Dir.' ) ) : ( 0 === strpos( $cka, 'cl' ) ? esc_html( ka_t( 'Das Senden hat leider nicht geklappt. Bitte versuche es noch einmal oder schreibe mir direkt.' ) ) : '' ); ?></p>
-      <form class="ck-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"<?php echo $cka && 0 === strpos( $cka, 'cl' ) && 'clsent' !== $cka ? '' : ' hidden'; ?>>
-        <input type="hidden" name="action" value="ka_checklist">
-        <input type="hidden" name="ka_lang" value="<?php echo esc_attr( ka_lang() ); ?>">
-        <input type="hidden" name="ka_back" value="<?php echo esc_url( ka_url( 'ablauf' ) ); ?>">
-        <?php wp_nonce_field( 'ka_checklist', 'ka_nonce' ); ?>
-        <div class="hp" aria-hidden="true"><label><?php echo esc_html( ka_t( 'Bitte leer lassen' ) ); ?><input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="ckf-two">
-          <label class="ckf-row"><span><?php echo esc_html( ka_t( 'Name' ) ); ?></span><input type="text" name="name" autocomplete="name" required></label>
-          <label class="ckf-row"><span><?php echo esc_html( ka_t( 'E-Mail' ) ); ?></span><input type="email" name="email" autocomplete="email" required></label>
-        </div>
-        <?php foreach ( $cl_items as $i => $c ) : ?>
-        <label class="ckf-row"><span><?php echo esc_html( $c ); ?></span><textarea rows="2" name="f<?php echo (int) $i; ?>"></textarea></label>
-        <?php endforeach; ?>
-        <label class="ckf-consent"><input type="checkbox" name="consent" value="1" required><span><?php echo ka( 'kon_consent' ); ?></span></label>
-        <button class="btn deep" type="submit"><?php echo esc_html( ka_t( 'Liste senden' ) ); ?></button>
-        <p class="form-srv"><?php echo esc_html( ka_t( 'Deine Angaben werden direkt über meinen eigenen Server übermittelt.' ) ); ?></p>
-      </form>
     </div>
   </div>
 </section>
