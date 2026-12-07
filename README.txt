@@ -69,7 +69,7 @@ Karten und Abstände
 Geräte
 - Handy: bis 700 px Breite. Eine Spalte, Porträt mittig.
 - Tablet hochkant (701 bis 900 px, Hochformat): Startbereich wie Desktop, aber auf volle Breite vergrößert (--u: 1.22vw).
-- Querformat und Desktop (ab 701 px): Startbereich in --u = min(1vw, 16px), Text links, Porträt rechts. Behandlungskarten zweispaltig (links Filler und Haut, rechts Neuromodulator und Pakete).
+- Querformat und Desktop (ab 701 px): Startbereich in --u = min(1vw, 16px), Text links, Porträt rechts. Behandlungskarten zweispaltig (links Neuromodulator und Pakete, rechts Filler und Haut).
 - Nirgends seitliches Scrollen. Der schwebende Nachrichtenknopf ist ausgeblendet, solange der Text des Startbereichs, das Kontaktband, das Formular oder die Fußzeile zu sehen ist.
 
 Technik beim Schreiben von CSS
