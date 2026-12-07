@@ -197,8 +197,8 @@ function ka_view_home() {
   <header class="hero6" id="start">
     <div class="h6-card">
       <figure class="h6-bust" aria-hidden="true">
-        <img class="h6-img h6-img-l" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust.webp' ) ); ?>" width="940" height="1252" alt="" fetchpriority="high">
-        <img class="h6-img h6-img-d" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust-dark.webp' ) ); ?>" width="940" height="1252" alt="" loading="lazy">
+        <img class="h6-img h6-img-l" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust.webp' ) ); ?>" width="1120" height="1452" alt="" fetchpriority="high">
+        <img class="h6-img h6-img-d" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust-dark.webp' ) ); ?>" width="1120" height="1452" alt="" loading="lazy">
       </figure>
       <div class="h6-copy">
         <p class="hero-greeting h6-lead"><?php echo ka( 'lead_in' ); ?></p>

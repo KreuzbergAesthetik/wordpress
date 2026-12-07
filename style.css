@@ -6386,3 +6386,30 @@ html:not(#ka):not(#kb) .hero6 .h6-brand,html:not(#ka):not(#kb) .mast .wm,html:no
   html:not(#ka) .hero6 .h6-bust{margin-left:40px}
   html:not(#ka):not(#kb) .hero6 .h6-brand{font-size:clamp(1.9rem,3.45vw,3.1rem)!important}
 }
+
+/* ===== Version 212 (3): Sockel ragt über die Karte hinaus und blendet nach unten aus; Behandlungskarte schmaler mit Büste ohne Sockel ===== */
+/* Das Bild ist unten um 16 % verlängert (--bk = Bildhöhe / sichtbare Höhe); Büste, Größe und Position bleiben gleich */
+html:not(#ka) .hero6 .h6-bust{--bk:1.1597}
+html:not(#ka):not(#kb) .hero6 .h6-img{height:calc(var(--bh) * var(--bk))!important}
+@media (min-width:701px){
+  html:not(#ka):not(#kb) .hero6 .h6-img{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% / var(--bk)),transparent 100%)!important;mask-image:linear-gradient(180deg,#000 calc(100% / var(--bk)),transparent 100%)!important}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#kb) .hero6 .h6-img{clip-path:inset(0 0 calc(100% - 100% / var(--bk)) 0);-webkit-mask-image:linear-gradient(180deg,#000 calc(78% / var(--bk)),transparent calc(100% / var(--bk)))!important;mask-image:linear-gradient(180deg,#000 calc(78% / var(--bk)),transparent calc(100% / var(--bk)))!important}
+}
+/* Behandlungskarte: nur die Büste ohne Sockel, Karte schmaler (Wasserzeichen rücken zusammen) */
+html:not(#ka) .lei-sum{max-width:620px}
+html:not(#ka) .lei-sum::before{background:url(assets/hero-bust-nobase.webp) 50% 55%/auto 86% no-repeat}
+:root[data-theme="dark"] html:not(#ka) .lei-sum::before,html:not(#ka)[data-theme="dark"] .lei-sum::before{background-image:url(assets/hero-bust-nobase.webp)}
+
+/* ===== Version 212 (4): Zeitstrahl „Mein Weg“ ===== */
+/* Umgedrehte Karte (Bild): Symbole nur noch ganz schwach, damit das Foto frei bleibt */
+html:not(#ka) #tl>li.ka-card>.node{transition:opacity .5s cubic-bezier(.25,.8,.35,1)}
+html:not(#ka) #tl>li.ka-card.ka-flip>.node{opacity:.14!important}
+/* Vergleichsregler: nur der Regler ist ziehbar, ein Klick aufs Bild dreht die Karte zurück */
+html:not(#ka) .tl-cmp{cursor:pointer;touch-action:pan-y}
+html:not(#ka) .cmp-range{pointer-events:none!important}
+/* Schmale Tablets: Karten höher, damit die letzte Textzeile nicht ins Dreh-Symbol unten rechts läuft */
+@media (min-width:701px) and (max-width:900px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) body #tl>li.ka-card>.tl-front,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) body #tl>li.ka-card>.tl-back{height:164px!important;aspect-ratio:auto!important}
+}
