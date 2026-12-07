@@ -76,7 +76,7 @@ for d in drop: css=re.sub(r'(?m)^'+d+r'\s*$','',css)
 css=css.replace(':root[data-theme=dark] body,:root[data-theme=dark] #kafix-mimik{color-scheme:dark}',':root[data-theme=dark] #kafix-mimik{color-scheme:dark}').replace(':root[data-theme=light] body,:root[data-theme=light] #kafix-mimik{color-scheme:light}',':root[data-theme=light] #kafix-mimik{color-scheme:light}')
 css=css.replace('--serif:"Libre Baskerville",Baskerville,Georgia,serif;--sans:Montserrat,"Avenir Next","Segoe UI",Arial,sans-serif;',"--serif:'Literata',Georgia,serif;--sans:'Quicksand','Segoe UI',system-ui,sans-serif;")
 css+='\n#kafix-mimik .kafix-dev{display:none!important}\n'
-css+='''.atlas-det{margin-top:1.6rem}.atlas-det>summary{list-style:none;display:table;margin:0 auto 1.6rem;text-align:center}.atlas-det>summary::-webkit-details-marker{display:none}.atlas-det .atlas-open-open{display:none}.atlas-det[open] .atlas-open-open{display:inline}.atlas-det[open] .atlas-open-closed{display:none}
+css+='''.atlas-faq{margin:1.6rem auto 1.6rem}.atlas-toggle .atlas-open-open{display:none}.atlas-toggle[open] .atlas-open-open{display:inline}.atlas-toggle[open] .atlas-open-closed{display:none}.faq .atlas-toggle summary{justify-content:flex-start}.faq .atlas-toggle summary .faq-q{flex:1}.faq .atlas-toggle summary::after{content:"+";transform:none!important}.faq .atlas-toggle[open] summary::after{content:"\\2212";transform:none!important}.atlas-body[hidden]{display:none}
 '''
 assert re.search(r'(?m)^:root\{',css) is None
 css+='''
@@ -94,6 +94,9 @@ css+='''
 #kafix-mimik .kafix-paper .kafix-bar .kafix-seg button{min-height:30px;min-width:34px;padding:5px 6px}
 #kafix-mimik .kafix-paper .kafix-bar .kafix-vlabel{left:calc(100% + 8px);bottom:auto;top:50%;transform:translateY(-50%)}
 '''
+css+="""#kafix-mimik .kafix-mobile-picker select.kafix-catsel{width:100%;min-height:43px;border:1px solid var(--rule);border-radius:9px;padding:7px 10px;color:var(--navy);background:light-dark(#fff,#0d2f86);font:500 16px/1.2 var(--sans)}
+#kafix-mimik .kafix-mobile-picker select[hidden]{display:none!important}
+"""
 open(T+'assets/muskelatlas.css','w').write(css.strip()+'\n')
 
 css+='''
@@ -122,6 +125,19 @@ css+='''
 css+='''
 #kafix-mimik .kafix-skull .kafix-bonepiece,#kafix-mimik .kafix-skull .kafix-zygoma{fill:#c8944a;stroke:none}
 #kafix-mimik .kafix-bone-dot{background:#c8944a;border-color:transparent}
+'''
+css+='''
+html:not(#ka) .faq.atlas-faq details.atlas-toggle{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 .2rem!important}
+html:not(#ka) .faq.atlas-faq details.atlas-toggle:hover{box-shadow:none!important}
+html:not(#ka) .faq.atlas-faq details.atlas-toggle summary{border-radius:12px}
+html:not(#ka) .faq.atlas-faq details.atlas-toggle>summary{background-image:none!important;display:flex!important;justify-content:center!important;align-items:center;gap:.6em;text-align:center;padding:1.1rem 0!important;background:none!important;border:0!important;box-shadow:none!important;font-family:Literata,Georgia,serif!important;font-weight:500!important;font-size:1.5rem!important;line-height:1.2!important;color:var(--head)!important;cursor:pointer}
+html:not(#ka) .faq.atlas-faq details.atlas-toggle>summary .faq-ico{display:none!important}
+html:not(#ka) .faq.atlas-faq details.atlas-toggle>summary .faq-q{flex:0 1 auto!important;font:inherit!important;color:inherit!important}
+html:not(#ka) .faq.atlas-faq details.atlas-toggle>summary::after{content:""!important;position:static!important;display:block;flex:none;width:.62em;height:.62em;transform:none!important;opacity:.75;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat!important;transition:background-size .25s ease}
+html:not(#ka) .faq.atlas-faq details.atlas-toggle[open]>summary::after{background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 0 no-repeat!important}
+@media(min-width:701px){html:not(#ka) .faq.atlas-faq details.atlas-toggle>summary{font-size:1.75rem!important}}
+:root[data-theme="dark"] .faq.atlas-faq details.atlas-toggle>summary{color:var(--head)!important}
+html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-toggle,html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-toggle:hover,html:not(#ka):not(#kb):not(#kc):not(.calm)[data-theme="dark"] .faq.atlas-faq details.atlas-toggle:hover{background:none!important;background-image:none!important;box-shadow:none!important;border:0!important;transform:none!important}
 '''
 open(T+'assets/muskelatlas.css','w').write(css.strip()+'\n')
 # ---- js
@@ -172,7 +188,24 @@ rep2("regions.forEach(([title,items])=>{","const regionOf=new Map();\nregions.fo
 rep2("html('h3','',title,region);","const h3=html('h3','',null,region);const hb=html('button','kafix-regbtn',title,h3);hb.type='button';region.classList.toggle('is-collapsed',ri!==0);hb.setAttribute('aria-expanded',String(ri===0));hb.addEventListener('click',()=>{const c=region.classList.toggle('is-collapsed');hb.setAttribute('aria-expanded',String(!c))});")
 rep2("detailsById.set(t.id,{row,btn,info});","detailsById.set(t.id,{row,btn,info});regionOf.set(t.id,[region,hb]);")
 rep2("const t=byId[id];selected=t?id:'';","const t=byId[id];selected=t?id:'';\n const g=t&&regionOf.get(id);if(g){g[0].classList.remove('is-collapsed');g[1].setAttribute('aria-expanded','true')}")
-js+="\n;document.querySelectorAll('.kafix-seg button').forEach(b=>b.title=b.getAttribute('aria-label')||'');\n;(()=>{const d=document.querySelector('.atlas-det');if(!d)return;const o=()=>{if(location.hash==='#muskelatlas'){d.open=true;const e=document.getElementById('muskelatlas');e&&e.scrollIntoView()}};o();addEventListener('hashchange',o)})();\n"
+js+="\n;document.querySelectorAll('.kafix-seg button').forEach(b=>b.title=b.getAttribute('aria-label')||'');\n;(()=>{const d=document.querySelector('.atlas-toggle'),bd=document.querySelector('.atlas-body');if(!d||!bd)return;const sync=()=>{bd.hidden=!d.open};d.addEventListener('toggle',sync);const o=()=>{if(location.hash==='#muskelatlas'){d.open=true;sync();const e=document.getElementById('muskelatlas');e&&e.scrollIntoView()}};o();addEventListener('hashchange',o)})();\n"
+
+# ---- Krähenfüße: oberer äußerer Anteil gehört zur zugelassenen Behandlung; "Seitliches Brauenlifting" entfällt als eigener Eintrag
+import re as _re
+_n=len(js)
+js=_re.sub(r', \{"id": "braue".*?"effect": "[^"]*"\}','',js,count=1,flags=_re.S)
+assert len(js)<_n,'braue nicht entfernt'
+def rep3(a,c):
+    global js
+    assert js.count(a)==1,a
+    js=js.replace(a,c)
+rep3("const offLabel=['braue',","const offLabel=[")
+K_OLD_N="Der Augenringmuskel schließt das Auge. Beim Lachen zieht sein äußerer Teil die Haut zum Auge hin und es bilden sich fächerförmige Fältchen."
+K_NEW_N=K_OLD_N+" Sein oberer äußerer Anteil zieht zudem das äußere Brauenende abwärts."
+K_OLD_E="das Lächeln bleibt, weil der große Jochbeinmuskel, der Hauptheber beim Lächeln, unberührt bleibt."
+K_NEW_E=K_OLD_E+" Lässt auch der abwärts gerichtete Zug am Brauenende nach, kann sich dieses leicht heben (Browlift)."
+rep3('"brief": "Seitlicher Augenringmuskel", "latin": "M. orbicularis oculi · seitlicher Anteil", "parts": ["outerEye"], "normal": "'+K_OLD_N,'"brief": "Seitlicher Augenringmuskel", "latin": "M. orbicularis oculi · seitlicher und oberer äußerer Anteil", "parts": ["outerEye", "browEye"], "normal": "'+K_NEW_N)
+rep3(K_OLD_E+'"}','' if False else K_NEW_E+'"}')
 for o,n in (("Eine Behandlung kommt nur im Einzelfall in Frage, nach strenger ärztlicher Prüfung und ausführlicher Aufklärung.","Eine Behandlung kommt nur im Einzelfall in Frage und setzt eine ausführliche Aufklärung voraus."),("Nur nach strenger ärztlicher Prüfung","Nur im Einzelfall möglich"),("Schädel einblenden","Knochen einblenden"),("Schädel ausblenden","Knochen ausblenden")):
     assert o in js,o
     js=js.replace(o,n)
@@ -180,6 +213,18 @@ assert 'Nur nach ärztlicher Prüfung' in html
 html=html.replace('Nur nach ärztlicher Prüfung','Nur im Einzelfall')
 assert '<i class="kafix-bone-dot"></i>Schädel<' in html
 html=html.replace('<i class="kafix-bone-dot"></i>Schädel<','<i class="kafix-bone-dot"></i>Knochen<').replace('Schädel einblenden','Knochen einblenden')
+# Handy: Auswahl nach den drei Hauptkategorien (je ein Menü)
+_pairs=[
+("const optgroup=html('optgroup','',null,select);optgroup.label=title;",
+ "select.hidden=true;const csel=html('select','kafix-catsel',null,select.parentNode);csel.setAttribute('aria-label',title);catSels.push(csel);html('option','',title,csel).value='';const optgroup=csel;"),
+("const regionOf=new Map();","const regionOf=new Map();const catSels=[];"),
+(" select.value=selected;"," catSels.forEach(c=>{c.value=[...c.options].some(o=>o.value===selected)?selected:''});"),
+("select.addEventListener('change',()=>choose(select.value));","catSels.forEach(c=>c.addEventListener('change',()=>choose(c.value)));"),
+("if(select.getClientRects().length) select.focus({preventScroll:true})","const vs=catSels.find(c=>c.getClientRects().length);if(vs) vs.focus({preventScroll:true})"),
+]
+for _a,_b in _pairs:
+    assert _a in js,_a
+    js=js.replace(_a,_b)
 open(T+'assets/muskelatlas.js','w').write(js.strip()+'\n')
 # ---- Markup-Datei
 open(T+'inc/atlas.php','w').write("""<?php
@@ -221,10 +266,10 @@ function ka_atlas() {
       <h2 id="atlas-h2">Was bei welcher Behandlung entspannt wird</h2>
       <p>Ein Blick auf die Gesichtsmuskeln: Wähle eine Behandlung, dann leuchten die dabei beteiligten Muskeln auf.</p>
     </div>
-    <details class="atlas-det">
-      <summary class="btn atlas-open"><span class="atlas-open-closed">Muskelatlas ansehen</span><span class="atlas-open-open">Muskelatlas schließen</span></summary>
+    <div class="faq atlas-faq"><details class="atlas-toggle"><summary><span class="faq-ico" aria-hidden="true"><?php echo ka_icon( 'document', 'ico' ); ?></span><span class="faq-q"><span class="atlas-open-closed">Muskelatlas ansehen</span><span class="atlas-open-open">Muskelatlas schließen</span></span></summary></details></div>
+    <div class="atlas-body" hidden>
 """+html.strip()+"""
-    </details>
+    </div>
   </div>
 </section>
 <?php

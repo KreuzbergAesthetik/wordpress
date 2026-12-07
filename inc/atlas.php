@@ -37,8 +37,8 @@ function ka_atlas() {
       <h2 id="atlas-h2">Was bei welcher Behandlung entspannt wird</h2>
       <p>Ein Blick auf die Gesichtsmuskeln: Wähle eine Behandlung, dann leuchten die dabei beteiligten Muskeln auf.</p>
     </div>
-    <details class="atlas-det">
-      <summary class="btn atlas-open"><span class="atlas-open-closed">Muskelatlas ansehen</span><span class="atlas-open-open">Muskelatlas schließen</span></summary>
+    <div class="faq atlas-faq"><details class="atlas-toggle"><summary><span class="faq-ico" aria-hidden="true"><?php echo ka_icon( 'document', 'ico' ); ?></span><span class="faq-q"><span class="atlas-open-closed">Muskelatlas ansehen</span><span class="atlas-open-open">Muskelatlas schließen</span></span></summary></details></div>
+    <div class="atlas-body" hidden>
 <div id="kafix-mimik" lang="<?php echo esc_attr( ka_lang() ); ?>" data-mode="light">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 </defs></svg>
@@ -110,7 +110,7 @@ function ka_atlas() {
   </div>
   <span class="kafix-sr" id="kafix-live" aria-live="polite"></span>
 </div>
-    </details>
+    </div>
   </div>
 </section>
 <?php

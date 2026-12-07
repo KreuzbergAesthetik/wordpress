@@ -151,6 +151,44 @@ add_action( 'admin_post_nopriv_ka_contact', 'ka_contact_handler' );
 add_action( 'admin_post_ka_contact', 'ka_contact_handler' );
 
 
+/* Erstgespräch-Checkliste: online ausfüllen und senden */
+function ka_checklist_handler() {
+	$back = home_url( '/' );
+	if ( ! empty( $_POST['ka_back'] ) ) {
+		$back = wp_validate_redirect( esc_url_raw( wp_unslash( $_POST['ka_back'] ) ), $back );
+	}
+	$go = function ( $state ) use ( $back ) {
+		wp_safe_redirect( add_query_arg( 'ka', $state, $back ) . '#checkliste' );
+		exit;
+	};
+	if ( ! isset( $_POST['ka_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ka_nonce'] ) ), 'ka_checklist' ) ) {
+		$go( 'clerror' );
+	}
+	if ( ! empty( $_POST['website'] ) ) {
+		$go( 'clsent' );
+	}
+	$name  = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+	$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	if ( '' === $name || ! is_email( $email ) || empty( $_POST['consent'] ) ) {
+		$go( 'clerror' );
+	}
+	$items = ka_lines( 'check_items' );
+	$body  = "Name: $name\nE-Mail: $email\n";
+	foreach ( $items as $i => $label ) {
+		$val   = isset( $_POST[ 'f' . $i ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ 'f' . $i ] ) ) : '';
+		$body .= "\n" . $label . "\n" . ( '' === $val ? '(keine Angabe)' : $val ) . "\n";
+	}
+	$body   .= "\nDie Person hat der Verarbeitung ihrer Angaben zur Vorbereitung des Termins zugestimmt.";
+	$lang    = isset( $_POST['ka_lang'] ) && in_array( $_POST['ka_lang'], array( 'en', 'es' ), true ) ? sanitize_key( wp_unslash( $_POST['ka_lang'] ) ) : 'de';
+	$subject = 'Ausgefüllte Erstgespräch-Liste' . ( 'de' !== $lang ? ' (' . strtoupper( $lang ) . ')' : '' );
+	$headers = array( 'Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . $name . ' <' . $email . '>' );
+	$ok = wp_mail( ka_raw( 'email' ), $subject, $body, $headers );
+	$go( $ok ? 'clsent' : 'clerror' );
+}
+add_action( 'admin_post_nopriv_ka_checklist', 'ka_checklist_handler' );
+add_action( 'admin_post_ka_checklist', 'ka_checklist_handler' );
+
+
 /* Theme-Version sichtbar machen: oben in der schwarzen Admin-Leiste (nur für angemeldete Admins) und als Kommentar im Seitenquelltext. */
 add_action( 'admin_bar_menu', function ( $bar ) {
 	if ( ! current_user_can( 'edit_theme_options' ) ) { return; }

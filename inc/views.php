@@ -32,7 +32,17 @@ function ka_chrome() {
 <div class="mast" id="mast">
   <nav class="mastnav" id="mastnav" aria-label="<?php echo esc_attr( ka_t( 'Hauptnavigation' ) ); ?>">
     <a class="pl" href="<?php echo esc_url( ka_home() ); ?>" aria-label="<?php echo esc_attr( ka_t( 'Zur Startseite' ) ); ?>"><span class="slot-hg"></span></a>
-    <button class="hb" id="hbbtn" type="button" aria-label="<?php echo esc_attr( ka_t( 'Menü öffnen' ) ); ?>" aria-expanded="false" aria-controls="navmenu"><span></span></button>
+    <div class="mn-links">
+      <?php
+      $ka_cur = isset( $GLOBALS['ka_view'] ) ? $GLOBALS['ka_view'] : '';
+      foreach ( array(
+        array( 'services', ka_url( 'leistungen' ), ka( 'lei_eyebrow' ) ),
+        array( 'about', ka_url( 'ueber-mich' ), ka( 'about_eyebrow' ) ),
+        array( 'process', ka_url( 'ablauf' ), ka( 'abl_eyebrow' ) ),
+        array( 'contact', ka_url( 'kontakt' ), ka( 'kon_eyebrow' ) ),
+      ) as $it ) : ?><a href="<?php echo esc_url( $it[1] ); ?>"<?php echo ( $ka_cur === $it[0] ) ? ' aria-current="page"' : ''; ?>><?php echo $it[2]; ?></a><?php endforeach; ?>
+    </div>
+    <button class="hb" id="hbbtn" type="button" aria-label="<?php echo esc_attr( ka_t( 'Menü öffnen' ) ); ?>" aria-expanded="false" aria-controls="navmenu"><span></span><svg class="hb-sl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h10M17 7h4M3 17h4M11 17h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <button class="logo-btn" id="logobtn" type="button" aria-label="<?php echo esc_attr( ka_t( 'Menü öffnen' ) ); ?>" aria-expanded="false" aria-controls="navmenu"></button>
   </nav>
   <a class="wm" id="wm" href="<?php echo esc_url( ka_home() ); ?>"><span class="wm-in"><?php echo ka( 'brand' ); ?></span></a>
@@ -58,7 +68,8 @@ function ka_footer() {
 <div class="scrim" id="scrim"></div>
 <aside class="side" id="navmenu" role="dialog" aria-modal="true" aria-label="<?php echo esc_attr( ka_t( 'Menü' ) ); ?>" aria-hidden="true">
   <div class="side-top"><div class="wmk wmk-side" id="sidehg" aria-hidden="true"><span class="lg-s"></span><span class="lg-f"></span><span class="ls"></span><span class="wst"></span></div><a class="side-home" href="<?php echo esc_url( ka_home() ); ?>" aria-label="<?php echo esc_attr( ka_t( 'Zur Startseite' ) ); ?>"></a><button class="side-close" id="sideclose" type="button" aria-label="<?php echo esc_attr( ka_t( 'Menü schließen' ) ); ?>">&times;</button></div>
-  <nav class="side-links" aria-label="<?php echo esc_attr( ka_t( 'Menü' ) ); ?>">
+  <button class="side-pages-t" id="sidepages" type="button" aria-expanded="false" aria-controls="sidelinks"><span><?php echo esc_html( ka_t( 'Seiten' ) ); ?></span><i aria-hidden="true"></i></button>
+  <nav class="side-links" id="sidelinks" aria-label="<?php echo esc_attr( ka_t( 'Menü' ) ); ?>">
     <?php
     $ka_cur = isset( $GLOBALS['ka_view'] ) ? $GLOBALS['ka_view'] : '';
     $ka_items = array(
@@ -183,45 +194,50 @@ function ka_view_home() {
 	?>
 <div class="hero-only">
   <div class="pin" id="pin"><div class="pinned">
-  <div class="hero-intro">
-    <span class="hg-slot" id="hgslot" aria-hidden="true"></span>
-    <p class="hero-greeting"><?php echo ka( 'lead_in' ); ?></p>
-    <h1 class="hero-brand" id="wmslot"><?php echo ka( 'hero_brand' ); ?></h1>
-    <p class="hero-service"><?php echo ka_inline( 'hero_h1' ); ?></p>
-  </div>
-  <header class="hero hero-v5 glow" id="start">
-    <div class="hero-copy">
-      <div class="hero-head">
-        <p class="hero-greeting"><?php echo ka( 'lead_in' ); ?></p>
-        <h1 class="hero-brand" id="wmslot2"><?php echo ka( 'hero_brand' ); ?></h1>
-        <p class="hero-service"><?php echo ka_inline( 'hero_h1' ); ?></p>
-      </div>
-      <figure class="hero-portrait">
-        <img class="hero-photo" src="<?php echo esc_url( get_theme_file_uri( 'assets/portrait-hero.webp' ) ); ?>" width="900" height="1229" alt="<?php echo esc_attr( ka_raw( 'portrait_alt' ) ); ?>">
+  <header class="hero6" id="start">
+    <div class="h6-card">
+      <figure class="h6-bust" aria-hidden="true">
+        <img class="h6-img h6-img-l" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust.webp' ) ); ?>" width="940" height="1252" alt="" fetchpriority="high">
+        <img class="h6-img h6-img-d" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust-dark.webp' ) ); ?>" width="940" height="1252" alt="" loading="lazy">
       </figure>
-      <div class="hero-who">
-        <h2 class="hero-name"><?php echo preg_replace( '/Manuel/', '<a class="name-link" href="' . esc_url( ka_url( 'ueber-mich' ) ) . '">Manuel</a>', ka( 'hero_name' ), 1 ); ?></h2>
-        <p class="hero-sub"><?php echo ka( 'hero_sub' ); ?></p>
+      <div class="h6-copy">
+        <p class="hero-greeting h6-lead"><?php echo ka( 'lead_in' ); ?></p>
+        <h1 class="hero-brand h6-brand" id="wmslot"><?php echo ka( 'hero_brand' ); ?></h1>
+        <p class="h6-tag"><?php echo ka_inline( 'hero_tag' ); ?></p>
+        <p class="h6-loc"><?php echo ka( 'hero_loc' ); ?></p>
+        <div class="div h6-div" aria-hidden="true"><span class="hgi"></span></div>
+        <p class="h6-actions">
+          <a class="btn hero-act h6-btn h6-btn-main" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><span><?php echo ka( 'lei_eyebrow' ); ?></span></a>
+          <a class="btn hero-act h6-btn h6-btn-line" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><?php echo ka_icon( 'mail', 'ico fillable' ); ?><span><?php echo ka( 'kon_eyebrow' ); ?></span></a>
+        </p>
       </div>
-      <p class="hero-text"><?php echo ka( 'hero_text' ); ?></p>
-      <p class="hero-actions">
-        <a class="btn hero-act hero-act-main" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><?php echo ka_icon( 'sparkle' ); ?><span><?php echo ka( 'lei_eyebrow' ); ?></span></a>
-        <a class="btn hero-act hero-act-line" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><?php echo ka_icon( 'mail', 'ico fillable' ); ?><span><?php echo ka( 'kon_eyebrow' ); ?></span></a>
-      </p>
-      <span class="hero-rule" aria-hidden="true"></span>
-      <div class="div hero-div" aria-hidden="true"><span class="hgi"></span></div>
-      <div class="hero-phil">
-        <h3 class="hero-phil-h"><a class="eyebrow phil-pill" href="<?php echo esc_url( ka_url( 'ueber-mich' ) . '#philosophie' ); ?>"><?php echo rtrim( ka( 'hero_phil_h' ), ':' ); ?></a></h3>
-        <ul class="hero-vals">
+    </div>
+  </header>
+  </div></div>
+</div>
+
+<div class="wrap divwrap h6-after" aria-hidden="true"><div class="div"><span class="hgi"></span></div></div>
+<section class="sum-hello" aria-labelledby="hello-h">
+  <div class="h7">
+    <div class="h7-copy">
+      <h2 class="h7-name" id="hello-h"><?php echo preg_replace( '/Manuel/', '<a class="name-link" href="' . esc_url( ka_url( 'ueber-mich' ) ) . '">Manuel</a>', ka( 'hero_name' ), 1 ); ?></h2>
+      <p class="h7-sub"><?php echo ka( 'hero_sub' ); ?></p>
+      <p class="h7-text"><?php echo ka( 'hero_text' ); ?></p>
+      <div class="div h7-div" aria-hidden="true"><span class="hgi"></span></div>
+      <div class="h7-phil">
+        <h3 class="h7-phil-h"><a class="eyebrow phil-pill" href="<?php echo esc_url( ka_url( 'ueber-mich' ) . '#philosophie' ); ?>"><?php echo rtrim( ka( 'hero_phil_h' ), ':' ); ?></a></h3>
+        <ul class="hero-vals h7-vals">
           <?php $vi = array( 'star', 'heart', 'people' ); foreach ( ka_lines( 'hero_vals' ) as $i => $hv ) : ?>
           <li><a class="hv-link" href="<?php echo esc_url( ka_url( 'ueber-mich' ) . '#wert-' . (int) $i ); ?>"><?php echo ka_icon( $vi[ $i % 3 ] ); ?><span><?php echo esc_html( $hv ); ?></span></a></li>
           <?php endforeach; ?>
         </ul>
       </div>
     </div>
-  </header>
-  </div></div>
-</div>
+    <figure class="h7-portrait">
+      <img class="h7-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/portrait-hero.webp' ) ); ?>" width="1136" height="1551" alt="<?php echo esc_attr( ka_raw( 'portrait_alt' ) ); ?>" loading="lazy">
+    </figure>
+  </div>
+</section>
 
 
 
@@ -260,11 +276,45 @@ function ka_view_home() {
       <h2 id="sum-about-h"><?php echo ka( 'home_tl_h' ); ?></h2>
     </div>
   </div>
-  <?php if ( $tl ) : $ti = array( 'cap', 'plane', 'microscope', 'face', 'hourglass' ); ?>
+  <?php if ( $tl ) : $ti = array( 'cap', 'plane', 'microscope', 'face', 'hourglass' ); $tn = count( $tl ); $timg = ( 5 === $tn );
+  $tu = static function ( $f ) { return esc_url( get_theme_file_uri( 'assets/' . $f ) ); };
+  $turn = '<svg class="tl-turn" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>';
+  $pl = static function ( $t ) { return preg_replace( '/(Würzburg|München|Valencia|Berlin|Kreuzberg Ästhetik)/u', '<i class="pl">$1</i>', str_replace( ' / ', '<br>', esc_html( $t ) ) ); };
+  $bg = static function ( $f, $pos, $size = '' ) use ( $tu ) { return 'background-image:url(' . $tu( $f ) . ');background-position:' . $pos . ( $size ? ';background-size:' . $size : '' ); };
+  ?>
   <div class="wrap tl-wrap">
-    <ol class="tl" id="tl" style="--n:<?php echo (int) count( $tl ); ?>">
-      <?php foreach ( $tl as $i => $e ) : ?>
-      <li><span class="node"><?php echo ( $i === count( $tl ) - 1 ) ? '<span class="wmk wmk-node" aria-hidden="true"><span class="lg-s"></span><span class="lg-f"></span></span>' : ka_icon( $ti[ $i % count( $ti ) ] ) . '<span class="nf" aria-hidden="true">' . ka_icon( $ti[ $i % count( $ti ) ] ) . '</span>'; ?></span><b><?php echo str_replace( ' / ', '<br>', esc_html( $e[0] ) ); ?></b><span><?php echo esc_html( $e[1] ); ?></span></li>
+    <?php if ( $timg ) : $gal = array(
+      array( 'tl-wuerzburg.webp', '50% 55%', 'Würzburg' ),
+      array( 'tl-muenchen.webp', '50% 30%', 'München' ),
+      array( 'tl-valencia.webp', '50% 50%', 'Valencia' ),
+      array( 'tl-gal-pathologie.webp', '50% 50%', ka_t( 'Pathologie' ) ),
+      array( 'tl-gal-berlin.webp', '55% 45%', 'Berlin' ),
+    ); ?>
+    <ul class="ka-gal" aria-label="<?php echo esc_attr( ka_t( 'Stationen' ) ); ?>">
+      <?php foreach ( $gal as $g ) : ?><li><span class="ka-gal-img" style="<?php echo esc_attr( $bg( $g[0], $g[1] ) ); ?>"></span><span class="ka-gal-t"><?php echo esc_html( $g[2] ); ?></span></li><?php endforeach; ?>
+    </ul>
+    <?php endif; ?>
+    <ol class="tl" id="tl" style="--n:<?php echo (int) $tn; ?>">
+      <?php foreach ( $tl as $i => $e ) :
+        $last = ( $i === $tn - 1 );
+        $node = $last ? '<span class="wmk wmk-node" aria-hidden="true"><span class="lg-s"></span><span class="lg-f"></span></span>' : ka_icon( $ti[ $i % count( $ti ) ] ) . '<span class="nf" aria-hidden="true">' . ka_icon( $ti[ $i % count( $ti ) ] ) . '</span>';
+        if ( ! $timg ) : ?>
+      <li><span class="node"><?php echo $node; ?></span><b><?php echo str_replace( ' / ', '<br>', esc_html( $e[0] ) ); ?></b><span><?php echo esc_html( $e[1] ); ?></span></li>
+      <?php else : ?>
+      <li class="ka-card <?php echo ( 0 === $i % 2 ) ? 'side-l' : 'side-r'; ?>" tabindex="0" role="button" aria-label="<?php echo esc_attr( ka_t( 'Bild zur Station zeigen' ) ); ?>"><span class="node"><?php echo $node; ?></span><div class="tl-front"><b><?php echo $pl( $e[0] ); ?></b><span><?php echo esc_html( $e[1] ); ?></span><?php if ( $last ) : ?><img class="tl-wm" alt="" src="<?php echo $tu( 'tl-wm.webp' ); ?>"><?php endif; ?><?php echo $turn; ?></div>
+        <?php if ( 0 === $i ) : $cl = ka_t( 'Würzburg und München vergleichen' ); ?>
+        <div class="tl-back n2"><span class="tl-cmp" style="--x:50%"><span class="tl-img cmp-a" style="<?php echo esc_attr( $bg( 'tl-wuerzburg.webp', '50% 55%' ) ); ?>"><em class="cmp-l">Würzburg</em></span><span class="tl-img cmp-b" style="<?php echo esc_attr( $bg( 'tl-muenchen.webp', '50% 30%' ) ); ?>"><em class="cmp-r">München</em></span><span class="cmp-bar" aria-hidden="true"><i></i></span><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="<?php echo esc_attr( $cl ); ?>"></span></div>
+        <?php elseif ( 1 === $i ) : ?>
+        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-valencia.webp', '50% 50%' ) ); ?>"><em>Valencia</em></span></div>
+        <?php elseif ( 2 === $i ) : ?>
+        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-pathologie.jpg', '50% 50%', 'cover' ) ); ?>"><em><?php echo esc_html( ka_t( 'Pathologie' ) ); ?></em></span></div>
+        <?php elseif ( 3 === $i ) : ?>
+        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-aesthetik.jpg', '75% 40%', 'cover' ) ); ?>"><em><?php echo esc_html( ka_t( 'Ästhetische Medizin' ) ); ?></em></span></div>
+        <?php else : ?>
+        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-kreuzberg.webp', '50% 60%' ) ); ?>"><img class="tl-logo" alt="" src="<?php echo $tu( 'tl-logo.webp' ); ?>"><em>Berlin-Kreuzberg</em></span></div>
+        <?php endif; ?>
+      </li>
+      <?php endif; ?>
       <?php endforeach; ?>
     </ol>
   </div>
@@ -500,14 +550,39 @@ function ka_view_process() {
       <?php endforeach; ?>
     </ol>
     <div class="div step-check-div" aria-hidden="true"><span class="hgi"></span></div>
-    <div class="check">
+    <?php $cka = isset( $_GET['ka'] ) ? sanitize_key( wp_unslash( $_GET['ka'] ) ) : ''; $cl_items = ka_lines( 'check_items' ); ?>
+    <div class="check" id="checkliste">
+      <svg class="ka-clip" viewBox="0 0 200 260" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="26" width="156" height="222" rx="14"/><rect x="38" y="46" width="124" height="188" rx="4"/><path d="M74 26v-6a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8v6"/><rect x="66" y="22" width="68" height="26" rx="7"/><circle cx="100" cy="17" r="3.4"/><path d="M54 80l7 7 12-14M84 80h60M54 114l7 7 12-14M84 114h52M54 148l7 7 12-14M84 148h58M58 182h11M84 182h40"/><path d="M148 214l38-62 10 6-38 62-13 7z"/><path d="M182 158l10 6M145 226l3-12"/></svg>
       <h3><?php echo ka( 'check_h3' ); ?></h3>
       <p><?php echo ka( 'check_intro' ); ?></p>
       <ul>
-        <?php foreach ( ka_lines( 'check_items' ) as $i => $c ) : ?>
+        <?php foreach ( $cl_items as $i => $c ) : ?>
         <li><label for="c<?php echo (int) $i + 1; ?>"><input id="c<?php echo (int) $i + 1; ?>" type="checkbox"><span><?php echo esc_html( $c ); ?></span></label></li>
         <?php endforeach; ?>
       </ul>
+      <div class="ck-acts">
+        <a class="btn ck-btn ck-dl" download href="<?php echo esc_url( get_theme_file_uri( 'assets/erstgespraech-checkliste.pdf' ) ); ?>"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><?php echo esc_html( ka_t( 'Liste als PDF' ) ); ?></a>
+        <button type="button" class="btn ck-btn ck-send-open" aria-expanded="<?php echo $cka && 0 === strpos( $cka, 'cl' ) ? 'true' : 'false'; ?>"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg><?php echo esc_html( ka_t( 'Online ausfüllen und senden' ) ); ?></button>
+      </div>
+      <p class="ck-hint"><?php echo esc_html( ka_t( 'Das PDF kannst Du am Computer ausfüllen oder ausdrucken und von Hand ausfüllen.' ) ); ?></p>
+      <p id="ck-note" class="ck-ok<?php echo 'clsent' === $cka ? '' : ' ck-err'; ?>" role="status" tabindex="-1"<?php echo 0 === strpos( $cka, 'cl' ) ? '' : ' hidden'; ?>><?php echo 'clsent' === $cka ? esc_html( ka_t( 'Danke, Deine Liste ist bei mir angekommen. Ich melde mich bei Dir.' ) ) : ( 0 === strpos( $cka, 'cl' ) ? esc_html( ka_t( 'Das Senden hat leider nicht geklappt. Bitte versuche es noch einmal oder schreibe mir direkt.' ) ) : '' ); ?></p>
+      <form class="ck-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"<?php echo $cka && 0 === strpos( $cka, 'cl' ) && 'clsent' !== $cka ? '' : ' hidden'; ?>>
+        <input type="hidden" name="action" value="ka_checklist">
+        <input type="hidden" name="ka_lang" value="<?php echo esc_attr( ka_lang() ); ?>">
+        <input type="hidden" name="ka_back" value="<?php echo esc_url( ka_url( 'ablauf' ) ); ?>">
+        <?php wp_nonce_field( 'ka_checklist', 'ka_nonce' ); ?>
+        <div class="hp" aria-hidden="true"><label><?php echo esc_html( ka_t( 'Bitte leer lassen' ) ); ?><input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="ckf-two">
+          <label class="ckf-row"><span><?php echo esc_html( ka_t( 'Name' ) ); ?></span><input type="text" name="name" autocomplete="name" required></label>
+          <label class="ckf-row"><span><?php echo esc_html( ka_t( 'E-Mail' ) ); ?></span><input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <?php foreach ( $cl_items as $i => $c ) : ?>
+        <label class="ckf-row"><span><?php echo esc_html( $c ); ?></span><textarea rows="2" name="f<?php echo (int) $i; ?>"></textarea></label>
+        <?php endforeach; ?>
+        <label class="ckf-consent"><input type="checkbox" name="consent" value="1" required><span><?php echo ka( 'kon_consent' ); ?></span></label>
+        <button class="btn deep" type="submit"><?php echo esc_html( ka_t( 'Liste senden' ) ); ?></button>
+        <p class="form-srv"><?php echo esc_html( ka_t( 'Deine Angaben werden direkt über meinen eigenen Server übermittelt.' ) ); ?></p>
+      </form>
     </div>
   </div>
 </section>
