@@ -334,6 +334,8 @@
 #kafix-mimik .kafix-paper .kafix-bar .kafix-seg{flex-direction:column;border-radius:20px;padding:2px}
 #kafix-mimik .kafix-paper .kafix-bar .kafix-seg button{min-height:30px;min-width:34px;padding:5px 6px}
 #kafix-mimik .kafix-paper .kafix-bar .kafix-vlabel{left:calc(100% + 8px);bottom:auto;top:50%;transform:translateY(-50%)}
+#kafix-mimik .kafix-mobile-picker select.kafix-catsel{width:100%;min-height:43px;border:1px solid var(--rule);border-radius:9px;padding:7px 10px;color:var(--navy);background:light-dark(#fff,#0d2f86);font:500 16px/1.2 var(--sans)}
+#kafix-mimik .kafix-mobile-picker select[hidden]{display:none!important}
 
 #kafix-mimik .kafix-bar{margin:10px 3px 4px}#kafix-mimik .kafix-fig-caption{display:none}#kafix-mimik .kafix-paper{padding-bottom:12px}
 #kafix-mimik .kafix-bar .kafix-vlabel{font:600 10.5px/1.2 var(--sans);letter-spacing:.07em}

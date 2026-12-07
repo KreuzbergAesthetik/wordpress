@@ -212,11 +212,11 @@ function makeDetail(t){
  if(rationale[t.id]){html('dt','',T('Dieser Muskel wird hier nicht behandelt.'),dl);html('dd','',rationale[t.id],dl)}
  return info;
 }
-const regionOf=new Map();
+const regionOf=new Map();const catSels=[];
 regions.forEach(([title,items],ri)=>{
  const region=html('div','kafix-region',null,list);
  const h3=html('h3','',null,region);const hb=html('button','kafix-regbtn',title,h3);hb.type='button';region.classList.toggle('is-collapsed',ri!==0);hb.setAttribute('aria-expanded',String(ri===0));hb.addEventListener('click',()=>{const c=region.classList.toggle('is-collapsed');hb.setAttribute('aria-expanded',String(!c))});
- const optgroup=html('optgroup','',null,select);optgroup.label=title;
+ select.hidden=true;const csel=html('select','kafix-catsel',null,select.parentNode);csel.setAttribute('aria-label',title);catSels.push(csel);html('option','',title,csel).value='';const optgroup=csel;
  items.forEach(t=>{
   const option=html('option','',t.title,optgroup);option.value=t.id;
   const row=html('div','kafix-row',null,region);
@@ -233,7 +233,7 @@ function choose(id){
  inspect(null);
  const t=byId[id];selected=t?id:'';
  const g=t&&regionOf.get(id);if(g){g[0].classList.remove('is-collapsed');g[1].setAttribute('aria-expanded','true')}
- select.value=selected;
+ catSels.forEach(c=>{c.value=[...c.options].some(o=>o.value===selected)?selected:''});
  svg.classList.toggle('is-focusing',!!t);
  const on=new Set(t?.parts||[]);
  svg.querySelectorAll('.kafix-muscle').forEach(m=>m.classList.toggle('is-on',on.has(m.dataset.part)));
@@ -253,7 +253,7 @@ function choose(id){
  }
  $('#kafix-live').textContent=t?t.title+'. '+T('Hervorgehoben')+': '+t.brief+'.':T('Alle Behandlungen werden angezeigt.');
 }
-select.addEventListener('change',()=>choose(select.value));
+catSels.forEach(c=>c.addEventListener('change',()=>choose(c.value)));
 let shown=null;
 function inspect(hit){
  if(shown===hit)return;
@@ -278,7 +278,7 @@ svg.addEventListener('click',e=>{
 });
 reset.addEventListener('click',()=>{
  const last=selected;choose('');
- if(select.getClientRects().length) select.focus({preventScroll:true});else detailsById.get(last)?.btn.focus({preventScroll:true});
+ const vs=catSels.find(c=>c.getClientRects().length);if(vs) vs.focus({preventScroll:true});else detailsById.get(last)?.btn.focus({preventScroll:true});
 });
 const editor=$('#kafix-editor'),choice=$('#kafix-part-choice'),styleChoice=$('#kafix-art-style'),report=$('#kafix-report');
 const fields=[['x','Horizontal',-160,160,0],['y','Vertikal',-180,180,0],['w','Breite (%)',20,250,100],['h','Höhe (%)',20,250,100],['a','Drehung (°)',-180,180,0]];

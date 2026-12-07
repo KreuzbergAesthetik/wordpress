@@ -94,6 +94,9 @@ css+='''
 #kafix-mimik .kafix-paper .kafix-bar .kafix-seg button{min-height:30px;min-width:34px;padding:5px 6px}
 #kafix-mimik .kafix-paper .kafix-bar .kafix-vlabel{left:calc(100% + 8px);bottom:auto;top:50%;transform:translateY(-50%)}
 '''
+css+="""#kafix-mimik .kafix-mobile-picker select.kafix-catsel{width:100%;min-height:43px;border:1px solid var(--rule);border-radius:9px;padding:7px 10px;color:var(--navy);background:light-dark(#fff,#0d2f86);font:500 16px/1.2 var(--sans)}
+#kafix-mimik .kafix-mobile-picker select[hidden]{display:none!important}
+"""
 open(T+'assets/muskelatlas.css','w').write(css.strip()+'\n')
 
 css+='''
@@ -210,6 +213,18 @@ assert 'Nur nach ärztlicher Prüfung' in html
 html=html.replace('Nur nach ärztlicher Prüfung','Nur im Einzelfall')
 assert '<i class="kafix-bone-dot"></i>Schädel<' in html
 html=html.replace('<i class="kafix-bone-dot"></i>Schädel<','<i class="kafix-bone-dot"></i>Knochen<').replace('Schädel einblenden','Knochen einblenden')
+# Handy: Auswahl nach den drei Hauptkategorien (je ein Menü)
+_pairs=[
+("const optgroup=html('optgroup','',null,select);optgroup.label=title;",
+ "select.hidden=true;const csel=html('select','kafix-catsel',null,select.parentNode);csel.setAttribute('aria-label',title);catSels.push(csel);html('option','',title,csel).value='';const optgroup=csel;"),
+("const regionOf=new Map();","const regionOf=new Map();const catSels=[];"),
+(" select.value=selected;"," catSels.forEach(c=>{c.value=[...c.options].some(o=>o.value===selected)?selected:''});"),
+("select.addEventListener('change',()=>choose(select.value));","catSels.forEach(c=>c.addEventListener('change',()=>choose(c.value)));"),
+("if(select.getClientRects().length) select.focus({preventScroll:true})","const vs=catSels.find(c=>c.getClientRects().length);if(vs) vs.focus({preventScroll:true})"),
+]
+for _a,_b in _pairs:
+    assert _a in js,_a
+    js=js.replace(_a,_b)
 open(T+'assets/muskelatlas.js','w').write(js.strip()+'\n')
 # ---- Markup-Datei
 open(T+'inc/atlas.php','w').write("""<?php
