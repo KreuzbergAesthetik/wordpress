@@ -1,6 +1,6 @@
 # Übergabe: Website Kreuzberg Ästhetik (WordPress-Theme)
 
-Stand: 7. Dezember 2026. **Theme-Version 205 wird veröffentlicht** (Muskelatlas: Knochen im Dunkelmodus ohne Kontur). Nächste Version 206.
+Stand: 7. Dezember 2026. **Theme-Version 206 wird veröffentlicht** (Muskelatlas: Knochenfarbe Sandton auch im Hellmodus). Nächste Version 207.
 
 ## Muskelatlas (seit Version 201)
 
