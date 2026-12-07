@@ -9,6 +9,11 @@ RENAME={
 "Schädel einblenden":("Knochen einblenden","Show bones","Mostrar huesos"),
 "Schädel ausblenden":("Knochen ausblenden","Hide bones","Ocultar huesos"),
 }
+KR=[
+("Der Augenringmuskel schließt das Auge. Beim Lachen zieht sein äußerer Teil die Haut zum Auge hin und es bilden sich fächerförmige Fältchen.","Der Augenringmuskel schließt das Auge. Beim Lachen zieht sein äußerer Teil die Haut zum Auge hin und es bilden sich fächerförmige Fältchen. Sein oberer äußerer Anteil zieht zudem das äußere Brauenende abwärts.",("Its upper outer part also pulls the outer end of the brow downwards.","Su porción superior externa también tira del extremo externo de la ceja hacia abajo.")),
+("Nur der äußere Rand wird entspannt. Die Fältchen werden weicher, das Lächeln bleibt, weil der große Jochbeinmuskel, der Hauptheber beim Lächeln, unberührt bleibt.","Nur der äußere Rand wird entspannt. Die Fältchen werden weicher, das Lächeln bleibt, weil der große Jochbeinmuskel, der Hauptheber beim Lächeln, unberührt bleibt. Lässt auch der abwärts gerichtete Zug am Brauenende nach, kann sich dieses leicht heben.",("If the downward pull at the end of the brow also eases, it may lift slightly.","Si también se reduce la tracción hacia abajo en el extremo de la ceja, este puede elevarse ligeramente.")),
+("M. orbicularis oculi · seitlicher Anteil","M. orbicularis oculi · seitlicher und oberer äußerer Anteil",("and upper outer part","y porción superior externa")),
+]
 NEW=[
 ("Mögliche Behandlungen*","Possible treatments*","Tratamientos posibles*"),
 ("Nicht behandelt*","Not treated*","No tratados*"),
@@ -22,5 +27,8 @@ for lang,tr,idx in (('en',EN,1),('es',ES,2)):
     for old,new in RENAME.items():
         d.pop(old,None); d[new[0]]=new[idx]
     for e in NEW: d[e[0]]=e[idx]
+    for old,new,add in KR:
+        d[new]=d[old]+' '+add[idx-1]
+    for k in ('Seitliches Brauenlifting',): d.pop(k,None)
     json.dump(d,open('/home/user/wordpress/inc/lang/atlas-%s.json'%lang,'w'),ensure_ascii=False,indent=1)
     print(lang,len(d))

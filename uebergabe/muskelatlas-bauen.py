@@ -173,6 +173,23 @@ rep2("html('h3','',title,region);","const h3=html('h3','',null,region);const hb=
 rep2("detailsById.set(t.id,{row,btn,info});","detailsById.set(t.id,{row,btn,info});regionOf.set(t.id,[region,hb]);")
 rep2("const t=byId[id];selected=t?id:'';","const t=byId[id];selected=t?id:'';\n const g=t&&regionOf.get(id);if(g){g[0].classList.remove('is-collapsed');g[1].setAttribute('aria-expanded','true')}")
 js+="\n;document.querySelectorAll('.kafix-seg button').forEach(b=>b.title=b.getAttribute('aria-label')||'');\n;(()=>{const d=document.querySelector('.atlas-det');if(!d)return;const o=()=>{if(location.hash==='#muskelatlas'){d.open=true;const e=document.getElementById('muskelatlas');e&&e.scrollIntoView()}};o();addEventListener('hashchange',o)})();\n"
+
+# ---- Krähenfüße: oberer äußerer Anteil gehört zur zugelassenen Behandlung; "Seitliches Brauenlifting" entfällt als eigener Eintrag
+import re as _re
+_n=len(js)
+js=_re.sub(r', \{"id": "braue".*?"effect": "[^"]*"\}','',js,count=1,flags=_re.S)
+assert len(js)<_n,'braue nicht entfernt'
+def rep3(a,c):
+    global js
+    assert js.count(a)==1,a
+    js=js.replace(a,c)
+rep3("const offLabel=['braue',","const offLabel=[")
+K_OLD_N="Der Augenringmuskel schließt das Auge. Beim Lachen zieht sein äußerer Teil die Haut zum Auge hin und es bilden sich fächerförmige Fältchen."
+K_NEW_N=K_OLD_N+" Sein oberer äußerer Anteil zieht zudem das äußere Brauenende abwärts."
+K_OLD_E="das Lächeln bleibt, weil der große Jochbeinmuskel, der Hauptheber beim Lächeln, unberührt bleibt."
+K_NEW_E=K_OLD_E+" Lässt auch der abwärts gerichtete Zug am Brauenende nach, kann sich dieses leicht heben."
+rep3('"brief": "Seitlicher Augenringmuskel", "latin": "M. orbicularis oculi · seitlicher Anteil", "parts": ["outerEye"], "normal": "'+K_OLD_N,'"brief": "Seitlicher Augenringmuskel", "latin": "M. orbicularis oculi · seitlicher und oberer äußerer Anteil", "parts": ["outerEye", "browEye"], "normal": "'+K_NEW_N)
+rep3(K_OLD_E+'"}','' if False else K_NEW_E+'"}')
 for o,n in (("Eine Behandlung kommt nur im Einzelfall in Frage, nach strenger ärztlicher Prüfung und ausführlicher Aufklärung.","Eine Behandlung kommt nur im Einzelfall in Frage und setzt eine ausführliche Aufklärung voraus."),("Nur nach strenger ärztlicher Prüfung","Nur im Einzelfall möglich"),("Schädel einblenden","Knochen einblenden"),("Schädel ausblenden","Knochen ausblenden")):
     assert o in js,o
     js=js.replace(o,n)
