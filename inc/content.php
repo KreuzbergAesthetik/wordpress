@@ -21,6 +21,8 @@ function ka_fields() {
 	/* ---- Allgemein und Kontakt ---- */
 	$s = 'Allgemein und Kontakt';
 	$add( $s, 'brand', 'Name der Praxis', 'text', 'Kreuzberg Ästhetik' );
+	$add( $s, 'hero_tag', 'Startbereich: Zeile unter dem Praxisnamen', 'inline', 'Ästhetische Medizin &amp; Longevity' );
+	$add( $s, 'hero_loc', 'Startbereich: Ort unter der Zeile', 'text', 'Berlin-Kreuzberg' );
 	$add( $s, 'lead_in', 'Begrüßung über dem Praxisnamen', 'text', 'Willkommen bei' );
 	$add( $s, 'email', 'E-Mail-Adresse', 'text', 'info@kreuzberg-aesthetik.de' );
 	$add( $s, 'phone_display', 'Handynummer (so wird sie angezeigt)', 'text', '+49 173 2874413' );
@@ -34,7 +36,7 @@ function ka_fields() {
 	$s = 'Startbereich';
 	$add( $s, 'hero_h1', 'Praxisbeschreibung unter dem Namen (fett mit <strong>…</strong>)', 'inline', 'Privatpraxis für ästhetische Medizin &amp; Longevity in Berlin-Kreuzberg' );
 	$add( $s, 'hero_brand', 'Praxisname groß im Startbereich', 'text', 'Kreuzberg Ästhetik' );
-	$add( $s, 'hero_name', 'Satz neben dem Bild', 'text', 'Hallo, ich bin Manuel.' );
+	$add( $s, 'hero_name', 'Satz neben dem Bild', 'text', 'Hallo, ich bin Manuel!' );
 	$add( $s, 'hero_sub', 'Kleine Zeile unter dem Satz neben dem Bild', 'text', 'Ich lebe und arbeite in Berlin-Kreuzberg.' );
 	$add( $s, 'hero_phil_h', 'Startbereich: Zwischenüberschrift', 'text', 'Meine Philosophie:' );
 	$add( $s, 'hero_vals', 'Startbereich: drei Werte als Kacheln (eine Zeile je Wert)', 'lines', "Professionalität\nAuthentizität\nInklusivität" );

@@ -183,45 +183,50 @@ function ka_view_home() {
 	?>
 <div class="hero-only">
   <div class="pin" id="pin"><div class="pinned">
-  <div class="hero-intro">
-    <span class="hg-slot" id="hgslot" aria-hidden="true"></span>
-    <p class="hero-greeting"><?php echo ka( 'lead_in' ); ?></p>
-    <h1 class="hero-brand" id="wmslot"><?php echo ka( 'hero_brand' ); ?></h1>
-    <p class="hero-service"><?php echo ka_inline( 'hero_h1' ); ?></p>
-  </div>
-  <header class="hero hero-v5 glow" id="start">
-    <div class="hero-copy">
-      <div class="hero-head">
-        <p class="hero-greeting"><?php echo ka( 'lead_in' ); ?></p>
-        <h1 class="hero-brand" id="wmslot2"><?php echo ka( 'hero_brand' ); ?></h1>
-        <p class="hero-service"><?php echo ka_inline( 'hero_h1' ); ?></p>
-      </div>
-      <figure class="hero-portrait">
-        <img class="hero-photo" src="<?php echo esc_url( get_theme_file_uri( 'assets/portrait-hero.webp' ) ); ?>" width="900" height="1229" alt="<?php echo esc_attr( ka_raw( 'portrait_alt' ) ); ?>">
+  <header class="hero6" id="start">
+    <div class="h6-card">
+      <figure class="h6-bust" aria-hidden="true">
+        <img class="h6-img h6-img-l" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust.webp' ) ); ?>" width="940" height="1252" alt="" fetchpriority="high">
+        <img class="h6-img h6-img-d" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust-dark.webp' ) ); ?>" width="940" height="1252" alt="" loading="lazy">
       </figure>
-      <div class="hero-who">
-        <h2 class="hero-name"><?php echo preg_replace( '/Manuel/', '<a class="name-link" href="' . esc_url( ka_url( 'ueber-mich' ) ) . '">Manuel</a>', ka( 'hero_name' ), 1 ); ?></h2>
-        <p class="hero-sub"><?php echo ka( 'hero_sub' ); ?></p>
+      <div class="h6-copy">
+        <h1 class="hero-brand h6-brand" id="wmslot"><?php echo ka( 'hero_brand' ); ?></h1>
+        <p class="h6-tag"><?php echo ka_inline( 'hero_tag' ); ?></p>
+        <p class="h6-loc"><?php echo ka( 'hero_loc' ); ?></p>
+        <div class="div h6-div" aria-hidden="true"><span class="hgi"></span></div>
+        <p class="h6-actions">
+          <a class="btn hero-act h6-btn h6-btn-main" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><span><?php echo ka( 'lei_eyebrow' ); ?></span></a>
+          <a class="btn hero-act h6-btn h6-btn-line" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><?php echo ka_icon( 'mail', 'ico fillable' ); ?><span><?php echo ka( 'kon_eyebrow' ); ?></span></a>
+        </p>
       </div>
-      <p class="hero-text"><?php echo ka( 'hero_text' ); ?></p>
-      <p class="hero-actions">
-        <a class="btn hero-act hero-act-main" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><?php echo ka_icon( 'sparkle' ); ?><span><?php echo ka( 'lei_eyebrow' ); ?></span></a>
-        <a class="btn hero-act hero-act-line" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><?php echo ka_icon( 'mail', 'ico fillable' ); ?><span><?php echo ka( 'kon_eyebrow' ); ?></span></a>
-      </p>
-      <span class="hero-rule" aria-hidden="true"></span>
-      <div class="div hero-div" aria-hidden="true"><span class="hgi"></span></div>
-      <div class="hero-phil">
-        <h3 class="hero-phil-h"><a class="eyebrow phil-pill" href="<?php echo esc_url( ka_url( 'ueber-mich' ) . '#philosophie' ); ?>"><?php echo rtrim( ka( 'hero_phil_h' ), ':' ); ?></a></h3>
-        <ul class="hero-vals">
+    </div>
+  </header>
+  </div></div>
+</div>
+
+<div class="wrap divwrap h6-after" aria-hidden="true"><div class="div"><span class="hgi"></span></div></div>
+<section class="sum-hello" aria-labelledby="hello-h">
+  <div class="h7">
+    <div class="h7-copy">
+      <h2 class="h7-name" id="hello-h"><?php echo preg_replace( '/Manuel/', '<a class="name-link" href="' . esc_url( ka_url( 'ueber-mich' ) ) . '">Manuel</a>', ka( 'hero_name' ), 1 ); ?></h2>
+      <p class="h7-sub"><?php echo ka( 'hero_sub' ); ?></p>
+      <p class="h7-text"><?php echo ka( 'hero_text' ); ?></p>
+      <div class="div h7-div" aria-hidden="true"><span class="hgi"></span></div>
+      <div class="h7-phil">
+        <h3 class="h7-phil-h"><a class="eyebrow phil-pill" href="<?php echo esc_url( ka_url( 'ueber-mich' ) . '#philosophie' ); ?>"><?php echo rtrim( ka( 'hero_phil_h' ), ':' ); ?></a></h3>
+        <ul class="hero-vals h7-vals">
           <?php $vi = array( 'star', 'heart', 'people' ); foreach ( ka_lines( 'hero_vals' ) as $i => $hv ) : ?>
           <li><a class="hv-link" href="<?php echo esc_url( ka_url( 'ueber-mich' ) . '#wert-' . (int) $i ); ?>"><?php echo ka_icon( $vi[ $i % 3 ] ); ?><span><?php echo esc_html( $hv ); ?></span></a></li>
           <?php endforeach; ?>
         </ul>
       </div>
     </div>
-  </header>
-  </div></div>
-</div>
+    <figure class="h7-portrait">
+      <img class="h7-img h7-img-l" src="<?php echo esc_url( get_theme_file_uri( 'assets/portrait-hello.webp' ) ); ?>" width="1000" height="1375" alt="<?php echo esc_attr( ka_raw( 'portrait_alt' ) ); ?>" loading="lazy">
+      <img class="h7-img h7-img-d" src="<?php echo esc_url( get_theme_file_uri( 'assets/portrait-hello-dark.webp' ) ); ?>" width="1000" height="1384" alt="" aria-hidden="true" loading="lazy">
+    </figure>
+  </div>
+</section>
 
 
 

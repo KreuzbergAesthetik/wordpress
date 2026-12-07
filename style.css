@@ -5868,3 +5868,70 @@ html:not(#ka) .side:not(.open){transition:transform .55s cubic-bezier(.4,0,.6,1)
 /* Dunkelmodus: Sprechblasen des Gastes hell mit dunkler Schrift */
 html:not(#ka)[data-theme="dark"] .chat-window .crow.me .cbub{background:#e8eef9!important;color:#012265!important;border:1px solid rgba(255,255,255,.55)!important}
 html:not(#ka)[data-theme="dark"] .chat-window .crow.me .cbub *{background:transparent!important;color:#012265!important}
+
+/* ===== Startseite: Hero-Karte mit Büste + "Hallo, ich bin Manuel" (Theme 211) ===== */
+html:not(#ka) .hero6{position:relative;display:block;max-width:1060px;margin:clamp(88px,8vw,116px) auto clamp(84px,8vw,112px);padding:0;background:none!important;border:0!important;box-shadow:none!important}
+html:not(#ka) .hero6 .h6-card{position:relative;display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);align-items:center;min-height:clamp(300px,30vw,400px);padding:0 clamp(24px,4vw,56px) 0 0;border-radius:44px;background:#fff;box-shadow:0 40px 60px -30px rgba(1,34,101,.35),0 14px 30px rgba(1,34,101,.10)}
+html:not(#ka) .hero6 .h6-bust{position:relative;align-self:stretch;margin:0;min-height:100%}
+html:not(#ka) .hero6 .h6-img{position:absolute;left:50%;top:clamp(18px,2.4vw,34px);width:auto;height:calc(100% + clamp(56px,7vw,96px) - clamp(18px,2.4vw,34px));max-width:none;transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,#000 86%,transparent 100%);pointer-events:none}
+html:not(#ka) .hero6 .h6-img-d{display:none}
+html:not(#ka) .hero6 .h6-copy{text-align:center;padding:clamp(28px,3.4vw,48px) 0;min-width:0}
+html:not(#ka) .hero6 .h6-brand{margin:0;font:500 clamp(2.1rem,4.4vw,3.6rem)/1.1 var(--serif)!important;letter-spacing:-.01em;color:#012265;white-space:normal}
+html:not(#ka) .hero6 .h6-tag{margin:.7em 0 0;font:italic 500 clamp(.92rem,1.35vw,1.12rem)/1.4 Lora,Georgia,serif;letter-spacing:.28em;color:#0d2a55}
+html:not(#ka) .hero6 .h6-loc{margin:1.1em 0 0;font:400 clamp(.9rem,1.2vw,1.02rem)/1.3 var(--sans);letter-spacing:.14em;color:#6b7488}
+html:not(#ka) .hero6 .h6-div{max-width:300px;margin:clamp(16px,2vw,26px) auto 0;color:#012265}
+html:not(#ka) .hero6 .h6-div .hgi{width:14px}
+html:not(#ka) .hero6 .h6-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:clamp(16px,2vw,26px) 0 0}
+html:not(#ka) .hero6 .h6-btn{width:auto!important;min-width:0!important;height:34px!important;padding:0 1.25rem!important;gap:.45rem!important;font:500 14px/1 var(--sans)!important;border:1.5px solid #012265!important;border-radius:999px!important;box-shadow:none!important;text-decoration:none!important;transform:none}
+html:not(#ka) .hero6 .h6-btn-main{background:#012265!important;color:#fff!important}
+html:not(#ka) .hero6 .h6-btn-line{background:transparent!important;color:#012265!important}
+html:not(#ka) .hero6 .h6-btn .ico{width:16px!important;height:16px!important}
+html:not(#ka):not(.calm) .hero6 .h6-btn{transition:background-color .25s,color .25s,transform .25s}
+html:not(#ka):not(.calm) .hero6 .h6-btn:hover{transform:translateY(-1px)}
+html:not(#ka) .hero6 .h6-btn-line:hover{background:rgba(1,34,101,.06)!important}
+html:not(#ka) .hero-only+.h6-after .div::before,html:not(#ka) .hero-only+.h6-after .div::after{display:block!important}
+html:not(#ka) .h6-after{margin-top:0!important}
+
+html:not(#ka) .sum-hello{padding:clamp(8px,2vw,24px) 0 clamp(8px,2vw,24px)}
+html:not(#ka) .sum-hello .h7{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(12px,2vw,32px);max-width:1060px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+html:not(#ka) .sum-hello .h7-copy{text-align:right;justify-self:end;max-width:440px;min-width:0}
+html:not(#ka) .sum-hello .h7-name{margin:0;font:300 clamp(1.9rem,3.2vw,2.6rem)/1.15 var(--sans)!important;letter-spacing:.01em;color:#012265}
+html:not(#ka) .sum-hello .h7-name .name-link{color:inherit;text-decoration:none}
+html:not(#ka) .sum-hello .h7-sub{margin:.35em 0 0;font:italic 400 clamp(1rem,1.4vw,1.12rem)/1.4 Lora,Georgia,serif;letter-spacing:.06em;color:#0d2a55}
+html:not(#ka) .sum-hello .h7-text{margin:1.1em 0 0 auto;max-width:340px;font:400 .92rem/1.65 var(--sans);color:#4a5670}
+html:not(#ka) .sum-hello .h7-div{max-width:none;margin:clamp(16px,2vw,24px) 0 0;color:#012265}
+html:not(#ka) .sum-hello .h7-div .hgi{width:12px}
+html:not(#ka) .sum-hello .h7-phil{text-align:center;margin-top:10px}
+html:not(#ka) .sum-hello .h7-phil-h{margin:0}
+html:not(#ka) .sum-hello .phil-pill{display:inline-block;margin:0;padding:.35em 1em;font:700 .68rem/1.2 var(--sans)!important;letter-spacing:.2em;text-transform:uppercase;border-radius:999px;background:rgba(0,77,23,.08);color:#004d17;text-decoration:none}
+html:not(#ka) .sum-hello .h7-vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 0;padding:0;list-style:none}
+html:not(#ka) .sum-hello .h7-vals li{border:0!important;background:none!important;box-shadow:none!important;padding:0}
+html:not(#ka) .sum-hello .h7-vals .hv-link{gap:10px;font:500 .86rem/1.3 var(--sans);color:#152b50!important}
+html:not(#ka) .sum-hello .h7-vals .ico,html:not(#ka) .sum-hello .h7-vals svg{width:22px;height:22px;color:#004d17}
+html:not(#ka) .sum-hello .h7-portrait{position:relative;margin:0;min-width:0}
+html:not(#ka) .sum-hello .h7-img{display:block;width:100%;height:auto;max-width:480px}
+html:not(#ka) .sum-hello .h7-img-d{display:none}
+
+html:not(#ka)[data-theme="dark"] .hero6 .h6-card{background:linear-gradient(160deg,#18244f,#0f1a3c);box-shadow:0 40px 60px -30px rgba(0,0,0,.7),0 0 0 1px rgba(207,218,243,.10)}
+html:not(#ka)[data-theme="dark"] .hero6 .h6-img-l,html:not(#ka)[data-theme="dark"] .sum-hello .h7-img-l{display:none}
+html:not(#ka)[data-theme="dark"] .hero6 .h6-img-d,html:not(#ka)[data-theme="dark"] .sum-hello .h7-img-d{display:block}
+html:not(#ka)[data-theme="dark"] .hero6 :is(.h6-brand,.h6-div),html:not(#ka)[data-theme="dark"] .sum-hello :is(.h7-name,.h7-div){color:#dfe7f8}
+html:not(#ka)[data-theme="dark"] .hero6 .h6-tag,html:not(#ka)[data-theme="dark"] .sum-hello .h7-sub{color:#c3cfea}
+html:not(#ka)[data-theme="dark"] .hero6 .h6-loc,html:not(#ka)[data-theme="dark"] .sum-hello .h7-text{color:#a8b2cc}
+html:not(#ka)[data-theme="dark"] .hero6 .h6-btn-main{background:#dfe7f8!important;color:#012265!important;border-color:#dfe7f8!important}
+html:not(#ka)[data-theme="dark"] .hero6 .h6-btn-line{color:#dfe7f8!important;border-color:rgba(223,231,248,.7)!important}
+html:not(#ka)[data-theme="dark"] .sum-hello .phil-pill{background:rgba(127,181,140,.14);color:#a9d8b6}
+html:not(#ka)[data-theme="dark"] .sum-hello .h7-vals .hv-link{color:#dfe7f8!important}
+
+@media (max-width:700px){
+  html:not(#ka) .hero6{margin:88px auto 36px}
+  html:not(#ka) .hero6 .h6-card{grid-template-columns:1fr;padding:0;border-radius:32px}
+  html:not(#ka) .hero6 .h6-bust{height:clamp(270px,78vw,340px)}
+  html:not(#ka) .hero6 .h6-img{top:20px;height:calc(100% - 4px);-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 78%,transparent 100%)}
+  html:not(#ka) .hero6 .h6-copy{padding:6px 20px 30px}
+  html:not(#ka) .hero6 .h6-tag{letter-spacing:.16em}
+  html:not(#ka) .sum-hello .h7{grid-template-columns:1fr;gap:8px}
+  html:not(#ka) .sum-hello .h7-portrait{order:-1;justify-self:center;width:min(86%,400px)}
+  html:not(#ka) .sum-hello .h7-copy{text-align:center;justify-self:center}
+  html:not(#ka) .sum-hello .h7-text{margin-inline:auto}
+}
