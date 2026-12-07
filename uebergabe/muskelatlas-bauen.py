@@ -123,6 +123,11 @@ css+='''
 #kafix-mimik .kafix-skull .kafix-bonepiece,#kafix-mimik .kafix-skull .kafix-zygoma{fill:#c8944a;stroke:none}
 #kafix-mimik .kafix-bone-dot{background:#c8944a;border-color:transparent}
 '''
+css+='''
+html:not(#ka) .faq.atlas-faq details.atlas-toggle{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 .2rem!important}
+html:not(#ka) .faq.atlas-faq details.atlas-toggle:hover{box-shadow:none!important}
+html:not(#ka) .faq.atlas-faq details.atlas-toggle summary{border-radius:12px}
+'''
 open(T+'assets/muskelatlas.css','w').write(css.strip()+'\n')
 # ---- js
 i=js.index("(()=>{const b=document.getElementById('kafix-theme')")
