@@ -1,6 +1,6 @@
 # Übergabe: Website Kreuzberg Ästhetik (WordPress-Theme)
 
-Stand: 7. Dezember 2026. **Theme-Version 209 wird veröffentlicht** (Werte: Regenbogenflagge im Dunkelmodus kräftiger, 34 %). Nächste Version 210.
+Stand: 7. Dezember 2026. **Theme-Version 210 wird veröffentlicht** (Menü-Übergang: Unschärfe blendet ein statt einzuschieben, Verlauf links→rechts bleibt, Panel schwebt danach von rechts ein). Nächste Version 211.
 
 ## Muskelatlas (seit Version 201)
 
