@@ -359,6 +359,14 @@
 #kafix-mimik .kafix-skull .kafix-bonepiece,#kafix-mimik .kafix-skull .kafix-zygoma{fill:#c8944a;stroke:none}
 #kafix-mimik .kafix-bone-dot{background:#c8944a;border-color:transparent}
 
-html:not(#ka) .faq.atlas-faq details.atlas-toggle{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 .2rem!important}
+html:not(#ka) .faq.atlas-faq details.atlas-toggle{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 .2rem!important}
 html:not(#ka) .faq.atlas-faq details.atlas-toggle:hover{box-shadow:none!important}
 html:not(#ka) .faq.atlas-faq details.atlas-toggle summary{border-radius:12px}
+html:not(#ka) .faq.atlas-faq details.atlas-toggle>summary{background-image:none!important;display:flex!important;justify-content:center!important;align-items:center;gap:.6em;text-align:center;padding:1.1rem 0!important;background:none!important;border:0!important;box-shadow:none!important;font-family:Literata,Georgia,serif!important;font-weight:500!important;font-size:1.5rem!important;line-height:1.2!important;color:var(--head)!important;cursor:pointer}
+html:not(#ka) .faq.atlas-faq details.atlas-toggle>summary .faq-ico{display:none!important}
+html:not(#ka) .faq.atlas-faq details.atlas-toggle>summary .faq-q{flex:0 1 auto!important;font:inherit!important;color:inherit!important}
+html:not(#ka) .faq.atlas-faq details.atlas-toggle>summary::after{content:""!important;position:static!important;display:block;flex:none;width:.62em;height:.62em;transform:none!important;opacity:.75;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat!important;transition:background-size .25s ease}
+html:not(#ka) .faq.atlas-faq details.atlas-toggle[open]>summary::after{background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 0 no-repeat!important}
+@media(min-width:701px){html:not(#ka) .faq.atlas-faq details.atlas-toggle>summary{font-size:1.75rem!important}}
+:root[data-theme="dark"] .faq.atlas-faq details.atlas-toggle>summary{color:var(--head)!important}
+html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-toggle,html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-toggle:hover,html:not(#ka):not(#kb):not(#kc):not(.calm)[data-theme="dark"] .faq.atlas-faq details.atlas-toggle:hover{background:none!important;background-image:none!important;box-shadow:none!important;border:0!important;transform:none!important}
