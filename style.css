@@ -6336,3 +6336,25 @@ html:not(#ka):not(#kb) .check .ck-form .form-srv{margin:0;font-size:.78rem;opaci
 html:not(#ka):not(#kb) .check .ck-form .btn.deep{justify-self:start}
 html:not(#ka):not(#kb) .check .ck-btn{font-weight:500}
 @media (max-width:700px){html:not(#ka):not(#kb) .check .ck-acts{flex-direction:column;align-items:stretch}html:not(#ka):not(#kb) .check .ck-btn{justify-content:center}}
+
+/* ===== Version 212: Startkarte und Porträt feiner abgestimmt ===== */
+/* „Willkommen bei“ erscheint nur noch in der Leiste beim Einflug, nie wieder in der Karte (bleibt für Vorlese-Programme erhalten) */
+html:not(#ka) .hero6 .h6-lead{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;animation:none!important}
+/* Praxisname in normaler Schrift, Zeile darunter in Praxisgrün (Breite und Buchstabenabstand setzt script.js) */
+html:not(#ka):not(#kb) .hero6 .h6-brand{font-weight:400!important}
+html:not(#ka) .hero6 .h6-tag{color:#004d17;white-space:nowrap;font-size:clamp(1rem,1.55vw,1.3rem)}
+html:not(#ka)[data-theme="dark"] .hero6 .h6-tag{color:#9be8b0}
+@media (min-width:701px){
+  /* Büste kleiner: Sockel steht genau auf der unteren Kante der Karte, keine Ausblendung mehr */
+  html:not(#ka) .hero6 .h6-bust{--bt:10px;--bh:calc(100% - 10px)}
+  html:not(#ka) .hero6 .h6-img{-webkit-mask-image:none!important;mask-image:none!important}
+  /* Porträt: unten bündig mit dem Ende der Werte, oben ragt der Kopf nur wenig über „Hallo, ich bin Manuel!“ hinaus, unten blendet es aus */
+  html:not(#ka) .sum-hello .h7-name{text-align:right}
+  html:not(#ka) .sum-hello .h7{align-items:stretch}
+  html:not(#ka) .sum-hello .h7-copy{align-self:center}
+  html:not(#ka) .sum-hello .h7-portrait{align-self:stretch;container-type:inline-size;height:auto;max-width:440px;width:100%;justify-self:start}
+  html:not(#ka) .sum-hello .h7-img{position:absolute;left:0;bottom:0;width:100%;max-width:none;height:calc(100% + 22px + min(10cqw,44px));object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 56%,transparent 100%);mask-image:linear-gradient(180deg,#000 56%,transparent 100%)}
+  html:not(#ka) .sum-hello .h7-portrait::before{top:calc(-1 * (22px + min(10cqw,44px)) - 14cqw);height:min(130cqw,572px)}
+}
+/* Einflug: Das Logo hinter der Büste schrumpft um seinen eigenen Mittelpunkt (vorher wanderte es beim Hochfahren zur Seite und sprang beim Überblenden) */
+html:not(#ka) .hero6 .h6-bust::before{transform-origin:0 0}

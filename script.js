@@ -71,7 +71,9 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
     M.W=W;M.vh=vh;M.hw=hg.offsetWidth||1;M.hh=hg.offsetHeight||1;M.pw=Math.min(W>900?820:1048,W-20);M.nx=nav.offsetLeft;M.nw=nav.offsetWidth;var mnl=nav.querySelector('.mn-links');M.lft=!!(mnl&&mnl.offsetParent!==null);M.cx1=M.lft?M.nx+M.padL+22+22*M.hw/M.hh+14+M.w0*M.k1/2:W/2;M.padL=(W<=700?1.3:1.8)*rem;
     /* Einflug: Logo (hinter der Büste) fliegt in die Leiste; Begrüßung steht zuerst dort, wo später die Leiste ist */
     M.lg=null;(function(){if(!M.on||M.done)return;var bu=document.querySelector('.hero6 .h6-bust');if(!bu)return;var bi=[].slice.call(bu.querySelectorAll('.h6-img')).filter(function(x){return x.offsetParent!==null})[0];if(!bi)return;var br=bu.getBoundingClientRect(),ic=getComputedStyle(bi),bt=parseFloat(ic.top)||0,bh=parseFloat(ic.height)||0;
-      M.lg={x:br.left+br.width/2,y:br.top+bt+bh*.37,s:bh*.66,tx:(M.lft?M.nx:10)+M.padL+22,ty:M.top+29,ts:44}})();
+      M.lg={x:br.left+br.width/2,y:br.top+bt+bh*.37,s:bh*.66,tx:(M.lft?M.nx:10)+M.padL+22,ty:M.top+29,ts:44};
+      /* Das Logo wechselt erst vor die Büste, wenn es den Kopf nicht mehr überdeckt (sonst springt es sichtbar nach vorn) */
+      var g0=M.lg,ht=br.top+bt+bh*.206,pc=.78;for(var qi=0;qi<=100;qi++){var qq=qi/100,rr=(g0.s+(g0.ts-g0.s)*qq)/2;if(g0.y+(g0.ty-g0.y)*qq+rr<=ht-8){pc=Math.max(.3,qq);break}}M.lg.pc=Math.min(.78,pc)})();
     if(M.on&&!M.done&&!M.seqd&&(window.scrollY||0)<=2){M.seqd=true;document.body.classList.add('intro-seq')}
     if(M.on&&!M.done&&!M.hello){var ld=slot&&slot.previousElementSibling;if(ld&&ld.classList.contains('h6-lead')){var hc=document.createElement('div'),hs2=getComputedStyle(ld);hc.className='h6-hello';hc.setAttribute('aria-hidden','true');hc.textContent=ld.textContent;['fontFamily','fontSize','fontWeight','fontStyle','lineHeight','letterSpacing'].forEach(function(p){hc.style[p]=hs2[p]});document.body.appendChild(hc);M.hello=hc}}
     if(!M.on)docked=true;
@@ -124,7 +126,7 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
     var hs=document.getElementById('hgslot'),hsOn=M.on&&hs&&hs.offsetParent!==null;hg.style.opacity=seq?(P>=.995?'1':'0'):(hsOn?'1':e.toFixed(3));wm.style.opacity=M.on?'':e.toFixed(3);wm.style.pointerEvents=e<.6?'none':'';
     place(cx0+(M.cx1-cx0)*(P===null?e:P),wc,k);
     (function(){var pq=P!==null?P:t,bu=M.lg&&document.querySelector('.hero6 .h6-bust');
-      if(bu){if(M.done){['--lx','--ly','--ls','--lo'].forEach(function(v){bu.style.removeProperty(v)})}else{var g=M.lg;bu.style.setProperty('--lx',((g.tx-g.x)*pq).toFixed(1)+'px');bu.style.setProperty('--ly',((g.ty-g.y)*pq).toFixed(1)+'px');bu.style.setProperty('--ls',(1+(g.ts/g.s-1)*pq).toFixed(4));var u=Math.max(0,Math.min(1,(pq-.45)/.15));bu.style.setProperty('--lo',(1-u).toFixed(2));
+      if(bu){if(M.done){['--lx','--ly','--ls','--lo'].forEach(function(v){bu.style.removeProperty(v)})}else{var g=M.lg;bu.style.setProperty('--lx',((g.tx-g.x)*pq).toFixed(1)+'px');bu.style.setProperty('--ly',((g.ty-g.y)*pq).toFixed(1)+'px');bu.style.setProperty('--ls',(1+(g.ts/g.s-1)*pq).toFixed(4));var u=Math.max(0,Math.min(1,(pq-g.pc)/.12));bu.style.setProperty('--lo',(1-u).toFixed(2));
         /* ab der Mitte des Flugs übernimmt ein Logo über der Leiste: es landet exakt auf dem Logo der Leiste und bleibt dort */
         if(!M.fl){var fl=document.createElement('div');fl.className='h6-flogo';fl.setAttribute('aria-hidden','true');document.body.appendChild(fl);M.fl=fl}
         M.fl.style.opacity=u.toFixed(2);M.fl.style.transform='translate('+(g.x+(g.tx-g.x)*pq-22).toFixed(1)+'px,'+(g.y+(g.ty-g.y)*pq-22).toFixed(1)+'px) scale('+((g.s+(g.ts-g.s)*pq)/44).toFixed(4)+')'}}
@@ -812,4 +814,34 @@ document.addEventListener('click',function(e){
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ck-send-open');if(!b)return;var f=b.closest('.check').querySelector('.ck-form');f.hidden=!f.hidden;b.setAttribute('aria-expanded',String(!f.hidden));if(!f.hidden){var i=f.querySelector('input[type=text]:not([tabindex]),input[type=email]');if(i)i.focus({preventScroll:false})}});
   var n=document.getElementById('ck-note');
   if(n&&!n.hidden)setTimeout(function(){n.scrollIntoView({behavior:'smooth',block:'center'});try{n.focus({preventScroll:true})}catch(e){}},300);
+})();
+
+
+/* Startseite (212): Zeile unter dem Praxisnamen so breit wie der Name (Buchstabenabstand), Unterzeile neben dem Porträt so breit wie der Satz darüber (Schriftgröße) */
+(function(){
+  function tw(el,fs,ls){
+    var s=document.createElement('span'),cs=getComputedStyle(el);
+    s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;left:-9999px;top:0;padding:0;margin:0';
+    ['fontFamily','fontWeight','fontStyle','textTransform'].forEach(function(p){s.style[p]=cs[p]});
+    s.style.fontSize=fs;s.style.letterSpacing=ls;s.textContent=el.textContent;document.body.appendChild(s);
+    var w=s.getBoundingClientRect().width;document.body.removeChild(s);return w;
+  }
+  function fit(){
+    var b=document.querySelector('.hero6 .h6-brand'),t=document.querySelector('.hero6 .h6-tag');
+    if(b&&t&&b.offsetParent!==null){
+      var cb=getComputedStyle(b),ct=getComputedStyle(t),n=(t.textContent||'').length,wb=tw(b,cb.fontSize,cb.letterSpacing),w0=tw(t,ct.fontSize,'0px');
+      if(wb&&w0&&n>1){
+        var ls=(wb-w0)/(n-1),max=parseFloat(ct.fontSize)*.6;ls=Math.max(0,Math.min(ls,max));
+        t.style.letterSpacing=ls.toFixed(2)+'px';t.style.paddingLeft=ls.toFixed(2)+'px';
+      }
+    }
+    var nm=document.querySelector('.sum-hello .h7-name'),sb=document.querySelector('.sum-hello .h7-sub');
+    if(nm&&sb&&nm.offsetParent!==null){
+      sb.style.fontSize='';
+      var cn=getComputedStyle(nm),cs2=getComputedStyle(sb),wn=tw(nm,cn.fontSize,cn.letterSpacing),ws=tw(sb,cs2.fontSize,cs2.letterSpacing);
+      if(wn&&ws)sb.style.fontSize=(parseFloat(cs2.fontSize)*wn/ws).toFixed(2)+'px';
+    }
+  }
+  window.addEventListener('resize',fit);window.addEventListener('hashchange',function(){setTimeout(fit,60)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit();setTimeout(fit,400);
 })();
