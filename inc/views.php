@@ -275,11 +275,45 @@ function ka_view_home() {
       <h2 id="sum-about-h"><?php echo ka( 'home_tl_h' ); ?></h2>
     </div>
   </div>
-  <?php if ( $tl ) : $ti = array( 'cap', 'plane', 'microscope', 'face', 'hourglass' ); ?>
+  <?php if ( $tl ) : $ti = array( 'cap', 'plane', 'microscope', 'face', 'hourglass' ); $tn = count( $tl ); $timg = ( 5 === $tn );
+  $tu = static function ( $f ) { return esc_url( get_theme_file_uri( 'assets/' . $f ) ); };
+  $turn = '<svg class="tl-turn" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>';
+  $pl = static function ( $t ) { return preg_replace( '/(Würzburg|München|Valencia|Berlin|Kreuzberg Ästhetik)/u', '<i class="pl">$1</i>', str_replace( ' / ', '<br>', esc_html( $t ) ) ); };
+  $bg = static function ( $f, $pos, $size = '' ) use ( $tu ) { return 'background-image:url(' . $tu( $f ) . ');background-position:' . $pos . ( $size ? ';background-size:' . $size : '' ); };
+  ?>
   <div class="wrap tl-wrap">
-    <ol class="tl" id="tl" style="--n:<?php echo (int) count( $tl ); ?>">
-      <?php foreach ( $tl as $i => $e ) : ?>
-      <li><span class="node"><?php echo ( $i === count( $tl ) - 1 ) ? '<span class="wmk wmk-node" aria-hidden="true"><span class="lg-s"></span><span class="lg-f"></span></span>' : ka_icon( $ti[ $i % count( $ti ) ] ) . '<span class="nf" aria-hidden="true">' . ka_icon( $ti[ $i % count( $ti ) ] ) . '</span>'; ?></span><b><?php echo str_replace( ' / ', '<br>', esc_html( $e[0] ) ); ?></b><span><?php echo esc_html( $e[1] ); ?></span></li>
+    <?php if ( $timg ) : $gal = array(
+      array( 'tl-wuerzburg.webp', '50% 55%', 'Würzburg' ),
+      array( 'tl-muenchen.webp', '50% 30%', 'München' ),
+      array( 'tl-valencia.webp', '50% 50%', 'Valencia' ),
+      array( 'tl-gal-pathologie.webp', '50% 50%', ka_t( 'Pathologie' ) ),
+      array( 'tl-gal-berlin.webp', '55% 45%', 'Berlin' ),
+    ); ?>
+    <ul class="ka-gal" aria-label="<?php echo esc_attr( ka_t( 'Stationen' ) ); ?>">
+      <?php foreach ( $gal as $g ) : ?><li><span class="ka-gal-img" style="<?php echo esc_attr( $bg( $g[0], $g[1] ) ); ?>"></span><span class="ka-gal-t"><?php echo esc_html( $g[2] ); ?></span></li><?php endforeach; ?>
+    </ul>
+    <?php endif; ?>
+    <ol class="tl" id="tl" style="--n:<?php echo (int) $tn; ?>">
+      <?php foreach ( $tl as $i => $e ) :
+        $last = ( $i === $tn - 1 );
+        $node = $last ? '<span class="wmk wmk-node" aria-hidden="true"><span class="lg-s"></span><span class="lg-f"></span></span>' : ka_icon( $ti[ $i % count( $ti ) ] ) . '<span class="nf" aria-hidden="true">' . ka_icon( $ti[ $i % count( $ti ) ] ) . '</span>';
+        if ( ! $timg ) : ?>
+      <li><span class="node"><?php echo $node; ?></span><b><?php echo str_replace( ' / ', '<br>', esc_html( $e[0] ) ); ?></b><span><?php echo esc_html( $e[1] ); ?></span></li>
+      <?php else : ?>
+      <li class="ka-card <?php echo ( 0 === $i % 2 ) ? 'side-l' : 'side-r'; ?>" tabindex="0" role="button" aria-label="<?php echo esc_attr( ka_t( 'Bild zur Station zeigen' ) ); ?>"><span class="node"><?php echo $node; ?></span><div class="tl-front"><b><?php echo $pl( $e[0] ); ?></b><span><?php echo esc_html( $e[1] ); ?></span><?php if ( $last ) : ?><img class="tl-wm" alt="" src="<?php echo $tu( 'tl-wm.webp' ); ?>"><?php endif; ?><?php echo $turn; ?></div>
+        <?php if ( 0 === $i ) : $cl = ka_t( 'Würzburg und München vergleichen' ); ?>
+        <div class="tl-back n2"><span class="tl-cmp" style="--x:50%"><span class="tl-img cmp-a" style="<?php echo esc_attr( $bg( 'tl-wuerzburg.webp', '50% 55%' ) ); ?>"><em class="cmp-l">Würzburg</em></span><span class="tl-img cmp-b" style="<?php echo esc_attr( $bg( 'tl-muenchen.webp', '50% 30%' ) ); ?>"><em class="cmp-r">München</em></span><span class="cmp-bar" aria-hidden="true"><i></i></span><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="<?php echo esc_attr( $cl ); ?>"></span></div>
+        <?php elseif ( 1 === $i ) : ?>
+        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-valencia.webp', '50% 50%' ) ); ?>"><em>Valencia</em></span></div>
+        <?php elseif ( 2 === $i ) : ?>
+        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-pathologie.jpg', '50% 50%', 'cover' ) ); ?>"><em><?php echo esc_html( ka_t( 'Pathologie' ) ); ?></em></span></div>
+        <?php elseif ( 3 === $i ) : ?>
+        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-aesthetik.jpg', '75% 40%', 'cover' ) ); ?>"><em><?php echo esc_html( ka_t( 'Ästhetische Medizin' ) ); ?></em></span></div>
+        <?php else : ?>
+        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-kreuzberg.webp', '50% 60%' ) ); ?>"><img class="tl-logo" alt="" src="<?php echo $tu( 'tl-logo.webp' ); ?>"><em>Berlin-Kreuzberg</em></span></div>
+        <?php endif; ?>
+      </li>
+      <?php endif; ?>
       <?php endforeach; ?>
     </ol>
   </div>

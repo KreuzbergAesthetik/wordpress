@@ -790,3 +790,7 @@ document.addEventListener('click',function(e){
   if('ResizeObserver' in window)new ResizeObserver(upd).observe(box);
   setTimeout(upd,200);upd();
 })();
+
+/* Zeitleiste mit Bildern: Karten umdrehen, Vergleichsregler, erreichte Stationen merken */
+(function(){var t=document.getElementById("tl");if(!t)return;function f(li){li.classList.toggle("ka-flip")}t.addEventListener("input",function(e){if(e.target.classList.contains("cmp-range"))e.target.parentNode.style.setProperty("--x",e.target.value+"%")});t.addEventListener("click",function(e){if(e.target.closest(".tl-cmp"))return;var li=e.target.closest("li.ka-card");if(li&&(li.classList.contains("hit")||document.documentElement.classList.contains("calm")))f(li)});t.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches("li.ka-card")){e.preventDefault();f(e.target)}})})();
+(function(){var t=document.getElementById("tl");if(!t||!window.MutationObserver)return;var max=0,busy=false;function keep(){if(busy)return;busy=true;var v=parseFloat(t.style.getPropertyValue("--tlp"))||0;if(v>max)max=v;else if(v<max)t.style.setProperty("--tlp",max+"%");[].forEach.call(t.children,function(li){if(li.classList.contains("hit"))li.setAttribute("data-seen","1");else if(li.getAttribute("data-seen"))li.classList.add("hit")});busy=false}new MutationObserver(keep).observe(t,{subtree:true,attributes:true,attributeFilter:["class","style"]});keep()})();
