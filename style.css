@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 203
+Version: 204
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -4698,7 +4698,7 @@ html:not(#ka):not(.calm) :is(.btn,.cbtn) :is(.bt-in,.bt-in>span,.ico){transition
 /* 2) Aufklapper (Fragen, Werte, Behandlungskarten): Inhalt blendet weich ein statt hart zu erscheinen;
       wo der Browser es kann, fährt auch die Höhe weich auf und zu. */
 @keyframes ka-open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-html:not(.calm) .faq details[open]>*:not(summary),html:not(.calm) .vrow[open]>*:not(summary),html:not(.calm) #leistungen .grp.open>*:not(.tag):not(h3){animation:ka-open .35s cubic-bezier(.25,.8,.35,1)}
+html:not(.calm) .faq details[open]>*:not(summary),html:not(.calm) .vrow[open]>*:not(summary):not(.vrow-wm),html:not(.calm) #leistungen .grp.open>*:not(.tag):not(h3){animation:ka-open .35s cubic-bezier(.25,.8,.35,1)}
 @supports (interpolate-size:allow-keywords){
  html:not(.calm) .faq details,html:not(.calm) .vrow{interpolate-size:allow-keywords}
  html:not(.calm) .faq details::details-content,html:not(.calm) .vrow::details-content{block-size:0;overflow:clip;transition:block-size .35s cubic-bezier(.25,.8,.35,1),content-visibility .35s allow-discrete}
@@ -5760,9 +5760,13 @@ html:not(#ka)[data-theme="dark"] .home-page .hero-v5 .hero-portrait .hero-photo{
 .vlist .vrow>.vrow-wm{position:absolute;z-index:0;right:-14px;bottom:-14px;width:150px;height:auto;pointer-events:none;display:none}
 .vlist .vrow[open]>.vrow-wm{display:block}
 .vlist .vrow-wm-steth{height:150px;color:#012265;opacity:.1}
-.vlist .vrow-wm-flag{opacity:.16;border-radius:6px;transform:rotate(-8deg);width:170px}
+.vlist .vrow[open]>.vrow-wm-steth{animation:ka-wm .35s cubic-bezier(.25,.8,.35,1)}
+@keyframes ka-wm{from{opacity:0}}
+/* Regenbogenflagge als Hintergrund der Texterklärung */
+.vlist .vrow p{position:relative}
+.vlist .vrow p>.vrow-wm-flag{position:absolute;z-index:-1;left:0;top:0;width:100%;height:100%;right:auto;bottom:auto;display:block;opacity:.13;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%);mask-image:linear-gradient(to bottom,transparent,#000 30%)}
 :root[data-theme="dark"] .vlist .vrow-wm-steth{color:#fff;opacity:.12}
-:root[data-theme="dark"] .vlist .vrow-wm-flag{opacity:.22}
+:root[data-theme="dark"] .vlist .vrow p>.vrow-wm-flag{opacity:.2}
 /* Notizen: Wasserzeichen in den Behandlungskarten sichtbar (Unterboxen durchscheinend), Tabellen kräftiger */
 html:not(#ka):root:not([data-theme="dark"]) .grp:not(.deep) .subgrp,html:not(#ka):root:not([data-theme="dark"]) .grp:not(.deep) .subgrp:not(.has-h){background:rgba(244,248,254,.5)!important;border:1px solid rgba(1,34,101,.14)!important}
 html:not(#ka)[data-theme="dark"] .grp .subgrp,html:not(#ka)[data-theme="dark"] .grp .subgrp:not(.has-h){background:rgba(2,22,78,.28)!important;border:1px solid rgba(190,212,248,.24)!important}
