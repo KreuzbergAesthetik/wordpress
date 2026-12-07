@@ -444,4 +444,4 @@ sb.addEventListener('click',()=>setSkull(app.dataset.skull!=='on'));app.showSkul
 })();
 
 ;document.querySelectorAll('.kafix-seg button').forEach(b=>b.title=b.getAttribute('aria-label')||'');
-;(()=>{const d=document.querySelector('.atlas-det');if(!d)return;const o=()=>{if(location.hash==='#muskelatlas'){d.open=true;const e=document.getElementById('muskelatlas');e&&e.scrollIntoView()}};o();addEventListener('hashchange',o)})();
+;(()=>{const d=document.querySelector('.atlas-toggle'),bd=document.querySelector('.atlas-body');if(!d||!bd)return;const sync=()=>{bd.hidden=!d.open};d.addEventListener('toggle',sync);const o=()=>{if(location.hash==='#muskelatlas'){d.open=true;sync();const e=document.getElementById('muskelatlas');e&&e.scrollIntoView()}};o();addEventListener('hashchange',o)})();

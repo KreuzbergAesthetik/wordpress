@@ -76,7 +76,7 @@ for d in drop: css=re.sub(r'(?m)^'+d+r'\s*$','',css)
 css=css.replace(':root[data-theme=dark] body,:root[data-theme=dark] #kafix-mimik{color-scheme:dark}',':root[data-theme=dark] #kafix-mimik{color-scheme:dark}').replace(':root[data-theme=light] body,:root[data-theme=light] #kafix-mimik{color-scheme:light}',':root[data-theme=light] #kafix-mimik{color-scheme:light}')
 css=css.replace('--serif:"Libre Baskerville",Baskerville,Georgia,serif;--sans:Montserrat,"Avenir Next","Segoe UI",Arial,sans-serif;',"--serif:'Literata',Georgia,serif;--sans:'Quicksand','Segoe UI',system-ui,sans-serif;")
 css+='\n#kafix-mimik .kafix-dev{display:none!important}\n'
-css+='''.atlas-det{margin-top:1.6rem}.atlas-det>summary{list-style:none;display:table;margin:0 auto 1.6rem;text-align:center}.atlas-det>summary::-webkit-details-marker{display:none}.atlas-det .atlas-open-open{display:none}.atlas-det[open] .atlas-open-open{display:inline}.atlas-det[open] .atlas-open-closed{display:none}
+css+='''.atlas-faq{margin:1.6rem auto 1.6rem}.atlas-toggle .atlas-open-open{display:none}.atlas-toggle[open] .atlas-open-open{display:inline}.atlas-toggle[open] .atlas-open-closed{display:none}.faq .atlas-toggle summary{justify-content:flex-start}.faq .atlas-toggle summary .faq-q{flex:1}.faq .atlas-toggle summary::after{content:"+";transform:none!important}.faq .atlas-toggle[open] summary::after{content:"\\2212";transform:none!important}.atlas-body[hidden]{display:none}
 '''
 assert re.search(r'(?m)^:root\{',css) is None
 css+='''
@@ -172,7 +172,7 @@ rep2("regions.forEach(([title,items])=>{","const regionOf=new Map();\nregions.fo
 rep2("html('h3','',title,region);","const h3=html('h3','',null,region);const hb=html('button','kafix-regbtn',title,h3);hb.type='button';region.classList.toggle('is-collapsed',ri!==0);hb.setAttribute('aria-expanded',String(ri===0));hb.addEventListener('click',()=>{const c=region.classList.toggle('is-collapsed');hb.setAttribute('aria-expanded',String(!c))});")
 rep2("detailsById.set(t.id,{row,btn,info});","detailsById.set(t.id,{row,btn,info});regionOf.set(t.id,[region,hb]);")
 rep2("const t=byId[id];selected=t?id:'';","const t=byId[id];selected=t?id:'';\n const g=t&&regionOf.get(id);if(g){g[0].classList.remove('is-collapsed');g[1].setAttribute('aria-expanded','true')}")
-js+="\n;document.querySelectorAll('.kafix-seg button').forEach(b=>b.title=b.getAttribute('aria-label')||'');\n;(()=>{const d=document.querySelector('.atlas-det');if(!d)return;const o=()=>{if(location.hash==='#muskelatlas'){d.open=true;const e=document.getElementById('muskelatlas');e&&e.scrollIntoView()}};o();addEventListener('hashchange',o)})();\n"
+js+="\n;document.querySelectorAll('.kafix-seg button').forEach(b=>b.title=b.getAttribute('aria-label')||'');\n;(()=>{const d=document.querySelector('.atlas-toggle'),bd=document.querySelector('.atlas-body');if(!d||!bd)return;const sync=()=>{bd.hidden=!d.open};d.addEventListener('toggle',sync);const o=()=>{if(location.hash==='#muskelatlas'){d.open=true;sync();const e=document.getElementById('muskelatlas');e&&e.scrollIntoView()}};o();addEventListener('hashchange',o)})();\n"
 
 # ---- Krähenfüße: oberer äußerer Anteil gehört zur zugelassenen Behandlung; "Seitliches Brauenlifting" entfällt als eigener Eintrag
 import re as _re
@@ -238,10 +238,10 @@ function ka_atlas() {
       <h2 id="atlas-h2">Was bei welcher Behandlung entspannt wird</h2>
       <p>Ein Blick auf die Gesichtsmuskeln: Wähle eine Behandlung, dann leuchten die dabei beteiligten Muskeln auf.</p>
     </div>
-    <details class="atlas-det">
-      <summary class="btn atlas-open"><span class="atlas-open-closed">Muskelatlas ansehen</span><span class="atlas-open-open">Muskelatlas schließen</span></summary>
+    <div class="faq atlas-faq"><details class="atlas-toggle"><summary><span class="faq-ico" aria-hidden="true"><?php echo ka_icon( 'document', 'ico' ); ?></span><span class="faq-q"><span class="atlas-open-closed">Muskelatlas ansehen</span><span class="atlas-open-open">Muskelatlas schließen</span></span></summary></details></div>
+    <div class="atlas-body" hidden>
 """+html.strip()+"""
-    </details>
+    </div>
   </div>
 </section>
 <?php

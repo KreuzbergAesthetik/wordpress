@@ -320,7 +320,7 @@
 #kafix-mimik .kafix-skulltoggle[aria-pressed=true]{background:#8aaeea;color:#012265;border-color:transparent}
 
 #kafix-mimik .kafix-dev{display:none!important}
-.atlas-det{margin-top:1.6rem}.atlas-det>summary{list-style:none;display:table;margin:0 auto 1.6rem;text-align:center}.atlas-det>summary::-webkit-details-marker{display:none}.atlas-det .atlas-open-open{display:none}.atlas-det[open] .atlas-open-open{display:inline}.atlas-det[open] .atlas-open-closed{display:none}
+.atlas-faq{margin:1.6rem auto 1.6rem}.atlas-toggle .atlas-open-open{display:none}.atlas-toggle[open] .atlas-open-open{display:inline}.atlas-toggle[open] .atlas-open-closed{display:none}.faq .atlas-toggle summary{justify-content:flex-start}.faq .atlas-toggle summary .faq-q{flex:1}.faq .atlas-toggle summary::after{content:"+";transform:none!important}.faq .atlas-toggle[open] summary::after{content:"\2212";transform:none!important}.atlas-body[hidden]{display:none}
 
 #kafix-mimik .kafix-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px}
 #kafix-mimik .kafix-bar .kafix-vrow{position:relative;display:flex;align-items:center;gap:8px;justify-content:flex-start;flex:none;width:auto;grid-column:auto}
