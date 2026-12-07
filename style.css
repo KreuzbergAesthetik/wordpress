@@ -5909,12 +5909,11 @@ html:not(#ka) .sum-hello .h7-vals li{border:0!important;background:none!importan
 html:not(#ka) .sum-hello .h7-vals .hv-link{gap:10px;font:500 .86rem/1.3 var(--sans);color:#152b50!important}
 html:not(#ka) .sum-hello .h7-vals .ico,html:not(#ka) .sum-hello .h7-vals svg{width:22px;height:22px;color:#004d17}
 html:not(#ka) .sum-hello .h7-portrait{position:relative;margin:0;min-width:0}
-html:not(#ka) .sum-hello .h7-img{display:block;width:100%;height:auto;max-width:480px}
-html:not(#ka) .sum-hello .h7-img-d{display:none}
+html:not(#ka) .sum-hello .h7-img{display:block;width:100%;height:auto;max-width:440px;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
 
 html:not(#ka)[data-theme="dark"] .hero6 .h6-card{background:linear-gradient(160deg,#18244f,#0f1a3c);box-shadow:0 40px 60px -30px rgba(0,0,0,.7),0 0 0 1px rgba(207,218,243,.10)}
-html:not(#ka)[data-theme="dark"] .hero6 .h6-img-l,html:not(#ka)[data-theme="dark"] .sum-hello .h7-img-l{display:none}
-html:not(#ka)[data-theme="dark"] .hero6 .h6-img-d,html:not(#ka)[data-theme="dark"] .sum-hello .h7-img-d{display:block}
+html:not(#ka)[data-theme="dark"] .hero6 .h6-img-l{display:none}
+html:not(#ka)[data-theme="dark"] .hero6 .h6-img-d{display:block}
 html:not(#ka)[data-theme="dark"] .hero6 :is(.h6-brand,.h6-div),html:not(#ka)[data-theme="dark"] .sum-hello :is(.h7-name,.h7-div){color:#dfe7f8}
 html:not(#ka)[data-theme="dark"] .hero6 .h6-tag,html:not(#ka)[data-theme="dark"] .sum-hello .h7-sub{color:#c3cfea}
 html:not(#ka)[data-theme="dark"] .hero6 .h6-loc,html:not(#ka)[data-theme="dark"] .sum-hello .h7-text{color:#a8b2cc}

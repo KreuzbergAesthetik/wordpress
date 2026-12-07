@@ -222,8 +222,7 @@ function ka_view_home() {
       </div>
     </div>
     <figure class="h7-portrait">
-      <img class="h7-img h7-img-l" src="<?php echo esc_url( get_theme_file_uri( 'assets/portrait-hello.webp' ) ); ?>" width="1000" height="1375" alt="<?php echo esc_attr( ka_raw( 'portrait_alt' ) ); ?>" loading="lazy">
-      <img class="h7-img h7-img-d" src="<?php echo esc_url( get_theme_file_uri( 'assets/portrait-hello-dark.webp' ) ); ?>" width="1000" height="1384" alt="" aria-hidden="true" loading="lazy">
+      <img class="h7-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/portrait-hero.webp' ) ); ?>" width="1136" height="1551" alt="<?php echo esc_attr( ka_raw( 'portrait_alt' ) ); ?>" loading="lazy">
     </figure>
   </div>
 </section>
