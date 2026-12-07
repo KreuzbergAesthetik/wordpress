@@ -201,6 +201,7 @@ function ka_view_home() {
         <img class="h6-img h6-img-d" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust-dark.webp' ) ); ?>" width="940" height="1252" alt="" loading="lazy">
       </figure>
       <div class="h6-copy">
+        <p class="hero-greeting h6-lead"><?php echo ka( 'lead_in' ); ?></p>
         <h1 class="hero-brand h6-brand" id="wmslot"><?php echo ka( 'hero_brand' ); ?></h1>
         <p class="h6-tag"><?php echo ka_inline( 'hero_tag' ); ?></p>
         <p class="h6-loc"><?php echo ka( 'hero_loc' ); ?></p>
