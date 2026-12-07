@@ -6429,3 +6429,6 @@ html:not(#ka):not(#kb) body #tl>li:last-child{position:relative}
 @media (min-width:1180px){
   html:not(#ka):not(#kb) body #tl>li:last-child::after{content:"";display:block;position:absolute;left:calc(100% + 10px);top:35px;width:84px;height:6px;background:radial-gradient(circle,var(--head) 1.6px,transparent 2.2px) 0 50%/14px 6px repeat-x;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent);opacity:.8;pointer-events:none}
 }
+
+/* Version 212: Büste im Behandlungskarten-Wasserzeichen sitzt bündig auf der unteren Kante */
+html:not(#ka) .lei-sum::before{background-position:50% 100%!important;background-size:auto 92%!important}
