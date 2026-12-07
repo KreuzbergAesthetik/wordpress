@@ -1,6 +1,6 @@
 # Übergabe: Website Kreuzberg Ästhetik (WordPress-Theme)
 
-Stand: 7. Dezember 2026. **Theme-Version 206 wird veröffentlicht** (Muskelatlas: Knochenfarbe Sandton auch im Hellmodus). Nächste Version 207.
+Stand: 7. Dezember 2026. **Theme-Version 207 wird veröffentlicht** (Werte: Regenbogenflagge mit Inline-Stil, bleibt auch mit zwischengespeichertem CSS dezent im Hintergrund). Nächste Version 208.
 
 ## Muskelatlas (seit Version 201)
 
