@@ -5942,7 +5942,7 @@ html:not(#ka)[data-theme="dark"] .sum-hello .h7-img{filter:drop-shadow(18px 22px
 
 /* ===== Kopfleiste: Logo + Schriftzug links, Links rechts, Regler-Symbol (Theme 211) ===== */
 .mn-links,.hb .hb-sl{display:none}
-@media (min-width:1000px){
+@media (min-width:960px){
   html:not(#ka) .mast .mastnav{--pw:min(1180px,calc(100% - 64px))!important;width:var(--pw)!important;right:calc((100% - var(--pw))/2)!important}
   html:not(#ka) .mast.collapsed .mastnav{--pw:56px!important}
   html:not(#ka) .mast .mn-links{display:flex;align-items:center;gap:clamp(1.2rem,2.2vw,2.2rem);margin-left:auto;margin-right:.4rem;white-space:nowrap;opacity:var(--na,1);transition:opacity .25s}
@@ -5958,7 +5958,7 @@ html:not(#ka) .sum-hello .h7-portrait::before{background-position:center}
 
 /* ===== Seitenmenü: Einstellungen oben, Seiten darunter zum Aufklappen (nur wenn die Seiten in der Kopfleiste stehen, Theme 211) ===== */
 .side-pages-t{display:none}
-@media (min-width:1000px){
+@media (min-width:960px){
   html:not(#ka) .side .side-top{order:0}
   html:not(#ka) .side .appearance-control{order:1}
   html:not(#ka) .side .lang-control{order:2}
@@ -6412,4 +6412,20 @@ html:not(#ka) .cmp-range{pointer-events:none!important}
 /* Schmale Tablets: Karten höher, damit die letzte Textzeile nicht ins Dreh-Symbol unten rechts läuft */
 @media (min-width:701px) and (max-width:900px){
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) body #tl>li.ka-card>.tl-front,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) body #tl>li.ka-card>.tl-back{height:164px!important;aspect-ratio:auto!important}
+}
+
+/* ===== Version 212: gleich große Hero-Knöpfe + grünes Symbol, auslaufende Zeitleiste, Navigation ab 860 px in der Leiste ===== */
+html:not(#ka) .hero6 .h6-actions .h6-btn{width:11.6em!important;min-width:11.6em!important;justify-content:center!important}
+html:not(#ka) .hero6 .h6-btn .h6-spk{color:#9be8b0!important}
+html:not(#ka)[data-theme="dark"] .hero6 .h6-btn .h6-spk{color:#004d17!important}
+html:not(#ka) .lon-box .lon-wm .ico.dahlia{width:260px;height:260px}
+@media (max-width:700px){html:not(#ka) .lon-box .lon-wm .ico.dahlia{width:210px;height:210px}}
+/* Zeitleiste: Punkte nach der letzten Station, blenden aus */
+html:not(#ka):not(#kb) body #tl>li:last-child{position:relative}
+@media (max-width:700px) and (orientation:portrait){
+  html:not(#ka):not(#kb) body #tl{margin-bottom:64px!important}
+  html:not(#ka):not(#kb) body #tl>li:last-child::after{content:"";display:block;position:absolute;left:50%;margin-left:-3px;top:calc(100% + 8px);width:6px;height:56px;background:radial-gradient(circle,var(--head) 1.6px,transparent 2.2px) 50% 0/6px 14px repeat-y;-webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent);opacity:.8;pointer-events:none}
+}
+@media (min-width:1180px){
+  html:not(#ka):not(#kb) body #tl>li:last-child::after{content:"";display:block;position:absolute;left:calc(100% + 10px);top:35px;width:84px;height:6px;background:radial-gradient(circle,var(--head) 1.6px,transparent 2.2px) 0 50%/14px 6px repeat-x;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent);opacity:.8;pointer-events:none}
 }

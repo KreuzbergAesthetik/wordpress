@@ -34,7 +34,7 @@ function ka_atlas() {
   <div class="wrap">
     <div class="intro">
       <p class="eyebrow">Muskelatlas</p>
-      <h2 id="atlas-h2">Was bei welcher Behandlung entspannt wird</h2>
+      <h2 id="atlas-h2">Für besonders Interessierte: eine kleine interaktive Anatomie-Exkursion</h2>
       <p>Ein Blick auf die Gesichtsmuskeln: Wähle eine Behandlung, dann leuchten die dabei beteiligten Muskeln auf.</p>
     </div>
     <div class="faq atlas-faq"><details class="atlas-toggle"><summary><span class="faq-ico" aria-hidden="true"><?php echo ka_icon( 'document', 'ico' ); ?></span><span class="faq-q"><span class="atlas-open-closed">Muskelatlas ansehen</span><span class="atlas-open-open">Muskelatlas schließen</span></span></summary></details></div>
