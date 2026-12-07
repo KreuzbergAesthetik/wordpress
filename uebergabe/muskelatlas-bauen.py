@@ -120,8 +120,8 @@ css+='''
 #kafix-mimik .kafix-paper .kafix-skulltoggle{right:auto;left:50%;transform:translateX(-50%)}
 '''
 css+='''
-#kafix-mimik[data-mode=dark] .kafix-skull .kafix-bonepiece,#kafix-mimik[data-mode=dark] .kafix-skull .kafix-zygoma{fill:#c8944a;stroke:none}
-#kafix-mimik[data-mode=dark] .kafix-bone-dot{background:#c8944a;border-color:transparent}
+#kafix-mimik .kafix-skull .kafix-bonepiece,#kafix-mimik .kafix-skull .kafix-zygoma{fill:#c8944a;stroke:none}
+#kafix-mimik .kafix-bone-dot{background:#c8944a;border-color:transparent}
 '''
 open(T+'assets/muskelatlas.css','w').write(css.strip()+'\n')
 # ---- js
