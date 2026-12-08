@@ -1,6 +1,6 @@
 # Übergabe: Website Kreuzberg Ästhetik (WordPress-Theme)
 
-Stand: 7. Dezember 2026. **Theme-Version 214 ist veröffentlicht** (Muskelatlas als Karte mit Pille zum Auf- und Zuklappen, neue Überschrift; Basis 213) (Dahlie als blasser Kartenhintergrund im Longevity-Block; Basis 212) (neue Startseite/Hero, Header-Navigation, Zeitleiste mit Bildern, Dahlie im Longevity-Block, Online-Ausfüllformular der Checkliste wieder entfernt; Basis war 211). Nächste Version 215.
+Stand: 8. Dezember 2026. **Theme-Version 215 ist veröffentlicht** (Zeitleiste hochkant links mit großen Fotokarten, Dahlie radial ausgeblendet, Menü schneller, Porträt Querformat groß und Hochformat kurz, Hero-Buttons immer nebeneinander, Büste in Behandlungsübersicht unten; Basis 214) (Muskelatlas als Karte mit Pille zum Auf- und Zuklappen, neue Überschrift; Basis 213) (Dahlie als blasser Kartenhintergrund im Longevity-Block; Basis 212) (neue Startseite/Hero, Header-Navigation, Zeitleiste mit Bildern, Dahlie im Longevity-Block, Online-Ausfüllformular der Checkliste wieder entfernt; Basis war 211). Nächste Version 215.
 
 ## OFFENER STAND (Übergabe, 7. Dezember 2026) – ZUERST LESEN
 
@@ -44,7 +44,7 @@ Eingebaut auf der Seite Ablauf und FAQ (de/en/es), unter den Fragen, eingeklappt
 
 Schritte 1 bis 2 passieren bei jeder gewünschten Änderung. **Ab Schritt 3 nur, wenn Manuel es ausdrücklich befiehlt** (zum Beispiel „Veröffentliche“).
 
-1. Änderung machen und auf Desktop und Handy testen (Playwright). Die Vorschau (Artifact) nur auf Nachfrage aktualisieren.
+1. Änderung machen und auf Desktop und Handy testen (Playwright). Nach jeder Änderungsrunde die Vorschau (Artifact) automatisch neu bauen (Regel von Manuel, Dezember).
 2. Kurz sagen, was geändert wurde und dass es noch nicht veröffentlicht ist (Änderung bleibt auf dem Arbeitszweig).
    *Auf Befehl „Veröffentlichen“:*
 3. Versionsnummer in `style.css` Zeile 5 (`Version: NNN`) um 1 erhöhen, kurzen Eintrag oben in dieser Datei ergänzen.
