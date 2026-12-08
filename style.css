@@ -6438,7 +6438,7 @@ html:not(#ka) article.grp td.pr s{font-weight:400!important}
 /* Version 212: "Hallo, ich bin Manuel!" im Querformat rechtsbündig wie Unterzeile und Text (war mittig, dadurch verschoben) */
 @media (min-width:701px){html:not(#ka) .sum-hello .h7-name{text-align:right!important}}
 /* Dahlie als blasses Foto-Wasserzeichen im Longevity-Block */
-html:not(#ka) .lon-box .lon-wm{width:300px;height:300px;background:url(assets/dahlia.webp) 50% 50%/contain no-repeat;opacity:.3;filter:saturate(1.5) contrast(1.15)}
+html:not(#ka) .lon-box .lon-wm{width:300px;height:300px;background:url(assets/dahlia.webp) 50% 50%/contain no-repeat;opacity:.22;filter:saturate(1.4)}
 html:not(#ka) .lon-box .lon-wm .ico{display:none}
 :root[data-theme="dark"] html:not(#ka) .lon-box .lon-wm,html:not(#ka)[data-theme="dark"] .lon-box .lon-wm{opacity:.16;mix-blend-mode:screen;filter:grayscale(.4) brightness(1.1)}
 @media (max-width:700px){html:not(#ka) .lon-box .lon-wm{width:240px;height:240px}}
