@@ -6494,3 +6494,13 @@ html:not(#ka):not(#kb) body .atlas-sec .atlas-card:not(:has(details[open])) .atl
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl::before{top:38px!important;bottom:172px!important}
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card .tl-front>b,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card:last-child .tl-front>b{align-self:stretch!important;width:100%!important;margin:0!important;text-align:left!important}
 }
+
+/* Version 215: Dahlie blendet radiär aus; Zeitleiste hochkant: Symbole liegen in den Karten, Karten reichen bis zur Linie/zum linken Rand */
+html:not(#ka) .lon-box .lon-wm{-webkit-mask-image:radial-gradient(ellipse farthest-side at 50% 50%,#000 25%,transparent 100%)!important;mask-image:radial-gradient(ellipse farthest-side at 50% 50%,#000 25%,transparent 100%)!important}
+@media (max-width:700px) and (orientation:portrait){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card{grid-template-columns:minmax(0,1fr)!important;column-gap:0!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card>.tl-front,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card>.tl-back,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card:last-child>.tl-front,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card:last-child>.tl-back{grid-column:1!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card>.node{grid-column:1!important;justify-self:start!important;margin:12px 0 0 4px!important;z-index:6!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card>.tl-front,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card:last-child>.tl-front{padding:1rem 1rem 1rem 68px!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl::before{left:28px!important;z-index:5!important}
+}
