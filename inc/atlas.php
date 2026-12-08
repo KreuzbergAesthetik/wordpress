@@ -32,12 +32,13 @@ function ka_atlas() {
 <div class="wrap divwrap" aria-hidden="true"><div class="div"><span class="hgi"></span></div></div>
 <section id="muskelatlas" class="atlas-sec" aria-labelledby="atlas-h2">
   <div class="wrap">
-    <div class="intro">
-      <p class="eyebrow">Muskelatlas</p>
-      <h2 id="atlas-h2">Für besonders Interessierte: eine kleine interaktive Anatomie-Exkursion</h2>
-      <p>Ein Blick auf die Gesichtsmuskeln: Wähle eine Behandlung, dann leuchten die dabei beteiligten Muskeln auf.</p>
+    <div class="atlas-card">
+    <div class="atlas-pillwrap"><details class="atlas-toggle"><summary class="eyebrow"><span class="atlas-pill-t">Muskelatlas</span><i class="atlas-pm" aria-hidden="true"></i></summary></details></div>
+    <div class="atlas-head">
+      <p class="atlas-kick"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/><path d="M12 .8v.9M4.4 4.4l.6.6M19.6 4.4l-.6.6M1.5 11h.9M21.6 11h.9"/></svg><span>Für besonders Interessierte</span></p>
+      <h2 id="atlas-h2">Eine kleine Anatomie-Exkursion</h2>
+      <p class="atlas-sub">Wähle eine Muskel oder eine Behandlung:</p>
     </div>
-    <div class="faq atlas-faq"><details class="atlas-toggle"><summary><span class="faq-ico" aria-hidden="true"><?php echo ka_icon( 'document', 'ico' ); ?></span><span class="faq-q"><span class="atlas-open-closed">Muskelatlas ansehen</span><span class="atlas-open-open">Muskelatlas schließen</span></span></summary></details></div>
     <div class="atlas-body" hidden>
 <div id="kafix-mimik" lang="<?php echo esc_attr( ka_lang() ); ?>" data-mode="light">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -110,6 +111,7 @@ function ka_atlas() {
   </div>
   <span class="kafix-sr" id="kafix-live" aria-live="polite"></span>
 </div>
+    </div>
     </div>
   </div>
 </section>
