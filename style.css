@@ -6525,3 +6525,6 @@ html:not(#ka) .side.open{transition:transform .6s cubic-bezier(.2,.8,.2,1) .15s,
 /* Version 215: Startkarte – die beiden Buttons stehen immer nebeneinander */
 html:not(#ka):not(#kb) .hero6 .h6-actions{flex-wrap:nowrap!important;gap:clamp(8px,2.4vw,12px)!important}
 html:not(#ka):not(#kb) .hero6 .h6-actions .h6-btn{width:auto!important;min-width:0!important;flex:0 1 11.6em!important;padding-left:.9em!important;padding-right:.9em!important;white-space:nowrap}
+
+/* Version 215: Büste in der Karte „Behandlungsübersicht“ weiter nach unten */
+html:not(#ka):not(#kb) .lei-sum::before{background-position:50% 100%!important;background-size:auto 100%!important}
