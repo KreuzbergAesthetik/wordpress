@@ -6532,3 +6532,7 @@ html:not(#ka):not(#kb) .lei-sum::before{background-position:50% 100%!important;b
 /* Version 216: Dahlie im Longevity-Kasten deutlicher sichtbar */
 html:not(#ka):not(#kb) .lon-box .lon-wm{opacity:.42!important;filter:saturate(1)!important;-webkit-mask-image:radial-gradient(ellipse farthest-side at 50% 50%,#000 45%,transparent 100%)!important;mask-image:radial-gradient(ellipse farthest-side at 50% 50%,#000 45%,transparent 100%)!important}
 html:not(#ka):not(#kb)[data-theme="dark"] .lon-box .lon-wm{opacity:.6!important;filter:brightness(1.15) saturate(1.1)!important}
+
+/* Version 216: Die Büste wirft einen weichen Schatten auf das Logo und die Wand */
+html:not(#ka):not(#kb) .hero6 .h6-bust{filter:drop-shadow(14px 14px 12px rgba(1,24,78,.34)) drop-shadow(30px 30px 30px rgba(1,24,78,.16))}
+html:not(#ka):not(#kb)[data-theme="dark"] .hero6 .h6-bust{filter:drop-shadow(14px 14px 12px rgba(0,4,24,.6)) drop-shadow(30px 30px 30px rgba(0,4,24,.35))}
