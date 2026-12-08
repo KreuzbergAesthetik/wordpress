@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 212
+Version: 213
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -6437,8 +6437,9 @@ html:not(#ka) article.grp td.pr s{font-weight:400!important}
 
 /* Version 212: "Hallo, ich bin Manuel!" im Querformat rechtsbündig wie Unterzeile und Text (war mittig, dadurch verschoben) */
 @media (min-width:701px){html:not(#ka) .sum-hello .h7-name{text-align:right!important}}
-/* Dahlie als blasses Foto-Wasserzeichen im Longevity-Block */
-html:not(#ka) .lon-box .lon-wm{width:300px;height:300px;background:url(assets/dahlia.webp) 50% 50%/contain no-repeat;opacity:.12;filter:saturate(.8) brightness(1.05);-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 98%);mask-image:radial-gradient(closest-side,#000 40%,transparent 98%)}
+/* Dahlie: Foto füllt als blasser Hintergrund die ganze Longevity-Karte (wie im Bildvorschlag) */
+html:not(#ka) .lon-box.lon-services{position:relative;overflow:hidden;border-radius:var(--r-card,22px)}
+html:not(#ka) .lon-box .lon-wm{position:absolute;inset:0;left:0;top:0;width:auto;height:auto;transform:none;z-index:0;background:url(assets/dahlia-bg.webp) 50% 50%/cover no-repeat;opacity:.16;filter:saturate(.85);-webkit-mask-image:none;mask-image:none;mix-blend-mode:normal}
 html:not(#ka) .lon-box .lon-wm .ico{display:none}
-:root[data-theme="dark"] html:not(#ka) .lon-box .lon-wm,html:not(#ka)[data-theme="dark"] .lon-box .lon-wm{opacity:.16;mix-blend-mode:screen;filter:grayscale(.4) brightness(1.1)}
-@media (max-width:700px){html:not(#ka) .lon-box .lon-wm{width:240px;height:240px}}
+html:not(#ka) .lon-box>*:not(.lon-wm){position:relative;z-index:1}
+:root[data-theme="dark"] html:not(#ka) .lon-box .lon-wm,html:not(#ka)[data-theme="dark"] .lon-box .lon-wm{opacity:.16;mix-blend-mode:screen;filter:grayscale(.5) brightness(1.1)}
