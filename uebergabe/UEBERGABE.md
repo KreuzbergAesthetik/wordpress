@@ -1,6 +1,6 @@
 # Übergabe: Website Kreuzberg Ästhetik (WordPress-Theme)
 
-Stand: 7. Dezember 2026. **Theme-Version 212 ist veröffentlicht** (neue Startseite/Hero, Header-Navigation, Zeitleiste mit Bildern, Dahlie im Longevity-Block, Online-Ausfüllformular der Checkliste wieder entfernt; Basis war 211). Nächste Version 213.
+Stand: 7. Dezember 2026. **Theme-Version 213 ist veröffentlicht** (Dahlie als blasser Kartenhintergrund im Longevity-Block; Basis 212) (neue Startseite/Hero, Header-Navigation, Zeitleiste mit Bildern, Dahlie im Longevity-Block, Online-Ausfüllformular der Checkliste wieder entfernt; Basis war 211). Nächste Version 214.
 
 ## OFFENER STAND (Übergabe, 7. Dezember 2026) – ZUERST LESEN
 
