@@ -549,13 +549,13 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
 /* Zeitstrahl Startseite: Die Sanduhr im letzten Schild dreht sich jedes Mal um eine halbe Drehung, sobald das Schild blau wird (auch beim erneuten Hochscrollen und wieder Herunterscrollen) */
 (function(){
   var tl=document.getElementById('tl');if(!tl)return;
-  var last=tl.lastElementChild,was=false,tick=false,angle=0,timer=0;
+  var last=tl.lastElementChild,was=false,tick=false,angle=0,timer=0,dt=0;
   if(!last)return;
   function check(){
     tick=false;
     var now=last.classList.contains('hit');
-    if(now&&!was){var f=last.querySelector('.wmk-node .lg-f');clearTimeout(timer);if(f)timer=setTimeout(function(){angle-=180;f.style.transform='rotate('+angle+'deg)';if(f.parentNode)f.parentNode.classList.toggle('fp',Math.abs(angle/180)%2===1)},500)}
-    if(!now)clearTimeout(timer);
+    if(now&&!was){var f=last.querySelector('.wmk-node .lg-f');clearTimeout(timer);clearTimeout(dt);last.classList.remove('tl-dots');dt=setTimeout(function(){last.classList.add('tl-dots')},1700);if(f)timer=setTimeout(function(){angle-=180;f.style.transform='rotate('+angle+'deg)';if(f.parentNode)f.parentNode.classList.toggle('fp',Math.abs(angle/180)%2===1)},500)}
+    if(!now){clearTimeout(timer);clearTimeout(dt);last.classList.remove('tl-dots')}
     was=now;
   }
   function req(){if(!tick){tick=true;requestAnimationFrame(check)}}

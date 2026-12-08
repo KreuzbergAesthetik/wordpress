@@ -6536,3 +6536,16 @@ html:not(#ka):not(#kb)[data-theme="dark"] .lon-box .lon-wm{opacity:.6!important;
 /* Version 216: Die Büste wirft einen weichen Schatten auf das Logo und die Wand */
 html:not(#ka):not(#kb) .hero6 .h6-bust{filter:drop-shadow(14px 14px 12px rgba(1,24,78,.34)) drop-shadow(30px 30px 30px rgba(1,24,78,.16))}
 html:not(#ka):not(#kb)[data-theme="dark"] .hero6 .h6-bust{filter:drop-shadow(14px 14px 12px rgba(0,4,24,.6)) drop-shadow(30px 30px 30px rgba(0,4,24,.35))}
+
+/* Version 216: Punkte nach der Sanduhr laufen als Welle (Punkt für Punkt ein- und wieder ausblenden), Linie davor verlängert */
+@keyframes ka-dots-x{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0% 0;mask-position:0% 0}}
+@keyframes ka-dots-y{from{-webkit-mask-position:0 100%;mask-position:0 100%}to{-webkit-mask-position:0 0%;mask-position:0 0%}}
+@media (max-width:700px) and (orientation:portrait){
+  html:not(#ka):not(#kb):not(#kc) body #tl>li:last-child::after{-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 62%,#000 74%,transparent 86%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0%,transparent 62%,#000 74%,transparent 86%,transparent 100%)!important;-webkit-mask-size:100% 400%!important;mask-size:100% 400%!important;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 100%;mask-position:0 100%;opacity:1!important}
+  html:not(#ka):not(#kb):not(#kc):not(.calm) body #tl>li.tl-dots:last-child::after{animation:ka-dots-y 3.6s cubic-bezier(.4,0,.6,1) 1 both}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl::before{top:-14px!important}
+}
+@media (min-width:1180px){
+  html:not(#ka):not(#kb):not(#kc) body #tl>li:last-child::after{-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 62%,#000 74%,transparent 86%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0%,transparent 62%,#000 74%,transparent 86%,transparent 100%)!important;-webkit-mask-size:400% 100%!important;mask-size:400% 100%!important;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;opacity:1!important}
+  html:not(#ka):not(#kb):not(#kc):not(.calm) body #tl>li.tl-dots:last-child::after{animation:ka-dots-x 3.6s cubic-bezier(.4,0,.6,1) 1 both}
+}
