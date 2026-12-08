@@ -6475,3 +6475,7 @@ html:not(#ka)[data-theme="dark"] .atlas-sec .atlas-pillwrap summary:hover{backgr
 html:not(#ka) .atlas-sec .atlas-card:not(:has(details[open])){padding-bottom:1.6rem}
 html:not(#ka):not(#kb) body .atlas-sec .atlas-pillwrap summary{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;white-space:nowrap!important;align-items:center!important;width:auto!important;margin:0!important}
 html:not(#ka):not(#kb) body .atlas-sec .atlas-pillwrap .atlas-pm{display:block!important;margin:0!important;flex:none}
+/* Geschlossen: nur die Pille zeigen */
+html:not(#ka):not(#kb) body .atlas-sec .atlas-card:not(:has(details[open])){background:none!important;padding:0!important;box-shadow:none!important}
+html:not(#ka):not(#kb) body .atlas-sec .atlas-card:not(:has(details[open])) .atlas-head{display:none!important}
+html:not(#ka):not(#kb) body .atlas-sec .atlas-card:not(:has(details[open])) .atlas-pillwrap{position:static;transform:none;margin:0 auto}
