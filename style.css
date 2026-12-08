@@ -6479,3 +6479,18 @@ html:not(#ka):not(#kb) body .atlas-sec .atlas-pillwrap .atlas-pm{display:block!i
 html:not(#ka):not(#kb) body .atlas-sec .atlas-card:not(:has(details[open])){background:none!important;padding:0!important;box-shadow:none!important}
 html:not(#ka):not(#kb) body .atlas-sec .atlas-card:not(:has(details[open])) .atlas-head{display:none!important}
 html:not(#ka):not(#kb) body .atlas-sec .atlas-card:not(:has(details[open])) .atlas-pillwrap{position:static;transform:none;margin:0 auto}
+
+/* Version 215: Zeitleiste hochkant: Linie links, Karten (auch die mit Foto auf der Rückseite) in voller Breite und größer */
+@media (max-width:700px) and (orientation:portrait){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl{--kL:56px;--kR:calc(100vw - 36px)}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card{display:grid!important;grid-template-columns:56px minmax(0,1fr)!important;column-gap:10px!important;align-items:start!important;width:100%!important;max-width:none!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card>.node{grid-column:1!important;grid-row:1!important;justify-self:center!important;align-self:start!important;margin-top:14px!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card>.tl-front,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card>.tl-back,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card:last-child>.tl-front,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card:last-child>.tl-back{grid-column:2!important;grid-row:1!important;width:100%!important;max-width:none!important;justify-self:stretch!important;height:210px!important;aspect-ratio:auto!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card>.tl-front,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card:last-child>.tl-front{align-items:flex-start!important;justify-content:center!important;text-align:left!important;padding:1rem 1rem 1rem 1.1rem!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card .tl-front>b,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card:last-child .tl-front>b{text-align:left!important;font-size:1.02rem!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl::before{left:28px!important;right:auto!important;margin-left:-.5px;top:36px!important;bottom:auto!important;height:auto!important}
+}
+@media (max-width:700px) and (orientation:portrait){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl::before{top:38px!important;bottom:172px!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card .tl-front>b,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl>li.ka-card:last-child .tl-front>b{align-self:stretch!important;width:100%!important;margin:0!important;text-align:left!important}
+}
