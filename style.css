@@ -6549,3 +6549,10 @@ html:not(#ka):not(#kb)[data-theme="dark"] .hero6 .h6-bust{filter:drop-shadow(14p
   html:not(#ka):not(#kb):not(#kc) body #tl>li:last-child::after{-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 62%,#000 74%,transparent 86%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0%,transparent 62%,#000 74%,transparent 86%,transparent 100%)!important;-webkit-mask-size:400% 100%!important;mask-size:400% 100%!important;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;opacity:1!important}
   html:not(#ka):not(#kb):not(#kc):not(.calm) body #tl>li.tl-dots:last-child::after{animation:ka-dots-x 3.6s cubic-bezier(.4,0,.6,1) 1 both}
 }
+
+/* Version 216: deutlich mehr Platz zwischen Büste und „Kreuzberg Ästhetik“ */
+@media (min-width:701px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) .hero6 .h6-card{column-gap:clamp(36px,6vw,96px)!important}
+}
+@media (min-width:1000px){html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) .hero6{max-width:1080px!important}}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) .hero6 .h6-brand{margin-top:26px!important}}
