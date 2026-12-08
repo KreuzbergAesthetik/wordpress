@@ -6528,3 +6528,7 @@ html:not(#ka):not(#kb) .hero6 .h6-actions .h6-btn{width:auto!important;min-width
 
 /* Version 215: Büste in der Karte „Behandlungsübersicht“ weiter nach unten */
 html:not(#ka):not(#kb) .lei-sum::before{background-position:50% 100%!important;background-size:auto 100%!important}
+
+/* Version 216: Dahlie im Longevity-Kasten deutlicher sichtbar */
+html:not(#ka):not(#kb) .lon-box .lon-wm{opacity:.42!important;filter:saturate(1)!important;-webkit-mask-image:radial-gradient(ellipse farthest-side at 50% 50%,#000 45%,transparent 100%)!important;mask-image:radial-gradient(ellipse farthest-side at 50% 50%,#000 45%,transparent 100%)!important}
+html:not(#ka):not(#kb)[data-theme="dark"] .lon-box .lon-wm{opacity:.6!important;filter:brightness(1.15) saturate(1.1)!important}
