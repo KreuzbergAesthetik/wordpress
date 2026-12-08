@@ -44,7 +44,7 @@ Eingebaut auf der Seite Ablauf und FAQ (de/en/es), unter den Fragen, eingeklappt
 
 Schritte 1 bis 2 passieren bei jeder gewünschten Änderung. **Ab Schritt 3 nur, wenn Manuel es ausdrücklich befiehlt** (zum Beispiel „Veröffentliche“).
 
-1. Änderung machen und auf Desktop und Handy testen (Playwright). Die Vorschau (Artifact) nur auf Nachfrage aktualisieren.
+1. Änderung machen und auf Desktop und Handy testen (Playwright). Nach jeder Änderungsrunde die Vorschau (Artifact) automatisch neu bauen (Regel von Manuel, Dezember).
 2. Kurz sagen, was geändert wurde und dass es noch nicht veröffentlicht ist (Änderung bleibt auf dem Arbeitszweig).
    *Auf Befehl „Veröffentlichen“:*
 3. Versionsnummer in `style.css` Zeile 5 (`Version: NNN`) um 1 erhöhen, kurzen Eintrag oben in dieser Datei ergänzen.
