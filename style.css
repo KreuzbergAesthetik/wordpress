@@ -6695,3 +6695,6 @@ html:not(#ka):not(#kb):not(#kc):not(#kd)[data-theme="dark"] .lon-box.lon-service
 @media (max-width:700px){html:not(#ka):not(#kb):not(#kc):not(#kd) .lon-box.lon-services>h3.lon-h{margin:18px 20px 6px!important;font-size:23px!important}html:not(#ka):not(#kb):not(#kc):not(#kd) .lon-box.lon-services>p{margin-left:20px!important;margin-right:20px!important}html:not(#ka):not(#kb):not(#kc):not(#kd) .lon-box .lon-wm{flex-basis:34%}}
 @media (max-width:700px){html:not(#ka):not(#kb):not(#kc):not(#kd) .lon-box.lon-services{aspect-ratio:auto;min-height:354px}html:not(#ka):not(#kb):not(#kc):not(#kd) .lon-box .lon-wm{flex:0 0 130px}}
 @media (max-width:700px){html:not(#ka):not(#kb):not(#kc):not(#kd) .lon-box.lon-services>p.lon-cta{margin:12px 20px 20px!important}}
+/* v218: Link „Im Muskelatlas“ in Praxisblau wie alle Links (Beerenrot nur innerhalb des Atlas) */
+html:not(#ka):not(#kb) .zt-atlas{color:#012265!important}
+html:not(#ka):not(#kb)[data-theme="dark"] .zt-atlas{color:#dfe7f8!important}
