@@ -861,6 +861,17 @@ t.addEventListener("click",function(e){var cm=e.target.closest(".tl-cmp");if(cm&
     i.addEventListener('keydown',function(e){if(e.key==='Escape'){off();d.focus()}});
   });
   document.addEventListener('click',function(e){if(!zt.contains(e.target))off()});
+  /* Einladung: beim ersten Sichtbarwerden öffnet sich der erste Punkt kurz von selbst (einmal, nur wenn noch nichts angefasst wurde) */
+  var touched=false,auto=0,shown=false;
+  ['pointerdown','mouseover','focusin','keydown'].forEach(function(ev){zt.addEventListener(ev,function(){touched=true;clearTimeout(auto)},{passive:true})});
+  if('IntersectionObserver' in window&&items[0]){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting&&!shown){shown=true;io.disconnect();
+        auto=setTimeout(function(){if(touched)return;on(items[0]);
+          auto=setTimeout(function(){if(!touched){items[0].classList.remove('on');items[0].querySelector('.zt-dot').setAttribute('aria-expanded','false')}},5200)},900)}
+    })},{threshold:.6});
+    io.observe(zt.querySelector('.zt-ex'));
+  }
 })();
 
 /* v217: Sprung zu einer Behandlungsgruppe (#grp-…): Gruppe aufklappen und hinscrollen */
