@@ -71,7 +71,7 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
     M.W=W;M.vh=vh;M.hw=hg.offsetWidth||1;M.hh=hg.offsetHeight||1;M.pw=Math.min(W>900?820:1048,W-20);M.nx=nav.offsetLeft;M.nw=nav.offsetWidth;var mnl=nav.querySelector('.mn-links');M.lft=!!(mnl&&mnl.offsetParent!==null);M.cx1=M.lft?M.nx+M.padL+22+22*M.hw/M.hh+14+M.w0*M.k1/2:W/2;M.padL=(W<=700?1.3:1.8)*rem;
     /* Einflug: Logo (hinter der Büste) fliegt in die Leiste; Begrüßung steht zuerst dort, wo später die Leiste ist */
     M.lg=null;(function(){if(!M.on||M.done)return;var bu=document.querySelector('.hero6 .h6-bust');if(!bu)return;var bi=[].slice.call(bu.querySelectorAll('.h6-img')).filter(function(x){return x.offsetParent!==null})[0];if(!bi)return;var br=bu.getBoundingClientRect(),ic=getComputedStyle(bi),bt=parseFloat(ic.top)||0,bh=(parseFloat(ic.height)||0)/(parseFloat(getComputedStyle(bu).getPropertyValue('--bk'))||1);
-      M.lg={x:br.left+br.width/2,y:br.top+bt+bh*.37,s:bh*.66,tx:(M.lft?M.nx:10)+M.padL+22,ty:M.top+29,ts:44};
+      var lb=getComputedStyle(bu,'::before'),lbh=parseFloat(lb.height)||bh*.66;M.lg={x:br.left+(parseFloat(lb.left)||br.width*.489),y:br.top+(parseFloat(lb.top)||bt+bh*.37),s:lbh,tx:(M.lft?M.nx:10)+M.padL+22,ty:M.top+29,ts:44};
       /* Das Logo wechselt erst vor die Büste, wenn es den Kopf nicht mehr überdeckt (sonst springt es sichtbar nach vorn) */
       var g0=M.lg,ht=br.top+bt+bh*.206,pc=.78;for(var qi=0;qi<=100;qi++){var qq=qi/100,rr=(g0.s+(g0.ts-g0.s)*qq)/2;if(g0.y+(g0.ty-g0.y)*qq+rr<=ht-8){pc=Math.max(.3,qq);break}}M.lg.pc=Math.min(.78,pc)})();
     if(M.on&&!M.done&&!M.seqd&&(window.scrollY||0)<=2){M.seqd=true;document.body.classList.add('intro-seq')}
@@ -842,3 +842,46 @@ t.addEventListener("click",function(e){var cm=e.target.closest(".tl-cmp");if(cm&
   window.addEventListener('resize',fit);window.addEventListener('hashchange',function(){setTimeout(fit,60)});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit();setTimeout(fit,400);
 })();
+
+/* v217: Startseite – Büste mit Zonen: Beschriftungen setzen und feine Linien zur Zone zeichnen */
+(function(){
+  var zt=document.getElementById('zonen');if(!zt)return;
+  var ex=zt.querySelector('.zt-ex'),svg=zt.querySelector('.zt-lines'),tags=[].slice.call(zt.querySelectorAll('.zt-tag'));
+  function draw(){
+    var P=zt.getBoundingClientRect(),E=ex.getBoundingClientRect(),wide=window.innerWidth>900,last={l:-1e9,r:-1e9},out='';
+    if(!P.width||!E.width)return;
+    svg.setAttribute('viewBox','0 0 '+P.width.toFixed(1)+' '+P.height.toFixed(1));
+    tags.forEach(function(t,i){
+      var sd=t.classList.contains('zt-l')?'l':'r',ax=E.left-P.left+parseFloat(t.dataset.x)*E.width,ay=E.top-P.top+parseFloat(t.dataset.y)*E.height;
+      if(wide){var y=Math.max(ay-t.offsetHeight/2,last[sd]+10);last[sd]=y+t.offsetHeight;t.style.top=y.toFixed(1)+'px'}else t.style.top='';
+      var main=t.querySelector('.zt-main').getBoundingClientRect(),ty=main.top-P.top+main.height/2;
+      if(wide){var tx=sd==='l'?main.right-P.left+14:main.left-P.left-14,mx=sd==='l'?Math.min(ax-26,tx+36):Math.max(ax+26,tx-36);
+        out+='<g data-i="'+i+'"><path pathLength="1" d="M'+tx.toFixed(1)+' '+ty.toFixed(1)+'H'+mx.toFixed(1)+'L'+ax.toFixed(1)+' '+ay.toFixed(1)+'"/><circle cx="'+ax.toFixed(1)+'" cy="'+ay.toFixed(1)+'" r="5"/></g>'}
+      else out+='<g data-i="'+i+'"><circle cx="'+ax.toFixed(1)+'" cy="'+ay.toFixed(1)+'" r="5"/></g>';
+    });
+    svg.innerHTML=out;
+  }
+  function hl(i,on){var g=svg.querySelector('g[data-i="'+i+'"]');if(g)g.classList.toggle('on',on)}
+  tags.forEach(function(t,i){['mouseenter','focusin'].forEach(function(ev){t.addEventListener(ev,function(){hl(i,true)})});['mouseleave','focusout'].forEach(function(ev){t.addEventListener(ev,function(){hl(i,false)})})});
+  var img=ex.querySelector('img');if(img&&!img.complete)img.addEventListener('load',draw);
+  if(window.ResizeObserver){new ResizeObserver(draw).observe(zt)}else{window.addEventListener('resize',draw)}
+  draw();
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){zt.classList.add('zt-in');io.disconnect()}})},{threshold:.35});io.observe(zt)}else zt.classList.add('zt-in');
+})();
+
+/* v217: Sprung zu einer Behandlungsgruppe (#grp-…): Gruppe aufklappen und hinscrollen */
+(function(){
+  function go(){
+    var h=location.hash,m=/^#(?:leistungen)?#?(grp-[a-z]+)$/.exec(h);if(!m)return;
+    var g=document.getElementById(m[1]);if(!g)return;
+    if(!g.classList.contains('open')){var hh=g.querySelector('h3');if(hh&&window.innerWidth<=700)hh.click()}
+    setTimeout(function(){var y=g.getBoundingClientRect().top+(window.pageYOffset||0)-96;window.scrollTo(0,y)},120);
+  }
+  window.addEventListener('hashchange',function(){setTimeout(go,60)});
+  if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});
+})();
+/* v217: Während die Startkarte beim Logo-Einflug stehen bleibt, bleibt auch der Inhalt darunter stehen (kein Abstand, nichts verschiebt sich gegeneinander) */
+(function(){var pin=document.getElementById('pin');if(!pin)return;var r=document.documentElement,raf=0;
+function u(){raf=0;var L=parseFloat(getComputedStyle(r).getPropertyValue('--pinlen'))||0;r.style.setProperty('--pinshift',Math.min(L,Math.max(0,window.scrollY||0))+'px')}
+function q(){if(!raf)raf=requestAnimationFrame(u)}
+addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();setTimeout(u,300);setTimeout(u,1200);})();

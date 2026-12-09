@@ -37,7 +37,7 @@ function ka_atlas() {
     <div class="atlas-head">
       <p class="atlas-kick"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/><path d="M12 .8v.9M4.4 4.4l.6.6M19.6 4.4l-.6.6M1.5 11h.9M21.6 11h.9"/></svg><span>Für besonders Interessierte</span></p>
       <h2 id="atlas-h2">Eine kleine Anatomie-Exkursion</h2>
-      <p class="atlas-sub">Wähle einen Muskel oder eine Behandlung:</p>
+      <p class="atlas-sub">Wähle einen Muskel oder eine Gesichtsregion:</p>
     </div>
     <div class="atlas-body" hidden>
 <div id="kafix-mimik" lang="<?php echo esc_attr( ka_lang() ); ?>" data-mode="light">
@@ -46,8 +46,8 @@ function ka_atlas() {
 
   <div class="kafix-layout">
     <div class="kafix-mobile-picker">
-      <label for="kafix-select">Behandlung wählen</label>
-      <select id="kafix-select"><option value="">Alle Behandlungen im Überblick</option></select>
+      <label for="kafix-select">Muskel wählen</label>
+      <select id="kafix-select"><option value="">Alle Muskeln im Überblick</option></select>
     </div>
     <figure class="kafix-figure">
       <div class="kafix-tools"><div class="kafix-dev" hidden><label>Zeichenstil <select id="kafix-art-style"><option value="kontur">Feine Kontur</option><option value="flaeche">Farbflächen</option><option value="blau">Blaupause</option></select></label></div>
@@ -63,7 +63,7 @@ function ka_atlas() {
         
         <svg id="kafix-map" class="kafix-map" viewBox="-8 -3 416 506" role="group" aria-labelledby="kafix-atlas-title kafix-atlas-desc" xmlns="http://www.w3.org/2000/svg">
           <title id="kafix-atlas-title">Anatomischer Muskelatlas von Gesicht und Hals</title>
-          <desc id="kafix-atlas-desc">Schematische Konturzeichnung mit Proportionen aus dem hochgeladenen Porträt mit schematisch dargestellter Gesichts- und Halsmuskulatur. Die Muskelflächen lassen sich antippen. Dieselbe Auswahl ist über die Behandlungsliste erreichbar. Goldene Pfeile zeigen die normale Muskelbewegung.</desc>
+          <desc id="kafix-atlas-desc">Schematische Konturzeichnung mit Proportionen aus dem hochgeladenen Porträt mit schematisch dargestellter Gesichts- und Halsmuskulatur. Die Muskelflächen lassen sich antippen. Dieselbe Auswahl ist über die Liste erreichbar. Goldene Pfeile zeigen die normale Muskelbewegung.</desc>
           <defs id="kafix-defs">
             
             <linearGradient id="kafix-portrait-x"><stop stop-color="#000"/><stop offset=".055" stop-color="#fff"/><stop offset=".945" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
@@ -83,31 +83,36 @@ function ka_atlas() {
           </g>
         </svg>
         <div class="kafix-bar" role="group" aria-label="Anzeige der Muskeln">
-<div class="kafix-vrow"><i class="kafix-swatch" aria-hidden="true"></i><span class="kafix-vlabel" id="kafix-l-t">Mögliche Behandlungen*</span><div class="kafix-seg" role="radiogroup" aria-labelledby="kafix-l-t" data-grp="t">
+<div class="kafix-vrow"><i class="kafix-swatch" aria-hidden="true"></i><span class="kafix-vlabel" id="kafix-l-t">Zugelassene Anwendungsgebiete</span><div class="kafix-seg" role="radiogroup" aria-labelledby="kafix-l-t" data-grp="t">
 <button type="button" role="radio" aria-checked="true" data-v="all" aria-label="Beide Seiten"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg></button>
 <button type="button" role="radio" aria-checked="false" data-v="half" aria-label="Eine Seite"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15z" fill="currentColor"/></svg></button>
 <button type="button" role="radio" aria-checked="false" data-v="off" aria-label="Aus"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 </div></div>
-<div class="kafix-vrow"><i class="kafix-context-dot" aria-hidden="true"></i><span class="kafix-vlabel" id="kafix-l-c">Nicht behandelt*</span><div class="kafix-seg" role="radiogroup" aria-labelledby="kafix-l-c" data-grp="c">
+<div class="kafix-vrow kafix-vrow-r"><i class="kafix-review-dot" aria-hidden="true"></i><span class="kafix-vlabel" id="kafix-l-r">Weitere mimische Muskeln</span><div class="kafix-seg" role="radiogroup" aria-labelledby="kafix-l-r" data-grp="r">
+<button type="button" role="radio" aria-checked="true" data-v="all" aria-label="Beide Seiten"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-v="half" aria-label="Eine Seite"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15z" fill="currentColor"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-v="off" aria-label="Aus"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+</div></div>
+<div class="kafix-vrow"><i class="kafix-context-dot" aria-hidden="true"></i><span class="kafix-vlabel" id="kafix-l-c">Weitere Gesichtsmuskeln</span><div class="kafix-seg" role="radiogroup" aria-labelledby="kafix-l-c" data-grp="c">
 <button type="button" role="radio" aria-checked="true" data-v="all" aria-label="Beide Seiten"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg></button>
 <button type="button" role="radio" aria-checked="false" data-v="half" aria-label="Eine Seite"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15z" fill="currentColor"/></svg></button>
 <button type="button" role="radio" aria-checked="false" data-v="off" aria-label="Aus"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 </div></div></div><button type="button" id="kafix-skull" class="kafix-skulltoggle" aria-pressed="false" aria-label="Knochen einblenden" title="Knochen einblenden"><svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="6" y="10" width="12" height="4" rx="1"/><circle cx="5.2" cy="9.2" r="2.6"/><circle cx="5.2" cy="14.8" r="2.6"/><circle cx="18.8" cy="9.2" r="2.6"/><circle cx="18.8" cy="14.8" r="2.6"/></g></svg></button><figcaption class="kafix-fig-caption">
-          <span class="kafix-caption-title" id="kafix-caption-title">Alle Behandlungen im Überblick</span>
+          <span class="kafix-caption-title" id="kafix-caption-title">Alle Muskeln im Überblick</span>
           <span class="kafix-caption-name" id="kafix-caption-name">Mimische Muskeln und Kaumuskulatur</span>
         </figcaption>
       </div>
-      <div class="kafix-legend"><span><i class="kafix-swatch"></i><span id="kafix-legend-label">Behandelte Anteile</span></span><span><i class="kafix-review-dot"></i>Nur zur Information</span><span><i class="kafix-context-dot"></i>Nicht behandelt*</span><span class="kafix-skull-key"><i class="kafix-bone-dot"></i>Knochen</span><span><b aria-hidden="true">↗</b> Bewegungsrichtung</span><button type="button" class="kafix-reset cursor-interaction" hidden>Zur Übersicht</button></div>
+      <div class="kafix-legend"><span><i class="kafix-swatch"></i><span id="kafix-legend-label">Zugelassene Anwendungsgebiete</span></span><span><i class="kafix-review-dot"></i>Weitere mimische Muskeln</span><span><i class="kafix-context-dot"></i>Weitere Gesichtsmuskeln</span><span class="kafix-skull-key"><i class="kafix-bone-dot"></i>Knochen</span><span><b aria-hidden="true">↗</b> Bewegungsrichtung</span><button type="button" class="kafix-reset cursor-interaction" hidden>Zur Übersicht</button></div>
     <div id="kafix-inspect" aria-live="polite" hidden><strong id="kafix-inspect-name"></strong><span id="kafix-inspect-note"></span></div></figure>
-    <div class="kafix-panel" role="region" aria-label="Behandlungen und Muskelfunktionen">
-      <h3 class="kafix-panel-title">Behandlungen</h3>
-      <div class="kafix-list"></div><p class="kafix-foot">* Bezieht sich auf mein Behandlungsangebot in der Praxis.</p>
+    <div class="kafix-panel" role="region" aria-label="Muskeln und ihre Funktion">
+      <h3 class="kafix-panel-title">Muskeln und ihre Funktion</h3>
+      <div class="kafix-list"></div><p class="kafix-foot">Ein Neuromodulator ist in Deutschland für Zornesfalte, Stirnfalten und Krähenfüße zugelassen. Für die übrigen Muskeln zeigt der Atlas nur Lage und Funktion.</p>
       <div class="kafix-mobile-detail"></div>
     </div>
   </div>
   <div class="kafix-footer">
-    <div class="kafix-basics">Vereinfachte Darstellung zur Orientierung. Welche Muskeln bei Dir sinnvoll behandelt werden, besprechen wir im Erstgespräch. Neuromodulator: Wirkung nach 3–7 Tagen, voll nach etwa 2 Wochen, hält meist 3–6 Monate.</div>
-    <div class="kafix-basics kafix-notice" style="margin-top:8px">Dieses Modul dient der allgemeinen Information und zeigt die Anatomie vereinfacht. Es ersetzt keine ärztliche Beratung. Ob und wie eine Behandlung für Dich in Frage kommt, besprechen wir persönlich im Erstgespräch.</div>
+    <div class="kafix-basics">Vereinfachte Darstellung zur Orientierung. Angaben zum Neuromodulator (Botulinumtoxin Typ A) nur für die zugelassenen Anwendungsgebiete: Wirkung nach 3–7 Tagen, voll nach etwa 2 Wochen, hält meist 3–6 Monate.</div>
+    <div class="kafix-basics kafix-notice" style="margin-top:8px">Dieser Atlas dient der allgemeinen Information über Anatomie und Funktion der Gesichtsmuskeln und zeigt sie vereinfacht. Er ist keine Werbung für eine Behandlung und ersetzt keine ärztliche Beratung.</div>
   </div>
   <span class="kafix-sr" id="kafix-live" aria-live="polite"></span>
 </div>

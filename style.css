@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 216
+Version: 217
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -6586,3 +6586,100 @@ html:not(#ka):not(#kb)[data-theme="dark"] .sum-hello .h7-sub{color:var(--head)}
 html:not(#ka):not(#kb) .sum-hello .h7-text,html:not(#ka):not(#kb) .lei-sum p{font-size:1rem!important;font-weight:400!important;line-height:1.65!important}
 html:not(#ka):not(#kb) .sum-hello .h7-text{max-width:370px}
 html:not(#ka):not(#kb):not([data-theme="dark"]) .sum-hello .h7-vals svg.ico{box-sizing:border-box;width:46px!important;height:46px!important;padding:12px;border-radius:50%;background:rgba(0,77,23,.09);color:#004d17}
+/* v217: Logo hinter der Büste mittig zur Büste (die Büste steht im Bild leicht links) */
+html:not(#ka):not(#kb) .hero6 .h6-bust::before{left:48.9%}
+@media (max-width:700px){html:not(#ka):not(#kb) .hero6 .h6-bust::before{left:49%}}
+/* v217: Startseite – Büste mit Zonen (Linien zu Behandlung, Preis und Muskelatlas) */
+html:not(#ka) .zt{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,270px) minmax(0,1fr);max-width:1000px;margin:6px auto 40px}
+html:not(#ka) .zt-ex{grid-column:2;grid-row:1;position:relative;padding:18px 0 0}
+html:not(#ka) .zt-ex::before{content:"";position:absolute;left:50%;top:6%;width:128%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,rgba(1,34,101,.09),rgba(1,34,101,0) 68%)}
+html:not(#ka) .zt-img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 18px 22px rgba(1,34,101,.18))}
+html:not(#ka) .zt-tag{position:absolute;width:min(250px,calc(50% - 175px));padding:2px 0}
+html:not(#ka) .zt-l{right:calc(50% + 172px);text-align:right}
+html:not(#ka) .zt-r{left:calc(50% + 172px)}
+html:not(#ka) .zt-main{display:block;text-decoration:none!important;color:inherit}
+html:not(#ka) .zt-main small{display:block;font:500 13px/1.35 var(--sans);color:#5b6782}
+html:not(#ka) .zt-main b{display:block;font:500 20px/1.2 Literata,Georgia,serif;color:#012265;letter-spacing:-.01em}
+html:not(#ka) .zt-main span{display:block;font:500 15px/1.4 Literata,Georgia,serif;color:#004d17;white-space:nowrap}
+html:not(#ka) .zt-main:hover b,html:not(#ka) .zt-main:focus-visible b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+html:not(#ka) .zt-atlas{display:inline-block;margin-top:2px;font:600 13px/1.3 var(--sans);color:#8a2f57!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+html:not(#ka) .zt-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+html:not(#ka) .zt-lines path{fill:none;stroke:#012265;stroke-width:1;opacity:.5;transition:opacity .3s cubic-bezier(.25,.8,.35,1),stroke-width .3s}
+html:not(#ka) .zt-lines circle{fill:#fff;stroke:#012265;stroke-width:1.5;transition:fill .3s,stroke .3s}
+html:not(#ka) .zt-lines .on path{opacity:1;stroke-width:1.6}
+html:not(#ka) .zt-lines .on circle{fill:#004d17;stroke:#004d17}
+html:not(#ka):not(.calm) .zt .zt-lines path{stroke-dasharray:1;stroke-dashoffset:1}
+html:not(#ka):not(.calm) .zt.zt-in .zt-lines path{transition:stroke-dashoffset 1.1s cubic-bezier(.25,.8,.35,1) .2s,opacity .3s;stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){html:not(#ka) .zt .zt-lines path{stroke-dashoffset:0!important}}
+html:not(#ka)[data-theme="dark"] .zt-main small{color:#a8b2cc}
+html:not(#ka)[data-theme="dark"] .zt-main b{color:#dfe7f8}
+html:not(#ka)[data-theme="dark"] .zt-main span{color:#9be8b0}
+html:not(#ka)[data-theme="dark"] .zt-atlas{color:#e7a9c2!important}
+html:not(#ka)[data-theme="dark"] .zt-lines path{stroke:#dfe7f8}
+html:not(#ka)[data-theme="dark"] .zt-lines circle{fill:#0b1a45;stroke:#dfe7f8}
+html:not(#ka)[data-theme="dark"] .zt-lines .on circle{fill:#9be8b0;stroke:#9be8b0}
+html:not(#ka)[data-theme="dark"] .zt-ex::before{background:radial-gradient(circle,rgba(160,190,245,.16),rgba(160,190,245,0) 68%)}
+html:not(#ka)[data-theme="dark"] .zt-img{filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+@media (max-width:900px){
+  html:not(#ka) .zt{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;max-width:560px;margin-bottom:28px}
+  html:not(#ka) .zt-ex{grid-column:1/-1;width:min(56%,230px);margin:0 auto 10px}
+  html:not(#ka) .zt-tag{position:static;width:auto;text-align:left;padding:10px 0;border-top:1px solid rgba(1,34,101,.12)}
+  html:not(#ka)[data-theme="dark"] .zt-tag{border-top-color:rgba(223,231,248,.16)}
+}
+/* Die Büste steht jetzt groß darüber: kein zweites Büstenbild in der Karte */
+html:not(#ka):not(#kb) .sum-lei .lei-sum::before{display:none}
+
+/* v217: Vertrauenszeile unter der Hero-Karte */
+html:not(#ka) .ka-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;list-style:none;margin:26px auto 0;padding:0 16px;max-width:1140px}
+html:not(#ka) .ka-trust li{display:inline-flex;align-items:center;gap:8px;font:500 14.5px/1.4 var(--sans);color:#3e4b68;border:0;background:none;padding:0;box-shadow:none}
+html:not(#ka) .ka-trust svg{width:17px;height:17px;color:#004d17;flex:none}
+html:not(#ka)[data-theme="dark"] .ka-trust li{color:#b8c3dd}
+html:not(#ka)[data-theme="dark"] .ka-trust svg{color:#9be8b0}
+@media (max-width:700px){html:not(#ka) .ka-trust{flex-direction:column;align-items:flex-start;width:max-content;max-width:calc(100% - 32px);gap:6px}}
+
+/* v217: „Termin anfragen“ in der Menüleiste */
+html:not(#ka) .mastnav .mn-cta{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 15px;margin-left:6px;border-radius:999px;background:#012265;color:#fff!important;font:500 14px/1 var(--sans);text-decoration:none!important;white-space:nowrap;flex:none}
+html:not(#ka) .mastnav .mn-cta svg{width:16px;height:16px;flex:none}
+html:not(#ka):not(.calm) .mastnav .mn-cta{transition:background-color .3s cubic-bezier(.25,.8,.35,1),color .3s cubic-bezier(.25,.8,.35,1)}
+html:not(#ka) .mastnav .mn-cta:hover,html:not(#ka) .mastnav .mn-cta:focus-visible{background:#004d17}
+html:not(#ka)[data-theme="dark"] .mastnav .mn-cta{background:#dfe7f8;color:#012265!important}
+html:not(#ka)[data-theme="dark"] .mastnav .mn-cta:hover{background:#9be8b0}
+@media (max-width:700px){html:not(#ka) .mastnav .mn-cta{display:none}}
+
+/* v217: Kontaktbereich mit Adresse und Telefon */
+html:not(#ka) .sum-kon .kon-addr{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;margin:24px 0 0;font:500 15px/1.4 var(--sans);color:#dfe7f8}
+html:not(#ka) .sum-kon .kon-addr span,html:not(#ka) .sum-kon .kon-addr a{display:inline-flex;align-items:center;gap:8px;color:inherit!important;text-decoration:none!important}
+html:not(#ka) .sum-kon .kon-addr a:hover{text-decoration:underline!important}
+html:not(#ka) .sum-kon .kon-addr svg{width:18px;height:18px;color:#9be8b0;flex:none}
+@media (min-width:901px){html:not(#ka):not(#kb) .zt{grid-template-columns:minmax(0,1fr) minmax(170px,210px) minmax(0,1fr)}}
+html:not(#ka):not(#kb) .zt-img{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 99%);mask-image:linear-gradient(180deg,#000 82%,transparent 99%)}
+@media (min-width:901px){html:not(#ka):not(#kb) .zt-l{right:calc(50% + 140px)}html:not(#ka):not(#kb) .zt-r{left:calc(50% + 140px)}html:not(#ka):not(#kb) .zt-tag{width:min(250px,calc(50% - 145px))}}
+/* v217: Ablauf – Sanduhr-Foto (eigenes Bild) neben der Überschrift */
+html:not(#ka) .abl-intro .abl-img{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 50%;border-radius:18px;margin:18px auto 6px;box-shadow:0 14px 34px rgba(1,34,101,.14)}
+@media (min-width:901px){html:not(#ka) .abl-intro{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:center;max-width:none}html:not(#ka) .abl-intro .abl-img{aspect-ratio:3/4;object-position:50% 50%;margin:0}}
+html:not(#ka)[data-theme="dark"] .abl-intro .abl-img{box-shadow:0 14px 34px rgba(0,0,0,.4)}
+/* v217: Longevity-Karte (Behandlungen) immer etwa quadratisch, auch auf breiten Bildschirmen */
+html:not(#ka):not(#kb) .lon-box.lon-services{width:100%;max-width:420px!important;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center;padding:1.6rem 1.5rem!important;margin-left:auto!important;margin-right:auto!important}
+/* v217: Termin-Button in der Navigation kleiner; nur wenn genug Platz ist, damit nichts unter dem Praxisnamen verschwindet */
+html:not(#ka):not(#kb) .mastnav .mn-cta{height:28px;padding:0 11px;gap:5px;margin-left:4px;font-size:12.5px}
+html:not(#ka):not(#kb) .mastnav .mn-cta svg{width:13px;height:13px}
+@media (max-width:1199px){html:not(#ka):not(#kb) .mastnav .mn-cta{display:none}}
+/* v217: Muskelatlas-Pille mit deckendem Grün, damit die Karte darunter nicht durchscheint */
+html:not(#ka):not(#kb) .atlas-sec .atlas-pillwrap summary{background:#cfe8d6}
+html:not(#ka):not(#kb) .atlas-sec .atlas-pillwrap summary:hover{background:#c0dfc9}
+html:not(#ka):not(#kb)[data-theme="dark"] .atlas-sec .atlas-pillwrap summary{background:#1d4640}
+html:not(#ka):not(#kb)[data-theme="dark"] .atlas-sec .atlas-pillwrap summary:hover{background:#24554b}
+/* v217: Inhalt unter der Startkarte bleibt während des Logo-Einflugs fest an seinem Platz */
+.hero-only~*{translate:0 calc(var(--pinshift,0px) - var(--pinlen,0px))}
+/* v217: Startkarte schmaler, Büste näher am Schriftzug; Logo größer, senkrecht mittig in der Karte und mittig hinter der Büste */
+@media (min-width:701px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) .hero6 .h6-card{column-gap:clamp(8px,1.6vw,24px)!important;grid-template-columns:minmax(0,44%) minmax(0,1fr)!important}
+}
+@media (min-width:1000px){html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) .hero6{max-width:900px!important}}
+html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::before{top:50%;height:86%;width:auto}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::before{height:82%}}
+/* v217: Dahlie in der Longevity-Karte als quadratischer Ausschnitt statt rund (nur die Kanten weich) */
+html:not(#ka):not(#kb):not(#kc) .lon-box .lon-wm{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent)!important;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent)!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important}
+/* v217: Dahlie blasser, damit der Text gut lesbar ist */
+html:not(#ka):not(#kb):not(#kc) .lon-box .lon-wm{opacity:.2!important}
+html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .lon-box .lon-wm{opacity:.28!important}

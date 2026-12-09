@@ -77,6 +77,7 @@ function ka_fields() {
 	$add( $s, 'lei_eyebrow', 'Kleine Zeile über der Überschrift', 'text', 'Behandlungen' );
 	$add( $s, 'nav_services', 'Kopfleiste: Beschriftung für Behandlungen', 'text', 'Behandlungen' );
 	$add( $s, 'lei_h2', 'Überschrift', 'text', 'Was ich für Dich tun kann' );
+	$add( $s, 'zones', 'Startseite: beschriftete Büste (Zone | Behandlung | Preis | Gruppe | Muskelatlas)', 'lines', "Stirn und Zornesfalte | Neuromodulator | ab 179,- | wave | glabella\nKrähenfüße | Neuromodulator | ab 179,- | wave | kraehen\nWangen und Kontur | Hyaluron-Filler | ab 249,- | face |\nLippen und Kinn | Hyaluron-Filler | ab 249,- | face |\nHaut, Hals und Dekolleté | Booster, Peelings, Needling | ab 149,- | leaf |", 'Fünf Zeilen, Reihenfolge wie an der Büste: Stirn, Augen, Wangen, Lippen, Haut. Gruppe: wave = Neuromodulator, face = Filler, leaf = Haut. Muskelatlas: Kennung des Eintrags (z. B. glabella, stirn, kraehen) oder leer.' );
 	$add( $s, 'lei_intro', 'Einleitung', 'area', 'Hier siehst Du alle Behandlungen mit Preisen. Nach einem ausführlichen Gespräch entscheiden wir gemeinsam, was für Dich sinnvoll ist.' );
 	$add( $s, 'chat_h', 'Überschrift über dem Gespräch', 'text', 'Unsicher, was zu Dir passt?' );
 	$add( $s, 'chat_intro', 'Erste Frage im Chat', 'text', 'Was beschäftigt Dich gerade?' );
@@ -203,7 +204,7 @@ Wir sprechen über Deine Wünsche, Vorerkrankungen und darüber, was realistisch
 Wird direkt behandelt?
 Zuerst kommen immer das Gespräch und die Aufklärung. Die Behandlung kann am selben Tag folgen, wenn Du Dich sicher fühlst, sie muss aber nicht. Wenn eine Behandlung für Dich nicht sinnvoll ist, sage ich Dir das offen.
 
-Was bedeutet \"ab\" bei den Preisen?
+Was bedeutet „ab“ bei den Preisen?
 Die Preise sind Richtwerte inklusive 19 % MwSt. Abgerechnet wird nach der Gebührenordnung für Ärzte (GOÄ). Den genauen Betrag nenne ich Dir im Erstgespräch, vor der Behandlung.
 
 Was kosten Nachbehandlungen?
@@ -220,6 +221,8 @@ Ich dokumentiere jede Behandlung genau und sage Dir, worauf Du danach achten sol
 	$s = 'Kontakt';
 	$add( $s, 'kon_eyebrow', 'Kleine Zeile über der Überschrift', 'text', 'Kontakt' );
 	$add( $s, 'kon_h2', 'Überschrift', 'text', 'Schreibe mir einfach' );
+	$add( $s, 'kon_addr', 'Praxisadresse (eine Zeile)', 'text', 'Neuenburger Straße 24, 10969 Berlin' );
+	$add( $s, 'kon_phone', 'Telefonnummer zum Anzeigen', 'text', '+49 173 2874413' );
 	$add( $s, 'kon_text', 'Text', 'area', 'Termine vergebe ich aktuell persönlich. Du bekommst von mir eine Antwort, sobald ich Deine Nachricht gelesen habe. Bitte schicke keine Fotos oder Gesundheitsdaten.' );
 	$add( $s, 'kon_consent', 'Text der Einwilligung', 'area', 'Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verarbeitet werden. Mehr dazu steht in der Datenschutzerklärung.' );
 	$add( $s, 'kon_send', 'Beschriftung des Absende-Knopfs', 'text', 'Anfrage senden' );

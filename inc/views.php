@@ -42,6 +42,7 @@ function ka_chrome() {
         array( 'contact', ka_url( 'kontakt' ), ka( 'kon_eyebrow' ) ),
       ) as $it ) : ?><a href="<?php echo esc_url( $it[1] ); ?>"<?php echo ( $ka_cur === $it[0] ) ? ' aria-current="page"' : ''; ?>><?php echo $it[2]; ?></a><?php endforeach; ?>
     </div>
+    <a class="mn-cta" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><?php echo ka_icon( 'calendar' ); ?><span><?php echo esc_html( ka_t( 'Termin anfragen' ) ); ?></span></a>
     <button class="hb" id="hbbtn" type="button" aria-label="<?php echo esc_attr( ka_t( 'Menü öffnen' ) ); ?>" aria-expanded="false" aria-controls="navmenu"><span></span><svg class="hb-sl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h10M17 7h4M3 17h4M11 17h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <button class="logo-btn" id="logobtn" type="button" aria-label="<?php echo esc_attr( ka_t( 'Menü öffnen' ) ); ?>" aria-expanded="false" aria-controls="navmenu"></button>
   </nav>
@@ -170,12 +171,42 @@ function ka_contact_band( $with_next = true ) {
       <a class="btn deep btn-wa-ico" href="<?php echo $sms; ?>" aria-label="WhatsApp"><?php echo ka_icon( 'whatsapp' ); ?></a>
       <a class="btn deep" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><?php echo ka_icon( 'document' ); ?><?php echo esc_html( ka_t( 'Formular' ) ); ?></a>
     </p>
+    <?php if ( '' !== ka_raw( 'kon_addr' ) || '' !== ka_raw( 'kon_phone' ) ) : ?>
+    <p class="kon-addr">
+      <?php if ( '' !== ka_raw( 'kon_addr' ) ) : ?><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><?php echo ka( 'kon_addr' ); ?></span><?php endif; ?>
+      <?php if ( '' !== ka_raw( 'kon_phone' ) ) : ?><a href="tel:<?php echo esc_attr( ka_digits( ka_raw( 'kon_phone' ) ) ); ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1"/></svg><?php echo ka( 'kon_phone' ); ?></a><?php endif; ?>
+    </p>
+    <?php endif; ?>
   </div>
 </section>
 <?php
 }
 
 /** Teaser-Kacheln der Startseite. */
+/** Startseite: Büste mit Zonen, Linien führen zu Behandlung, Preis und Muskelatlas. */
+function ka_zone_plate() {
+	$pos = array( array( 'l', .52, .35 ), array( 'r', .76, .47 ), array( 'r', .64, .56 ), array( 'l', .52, .66 ), array( 'r', .50, .86 ) );
+	$z   = array();
+	foreach ( ka_lines( 'zones' ) as $i => $l ) {
+		if ( ! isset( $pos[ $i ] ) ) { break; }
+		$c = array_map( 'trim', explode( '|', $l ) );
+		$z[] = array( 'p' => $pos[ $i ], 'zone' => $c[0], 'treat' => isset( $c[1] ) ? $c[1] : '', 'price' => isset( $c[2] ) ? $c[2] : '', 'grp' => isset( $c[3] ) ? $c[3] : '', 'atlas' => isset( $c[4] ) ? $c[4] : '' );
+	}
+	if ( ! $z ) { return; }
+	?>
+    <div class="zt" id="zonen">
+      <div class="zt-ex"><img class="zt-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/zone-bust.webp' ) ); ?>" width="425" height="800" alt="<?php echo esc_attr( ka_t( 'Tippe auf eine Zone' ) ); ?>" loading="lazy"></div>
+      <?php foreach ( $z as $i => $t ) : ?>
+      <div class="zt-tag zt-<?php echo esc_attr( $t['p'][0] ); ?>" data-x="<?php echo esc_attr( $t['p'][1] ); ?>" data-y="<?php echo esc_attr( $t['p'][2] ); ?>" style="order:<?php echo (int) $i + 1; ?>">
+        <a class="zt-main" href="<?php echo esc_url( ka_url( 'leistungen' ) . ( $t['grp'] ? '#grp-' . $t['grp'] : '' ) ); ?>"><small><?php echo esc_html( $t['zone'] ); ?></small><b><?php echo esc_html( $t['treat'] ); ?></b><span><?php echo esc_html( $t['price'] ); ?></span></a>
+        <?php if ( $t['atlas'] ) : ?><a class="zt-atlas" href="<?php echo esc_url( ka_url( 'ablauf' ) . '#muskelatlas-' . $t['atlas'] ); ?>"><?php echo esc_html( ka_t( 'Im Muskelatlas' ) ); ?></a><?php endif; ?>
+      </div>
+      <?php endforeach; ?>
+      <svg class="zt-lines" aria-hidden="true" focusable="false"></svg>
+    </div>
+	<?php
+}
+
 function ka_view_home() {
 	$sms  = esc_attr( ka_sms_href() );
 	$mail = esc_attr( ka_mail_href() );
@@ -216,6 +247,9 @@ function ka_view_home() {
   </div></div>
 </div>
 
+<ul class="ka-trust">
+  <?php foreach ( array( 'Approbierter Arzt seit 2018', 'Hintergrund Pathologie, Blick fürs Detail', 'Abrechnung nach GOÄ, Preis vorab' ) as $tr ) : ?><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><?php echo esc_html( ka_t( $tr ) ); ?></li><?php endforeach; ?>
+</ul>
 <div class="wrap divwrap h6-after" aria-hidden="true"><div class="div"><span class="hgi"></span></div></div>
 <section class="sum-hello" aria-labelledby="hello-h">
   <div class="h7">
@@ -227,8 +261,8 @@ function ka_view_home() {
       <div class="h7-phil">
         <h3 class="h7-phil-h"><a class="eyebrow phil-pill" href="<?php echo esc_url( ka_url( 'ueber-mich' ) . '#philosophie' ); ?>"><?php echo rtrim( ka( 'hero_phil_h' ), ':' ); ?></a></h3>
         <ul class="hero-vals h7-vals">
-          <?php $vi = array( 'star', 'heart', 'people' ); foreach ( ka_lines( 'hero_vals' ) as $i => $hv ) : ?>
-          <li><a class="hv-link" href="<?php echo esc_url( ka_url( 'ueber-mich' ) . '#wert-' . (int) $i ); ?>"><?php echo ka_icon( $vi[ $i % 3 ] ); ?><span><?php echo esc_html( $hv ); ?></span></a></li>
+          <?php foreach ( ka_lines( 'hero_vals' ) as $i => $hv ) : ?>
+          <li><a class="hv-link" href="<?php echo esc_url( ka_url( 'ueber-mich' ) . '#wert-' . (int) $i ); ?>"><?php echo ka_icon( ka_icon_for( $hv ) ); ?><span><?php echo esc_html( $hv ); ?></span></a></li>
           <?php endforeach; ?>
         </ul>
       </div>
@@ -255,6 +289,7 @@ function ka_view_home() {
       <p class="eyebrow"><a class="eyebrow-link" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><?php echo ka( 'lei_eyebrow' ); ?></a></p>
       <h2 id="sum-lei-h"><?php echo ka( 'lei_h2' ); ?></h2>
     </div>
+    <?php ka_zone_plate(); ?>
     <div class="lei-sum glow">
       <span class="lei-ico lei-ico-a"><?php echo ka_icon( 'document' ); ?></span>
       <span class="lei-ico lei-ico-b"><?php echo ka_icon( 'bubble' ); ?></span>
@@ -279,12 +314,12 @@ function ka_view_home() {
   <?php if ( $tl ) : $ti = array( 'cap', 'plane', 'microscope', 'face', 'hourglass' ); $tn = count( $tl ); $timg = ( 5 === $tn );
   $tu = static function ( $f ) { return esc_url( get_theme_file_uri( 'assets/' . $f ) ); };
   $turn = '<svg class="tl-turn" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>';
-  $pl = static function ( $t ) { return preg_replace( '/(Würzburg|München|Valencia|Berlin|Kreuzberg Ästhetik)/u', '<i class="pl">$1</i>', str_replace( ' / ', '<br>', esc_html( $t ) ) ); };
+  $pl = static function ( $t ) { return preg_replace( '/(Würzburg|München|Munich|Múnich|Valencia|Berlin|Berlín|Kreuzberg Ästhetik)/u', '<i class="pl">$1</i>', str_replace( ' / ', '<br>', esc_html( $t ) ) ); };
   $bg = static function ( $f, $pos, $size = '' ) use ( $tu ) { return 'background-image:url(' . $tu( $f ) . ');background-position:' . $pos . ( $size ? ';background-size:' . $size : '' ); };
   ?>
   <div class="wrap tl-wrap">
     <?php if ( $timg ) : $gal = array(
-      array( 'tl-wuerzburg.webp', '50% 55%', 'Würzburg' ),
+      array( 'tl-wuerzburg.webp', '50% 42%', 'Würzburg' ),
       array( 'tl-muenchen.webp', '50% 30%', 'München' ),
       array( 'tl-valencia.webp', '50% 50%', 'Valencia' ),
       array( 'tl-gal-pathologie.webp', '50% 50%', ka_t( 'Pathologie' ) ),
@@ -303,7 +338,7 @@ function ka_view_home() {
       <?php else : ?>
       <li class="ka-card <?php echo ( 0 === $i % 2 ) ? 'side-l' : 'side-r'; ?>" tabindex="0" role="button" aria-label="<?php echo esc_attr( ka_t( 'Bild zur Station zeigen' ) ); ?>"><span class="node"><?php echo $node; ?></span><div class="tl-front"><b><?php echo $pl( $e[0] ); ?></b><span><?php echo esc_html( $e[1] ); ?></span><?php if ( $last ) : ?><img class="tl-wm" alt="" src="<?php echo $tu( 'tl-wm.webp' ); ?>"><?php endif; ?><?php echo $turn; ?></div>
         <?php if ( 0 === $i ) : $cl = ka_t( 'Würzburg und München vergleichen' ); ?>
-        <div class="tl-back n2"><span class="tl-cmp" style="--x:50%"><span class="tl-img cmp-a" style="<?php echo esc_attr( $bg( 'tl-wuerzburg.webp', '50% 55%' ) ); ?>"><em class="cmp-l">Würzburg</em></span><span class="tl-img cmp-b" style="<?php echo esc_attr( $bg( 'tl-muenchen.webp', '50% 30%' ) ); ?>"><em class="cmp-r">München</em></span><span class="cmp-bar" aria-hidden="true"><i></i></span><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="<?php echo esc_attr( $cl ); ?>"></span></div>
+        <div class="tl-back n2"><span class="tl-cmp" style="--x:50%"><span class="tl-img cmp-a" style="<?php echo esc_attr( $bg( 'tl-wuerzburg.webp', '50% 42%' ) ); ?>"><em class="cmp-l">Würzburg</em></span><span class="tl-img cmp-b" style="<?php echo esc_attr( $bg( 'tl-muenchen.webp', '50% 30%' ) ); ?>"><em class="cmp-r">München</em></span><span class="cmp-bar" aria-hidden="true"><i></i></span><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="<?php echo esc_attr( $cl ); ?>"></span></div>
         <?php elseif ( 1 === $i ) : ?>
         <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-valencia.webp', '50% 50%' ) ); ?>"><em>Valencia</em></span></div>
         <?php elseif ( 2 === $i ) : ?>
@@ -472,8 +507,9 @@ function ka_view_services() {
       </div>
       <p id="nohit" role="status" hidden><?php echo esc_html( ka_t( 'Dazu finde ich nichts in der Liste. Schreibe mir gern, ich helfe Dir weiter.' ) ); ?></p>
       <div class="groups">
-      <?php $lon_grp = null; foreach ( ka_groups() as $g ) : if ( $g['deep'] && ! $g['rows'] ) { $lon_grp = $g; continue; } ?>
-        <article class="grp<?php echo $g['deep'] ? ' deep glow' : ''; ?><?php echo ( $g['wide'] && ! ka_is_pkg( $g['title'] ) ) ? ' wide' : ''; ?>">
+      <?php $lon_grp = null; foreach ( ka_groups() as $g ) : if ( $g['deep'] && ! $g['rows'] ) { $lon_grp = $g; continue; }
+        $ka_gt = mb_strtolower( $g['title'] ); $ka_gid = ka_is_pkg( $g['title'] ) ? 'pakete' : ( preg_match( '/filler|relleno/u', $ka_gt ) ? 'face' : ( false !== strpos( $ka_gt, 'neuro' ) ? 'wave' : ( preg_match( '/haut|skin|piel/u', $ka_gt ) ? 'leaf' : 'g' ) ) ); ?>
+        <article id="grp-<?php echo esc_attr( $ka_gid ); ?>" class="grp<?php echo $g['deep'] ? ' deep glow' : ''; ?><?php echo ( $g['wide'] && ! ka_is_pkg( $g['title'] ) ) ? ' wide' : ''; ?>">
           
           <?php
           $ka_t = mb_strtolower( $g['title'] );
@@ -540,9 +576,12 @@ function ka_view_process() {
 	?>
 <section id="ablauf" class="sub-sec">
   <div class="wrap">
-    <div class="intro">
-      <p class="eyebrow"><?php echo ka( 'abl_eyebrow' ); ?></p>
-      <h2><?php echo ka( 'abl_h2' ); ?></h2>
+    <div class="intro abl-intro">
+      <div class="abl-txt">
+        <p class="eyebrow"><?php echo ka( 'abl_eyebrow' ); ?></p>
+        <h2><?php echo ka( 'abl_h2' ); ?></h2>
+      </div>
+      <img class="abl-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/abl-sanduhr.webp' ) ); ?>" width="720" height="960" loading="lazy" decoding="async" alt="<?php echo esc_attr( ka_t( 'Sanduhr mit Schatten an der Wand' ) ); ?>">
     </div>
     <ol class="steps">
       <?php $si = array( 'bubble', 'talk', 'clipboard', 'document' ); foreach ( ka_steps() as $i => $s ) : ?>

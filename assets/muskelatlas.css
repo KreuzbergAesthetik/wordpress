@@ -269,8 +269,8 @@
 @media (max-width:520px){#kafix-mimik .kafix-seg{width:100%}#kafix-mimik .kafix-seg button{flex:1 1 0;padding:9px 6px;font-size:12.5px}}
 
 /* Zwei unabhängige Anzeigen: behandelbare / nicht behandelbare Muskeln */
-#kafix-mimik .kafix-map.t-half:not(.editing) .partnerseite:not([data-anatomy="context"]):not(.is-on):not(.peek){visibility:hidden;pointer-events:none;opacity:0}
-#kafix-mimik .kafix-map.t-off:not(.editing) .kafix-muscle:not([data-anatomy="context"]):not(.is-on):not(.inspected):not(.peek){visibility:hidden;pointer-events:none;opacity:0}
+#kafix-mimik .kafix-map.t-half:not(.editing) .partnerseite[data-anatomy="target"]:not(.is-on):not(.peek){visibility:hidden;pointer-events:none;opacity:0}
+#kafix-mimik .kafix-map.t-off:not(.editing) .kafix-muscle[data-anatomy="target"]:not(.is-on):not(.inspected):not(.peek){visibility:hidden;pointer-events:none;opacity:0}
 #kafix-mimik .kafix-map.c-half:not(.editing) .partnerseite[data-anatomy="context"]:not(.is-on):not(.peek){visibility:hidden;pointer-events:none;opacity:0}
 #kafix-mimik .kafix-map.c-off:not(.editing) .kafix-muscle[data-anatomy="context"]:not(.is-on):not(.inspected):not(.peek){visibility:hidden;pointer-events:none;opacity:0}
 #kafix-mimik .kafix-view{display:grid;gap:8px;margin:4px 0 8px}
@@ -355,7 +355,7 @@
 #kafix-mimik .kafix-paper .kafix-bar{left:0;right:0;top:auto;bottom:10px;padding:0 10px;flex-direction:row;justify-content:space-between;align-items:flex-end;pointer-events:none}
 #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow{pointer-events:auto;opacity:.6;transition:opacity .2s}
 #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow:hover,#kafix-mimik .kafix-paper .kafix-bar .kafix-vrow:focus-within{opacity:1}
-#kafix-mimik .kafix-paper .kafix-bar .kafix-vrow:nth-child(2) .kafix-vlabel{left:auto;right:calc(100% + 8px)}
+#kafix-mimik .kafix-paper .kafix-bar .kafix-vrow:last-child .kafix-vlabel{left:auto;right:calc(100% + 8px)}
 #kafix-mimik .kafix-paper .kafix-skulltoggle{right:auto;left:50%;transform:translateX(-50%)}
 
 #kafix-mimik .kafix-skull .kafix-bonepiece,#kafix-mimik .kafix-skull .kafix-zygoma{fill:#c8944a;stroke:none}
@@ -372,3 +372,8 @@ html:not(#ka) .faq.atlas-faq details.atlas-toggle[open]>summary::after{backgroun
 @media(min-width:701px){html:not(#ka) .faq.atlas-faq details.atlas-toggle>summary{font-size:1.75rem!important}}
 :root[data-theme="dark"] .faq.atlas-faq details.atlas-toggle>summary{color:var(--head)!important}
 html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-toggle,html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-toggle:hover,html:not(#ka):not(#kb):not(#kc):not(.calm)[data-theme="dark"] .faq.atlas-faq details.atlas-toggle:hover{background:none!important;background-image:none!important;box-shadow:none!important;border:0!important;transform:none!important}
+
+/* v217: eigener Schalter für die roten Muskeln (weitere mimische Muskeln) */
+#kafix-mimik .kafix-map.r-half:not(.editing) .partnerseite[data-anatomy="review"]:not(.is-on):not(.peek){visibility:hidden;pointer-events:none;opacity:0}
+#kafix-mimik .kafix-map.r-off:not(.editing) .kafix-muscle[data-anatomy="review"]:not(.is-on):not(.inspected):not(.peek){visibility:hidden;pointer-events:none;opacity:0}
+#kafix-mimik .kafix-paper .kafix-bar .kafix-vrow-r{margin-right:auto;margin-left:8px}
