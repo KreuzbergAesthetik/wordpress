@@ -37,7 +37,7 @@ function ka_atlas() {
     <div class="atlas-head">
       <p class="atlas-kick"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/><path d="M12 .8v.9M4.4 4.4l.6.6M19.6 4.4l-.6.6M1.5 11h.9M21.6 11h.9"/></svg><span>Für besonders Interessierte</span></p>
       <h2 id="atlas-h2">Eine kleine Anatomie-Exkursion</h2>
-      <p class="atlas-sub">Wähle eine Muskel oder eine Behandlung:</p>
+      <p class="atlas-sub">Wähle einen Muskel oder eine Behandlung:</p>
     </div>
     <div class="atlas-body" hidden>
 <div id="kafix-mimik" lang="<?php echo esc_attr( ka_lang() ); ?>" data-mode="light">
@@ -97,7 +97,7 @@ function ka_atlas() {
           <span class="kafix-caption-name" id="kafix-caption-name">Mimische Muskeln und Kaumuskulatur</span>
         </figcaption>
       </div>
-      <div class="kafix-legend"><span><i class="kafix-swatch"></i><span id="kafix-legend-label">Behandelte Anteile</span></span><span><i class="kafix-review-dot"></i>Nur im Einzelfall</span><span><i class="kafix-context-dot"></i>Nicht behandelt*</span><span class="kafix-skull-key"><i class="kafix-bone-dot"></i>Knochen</span><span><b aria-hidden="true">↗</b> Bewegungsrichtung</span><button type="button" class="kafix-reset cursor-interaction" hidden>Zur Übersicht</button></div>
+      <div class="kafix-legend"><span><i class="kafix-swatch"></i><span id="kafix-legend-label">Behandelte Anteile</span></span><span><i class="kafix-context-dot"></i>Nicht behandelt*</span><span class="kafix-skull-key"><i class="kafix-bone-dot"></i>Knochen</span><span><b aria-hidden="true">↗</b> Bewegungsrichtung</span><button type="button" class="kafix-reset cursor-interaction" hidden>Zur Übersicht</button></div>
     <div id="kafix-inspect" aria-live="polite" hidden><strong id="kafix-inspect-name"></strong><span id="kafix-inspect-note"></span></div></figure>
     <div class="kafix-panel" role="region" aria-label="Behandlungen und Muskelfunktionen">
       <h3 class="kafix-panel-title">Behandlungen</h3>
