@@ -203,7 +203,7 @@ Wir sprechen über Deine Wünsche, Vorerkrankungen und darüber, was realistisch
 Wird direkt behandelt?
 Zuerst kommen immer das Gespräch und die Aufklärung. Die Behandlung kann am selben Tag folgen, wenn Du Dich sicher fühlst, sie muss aber nicht. Wenn eine Behandlung für Dich nicht sinnvoll ist, sage ich Dir das offen.
 
-Was bedeutet \"ab\" bei den Preisen?
+Was bedeutet „ab“ bei den Preisen?
 Die Preise sind Richtwerte inklusive 19 % MwSt. Abgerechnet wird nach der Gebührenordnung für Ärzte (GOÄ). Den genauen Betrag nenne ich Dir im Erstgespräch, vor der Behandlung.
 
 Was kosten Nachbehandlungen?
