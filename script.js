@@ -71,7 +71,7 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
     M.W=W;M.vh=vh;M.hw=hg.offsetWidth||1;M.hh=hg.offsetHeight||1;M.pw=Math.min(W>900?820:1048,W-20);M.nx=nav.offsetLeft;M.nw=nav.offsetWidth;var mnl=nav.querySelector('.mn-links');M.lft=!!(mnl&&mnl.offsetParent!==null);M.cx1=M.lft?M.nx+M.padL+22+22*M.hw/M.hh+14+M.w0*M.k1/2:W/2;M.padL=(W<=700?1.3:1.8)*rem;
     /* Einflug: Logo (hinter der Büste) fliegt in die Leiste; Begrüßung steht zuerst dort, wo später die Leiste ist */
     M.lg=null;(function(){if(!M.on||M.done)return;var bu=document.querySelector('.hero6 .h6-bust');if(!bu)return;var bi=[].slice.call(bu.querySelectorAll('.h6-img')).filter(function(x){return x.offsetParent!==null})[0];if(!bi)return;var br=bu.getBoundingClientRect(),ic=getComputedStyle(bi),bt=parseFloat(ic.top)||0,bh=(parseFloat(ic.height)||0)/(parseFloat(getComputedStyle(bu).getPropertyValue('--bk'))||1);
-      M.lg={x:br.left+br.width/2,y:br.top+bt+bh*.37,s:bh*.66,tx:(M.lft?M.nx:10)+M.padL+22,ty:M.top+29,ts:44};
+      M.lg={x:br.left+br.width*.489,y:br.top+bt+bh*.37,s:bh*.66,tx:(M.lft?M.nx:10)+M.padL+22,ty:M.top+29,ts:44};
       /* Das Logo wechselt erst vor die Büste, wenn es den Kopf nicht mehr überdeckt (sonst springt es sichtbar nach vorn) */
       var g0=M.lg,ht=br.top+bt+bh*.206,pc=.78;for(var qi=0;qi<=100;qi++){var qq=qi/100,rr=(g0.s+(g0.ts-g0.s)*qq)/2;if(g0.y+(g0.ty-g0.y)*qq+rr<=ht-8){pc=Math.max(.3,qq);break}}M.lg.pc=Math.min(.78,pc)})();
     if(M.on&&!M.done&&!M.seqd&&(window.scrollY||0)<=2){M.seqd=true;document.body.classList.add('intro-seq')}

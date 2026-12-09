@@ -6586,3 +6586,6 @@ html:not(#ka):not(#kb)[data-theme="dark"] .sum-hello .h7-sub{color:var(--head)}
 html:not(#ka):not(#kb) .sum-hello .h7-text,html:not(#ka):not(#kb) .lei-sum p{font-size:1rem!important;font-weight:400!important;line-height:1.65!important}
 html:not(#ka):not(#kb) .sum-hello .h7-text{max-width:370px}
 html:not(#ka):not(#kb):not([data-theme="dark"]) .sum-hello .h7-vals svg.ico{box-sizing:border-box;width:46px!important;height:46px!important;padding:12px;border-radius:50%;background:rgba(0,77,23,.09);color:#004d17}
+/* v217: Logo hinter der Büste mittig zur Büste (die Büste steht im Bild leicht links) */
+html:not(#ka):not(#kb) .hero6 .h6-bust::before{left:48.9%}
+@media (max-width:700px){html:not(#ka):not(#kb) .hero6 .h6-bust::before{left:49%}}
