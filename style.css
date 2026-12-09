@@ -6563,3 +6563,13 @@ html:not(#ka):not(#kb)[data-theme="dark"] .hero6 .h6-bust{filter:drop-shadow(14p
 }
 @media (min-width:1000px){html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf) .hero6{max-width:1140px!important}}
 @media (max-width:700px){html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf) .hero6 .h6-brand{margin-top:40px!important}}
+
+/* Version 216: Der Sockel der Büste ist größer und bleibt länger sichtbar */
+html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust{--bk:1.28}
+@media (min-width:701px){
+  html:not(#ka):not(#kb):not(#kc) .hero6 .h6-img{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .72),transparent 100%)!important;mask-image:linear-gradient(180deg,#000 calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .72),transparent 100%)!important}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc) .hero6 .h6-img{-webkit-mask-image:linear-gradient(180deg,#000 calc(90% / var(--bk)),transparent calc(100% / var(--bk)))!important;mask-image:linear-gradient(180deg,#000 calc(90% / var(--bk)),transparent calc(100% / var(--bk)))!important}
+}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust{--bk:1.1597}}
