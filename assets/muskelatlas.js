@@ -230,6 +230,7 @@ regions.forEach(([title,items],ri)=>{
  });
 });
 let selected='';
+window.kaAtlasChoose=id=>choose(id);
 function choose(id){
  inspect(null);
  const t=byId[id];selected=t?id:'';
@@ -445,4 +446,4 @@ sb.addEventListener('click',()=>setSkull(app.dataset.skull!=='on'));app.showSkul
 })();
 
 ;document.querySelectorAll('.kafix-seg button').forEach(b=>b.title=b.getAttribute('aria-label')||'');
-;(()=>{const d=document.querySelector('.atlas-toggle'),bd=document.querySelector('.atlas-body');if(!d||!bd)return;const sync=()=>{bd.hidden=!d.open};d.addEventListener('toggle',sync);const o=()=>{if(location.hash==='#muskelatlas'){d.open=true;sync();const e=document.getElementById('muskelatlas');e&&e.scrollIntoView()}};o();addEventListener('hashchange',o)})();
+;(()=>{const d=document.querySelector('.atlas-toggle'),bd=document.querySelector('.atlas-body');if(!d||!bd)return;const sync=()=>{bd.hidden=!d.open};d.addEventListener('toggle',sync);const o=()=>{const m=/^#muskelatlas(?:-([a-z0-9]+))?$/i.exec(location.hash);if(m){d.open=true;sync();if(m[1]&&window.kaAtlasChoose){try{window.kaAtlasChoose(m[1])}catch(e){}}const e=document.getElementById('muskelatlas');e&&setTimeout(()=>e.scrollIntoView(),60)}};o();addEventListener('hashchange',o)})();

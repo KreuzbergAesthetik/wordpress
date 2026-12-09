@@ -842,3 +842,41 @@ t.addEventListener("click",function(e){var cm=e.target.closest(".tl-cmp");if(cm&
   window.addEventListener('resize',fit);window.addEventListener('hashchange',function(){setTimeout(fit,60)});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit();setTimeout(fit,400);
 })();
+
+/* v217: Startseite – Büste mit Zonen: Beschriftungen setzen und feine Linien zur Zone zeichnen */
+(function(){
+  var zt=document.getElementById('zonen');if(!zt)return;
+  var ex=zt.querySelector('.zt-ex'),svg=zt.querySelector('.zt-lines'),tags=[].slice.call(zt.querySelectorAll('.zt-tag'));
+  function draw(){
+    var P=zt.getBoundingClientRect(),E=ex.getBoundingClientRect(),wide=window.innerWidth>900,last={l:-1e9,r:-1e9},out='';
+    if(!P.width||!E.width)return;
+    svg.setAttribute('viewBox','0 0 '+P.width.toFixed(1)+' '+P.height.toFixed(1));
+    tags.forEach(function(t,i){
+      var sd=t.classList.contains('zt-l')?'l':'r',ax=E.left-P.left+parseFloat(t.dataset.x)*E.width,ay=E.top-P.top+parseFloat(t.dataset.y)*E.height;
+      if(wide){var y=Math.max(ay-t.offsetHeight/2,last[sd]+10);last[sd]=y+t.offsetHeight;t.style.top=y.toFixed(1)+'px'}else t.style.top='';
+      var main=t.querySelector('.zt-main').getBoundingClientRect(),ty=main.top-P.top+main.height/2;
+      if(wide){var tx=sd==='l'?main.right-P.left+14:main.left-P.left-14,mx=sd==='l'?Math.min(ax-26,tx+36):Math.max(ax+26,tx-36);
+        out+='<g data-i="'+i+'"><path pathLength="1" d="M'+tx.toFixed(1)+' '+ty.toFixed(1)+'H'+mx.toFixed(1)+'L'+ax.toFixed(1)+' '+ay.toFixed(1)+'"/><circle cx="'+ax.toFixed(1)+'" cy="'+ay.toFixed(1)+'" r="5"/></g>'}
+      else out+='<g data-i="'+i+'"><circle cx="'+ax.toFixed(1)+'" cy="'+ay.toFixed(1)+'" r="5"/></g>';
+    });
+    svg.innerHTML=out;
+  }
+  function hl(i,on){var g=svg.querySelector('g[data-i="'+i+'"]');if(g)g.classList.toggle('on',on)}
+  tags.forEach(function(t,i){['mouseenter','focusin'].forEach(function(ev){t.addEventListener(ev,function(){hl(i,true)})});['mouseleave','focusout'].forEach(function(ev){t.addEventListener(ev,function(){hl(i,false)})})});
+  var img=ex.querySelector('img');if(img&&!img.complete)img.addEventListener('load',draw);
+  if(window.ResizeObserver){new ResizeObserver(draw).observe(zt)}else{window.addEventListener('resize',draw)}
+  draw();
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){zt.classList.add('zt-in');io.disconnect()}})},{threshold:.35});io.observe(zt)}else zt.classList.add('zt-in');
+})();
+
+/* v217: Sprung zu einer Behandlungsgruppe (#grp-…): Gruppe aufklappen und hinscrollen */
+(function(){
+  function go(){
+    var h=location.hash,m=/^#(?:leistungen)?#?(grp-[a-z]+)$/.exec(h);if(!m)return;
+    var g=document.getElementById(m[1]);if(!g)return;
+    if(!g.classList.contains('open')){var hh=g.querySelector('h3');if(hh&&window.innerWidth<=700)hh.click()}
+    setTimeout(function(){var y=g.getBoundingClientRect().top+(window.pageYOffset||0)-96;window.scrollTo(0,y)},120);
+  }
+  window.addEventListener('hashchange',function(){setTimeout(go,60)});
+  if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});
+})();
