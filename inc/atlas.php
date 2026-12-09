@@ -97,7 +97,7 @@ function ka_atlas() {
           <span class="kafix-caption-name" id="kafix-caption-name">Mimische Muskeln und Kaumuskulatur</span>
         </figcaption>
       </div>
-      <div class="kafix-legend"><span><i class="kafix-swatch"></i><span id="kafix-legend-label">Behandelte Anteile</span></span><span><i class="kafix-context-dot"></i>Nicht behandelt*</span><span class="kafix-skull-key"><i class="kafix-bone-dot"></i>Knochen</span><span><b aria-hidden="true">↗</b> Bewegungsrichtung</span><button type="button" class="kafix-reset cursor-interaction" hidden>Zur Übersicht</button></div>
+      <div class="kafix-legend"><span><i class="kafix-swatch"></i><span id="kafix-legend-label">Behandelte Anteile</span></span><span><i class="kafix-review-dot"></i>Nur zur Information</span><span><i class="kafix-context-dot"></i>Nicht behandelt*</span><span class="kafix-skull-key"><i class="kafix-bone-dot"></i>Knochen</span><span><b aria-hidden="true">↗</b> Bewegungsrichtung</span><button type="button" class="kafix-reset cursor-interaction" hidden>Zur Übersicht</button></div>
     <div id="kafix-inspect" aria-live="polite" hidden><strong id="kafix-inspect-name"></strong><span id="kafix-inspect-note"></span></div></figure>
     <div class="kafix-panel" role="region" aria-label="Behandlungen und Muskelfunktionen">
       <h3 class="kafix-panel-title">Behandlungen</h3>
