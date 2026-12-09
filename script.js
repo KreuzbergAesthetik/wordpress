@@ -880,3 +880,8 @@ t.addEventListener("click",function(e){var cm=e.target.closest(".tl-cmp");if(cm&
   window.addEventListener('hashchange',function(){setTimeout(go,60)});
   if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300)});
 })();
+/* v217: Während die Startkarte beim Logo-Einflug stehen bleibt, bleibt auch der Inhalt darunter stehen (kein Abstand, nichts verschiebt sich gegeneinander) */
+(function(){var pin=document.getElementById('pin');if(!pin)return;var r=document.documentElement,raf=0;
+function u(){raf=0;var L=parseFloat(getComputedStyle(r).getPropertyValue('--pinlen'))||0;r.style.setProperty('--pinshift',Math.min(L,Math.max(0,window.scrollY||0))+'px')}
+function q(){if(!raf)raf=requestAnimationFrame(u)}
+addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();setTimeout(u,300);setTimeout(u,1200);})();
