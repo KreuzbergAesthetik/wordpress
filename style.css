@@ -6556,3 +6556,10 @@ html:not(#ka):not(#kb)[data-theme="dark"] .hero6 .h6-bust{filter:drop-shadow(14p
 }
 @media (min-width:1000px){html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) .hero6{max-width:1080px!important}}
 @media (max-width:700px){html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) .hero6 .h6-brand{margin-top:26px!important}}
+
+/* Version 216: noch mehr Platz zwischen Büste und Textblock der Startkarte */
+@media (min-width:701px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf) .hero6 .h6-card{column-gap:clamp(56px,9vw,150px)!important}
+}
+@media (min-width:1000px){html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf) .hero6{max-width:1140px!important}}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf) .hero6 .h6-brand{margin-top:40px!important}}
