@@ -22,11 +22,12 @@ for(const muscle of additional){
 }
 const offLabel=['bunny','gummy','lippe','mundwinkel','kinn','masseter','platysma','lowerEye','depSept'];
 const reviewItems=[];
-regions.forEach(r=>{r[1]=r[1].filter(t=>offLabel.includes(t.id)?(reviewItems.push(Object.assign(t,{review:true})),false):true)});
+regions.forEach(r=>{r[1]=r[1].filter(t=>offLabel.includes(t.id)?(reviewItems.push(Object.assign(t,{review:false,context:true,effect:'',title:t.brief||t.title})),false):true)});
 for(let i=regions.length-1;i>=0;i--)if(!regions[i][1].length)regions.splice(i,1);
 regions[0][0]='Mögliche Behandlungen*';
 
-regions.push(['Nicht behandelt*',additional.filter(m=>m.context&&!['temp','depBrow'].includes(m.id))]);
+regions.push(['Weitere Muskeln (nur zur Information)',reviewItems]);
+regions.push(['Nicht behandelt*',additional.filter(m=>m.context&&!reviewItems.includes(m)&&!['temp','depBrow'].includes(m.id))]);
 tr(regions);tr(additional);tr(treatmentDetails);tr(anatomyBands);
 const treatments=regions.flatMap(r=>r[1]);
 const byId=Object.fromEntries(treatments.map(t=>[t.id,t]));
