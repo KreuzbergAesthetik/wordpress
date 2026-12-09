@@ -1,6 +1,6 @@
 # Übergabe: Website Kreuzberg Ästhetik (WordPress-Theme)
 
-Stand: 9. Dezember 2026. **Theme-Version 216 ist veröffentlicht** (Design vereinheitlicht: Buttons, Überschriften, Fließtext, Werte-Icons; „Willkommen bei“ größer; Eichen-Sockel für die Büste; rechtliche und medizinische Textüberarbeitung DE/EN/ES inkl. GOÄ-Hinweis im Impressum; Muskelatlas mit Info-Muskeln in Beerenrot; Datenschutz ohne Plugin-Platzhalter; Basis 215). Nächste Version 217.
+Stand: 9. Dezember 2026. **Theme-Version 217 ist veröffentlicht** (Startseite: beschriftete Büste mit Zonen, Preisen und Muskelatlas-Links, Vertrauenszeile, kleiner Termin-Button ab 1200 px, Adresse im Kontaktband, schmalere Startkarte mit größerem Logo, Inhalt bleibt beim Logo-Einflug stehen; eigene Fotos Valencia, Würzburg, Sanduhr; Longevity quadratisch mit blasser Dahlie; Muskelatlas als reiner Informationsatlas mit eigenem Schalter für weitere mimische Muskeln; Basis 216). Nächste Version 218.
 
 ## OFFENER STAND (Übergabe, 7. Dezember 2026) – ZUERST LESEN
 
