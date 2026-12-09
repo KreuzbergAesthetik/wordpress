@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 215
+Version: 216
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -6527,4 +6527,62 @@ html:not(#ka):not(#kb) .hero6 .h6-actions{flex-wrap:nowrap!important;gap:clamp(8
 html:not(#ka):not(#kb) .hero6 .h6-actions .h6-btn{width:auto!important;min-width:0!important;flex:0 1 11.6em!important;padding-left:.9em!important;padding-right:.9em!important;white-space:nowrap}
 
 /* Version 215: Büste in der Karte „Behandlungsübersicht“ weiter nach unten */
-html:not(#ka):not(#kb) .lei-sum::before{background-position:50% 100%!important;background-size:auto 100%!important}
+html:not(#ka):not(#kb) .lei-sum::before{inset:0 0 -1px 0!important;background-position:50% calc(100% + 8px)!important;background-size:auto 108%!important}
+
+/* Version 216: Dahlie im Longevity-Kasten deutlicher sichtbar */
+html:not(#ka):not(#kb) .lon-box .lon-wm{opacity:.42!important;filter:saturate(1)!important;-webkit-mask-image:radial-gradient(ellipse farthest-side at 50% 50%,#000 45%,transparent 100%)!important;mask-image:radial-gradient(ellipse farthest-side at 50% 50%,#000 45%,transparent 100%)!important}
+html:not(#ka):not(#kb)[data-theme="dark"] .lon-box .lon-wm{opacity:.6!important;filter:brightness(1.15) saturate(1.1)!important}
+
+/* Version 216: Die Büste wirft einen weichen Schatten auf das Logo und die Wand */
+html:not(#ka):not(#kb) .hero6 .h6-bust{filter:drop-shadow(14px 14px 12px rgba(1,24,78,.34)) drop-shadow(30px 30px 30px rgba(1,24,78,.16))}
+html:not(#ka):not(#kb)[data-theme="dark"] .hero6 .h6-bust{filter:drop-shadow(14px 14px 12px rgba(0,4,24,.6)) drop-shadow(30px 30px 30px rgba(0,4,24,.35))}
+
+/* Version 216: Punkte nach der Sanduhr laufen als Welle (Punkt für Punkt ein- und wieder ausblenden), Linie davor verlängert */
+@keyframes ka-dots-x{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0% 0;mask-position:0% 0}}
+@keyframes ka-dots-y{from{-webkit-mask-position:0 100%;mask-position:0 100%}to{-webkit-mask-position:0 0%;mask-position:0 0%}}
+@media (max-width:700px) and (orientation:portrait){
+  html:not(#ka):not(#kb):not(#kc) body #tl>li:last-child::after{-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 62%,#000 74%,transparent 86%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0%,transparent 62%,#000 74%,transparent 86%,transparent 100%)!important;-webkit-mask-size:100% 400%!important;mask-size:100% 400%!important;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 100%;mask-position:0 100%;opacity:1!important}
+  html:not(#ka):not(#kb):not(#kc):not(.calm) body #tl>li.tl-dots:last-child::after{animation:ka-dots-y 3.6s cubic-bezier(.4,0,.6,1) 1 both}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) body #tl::before{top:-14px!important}
+}
+@media (min-width:1180px){
+  html:not(#ka):not(#kb):not(#kc) body #tl>li:last-child::after{-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 62%,#000 74%,transparent 86%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0%,transparent 62%,#000 74%,transparent 86%,transparent 100%)!important;-webkit-mask-size:400% 100%!important;mask-size:400% 100%!important;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;opacity:1!important}
+  html:not(#ka):not(#kb):not(#kc):not(.calm) body #tl>li.tl-dots:last-child::after{animation:ka-dots-x 3.6s cubic-bezier(.4,0,.6,1) 1 both}
+}
+
+/* Version 216: deutlich mehr Platz zwischen Büste und „Kreuzberg Ästhetik“ */
+@media (min-width:701px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) .hero6 .h6-card{column-gap:clamp(36px,6vw,96px)!important}
+}
+@media (min-width:1000px){html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) .hero6{max-width:1080px!important}}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) .hero6 .h6-brand{margin-top:26px!important}}
+
+/* Version 216: noch mehr Platz zwischen Büste und Textblock der Startkarte */
+@media (min-width:701px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf) .hero6 .h6-card{column-gap:clamp(56px,9vw,150px)!important}
+}
+@media (min-width:1000px){html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf) .hero6{max-width:1140px!important}}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf) .hero6 .h6-brand{margin-top:40px!important}}
+
+/* Version 216: Der Sockel der Büste ist größer und bleibt länger sichtbar */
+html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust{--bk:1.28}
+@media (min-width:701px){
+  html:not(#ka):not(#kb):not(#kc) .hero6 .h6-img{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .72),transparent 100%)!important;mask-image:linear-gradient(180deg,#000 calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .72),transparent 100%)!important}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc) .hero6 .h6-img{-webkit-mask-image:linear-gradient(180deg,#000 calc(90% / var(--bk)),transparent calc(100% / var(--bk)))!important;mask-image:linear-gradient(180deg,#000 calc(90% / var(--bk)),transparent calc(100% / var(--bk)))!important}
+}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust{--bk:1.1597}}
+/* v216: Begrüßung „Willkommen bei" deutlich größer */
+html:not(#ka) .h6-hello{font-size:clamp(1.75rem,3.6vw,2.9rem)!important;line-height:1.15!important;letter-spacing:.01em!important}
+/* v216: Design vereinheitlicht – alle Buttons gleich (36px, 15px, gleiche Breite), Überschriften alle Literata, Fließtext 16px */
+html:not(#ka):not(#kb):not(#kc) .hero6 .h6-actions .h6-btn{height:36px!important;font-size:15px!important;flex:0 1 11.5rem!important}
+html:not(#ka):not(#kb):not(#kc) .lei-btn,html:not(#ka):not(#kb):not(#kc) .sum-kon .btn:not(.btn-wa-ico){width:11.5rem!important;height:36px!important;font-size:15px!important;font-weight:500!important}
+html:not(#ka):not(#kb):not(#kc) .sum-kon .btn.btn-wa-ico{width:36px!important;height:36px!important}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc) :is(.hero6 .h6-actions .h6-btn,.lei-btn,.sum-kon .btn:not(.btn-wa-ico)){font-size:14px!important}html:not(#ka):not(#kb):not(#kc) :is(.lei-btn,.sum-kon .btn:not(.btn-wa-ico)){width:10rem!important}}
+html:not(#ka):not(#kb) .sum-hello .h7-name{font:400 clamp(1.9rem,3.2vw,2.625rem)/1.15 Literata,Georgia,serif!important;letter-spacing:-.025em!important}
+html:not(#ka):not(#kb) .sum-hello .h7-sub{color:#012265}
+html:not(#ka):not(#kb)[data-theme="dark"] .sum-hello .h7-sub{color:var(--head)}
+html:not(#ka):not(#kb) .sum-hello .h7-text,html:not(#ka):not(#kb) .lei-sum p{font-size:1rem!important;font-weight:400!important;line-height:1.65!important}
+html:not(#ka):not(#kb) .sum-hello .h7-text{max-width:370px}
+html:not(#ka):not(#kb):not([data-theme="dark"]) .sum-hello .h7-vals svg.ico{box-sizing:border-box;width:46px!important;height:46px!important;padding:12px;border-radius:50%;background:rgba(0,77,23,.09);color:#004d17}

@@ -22,11 +22,12 @@ for(const muscle of additional){
 }
 const offLabel=['bunny','gummy','lippe','mundwinkel','kinn','masseter','platysma','lowerEye','depSept'];
 const reviewItems=[];
-regions.forEach(r=>{r[1]=r[1].filter(t=>offLabel.includes(t.id)?(reviewItems.push(Object.assign(t,{review:true})),false):true)});
+regions.forEach(r=>{r[1]=r[1].filter(t=>offLabel.includes(t.id)?(reviewItems.push(Object.assign(t,{review:true,info:true,context:false,effect:'',title:t.brief||t.title})),false):true)});
 for(let i=regions.length-1;i>=0;i--)if(!regions[i][1].length)regions.splice(i,1);
 regions[0][0]='Mögliche Behandlungen*';
-regions.push(['Nur im Einzelfall möglich',reviewItems]);
-regions.push(['Nicht behandelt*',additional.filter(m=>m.context&&!['temp','depBrow'].includes(m.id))]);
+
+regions.push(['Weitere Muskeln (nur zur Information)',reviewItems]);
+regions.push(['Nicht behandelt*',additional.filter(m=>m.context&&!reviewItems.includes(m)&&!['temp','depBrow'].includes(m.id))]);
 tr(regions);tr(additional);tr(treatmentDetails);tr(anatomyBands);
 const treatments=regions.flatMap(r=>r[1]);
 const byId=Object.fromEntries(treatments.map(t=>[t.id,t]));
@@ -207,8 +208,8 @@ function makeDetail(t){
  html('p','kafix-latin',t.latin,info);
  const dl=html('dl','',null,info);
  html('dt','',T('So arbeitet der Muskel'),dl);html('dd','',t.normal,dl);
- if(t.review){html('dt','',T('Nur im Einzelfall möglich'),dl);html('dd','',T('Dieser Bereich gehört nicht zu den zugelassenen Anwendungsgebieten. Eine Behandlung kommt nur im Einzelfall in Frage und setzt eine ausführliche Aufklärung voraus.'),dl)}
- else if(!t.context){html('dt','',T('Das macht der Neuromodulator'),dl);html('dd','',t.effect,dl)}
+ if(t.review&&!t.info){html('dt','',T('Nur im Einzelfall möglich'),dl);html('dd','',T('Dieser Bereich gehört nicht zu den zugelassenen Anwendungsgebieten. Eine Behandlung kommt nur im Einzelfall in Frage und setzt eine ausführliche Aufklärung voraus.'),dl)}
+ else if(!t.context&&!t.info){html('dt','',T('Das macht der Neuromodulator'),dl);html('dd','',t.effect,dl)}
  if(rationale[t.id]){html('dt','',T('Dieser Muskel wird hier nicht behandelt.'),dl);html('dd','',rationale[t.id],dl)}
  return info;
 }

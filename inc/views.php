@@ -307,9 +307,9 @@ function ka_view_home() {
         <?php elseif ( 1 === $i ) : ?>
         <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-valencia.webp', '50% 50%' ) ); ?>"><em>Valencia</em></span></div>
         <?php elseif ( 2 === $i ) : ?>
-        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-pathologie.jpg', '50% 50%', 'cover' ) ); ?>"><em><?php echo esc_html( ka_t( 'Pathologie' ) ); ?></em></span></div>
+        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-pathologie.jpg', '60% 22%', 'cover' ) ); ?>"><em><?php echo esc_html( ka_t( 'Pathologie' ) ); ?></em></span></div>
         <?php elseif ( 3 === $i ) : ?>
-        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-aesthetik.jpg', '75% 40%', 'cover' ) ); ?>"><em><?php echo esc_html( ka_t( 'Ästhetische Medizin' ) ); ?></em></span></div>
+        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-aesthetik.jpg', '60% 72%', 'cover' ) ); ?>"><em><?php echo esc_html( ka_t( 'Ästhetische Medizin' ) ); ?></em></span></div>
         <?php else : ?>
         <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-kreuzberg.webp', '50% 60%' ) ); ?>"><img class="tl-logo" alt="" src="<?php echo $tu( 'tl-logo.webp' ); ?>"><em>Berlin-Kreuzberg</em></span></div>
         <?php endif; ?>

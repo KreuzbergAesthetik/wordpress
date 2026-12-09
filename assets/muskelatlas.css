@@ -1,10 +1,10 @@
 /* Dritte Kategorie: nur nach strenger ärztlicher Prüfung (Off-Label) */
-#kafix-mimik .kafix-review-dot{display:inline-block;width:12px;height:8px;border-radius:5px;background:light-dark(#6a5cae,#b9afe9)}
-#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="review"] .kafix-body{fill:light-dark(#6a5cae,#b9afe9)!important}
-#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="review"]:is(.is-on,.inspected) .kafix-body,#kafix-mimik .kafix-map.editing .kafix-muscle[data-anatomy="review"].edit-target .kafix-body{fill:#3d3184!important;fill-opacity:.92!important}
-#kafix-mimik .kafix-map.is-focusing .kafix-muscle[data-anatomy="review"].is-on .kafix-body{stroke:#3d3184!important}
-#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="review"]:is(.is-on,.inspected) .kafix-fib-light{stroke:#e7e3f8!important}
-#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="review"]:is(.is-on,.inspected) .kafix-fib-dark{stroke:#2a2163!important}
+#kafix-mimik .kafix-review-dot{display:inline-block;width:12px;height:8px;border-radius:5px;background:light-dark(#b4547a,#e7a9c2)}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="review"] .kafix-body{fill:light-dark(#b4547a,#e7a9c2)!important}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="review"]:is(.is-on,.inspected) .kafix-body,#kafix-mimik .kafix-map.editing .kafix-muscle[data-anatomy="review"].edit-target .kafix-body{fill:#8a2f57!important;fill-opacity:.92!important}
+#kafix-mimik .kafix-map.is-focusing .kafix-muscle[data-anatomy="review"].is-on .kafix-body{stroke:#8a2f57!important}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="review"]:is(.is-on,.inspected) .kafix-fib-light{stroke:#fbe6ee!important}
+#kafix-mimik .kafix-map .kafix-muscle[data-anatomy="review"]:is(.is-on,.inspected) .kafix-fib-dark{stroke:#5e1a39!important}
 
 
 #kafix-mimik{--navy:light-dark(#143458,#e2e8f4);--quiet:light-dark(#4e6575,#b6c4d2);--rule:light-dark(#d5dfe0,#405263);--wash:light-dark(#edf6f1,#1d3738);--jade:light-dark(#006a56,#78d0b1);--paper:#f6f2e8;--serif:'Literata',Georgia,serif;--sans:'Quicksand','Segoe UI',system-ui,sans-serif;color:var(--navy);font:400 15px/1.49 var(--sans);width:100%;min-width:0;container:ka / inline-size;color-scheme:light dark}
