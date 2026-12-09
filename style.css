@@ -6573,3 +6573,16 @@ html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust{--bk:1.28}
   html:not(#ka):not(#kb):not(#kc) .hero6 .h6-img{-webkit-mask-image:linear-gradient(180deg,#000 calc(90% / var(--bk)),transparent calc(100% / var(--bk)))!important;mask-image:linear-gradient(180deg,#000 calc(90% / var(--bk)),transparent calc(100% / var(--bk)))!important}
 }
 @media (max-width:700px){html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust{--bk:1.1597}}
+/* v216: Begrüßung „Willkommen bei" deutlich größer */
+html:not(#ka) .h6-hello{font-size:clamp(1.75rem,3.6vw,2.9rem)!important;line-height:1.15!important;letter-spacing:.01em!important}
+/* v216: Design vereinheitlicht – alle Buttons gleich (36px, 15px, gleiche Breite), Überschriften alle Literata, Fließtext 16px */
+html:not(#ka):not(#kb):not(#kc) .hero6 .h6-actions .h6-btn{height:36px!important;font-size:15px!important;flex:0 1 11.5rem!important}
+html:not(#ka):not(#kb):not(#kc) .lei-btn,html:not(#ka):not(#kb):not(#kc) .sum-kon .btn:not(.btn-wa-ico){width:11.5rem!important;height:36px!important;font-size:15px!important;font-weight:500!important}
+html:not(#ka):not(#kb):not(#kc) .sum-kon .btn.btn-wa-ico{width:36px!important;height:36px!important}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc) :is(.hero6 .h6-actions .h6-btn,.lei-btn,.sum-kon .btn:not(.btn-wa-ico)){font-size:14px!important}html:not(#ka):not(#kb):not(#kc) :is(.lei-btn,.sum-kon .btn:not(.btn-wa-ico)){width:10rem!important}}
+html:not(#ka):not(#kb) .sum-hello .h7-name{font:400 clamp(1.9rem,3.2vw,2.625rem)/1.15 Literata,Georgia,serif!important;letter-spacing:-.025em!important}
+html:not(#ka):not(#kb) .sum-hello .h7-sub{color:#012265}
+html:not(#ka):not(#kb)[data-theme="dark"] .sum-hello .h7-sub{color:var(--head)}
+html:not(#ka):not(#kb) .sum-hello .h7-text,html:not(#ka):not(#kb) .lei-sum p{font-size:1rem!important;font-weight:400!important;line-height:1.65!important}
+html:not(#ka):not(#kb) .sum-hello .h7-text{max-width:370px}
+html:not(#ka):not(#kb):not([data-theme="dark"]) .sum-hello .h7-vals svg.ico{box-sizing:border-box;width:46px!important;height:46px!important;padding:12px;border-radius:50%;background:rgba(0,77,23,.09);color:#004d17}
