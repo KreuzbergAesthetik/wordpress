@@ -6664,3 +6664,8 @@ html:not(#ka):not(#kb) .lon-box.lon-services{width:100%;max-width:420px!importan
 html:not(#ka):not(#kb) .mastnav .mn-cta{height:28px;padding:0 11px;gap:5px;margin-left:4px;font-size:12.5px}
 html:not(#ka):not(#kb) .mastnav .mn-cta svg{width:13px;height:13px}
 @media (max-width:1199px){html:not(#ka):not(#kb) .mastnav .mn-cta{display:none}}
+/* v217: Muskelatlas-Pille mit deckendem Grün, damit die Karte darunter nicht durchscheint */
+html:not(#ka):not(#kb) .atlas-sec .atlas-pillwrap summary{background:#cfe8d6}
+html:not(#ka):not(#kb) .atlas-sec .atlas-pillwrap summary:hover{background:#c0dfc9}
+html:not(#ka):not(#kb)[data-theme="dark"] .atlas-sec .atlas-pillwrap summary{background:#1d4640}
+html:not(#ka):not(#kb)[data-theme="dark"] .atlas-sec .atlas-pillwrap summary:hover{background:#24554b}
