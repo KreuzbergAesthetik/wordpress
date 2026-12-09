@@ -6671,3 +6671,10 @@ html:not(#ka):not(#kb)[data-theme="dark"] .atlas-sec .atlas-pillwrap summary{bac
 html:not(#ka):not(#kb)[data-theme="dark"] .atlas-sec .atlas-pillwrap summary:hover{background:#24554b}
 /* v217: Inhalt unter der Startkarte bleibt während des Logo-Einflugs fest an seinem Platz */
 .hero-only~*{translate:0 calc(var(--pinshift,0px) - var(--pinlen,0px))}
+/* v217: Startkarte schmaler, Büste näher am Schriftzug; Logo größer, senkrecht mittig in der Karte und mittig hinter der Büste */
+@media (min-width:701px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) .hero6 .h6-card{column-gap:clamp(8px,1.6vw,24px)!important;grid-template-columns:minmax(0,44%) minmax(0,1fr)!important}
+}
+@media (min-width:1000px){html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) .hero6{max-width:900px!important}}
+html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::before{top:50%;height:86%;width:auto}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::before{height:82%}}
