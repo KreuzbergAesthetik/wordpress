@@ -644,7 +644,7 @@ document.addEventListener('click',function(e){
     if(!visible())return;var t0=tl.getBoundingClientRect().top,h=tl.offsetHeight,last=null;
     nodes.forEach(function(n,i){
       var b=blocks.filter(function(x){return +x.getAttribute('data-st')===i})[0];
-      if(b){var hd=b.querySelector('.st-h')||b,r=hd.getBoundingClientRect();pos[i]=r.top-t0+r.height/2}else pos[i]=null;
+      if(b){var r=b.getBoundingClientRect();pos[i]=r.top-t0+r.height/2}else pos[i]=null;
     });
     /* Stationen ohne eigenen Textabschnitt (z. B. Valencia) sitzen gleichmäßig zwischen ihren Nachbarn und überlappen nicht */
     nodes.forEach(function(n,i){

@@ -42,7 +42,7 @@ function ka_chrome() {
         array( 'contact', ka_url( 'kontakt' ), ka( 'kon_eyebrow' ) ),
       ) as $it ) : ?><a href="<?php echo esc_url( $it[1] ); ?>"<?php echo ( $ka_cur === $it[0] ) ? ' aria-current="page"' : ''; ?>><?php echo $it[2]; ?></a><?php endforeach; ?>
     </div>
-    <a class="mn-cta" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><?php echo ka_icon( 'calendar' ); ?><span><?php echo esc_html( ka_t( 'Termin anfragen' ) ); ?></span></a>
+    <a class="mn-cta" href="<?php echo esc_url( ka_sms_href() ); ?>" target="_blank" rel="noopener"><?php echo ka_icon( 'whatsapp' ); ?><span><?php echo esc_html( ka_t( 'Termin anfragen' ) ); ?></span></a>
     <button class="hb" id="hbbtn" type="button" aria-label="<?php echo esc_attr( ka_t( 'Menü öffnen' ) ); ?>" aria-expanded="false" aria-controls="navmenu"><span></span><svg class="hb-sl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h10M17 7h4M3 17h4M11 17h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <button class="logo-btn" id="logobtn" type="button" aria-label="<?php echo esc_attr( ka_t( 'Menü öffnen' ) ); ?>" aria-expanded="false" aria-controls="navmenu"></button>
   </nav>
@@ -239,7 +239,6 @@ function ka_view_home() {
         <p class="hero-greeting h6-lead"><?php echo ka( 'lead_in' ); ?></p>
         <h1 class="hero-brand h6-brand" id="wmslot"><?php echo ka( 'hero_brand' ); ?></h1>
         <p class="h6-loc"><?php echo ka( 'hero_loc' ); ?></p>
-        <div class="div h6-div" aria-hidden="true"><span class="hgi"></span></div>
         <p class="h6-actions">
           <a class="btn hero-act h6-btn h6-btn-main" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><?php echo ka_icon( 'sparkle', 'ico fillable h6-spk' ); ?><span><?php echo ka( 'lei_eyebrow' ); ?></span></a>
           <a class="btn hero-act h6-btn h6-btn-line" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><?php echo ka_icon( 'mail', 'ico fillable' ); ?><span><?php echo ka( 'kon_eyebrow' ); ?></span></a>
@@ -400,7 +399,7 @@ function ka_story_blocks( $html, $tl ) {
 			foreach ( $stems as $i => $set ) {
 				if ( $i === $last ) { continue; }
 				$sc = 0; foreach ( $set as $x ) { if ( false !== mb_strpos( $low, $x ) ) { $sc++; } }
-				if ( $sc > $best ) { $best = $sc; $hit = array( $i ); } elseif ( $sc === $best && $sc > 0 ) { $hit[] = $i; }
+				if ( $sc > 0 && ! $hit ) { $best = $sc; $hit = array( $i ); }
 			}
 			if ( $hit ) { $any = true; $cur = $hit[0]; }
 			$groups[] = array( null === $cur ? -1 : $cur, $sent, 0 === $si && $pi > 0 );
@@ -412,7 +411,7 @@ function ka_story_blocks( $html, $tl ) {
 	$flush = function () use ( &$out, &$open, &$buf, &$newp, $tl ) {
 		if ( '' === $buf ) { return; }
 		if ( null === $open || $open < 0 ) { $out .= '<p>' . trim( $buf ) . '</p>'; }
-		else { $t = str_replace( ' / ', ' ', $tl[ $open ][0] ); $out .= '<div class="st-block' . ( $newp ? ' st-newp' : '' ) . '" data-st="' . (int) $open . '"><h4 class="st-h">' . esc_html( $t ) . '</h4><p>' . trim( $buf ) . '</p></div>'; }
+		else { $t = str_replace( ' / ', ' ', $tl[ $open ][0] ); $out .= '<div class="st-block' . ( $newp ? ' st-newp' : '' ) . '" data-st="' . (int) $open . '"><h4 class="st-h">' . preg_replace( '/\s+(Valencia)$/u', '<br>$1', esc_html( $t ) ) . '</h4><p>' . trim( $buf ) . '</p></div>'; }
 		$buf = '';
 	};
 	foreach ( $groups as $g ) {
