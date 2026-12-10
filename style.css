@@ -6720,3 +6720,9 @@ html:not(#ka) .sum-lei .lei-sum{padding-top:1.6rem!important}
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(.calm) body #tl>li.tl-dots:last-child::after{animation:none!important;clip-path:inset(0 0 calc(100% - var(--dn,0)*32px) 0)!important}
   html.calm:not(#ka) body #tl>li:last-child::after{clip-path:none!important}
 }
+/* v219: gewählter Punkt wird dunkelblau gefüllt, die Linie endet dann „blau in blau“ im Kreis */
+html:not(#ka) .zt-item.on .zt-dot::before{background:#012265;border-color:#012265}
+html:not(#ka)[data-theme="dark"] .zt-item.on .zt-dot::before{background:#dfe7f8;border-color:#dfe7f8}
+html:not(#ka):not(.calm) .zt-dot::before{transition:background .3s cubic-bezier(.25,.8,.35,1),border-color .3s cubic-bezier(.25,.8,.35,1)}
+html:not(#ka) .zt-item.on .zt-dot::before{box-shadow:0 0 0 2px #fff!important;animation:none}
+html:not(#ka)[data-theme="dark"] .zt-item.on .zt-dot::before{box-shadow:0 0 0 2px #16234b!important}
