@@ -6766,7 +6766,7 @@ html:not(#ka) #tl>li.ka-card .tl-front>b,html:not(#ka) #tl>li.ka-card .tl-front>
 html:not(#ka) #tl>li.ka-card:not(.hit) .tl-wic{opacity:0!important}
 /* v219: Hochformat – Büste etwas nach links, damit rechts Platz für die Pop-ups bleibt */
 @media (max-width:700px) and (orientation:portrait){
-  html:not(#ka) .sum-lei .lei-sum>.zt{max-width:172px;translate:-24px 0}
+  html:not(#ka) .sum-lei .lei-sum>.zt{max-width:172px}
 }
 @media (max-width:700px) and (orientation:portrait){
   html:not(#ka) .zt-pop{padding:7px 8px}
@@ -6898,3 +6898,11 @@ html:not(#ka) .hero6 .h6-bust::after{z-index:-1}
 
 /* v220 Büste, Sockel und Logo-Ring auf einer senkrechten Mittelachse (Achse des Bildes liegt bei 48 % der Breite) */
 html:not(#ka) .hero6 .h6-img{translate:1.95% 0}
+
+@media (max-width:420px){html:not(#ka) .zt{--g:16px}html:not(#ka) .zt-main b{font-size:12.5px!important}html:not(#ka) .zt-pop{padding:6px 8px!important}}
+
+html:not(#ka) .zt-measure .zt-pop{opacity:0;visibility:hidden;display:block}
+html:not(#ka) .zt-pop.zt-sm{padding:5px 6px!important}
+html:not(#ka) .zt-pop.zt-sm .zt-main b{font-size:11px!important}
+html:not(#ka) .zt-pop.zt-sm .zt-main small{font-size:9.5px!important}
+html:not(#ka) .zt-pop.zt-sm .zt-atlas{font-size:10.5px!important}
