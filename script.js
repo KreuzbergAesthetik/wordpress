@@ -953,10 +953,19 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
   function mid(){var im=[].slice.call(bu.querySelectorAll('.h6-img')).filter(function(x){return x.offsetParent!==null})[0];if(!im)return;
     var r=im.getBoundingClientRect(),b=bu.getBoundingClientRect();if(!r.width||!b.width)return;
     bu.style.setProperty('--bmid',(r.left-b.left+.4805*r.width).toFixed(2)+'px')}
-  window.kaBustMid=mid;mid();
-  addEventListener('resize',mid);addEventListener('load',mid);
-  if(window.ResizeObserver){new ResizeObserver(mid).observe(bu)}
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mid);
+  /* v220: Querformat/breit – die weiße Karte endet direkt an der Oberkante des Sockels, der Sockel steht darunter heraus */
+  function cut(){var card=document.querySelector('.hero6 .h6-card');if(!card)return;
+    if(window.innerWidth<=700){card.style.removeProperty('--cut');return}
+    var im=[].slice.call(bu.querySelectorAll('.h6-img')).filter(function(x){return x.offsetParent!==null})[0],cr=card.getBoundingClientRect();if(!im||!cr.height||!card.offsetHeight)return;
+    var sc=cr.height/card.offsetHeight,ir=im.getBoundingClientRect(),baseTop=(ir.top+.703*ir.height-cr.top)/sc,low=0;
+    [].forEach.call(card.querySelectorAll('.h6-actions,.h6-loc'),function(e){var r=e.getBoundingClientRect();if(r.height)low=Math.max(low,(r.bottom-cr.top)/sc)});
+    var bottom=Math.max(baseTop-3,low+26),c=Math.max(0,Math.min(card.offsetHeight*.3,card.offsetHeight-bottom));
+    card.style.setProperty('--cut',c.toFixed(1)+'px')}
+  window.kaCardCut=cut;
+  window.kaBustMid=function(){mid();cut()};mid();cut();
+  addEventListener('resize',function(){mid();cut()});addEventListener('load',function(){mid();cut()});
+  if(window.ResizeObserver){new ResizeObserver(function(){mid();cut()}).observe(bu)}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){mid();cut()});setTimeout(cut,400);setTimeout(cut,1500);
 })();
 
 /* v219: Punkte hinter dem letzten Schild (hochkant) erscheinen beim Scrollen, einer nach dem anderen */
