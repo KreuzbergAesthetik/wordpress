@@ -902,3 +902,20 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
   if(window.ResizeObserver){new ResizeObserver(mid).observe(bu)}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mid);
 })();
+
+/* v219: Punkte hinter dem letzten Schild (hochkant) erscheinen beim Scrollen, einer nach dem anderen */
+(function(){
+  var tl=document.getElementById('tl');if(!tl)return;
+  var last=tl.lastElementChild;if(!last)return;
+  var mq=window.matchMedia('(max-width:700px) and (orientation:portrait)'),tick=false,N=9;
+  function upd(){
+    tick=false;
+    if(!mq.matches){last.style.removeProperty('--dn');return}
+    var r=last.getBoundingClientRect(),vh=window.innerHeight;
+    var p=(vh*.8-r.top-r.height*.25)/(vh*.45);
+    p=Math.max(0,Math.min(1,p));
+    last.style.setProperty('--dn',Math.round(p*N));
+  }
+  function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);upd();
+})();

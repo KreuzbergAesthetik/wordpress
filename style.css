@@ -6714,3 +6714,9 @@ html:not(#ka) .sum-lei .lei-sum{padding-top:1.6rem!important}
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki) body #tl>li:last-child::after{bottom:-70px!important;background-size:6px 32px!important;-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.7) 45%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.7) 45%,transparent 100%)!important}
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(.calm) body #tl>li.tl-dots:last-child::after{animation:ka-dots-grow 1.1s steps(10,end) 1 both!important}
 }
+/* v219: Punkte der Zeitleiste (hochkant) laufen mit dem Scrollen: --dn = Anzahl sichtbarer Punkte (per Skript) */
+@media (max-width:700px) and (orientation:portrait){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj) body #tl>li:last-child::after,
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(.calm) body #tl>li.tl-dots:last-child::after{animation:none!important;clip-path:inset(0 0 calc(100% - var(--dn,0)*32px) 0)!important}
+  html.calm:not(#ka) body #tl>li:last-child::after{clip-path:none!important}
+}
