@@ -6882,3 +6882,16 @@ html[data-theme="dark"]:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):no
 /* v220 Einflug: Ring und Schriftzug wachsen aus der Ferne heran, erst blass, dann kräftiger */
 html:not(#ka) .hero6 .h6-bust::after{scale:calc(.55 + .45*var(--rb,0));opacity:calc(.92*var(--rb,0)*var(--rb,0))}
 html:not(#ka) .hero6 .h6-brand{transition:opacity .8s ease,transform .8s ease}
+
+/* v220 Querformat: Büste mittig in ihrer Spalte, Pop-ups links oder rechts, nie im Text */
+@media (orientation:landscape) and (min-width:700px){
+  html:not(#ka) .sum-lei .lei-sum{grid-template-columns:minmax(0,1.35fr) 1px minmax(0,1fr)!important}
+  html:not(#ka) .sum-lei .lei-sum>.zt{justify-self:center!important;max-width:168px!important}
+}
+
+/* v220 Logo nie vor der Büste: Ring-Ghost hinter dem Bild, fliegendes Logo unter einer Büsten-Kopie, Schriftzug darüber */
+html:not(#ka) .hero6 .h6-bust{isolation:isolate}
+html:not(#ka) .hero6 .h6-bust::after{z-index:-1}
+.h6-flogo{z-index:28!important}
+.h6-fb{position:fixed;z-index:29;pointer-events:none;max-width:none}
+@media (prefers-reduced-motion:reduce){.h6-fb{display:none!important}}
