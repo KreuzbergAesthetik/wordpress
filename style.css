@@ -6928,3 +6928,9 @@ html #kafix-mimik .kafix-paper .kafix-skulltoggle{left:auto;right:10px;bottom:10
 html:not(#ka):not(.never):not(.calm) .hero6 .h6-btn:is(:hover,:focus-visible) svg.fillable path.fl{clip-path:inset(0 0 0 0)!important}
 html:not(#ka):not(.never):not(.calm) .hero6 .h6-btn:is(:hover,:focus-visible) svg.fillable path:not(.fl){animation:v220-ico-s .7s ease both}
 html:not(#ka):not(.never):not(.calm)[data-theme="dark"] .hero6 .h6-btn-line:is(:hover,:focus-visible) svg.fillable path:not(.fl){--ie:#7fb58c}
+
+/* v220 Startkarte: Inhalt darunter folgt dem Scrollen direkt per CSS (scrollgesteuert) statt per Skript – kein Zittern mehr beim Touch-Scrollen */
+@supports (animation-timeline:scroll()){
+  @keyframes v220-pin{from{translate:0 calc(var(--pinlen,0px)*-1)}to{translate:0 0}}
+  html:not(#ka) .hero-only~*{animation:v220-pin linear both;animation-timeline:scroll(root block);animation-range:0px var(--pinlen,0px)}
+}
