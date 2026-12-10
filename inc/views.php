@@ -322,7 +322,7 @@ function ka_view_home() {
     <?php if ( $timg ) : $gal = array(
       array( 'tl-wuerzburg.webp', '50% 42%', 'Würzburg' ),
       array( 'tl-muenchen.webp', '50% 30%', 'München' ),
-      array( 'tl-valencia.webp', '50% 50%', 'Valencia' ),
+      array( 'tl-valencia.webp', '0% 50%', 'Valencia' ),
       array( 'tl-gal-pathologie.webp', '50% 50%', ka_t( 'Pathologie' ) ),
       array( 'tl-gal-berlin.webp', '55% 45%', 'Berlin' ),
     ); ?>
@@ -341,9 +341,9 @@ function ka_view_home() {
         <?php if ( 0 === $i ) : $cl = ka_t( 'Würzburg und München vergleichen' ); ?>
         <div class="tl-back n2"><span class="tl-cmp" style="--x:50%"><span class="tl-img cmp-a" style="<?php echo esc_attr( $bg( 'tl-wuerzburg.webp', '50% 42%' ) ); ?>"><em class="cmp-l">Würzburg</em></span><span class="tl-img cmp-b" style="<?php echo esc_attr( $bg( 'tl-muenchen.webp', '50% 30%' ) ); ?>"><em class="cmp-r">München</em></span><span class="cmp-bar" aria-hidden="true"><i></i></span><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="<?php echo esc_attr( $cl ); ?>"></span></div>
         <?php elseif ( 1 === $i ) : ?>
-        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-valencia.webp', '50% 50%' ) ); ?>"><em>Valencia</em></span></div>
+        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-valencia.webp', '0% 50%' ) ); ?>"><em>Valencia</em></span></div>
         <?php elseif ( 2 === $i ) : ?>
-        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-pathologie.jpg', '70% 30%', 'cover' ) ); ?>"><em><?php echo esc_html( ka_t( 'Pathologie' ) ); ?></em></span></div>
+        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-pathologie.jpg', '0% 30%', 'cover' ) ); ?>"><em><?php echo esc_html( ka_t( 'Pathologie' ) ); ?></em></span></div>
         <?php elseif ( 3 === $i ) : ?>
         <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-aesthetik.jpg', '60% 72%', 'cover' ) ); ?>"><em><?php echo esc_html( ka_t( 'Ästhetische Medizin' ) ); ?></em></span></div>
         <?php else : ?>

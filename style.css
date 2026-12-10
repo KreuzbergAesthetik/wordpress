@@ -6826,3 +6826,53 @@ html:not(#ka) .h6-after{margin-top:clamp(18px,2.4vw,30px)!important;margin-botto
 html:not(#ka) .sum-hello .h7-portrait::before{top:-10%!important;height:128%!important;left:-34%!important;right:-34%!important;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 96%);mask-image:linear-gradient(180deg,#000 55%,transparent 96%)}
 html:not(#ka)[data-theme="dark"] .sum-hello .h7-portrait::before{background:radial-gradient(closest-side at 50% 50%,rgba(170,198,245,.40) 0,rgba(150,182,236,.25) 42%,rgba(140,175,232,.10) 72%,rgba(140,175,232,0) 100%)!important}
 html:not(#ka)[data-theme="dark"] .hero6 .h6-card{background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.03))!important;box-shadow:0 30px 50px -34px rgba(0,6,40,.55),0 0 0 1px rgba(207,218,243,.16)!important}
+
+/* v220 Querformat schmal: breitere Büstenspalte, damit die Pop-ups nie in den Text ragen */
+@media (orientation:landscape) and (min-width:700px) and (max-width:1000px){
+  html:not(#ka) .sum-lei .lei-sum{grid-template-columns:minmax(0,2.7fr) 1px minmax(0,1fr)!important;column-gap:1.1rem!important}
+  html:not(#ka) .sum-lei .lei-sum>.zt{max-width:176px!important}
+  html:not(#ka) .sum-lei .lei-sum>p{font-size:.84rem!important;line-height:1.5!important}
+  html:not(#ka) .sum-lei .lei-sum>.lei-btns .lei-btn{font-size:.8rem!important}
+}
+@media (max-width:380px){html:not(#ka) .zt-main b{font-size:12px!important}html:not(#ka) .zt-main small{font-size:10px!important}html:not(#ka) .zt-pop{padding:6px 7px!important}html:not(#ka) .zt-atlas{font-size:11px!important}}
+
+/* v220 Querformat: Büste rückt zur Mitte, Text steht spiegelbildlich daneben, Pop-ups erscheinen immer links */
+@media (orientation:landscape) and (min-width:700px){
+  html:not(#ka) .sum-lei .lei-sum{grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr)!important;column-gap:clamp(1.2rem,3vw,2.6rem)!important}
+  html:not(#ka) .sum-lei .lei-sum>.zt{justify-self:end!important;margin:0!important}
+  html:not(#ka) .sum-lei .lei-sum>p,html:not(#ka) .sum-lei .lei-sum>.lei-btns{justify-self:start;max-width:34rem}
+}
+
+/* v220 Hero: Pille dicht am Schriftzug, mehr Luft um „Berlin-Kreuzberg", Sockel blendet früher und fast ganz aus */
+html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) .hero6 .h6-tag{margin-bottom:5px!important}
+html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) .hero6 .h6-loc{margin-top:32px!important}
+html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) .hero6 .h6-actions{margin-top:44px!important}
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) .hero6 .h6-brand{margin-top:8px!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) .hero6 .h6-loc{margin-top:26px!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) .hero6 .h6-actions{margin-top:30px!important}
+}
+@media (min-width:701px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) .hero6 .h6-img{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .22),rgba(0,0,0,.4) calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .5),rgba(0,0,0,.06) calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .8),transparent calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .94))!important;mask-image:linear-gradient(180deg,#000 calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .22),rgba(0,0,0,.4) calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .5),rgba(0,0,0,.06) calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .8),transparent calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .94))!important}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) .hero6 .h6-img{-webkit-mask-image:linear-gradient(180deg,#000 calc(58% / var(--bk)),rgba(0,0,0,.4) calc(76% / var(--bk)),rgba(0,0,0,.06) calc(90% / var(--bk)),transparent calc(97% / var(--bk)))!important;mask-image:linear-gradient(180deg,#000 calc(58% / var(--bk)),rgba(0,0,0,.4) calc(76% / var(--bk)),rgba(0,0,0,.06) calc(90% / var(--bk)),transparent calc(97% / var(--bk)))!important}
+}
+
+/* v220 Ring-Ghost: bleibt während des Flugs an Ort und Stelle und blendet ein */
+html:not(#ka) .hero6 .h6-bust::after{content:"";position:absolute;z-index:0;left:50%;top:calc(var(--bt) + var(--bh) * .37);height:calc(var(--bh) * .66);aspect-ratio:1;transform:translate(-50%,-50%);background:#012265;-webkit-mask:url(assets/logo-light.png) center/contain no-repeat;mask:url(assets/logo-light.png) center/contain no-repeat;pointer-events:none}
+html:not(#ka) .hero6 .h6-bust::after{transform-origin:0 0}
+html:not(#ka):not(#kb) .hero6 .h6-bust::after{left:48.9%}
+@media (max-width:700px){html:not(#ka):not(#kb) .hero6 .h6-bust::after{left:49%}}
+html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::after{top:50%;height:86%;width:auto}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::after{height:82%}}
+html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::after{left:var(--bmid,48.9%)}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::after{left:var(--bmid,49%)}}
+html:not(#ka)[data-theme="dark"] .hero6 .h6-bust::after{background:#dbe6f8}
+html:not(#ka) .hero6 .h6-bust::after{display:none;opacity:calc(var(--rb,0)*.92)}
+html:not(#ka) body.intro-seq:not(.intro-quiet) .hero6 .h6-bust::after{display:block}
+html:not(#ka) body.intro-quiet .hero6 .h6-bust::before{animation:none!important}
+html:not(#ka) body.intro-quiet .hero6 .h6-brand{animation:none!important}
+html:not(#ka) .hero6 .h6-brand{transition:opacity .8s ease}
+html:not(#ka) .wmfly .hero-brand.is-slot{visibility:visible}
+html:not(#ka) .hero6 .h6-tag{margin-bottom:8px!important}
