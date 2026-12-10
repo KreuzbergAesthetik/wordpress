@@ -6908,3 +6908,6 @@ html:not(#ka) .zt-pop.zt-sm .zt-main small{font-size:9.5px!important}
 html:not(#ka) .zt-pop.zt-sm .zt-atlas{font-size:10.5px!important}
 /* v220 Ablauf: Foto entfernt, Kopf wieder einspaltig */
 html:not(#ka) .abl-intro{display:block!important;grid-template-columns:none!important}
+
+/* v220 Muskelatlas: Gesicht im Dunkelmodus weniger grell */
+html[data-theme="dark"] #kafix-mimik .kafix-scheme{filter:brightness(.7)}
