@@ -140,7 +140,6 @@ function ka_next_link() {
 		'home'     => array( ka_url( 'leistungen' ), ka_raw( 'lei_eyebrow' ) ),
 		'services' => array( ka_url( 'ueber-mich' ), ka_raw( 'about_eyebrow' ) ),
 		'about'    => array( ka_url( 'ablauf' ), ka_raw( 'abl_eyebrow' ) ),
-		'process'  => array( ka_url( 'kontakt' ), ka_raw( 'kon_eyebrow' ) ),
 		'contact'  => array( ka_home(), ka_t( 'Startseite' ) ),
 		'legal'    => array( ka_home(), ka_t( 'Startseite' ) ),
 	);
