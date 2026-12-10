@@ -6934,3 +6934,7 @@ html:not(#ka):not(.never):not(.calm)[data-theme="dark"] .hero6 .h6-btn-line:is(:
   @keyframes v220-pin{from{translate:0 calc(var(--pinlen,0px)*-1)}to{translate:0 0}}
   html:not(#ka) .hero-only~*{animation:v220-pin linear both;animation-timeline:scroll(root block);animation-range:0px var(--pinlen,0px)}
 }
+
+/* v220 Einflug: Logo-Ring und Schriftzug wachsen exakt gleich (Größe und Deckkraft linear mit dem Scrollen), ohne Verzögerung und ohne Nachpoppen */
+html:not(#ka) .hero6 .h6-bust::after{scale:calc(.7 + .3*var(--rb,0));opacity:var(--rb,0)}
+html:not(#ka) body.intro-seq .hero6 .h6-brand{transition:none!important}
