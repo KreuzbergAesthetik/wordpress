@@ -266,7 +266,7 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
 
 (function(){
   var tl=document.getElementById('tl');if(!tl)return;
-  function fill(){var r=tl.getBoundingClientRect(),vh=kaVH(),land=window.innerWidth>700&&vh<600,p=window.innerWidth>700?(vh*.92-r.top)/(vh*.4):(vh*.92-r.top)/((r.height||1)*.8);var q=Math.min(1,Math.max(0,p));tl.style.setProperty('--tlp',Math.round(q*100)+'%');var li=tl.children,n=li.length;
+  function fill(){var r=tl.getBoundingClientRect(),vh=kaVH(),land=window.innerWidth>700&&vh<600,p=window.innerWidth>700?(vh*.92-r.top)/(vh*.4):(vh*.75-r.top)/(r.height||1);var q=Math.min(1,Math.max(0,p));tl.style.setProperty('--tlp',Math.round(q*100)+'%');var li=tl.children,n=li.length;
     /* Ein Schild gilt als erreicht, sobald die gefüllte Linie den Rand seines Icons erreicht (nicht schon die Karte) */
     var cs=getComputedStyle(tl,'::before'),lw=parseFloat(cs.width),lh=parseFloat(cs.height),lt=parseFloat(cs.top),ll=parseFloat(cs.left),tr=tl.getBoundingClientRect(),ok=lw>0&&lh>0&&!isNaN(lt)&&!isNaN(ll),vert=lh>lw,fe=ok?(vert?lt+q*lh:ll+q*lw):0;
     for(var i=0;i<n;i++){var nd=li[i].querySelector('.node'),hit;
