@@ -6878,3 +6878,7 @@ html:not(#ka) .wmfly .hero-brand.is-slot{visibility:visible}
 html:not(#ka) .hero6 .h6-tag{margin-bottom:8px!important}
 /* v220 Punkte unter dem letzten Schild im Dunkelmodus: dasselbe helle Grün wie die Linie (setzt sich gegen die Hellmodus-Regel durch) */
 html[data-theme="dark"]:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk) body #tl>li:last-child::after{background-image:radial-gradient(circle,#7fb58c 1.8px,transparent 2.4px)!important}
+
+/* v220 Einflug: Ring und Schriftzug wachsen aus der Ferne heran, erst blass, dann kräftiger */
+html:not(#ka) .hero6 .h6-bust::after{scale:calc(.55 + .45*var(--rb,0));opacity:calc(.92*var(--rb,0)*var(--rb,0))}
+html:not(#ka) .hero6 .h6-brand{transition:opacity .8s ease,transform .8s ease}

@@ -133,7 +133,7 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
       /* Ab Flugbeginn blenden Schriftzug und Logo-Ring sachte von hinten wieder ein, damit nirgends ein leerer Raum bleibt */
       (function(){var rb=M.done||!M.on?null:Math.max(0,Math.min(1,(pq-.1)/.7));
         if(bu){if(rb===null)bu.style.removeProperty('--rb');else bu.style.setProperty('--rb',rb.toFixed(3))}
-        if(slot){if(rb===null){if(slot.style.opacity!=='')slot.style.opacity=''}else slot.style.opacity=(rb*.55).toFixed(2)}})();
+        if(slot){if(rb===null){if(slot.style.opacity!=='')slot.style.opacity=''}else{slot.style.opacity=(rb*.55).toFixed(2);slot.style.transform='scale('+(.72+.28*rb).toFixed(3)+')'}if(rb===null&&slot.style.transform)slot.style.transform=''}})();
       if(M.done&&M.fl){M.fl.parentNode&&M.fl.parentNode.removeChild(M.fl);M.fl=null}
       if(M.hello){if(M.done||!M.on){M.hello.parentNode&&M.hello.parentNode.removeChild(M.hello);M.hello=null}else{var f=Math.max(0,Math.min(1,(pq-.3)/.3));M.hello.style.top=(M.top+29-M.hello.offsetHeight/2).toFixed(1)+'px';M.hello.style.opacity=(1-f).toFixed(2);M.hello.style.transform='translateY('+(-f*16).toFixed(1)+'px)'}}
       if(M.done&&document.body.classList.contains('intro-seq'))document.body.classList.remove('intro-seq')})();
