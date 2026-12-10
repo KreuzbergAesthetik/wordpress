@@ -195,14 +195,18 @@ function ka_zone_plate() {
 	if ( ! $z ) { return; }
 	?>
     <div class="zt" id="zonen">
-      <div class="zt-ex"><img class="zt-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/zone-bust.webp' ) ); ?>" width="425" height="800" alt="<?php echo esc_attr( ka_t( 'Tippe auf eine Zone' ) ); ?>" loading="lazy"></div>
-      <?php foreach ( $z as $i => $t ) : ?>
-      <div class="zt-tag zt-<?php echo esc_attr( $t['p'][0] ); ?>" data-x="<?php echo esc_attr( $t['p'][1] ); ?>" data-y="<?php echo esc_attr( $t['p'][2] ); ?>" style="order:<?php echo (int) $i + 1; ?>">
-        <a class="zt-main" href="<?php echo esc_url( ka_url( 'leistungen' ) . ( $t['grp'] ? '#grp-' . $t['grp'] : '' ) ); ?>"><small><?php echo esc_html( $t['zone'] ); ?></small><b><?php echo esc_html( $t['treat'] ); ?></b><span><?php echo esc_html( $t['price'] ); ?></span></a>
-        <?php if ( $t['atlas'] ) : ?><a class="zt-atlas" href="<?php echo esc_url( ka_url( 'ablauf' ) . '#muskelatlas-' . $t['atlas'] ); ?>"><?php echo esc_html( ka_t( 'Im Muskelatlas' ) ); ?></a><?php endif; ?>
+      <div class="zt-ex">
+        <span class="zt-fig"><img class="zt-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/zone-bust.webp' ) ); ?>" width="425" height="800" alt="<?php echo esc_attr( ka_t( 'Tippe auf eine Zone' ) ); ?>" loading="lazy"></span>
+        <?php foreach ( $z as $i => $t ) : ?>
+        <div class="zt-item zt-<?php echo esc_attr( $t['p'][0] ); ?>" style="--x:<?php echo esc_attr( $t['p'][1] * 100 ); ?>%;--y:<?php echo esc_attr( $t['p'][2] * 100 ); ?>%">
+          <button type="button" class="zt-dot" aria-expanded="false" aria-label="<?php echo esc_attr( $t['zone'] ); ?>"></button>
+          <div class="zt-pop">
+            <a class="zt-main" href="<?php echo esc_url( ka_url( 'leistungen' ) . ( $t['grp'] ? '#grp-' . $t['grp'] : '' ) ); ?>"><small><?php echo esc_html( $t['zone'] ); ?></small><b><?php echo esc_html( $t['treat'] ); ?></b><span><?php echo esc_html( $t['price'] ); ?></span></a>
+            <?php if ( $t['atlas'] ) : ?><a class="zt-atlas" href="<?php echo esc_url( ka_url( 'ablauf' ) . '#muskelatlas-' . $t['atlas'] ); ?>"><?php echo esc_html( ka_t( 'Im Muskelatlas' ) ); ?></a><?php endif; ?>
+          </div>
+        </div>
+        <?php endforeach; ?>
       </div>
-      <?php endforeach; ?>
-      <svg class="zt-lines" aria-hidden="true" focusable="false"></svg>
     </div>
 	<?php
 }

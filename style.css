@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 217
+Version: 218
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -6589,43 +6589,6 @@ html:not(#ka):not(#kb):not([data-theme="dark"]) .sum-hello .h7-vals svg.ico{box-
 /* v217: Logo hinter der Büste mittig zur Büste (die Büste steht im Bild leicht links) */
 html:not(#ka):not(#kb) .hero6 .h6-bust::before{left:48.9%}
 @media (max-width:700px){html:not(#ka):not(#kb) .hero6 .h6-bust::before{left:49%}}
-/* v217: Startseite – Büste mit Zonen (Linien zu Behandlung, Preis und Muskelatlas) */
-html:not(#ka) .zt{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,270px) minmax(0,1fr);max-width:1000px;margin:6px auto 40px}
-html:not(#ka) .zt-ex{grid-column:2;grid-row:1;position:relative;padding:18px 0 0}
-html:not(#ka) .zt-ex::before{content:"";position:absolute;left:50%;top:6%;width:128%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,rgba(1,34,101,.09),rgba(1,34,101,0) 68%)}
-html:not(#ka) .zt-img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 18px 22px rgba(1,34,101,.18))}
-html:not(#ka) .zt-tag{position:absolute;width:min(250px,calc(50% - 175px));padding:2px 0}
-html:not(#ka) .zt-l{right:calc(50% + 172px);text-align:right}
-html:not(#ka) .zt-r{left:calc(50% + 172px)}
-html:not(#ka) .zt-main{display:block;text-decoration:none!important;color:inherit}
-html:not(#ka) .zt-main small{display:block;font:500 13px/1.35 var(--sans);color:#5b6782}
-html:not(#ka) .zt-main b{display:block;font:500 20px/1.2 Literata,Georgia,serif;color:#012265;letter-spacing:-.01em}
-html:not(#ka) .zt-main span{display:block;font:500 15px/1.4 Literata,Georgia,serif;color:#004d17;white-space:nowrap}
-html:not(#ka) .zt-main:hover b,html:not(#ka) .zt-main:focus-visible b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-html:not(#ka) .zt-atlas{display:inline-block;margin-top:2px;font:600 13px/1.3 var(--sans);color:#8a2f57!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-html:not(#ka) .zt-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-html:not(#ka) .zt-lines path{fill:none;stroke:#012265;stroke-width:1;opacity:.5;transition:opacity .3s cubic-bezier(.25,.8,.35,1),stroke-width .3s}
-html:not(#ka) .zt-lines circle{fill:#fff;stroke:#012265;stroke-width:1.5;transition:fill .3s,stroke .3s}
-html:not(#ka) .zt-lines .on path{opacity:1;stroke-width:1.6}
-html:not(#ka) .zt-lines .on circle{fill:#004d17;stroke:#004d17}
-html:not(#ka):not(.calm) .zt .zt-lines path{stroke-dasharray:1;stroke-dashoffset:1}
-html:not(#ka):not(.calm) .zt.zt-in .zt-lines path{transition:stroke-dashoffset 1.1s cubic-bezier(.25,.8,.35,1) .2s,opacity .3s;stroke-dashoffset:0}
-@media (prefers-reduced-motion:reduce){html:not(#ka) .zt .zt-lines path{stroke-dashoffset:0!important}}
-html:not(#ka)[data-theme="dark"] .zt-main small{color:#a8b2cc}
-html:not(#ka)[data-theme="dark"] .zt-main b{color:#dfe7f8}
-html:not(#ka)[data-theme="dark"] .zt-main span{color:#9be8b0}
-html:not(#ka)[data-theme="dark"] .zt-atlas{color:#e7a9c2!important}
-html:not(#ka)[data-theme="dark"] .zt-lines path{stroke:#dfe7f8}
-html:not(#ka)[data-theme="dark"] .zt-lines circle{fill:#0b1a45;stroke:#dfe7f8}
-html:not(#ka)[data-theme="dark"] .zt-lines .on circle{fill:#9be8b0;stroke:#9be8b0}
-html:not(#ka)[data-theme="dark"] .zt-ex::before{background:radial-gradient(circle,rgba(160,190,245,.16),rgba(160,190,245,0) 68%)}
-html:not(#ka)[data-theme="dark"] .zt-img{filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
-@media (max-width:900px){
-  html:not(#ka) .zt{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;max-width:560px;margin-bottom:28px}
-  html:not(#ka) .zt-ex{grid-column:1/-1;width:min(56%,230px);margin:0 auto 10px}
-  html:not(#ka) .zt-tag{position:static;width:auto;text-align:left;padding:10px 0;border-top:1px solid rgba(1,34,101,.12)}
-  html:not(#ka)[data-theme="dark"] .zt-tag{border-top-color:rgba(223,231,248,.16)}
-}
 /* Die Büste steht jetzt groß darüber: kein zweites Büstenbild in der Karte */
 html:not(#ka):not(#kb) .sum-lei .lei-sum::before{display:none}
 
@@ -6651,9 +6614,6 @@ html:not(#ka) .sum-kon .kon-addr{display:flex;flex-wrap:wrap;justify-content:cen
 html:not(#ka) .sum-kon .kon-addr span,html:not(#ka) .sum-kon .kon-addr a{display:inline-flex;align-items:center;gap:8px;color:inherit!important;text-decoration:none!important}
 html:not(#ka) .sum-kon .kon-addr a:hover{text-decoration:underline!important}
 html:not(#ka) .sum-kon .kon-addr svg{width:18px;height:18px;color:#9be8b0;flex:none}
-@media (min-width:901px){html:not(#ka):not(#kb) .zt{grid-template-columns:minmax(0,1fr) minmax(170px,210px) minmax(0,1fr)}}
-html:not(#ka):not(#kb) .zt-img{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 99%);mask-image:linear-gradient(180deg,#000 82%,transparent 99%)}
-@media (min-width:901px){html:not(#ka):not(#kb) .zt-l{right:calc(50% + 140px)}html:not(#ka):not(#kb) .zt-r{left:calc(50% + 140px)}html:not(#ka):not(#kb) .zt-tag{width:min(250px,calc(50% - 145px))}}
 /* v217: Ablauf – Sanduhr-Foto (eigenes Bild) neben der Überschrift */
 html:not(#ka) .abl-intro .abl-img{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 50%;border-radius:18px;margin:18px auto 6px;box-shadow:0 14px 34px rgba(1,34,101,.14)}
 @media (min-width:901px){html:not(#ka) .abl-intro{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:center;max-width:none}html:not(#ka) .abl-intro .abl-img{aspect-ratio:3/4;object-position:50% 50%;margin:0}}
@@ -6683,3 +6643,53 @@ html:not(#ka):not(#kb):not(#kc) .lon-box .lon-wm{-webkit-mask-image:linear-gradi
 /* v217: Dahlie blasser, damit der Text gut lesbar ist */
 html:not(#ka):not(#kb):not(#kc) .lon-box .lon-wm{opacity:.2!important}
 html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .lon-box .lon-wm{opacity:.28!important}
+/* v218: Longevity neu – oben die Dahlie als klares Foto, darunter Text auf ruhiger Fläche; Karte bleibt quadratisch */
+html:not(#ka):not(#kb):not(#kc):not(#kd) .lon-box.lon-services{max-width:480px!important;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:flex-start;padding:0!important;background:#fff!important;box-shadow:0 18px 40px -24px rgba(1,34,101,.35)!important;border-radius:var(--r-card,22px)!important;text-align:left}
+html:not(#ka):not(#kb):not(#kc):not(#kd) .lon-box .lon-wm{position:relative!important;inset:auto!important;display:block;flex:0 0 38%;width:100%!important;height:auto!important;opacity:1!important;filter:none!important;mix-blend-mode:normal!important;-webkit-mask-image:none!important;mask-image:none!important;background:url(assets/dahlia-card.webp) 55% 42%/cover no-repeat!important}
+html:not(#ka):not(#kb):not(#kc):not(#kd) .lon-box.lon-services>h3.lon-h{text-align:left!important;margin:22px 26px 8px!important;font-size:26px!important}
+html:not(#ka):not(#kb):not(#kc):not(#kd) .lon-box.lon-services>p{margin:0 26px!important;font-size:15px!important;line-height:1.55!important}
+html:not(#ka):not(#kb):not(#kc):not(#kd) .lon-box.lon-services>p.lon-cta{margin:12px 26px 24px!important;font-style:normal!important;font-weight:600;color:#004d17!important}
+html:not(#ka):not(#kb):not(#kc):not(#kd)[data-theme="dark"] .lon-box.lon-services{background:#16234b!important;box-shadow:0 0 0 1px rgba(207,218,243,.1)!important}
+html:not(#ka):not(#kb):not(#kc):not(#kd)[data-theme="dark"] .lon-box .lon-wm{opacity:.9!important}
+html:not(#ka):not(#kb):not(#kc):not(#kd)[data-theme="dark"] .lon-box.lon-services>p.lon-cta{color:#9be8b0!important}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc):not(#kd) .lon-box.lon-services>h3.lon-h{margin:18px 20px 6px!important;font-size:23px!important}html:not(#ka):not(#kb):not(#kc):not(#kd) .lon-box.lon-services>p{margin-left:20px!important;margin-right:20px!important}html:not(#ka):not(#kb):not(#kc):not(#kd) .lon-box .lon-wm{flex-basis:34%}}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc):not(#kd) .lon-box.lon-services{aspect-ratio:auto;min-height:354px}html:not(#ka):not(#kb):not(#kc):not(#kd) .lon-box .lon-wm{flex:0 0 130px}}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc):not(#kd) .lon-box.lon-services>p.lon-cta{margin:12px 20px 20px!important}}
+/* v218: Link „Im Muskelatlas“ in Praxisblau wie alle Links (Beerenrot nur innerhalb des Atlas) */
+
+/* v218: Startseite – Büste mit Zonen: nur Punkte sichtbar; Linie und kleines Pop-up erscheinen beim Überfahren, Fokus oder Antippen */
+html:not(#ka) .zt{position:relative;max-width:300px;margin:6px auto 40px}
+html:not(#ka) .zt-ex{position:relative}
+html:not(#ka) .zt-fig{display:block;filter:drop-shadow(0 18px 22px rgba(1,34,101,.18))}
+html:not(#ka)[data-theme="dark"] .zt-fig{filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+html:not(#ka) .zt-img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 99%);mask-image:linear-gradient(180deg,#000 82%,transparent 99%)}
+html:not(#ka) .zt-dot{position:absolute;left:var(--x);top:var(--y);z-index:2;width:34px;height:34px;margin:-17px 0 0 -17px;padding:0;border:0;background:none;cursor:pointer}
+html:not(#ka) .zt-dot::before{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:2.5px solid #012265;box-shadow:0 0 0 0 rgba(255,255,255,.7)}
+html:not(#ka):not(.calm) .zt-dot::before{animation:zt-pulse 2.6s ease-out infinite}
+@keyframes zt-pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}70%,100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+html:not(#ka) .zt-dot:focus-visible{outline:2px solid #004d17;outline-offset:2px;border-radius:50%}
+html:not(#ka) .zt-pop{position:absolute;top:var(--y);z-index:3;width:max-content;max-width:250px;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 14px 34px -10px rgba(1,34,101,.35),0 0 0 1px rgba(1,34,101,.08);opacity:0;visibility:hidden;pointer-events:none;translate:0 -50%}
+html:not(#ka) .zt-pop::before{content:"";position:absolute;top:50%;width:44px;height:1px;background:#012265}
+html:not(#ka) .zt-r .zt-pop{left:calc(var(--x) + 44px)}html:not(#ka) .zt-r .zt-pop::before{right:100%}
+html:not(#ka) .zt-l .zt-pop{right:calc(100% - var(--x) + 44px)}html:not(#ka) .zt-l .zt-pop::before{left:100%}
+html:not(#ka) .zt-item{position:static}
+html:not(#ka) .zt-item.on .zt-pop{opacity:1;visibility:visible;pointer-events:auto}
+html:not(#ka):not(.calm) .zt-pop{transition:opacity .3s cubic-bezier(.25,.8,.35,1),visibility .3s}
+html:not(#ka) .zt-main{display:block;text-decoration:none!important;color:inherit}
+html:not(#ka) .zt-main small{display:block;font:500 12px/1.3 var(--sans);color:#5a6b92;margin-bottom:2px}
+html:not(#ka) .zt-main b{display:block;font:500 17px/1.25 var(--serif,Literata,Georgia,serif);color:#012265}
+html:not(#ka) .zt-main span{display:block;margin-top:2px;font:600 14px/1.3 var(--serif,Literata,Georgia,serif);color:#004d17}
+html:not(#ka) .zt-atlas{display:inline-block;margin-top:6px;font:600 13px/1.3 var(--sans);color:#012265!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+html:not(#ka)[data-theme="dark"] .zt-dot::before{background:#dfe7f8;border-color:#0f1a3c}
+html:not(#ka)[data-theme="dark"] .zt-pop{background:#16234b;box-shadow:0 14px 34px -10px rgba(0,0,0,.6),0 0 0 1px rgba(207,218,243,.14)}
+html:not(#ka)[data-theme="dark"] .zt-pop::before{background:#dfe7f8}
+html:not(#ka)[data-theme="dark"] .zt-main small{color:#b9c6e6}
+html:not(#ka)[data-theme="dark"] .zt-main b{color:#fff}
+html:not(#ka)[data-theme="dark"] .zt-main span{color:#9be8b0}
+html:not(#ka)[data-theme="dark"] .zt-atlas{color:#dfe7f8!important}
+@media (max-width:700px){
+  html:not(#ka) .zt{max-width:270px}
+  html:not(#ka) .zt-pop{left:var(--x)!important;right:auto!important;top:calc(var(--y) + 26px);translate:-50% 0;max-width:210px;padding:10px 13px}
+  html:not(#ka) .zt-pop::before{left:50%!important;right:auto!important;top:-26px;width:1px;height:26px}
+  html:not(#ka) .zt-main b{font-size:15.5px}
+}
