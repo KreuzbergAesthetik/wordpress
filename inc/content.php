@@ -387,6 +387,13 @@ function ka_groups() {
 		}
 	}
 	if ( $g ) { $out[] = $g; }
+	/* Reihenfolge: „Pakete“ und „Haut und Körper“ tauschen die Plätze */
+	$ip = null; $ih = null;
+	foreach ( $out as $k => $grp ) {
+		if ( 'Pakete' === $grp['title'] ) { $ip = $k; }
+		if ( 'Haut und Körper' === $grp['title'] ) { $ih = $k; }
+	}
+	if ( null !== $ip && null !== $ih ) { $tmp = $out[ $ip ]; $out[ $ip ] = $out[ $ih ]; $out[ $ih ] = $tmp; }
 	return $out;
 }
 

@@ -171,10 +171,9 @@ function ka_contact_band( $with_next = true ) {
       <a class="btn deep btn-wa-ico" href="<?php echo $sms; ?>" aria-label="WhatsApp"><?php echo ka_icon( 'whatsapp' ); ?></a>
       <a class="btn deep" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><?php echo ka_icon( 'document' ); ?><?php echo esc_html( ka_t( 'Formular' ) ); ?></a>
     </p>
-    <?php if ( '' !== ka_raw( 'kon_addr' ) || '' !== ka_raw( 'kon_phone' ) ) : ?>
+    <?php if ( '' !== ka_raw( 'kon_addr' ) ) : ?>
     <p class="kon-addr">
       <?php if ( '' !== ka_raw( 'kon_addr' ) ) : ?><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><?php echo ka( 'kon_addr' ); ?></span><?php endif; ?>
-      <?php if ( '' !== ka_raw( 'kon_phone' ) ) : ?><a href="tel:<?php echo esc_attr( ka_digits( ka_raw( 'kon_phone' ) ) ); ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1"/></svg><?php echo ka( 'kon_phone' ); ?></a><?php endif; ?>
     </p>
     <?php endif; ?>
   </div>
@@ -236,9 +235,9 @@ function ka_view_home() {
         <img class="h6-img h6-img-d" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust-dark.webp' ) ); ?>" width="1120" height="1452" alt="" loading="lazy">
       </figure>
       <div class="h6-copy">
+        <p class="h6-tag"><?php echo ka_inline( 'hero_tag' ); ?></p>
         <p class="hero-greeting h6-lead"><?php echo ka( 'lead_in' ); ?></p>
         <h1 class="hero-brand h6-brand" id="wmslot"><?php echo ka( 'hero_brand' ); ?></h1>
-        <p class="h6-tag"><?php echo ka_inline( 'hero_tag' ); ?></p>
         <p class="h6-loc"><?php echo ka( 'hero_loc' ); ?></p>
         <div class="div h6-div" aria-hidden="true"><span class="hgi"></span></div>
         <p class="h6-actions">
@@ -477,9 +476,9 @@ function ka_view_about() {
         <?php foreach ( $vals as $i => $v ) : ?>
         <details class="vrow" id="wert-<?php echo (int) $i; ?>"<?php echo 0 === $i ? ' open' : ''; ?>>
           <summary><span class="vrow-ico"><?php echo ka_icon( ka_icon_for( $v['name'] ) ); ?></span><span class="vrow-t"><?php echo esc_html( $v['name'] ); ?></span><i aria-hidden="true"></i></summary>
-          <p<?php echo 2 === $i ? ' style="position:relative"' : ''; ?>><?php if ( 2 === $i ) : ?><svg class="vrow-wm vrow-wm-flag" style="position:absolute;z-index:-1;left:0;top:0;width:100%;height:100%;opacity:.13;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%);mask-image:linear-gradient(to bottom,transparent,#000 30%)" viewBox="0 0 36 24" preserveAspectRatio="none" aria-hidden="true"><path fill="#e40303" d="M0 0h36v4H0z"/><path fill="#ff8c00" d="M0 4h36v4H0z"/><path fill="#ffed00" d="M0 8h36v4H0z"/><path fill="#008026" d="M0 12h36v4H0z"/><path fill="#004dff" d="M0 16h36v4H0z"/><path fill="#750787" d="M0 20h36v4H0z"/></svg><?php endif; ?><?php echo ka_mark( esc_html( $v['text'] ) ); ?></p>
-          <?php if ( 0 === $i ) : ?><svg class="vrow-wm vrow-wm-steth" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6h6M38 6h6M17 6v16a12 12 0 0 0 24 0V6M29 34v8a11 11 0 0 0 22 0v-6"/><circle cx="51" cy="31" r="5"/></svg>
-          <?php endif; ?>
+          <p<?php echo ( 2 === $i || 0 === $i ) ? ' style="position:relative;isolation:isolate"' : ''; ?>><?php if ( 0 === $i ) : ?><svg class="vrow-wm vrow-wm-steth" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6h6M38 6h6M17 6v16a12 12 0 0 0 24 0V6M29 34v8a11 11 0 0 0 22 0v-6"/><circle cx="51" cy="31" r="5"/></svg>
+          <?php endif; ?><?php if ( 2 === $i ) : ?><svg class="vrow-wm vrow-wm-flag" style="position:absolute;z-index:-1;left:0;top:0;width:100%;height:100%;opacity:.13;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%);mask-image:linear-gradient(to bottom,transparent,#000 30%)" viewBox="0 0 36 24" preserveAspectRatio="none" aria-hidden="true"><path fill="#e40303" d="M0 0h36v4H0z"/><path fill="#ff8c00" d="M0 4h36v4H0z"/><path fill="#ffed00" d="M0 8h36v4H0z"/><path fill="#008026" d="M0 12h36v4H0z"/><path fill="#004dff" d="M0 16h36v4H0z"/><path fill="#750787" d="M0 20h36v4H0z"/></svg><?php endif; ?><?php echo ka_mark( esc_html( $v['text'] ) ); ?></p>
+          
         </details>
         <?php endforeach; ?>
       </div>
