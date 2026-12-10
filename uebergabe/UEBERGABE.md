@@ -1,6 +1,6 @@
 # Übergabe: Website Kreuzberg Ästhetik (WordPress-Theme)
 
-Stand: 10. Dezember 2026. **Theme-Version 218 ist veröffentlicht** (Startseite: Büste zeigt nur Punkte, Linie und Pop-up mit Behandlung, Preis und Atlas-Link beim Überfahren oder Antippen, erster Punkt öffnet sich einladend; Link „Im Muskelatlas“ in Praxisblau; Longevity-Karte neu: Dahlie als klares Foto oben, Text darunter, quadratisch; Basis 217). Nächste Version 219.
+Stand: 10. Dezember 2026. **Theme-Version 219 ist veröffentlicht** (Startseite: Büste mit Halo in einer Karte mit Text und Knöpfen, Pop-ups immer seitlich ohne Punkte zu verdecken, Querformat zweispaltig; Zeitleiste: Icon wird am Linienrand aktiviert, Wasserzeichen-Icons, Punkte beim Scrollen nach dem letzten Icon; Pathologie-Foto; Logo exakt auf der Büsten-Mittellinie; Einflug blendet früher ein). Nächste Version: 220.
 
 ## OFFENER STAND (Übergabe, 7. Dezember 2026) – ZUERST LESEN
 
@@ -156,13 +156,13 @@ Vorschau (Artifact, privat): https://claude.ai/artifact/Rdvj7GY2bT1qWwiSXGoRHZ
 - Startbereich Desktop (131, nach Manuels Vorlage): Porträt groß links (ca. 49 vw breit, Kopf knapp unter der Unterüberschrift), läuft nach links, rechts und unten weich aus; Textspalte ab 40 vw rechts daneben, leicht überlappend. Name, Unterzeile, Sanduhr-Trenner, "Meine Philosophie", Werte und Knöpfe mittig, Fließtext linksbündig.
 - Werte: Professionalität, Authentizität, Inklusivität, ohne Kärtchen, mit feinen senkrechten Trennlinien. Handy: Name zentriert, Sanduhr-Trenner statt grünem Strich.
 - Sanduhr-Trenner zwischen Kontakt-Pillen und Kacheln; Kacheln reinweiß. Handy: "Meine Philosophie" mittig.
-- "Was ich für Dich tun kann": Knöpfe links, "Zur Liste".
+- "Was ich für Dich machen kann": Knöpfe links, "Zur Liste".
 - Zeitstrahl: "Seit 2021 / ästhetische Medizin" (Schrägstrich mit Leerzeichen = Zeilenumbruch auf der Startseite); Rahmen um die letzte Station seit 129 entfernt; Desktop: Linie bis zum Kreis, Punkte direkt danach. Handy (127): Zeitstrahl nach Manuels Vorlage weiter rechts (16,5 % Einzug), Beschriftungen exakt auf Kreismitte. Letzter Kreis weiß, bis die Zeitleiste ihn erreicht.
 - "Dein Weg zur Behandlung": Text mittig, Nummern kräftiger; am Handy richtet sich die Schriftgröße nach dem längsten Wort ("Dokumentation").
 - Übergang zum Kontakt-Band ohne Linie: Sanduhr sitzt auf der Kante (oben dunkelblau, unten hell). Kontakt-Etikett grün.
 - Fußzeile: Impressum ganz links, Logo mittig, Datenschutz ganz rechts.
 - Preisliste: keine gemeinsame Karte mehr, "Alle Behandlungen" mittig, Hinweis (MwSt. usw.) unter der Liste.
-- Hintergrund Startseite (124, Übergänge besonders weich): Querstreifen synchron zu den Abschnitten – Startbereich, "Was ich für Dich tun kann" und "Dein Weg zur Behandlung" hellblau getönt, "Über mich" fast weiß, weiche Übergänge; kein Flieder.
+- Hintergrund Startseite (124, Übergänge besonders weich): Querstreifen synchron zu den Abschnitten – Startbereich, "Was ich für Dich machen kann" und "Dein Weg zur Behandlung" hellblau getönt, "Über mich" fast weiß, weiche Übergänge; kein Flieder.
 - Preisliste (123): aktueller Preis fett auf der Zeile der Behandlung, alter durchgestrichener Preis klein darunter.
 
 ## Stand Version 133

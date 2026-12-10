@@ -293,11 +293,10 @@ function ka_view_home() {
       <p class="eyebrow"><a class="eyebrow-link" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><?php echo ka( 'lei_eyebrow' ); ?></a></p>
       <h2 id="sum-lei-h"><?php echo ka( 'lei_h2' ); ?></h2>
     </div>
-    <?php ka_zone_plate(); ?>
     <div class="lei-sum glow">
+      <?php ka_zone_plate(); ?>
       <span class="lei-ico lei-ico-a"><?php echo ka_icon( 'document' ); ?></span>
       <span class="lei-ico lei-ico-b"><?php echo ka_icon( 'bubble' ); ?></span>
-      <h3><?php echo esc_html( ka_t( 'Behandlungsübersicht' ) ); ?></h3>
       <p><?php echo ka( 'home_lei_intro' ); ?> <?php echo esc_html( ka_t( 'Bist Du unsicher, was zu Dir passt? Im interaktiven Chat tippst Du ein paar Antworten an und siehst, was für Dich in Frage kommt.' ) ); ?></p>
       <div class="lei-btns">
         <a class="btn lei-btn lei-btn-main" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><?php echo ka_icon( 'list' ); ?><span><?php echo esc_html( ka_t( 'Zur Liste' ) ); ?></span></a>
@@ -340,13 +339,13 @@ function ka_view_home() {
         if ( ! $timg ) : ?>
       <li><span class="node"><?php echo $node; ?></span><b><?php echo str_replace( ' / ', '<br>', esc_html( $e[0] ) ); ?></b><span><?php echo esc_html( $e[1] ); ?></span></li>
       <?php else : ?>
-      <li class="ka-card <?php echo ( 0 === $i % 2 ) ? 'side-l' : 'side-r'; ?>" tabindex="0" role="button" aria-label="<?php echo esc_attr( ka_t( 'Bild zur Station zeigen' ) ); ?>"><span class="node"><?php echo $node; ?></span><div class="tl-front"><b><?php echo $pl( $e[0] ); ?></b><span><?php echo esc_html( $e[1] ); ?></span><?php if ( $last ) : ?><img class="tl-wm" alt="" src="<?php echo $tu( 'tl-wm.webp' ); ?>"><?php endif; ?><?php echo $turn; ?></div>
+      <li class="ka-card <?php echo ( 0 === $i % 2 ) ? 'side-l' : 'side-r'; ?>" tabindex="0" role="button" aria-label="<?php echo esc_attr( ka_t( 'Bild zur Station zeigen' ) ); ?>"><span class="node"><?php echo $node; ?></span><div class="tl-front"><b><?php echo $pl( $e[0] ); ?></b><span><?php echo esc_html( $e[1] ); ?></span><?php if ( $last ) : ?><img class="tl-wm" alt="" src="<?php echo $tu( 'tl-wm.webp' ); ?>"><?php endif; ?><?php if ( ! $last ) : ?><span class="tl-wic" aria-hidden="true"><?php echo ka_icon( $ti[ $i % count( $ti ) ] ); ?></span><?php endif; ?><?php echo $turn; ?></div>
         <?php if ( 0 === $i ) : $cl = ka_t( 'Würzburg und München vergleichen' ); ?>
         <div class="tl-back n2"><span class="tl-cmp" style="--x:50%"><span class="tl-img cmp-a" style="<?php echo esc_attr( $bg( 'tl-wuerzburg.webp', '50% 42%' ) ); ?>"><em class="cmp-l">Würzburg</em></span><span class="tl-img cmp-b" style="<?php echo esc_attr( $bg( 'tl-muenchen.webp', '50% 30%' ) ); ?>"><em class="cmp-r">München</em></span><span class="cmp-bar" aria-hidden="true"><i></i></span><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="<?php echo esc_attr( $cl ); ?>"></span></div>
         <?php elseif ( 1 === $i ) : ?>
         <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-valencia.webp', '50% 50%' ) ); ?>"><em>Valencia</em></span></div>
         <?php elseif ( 2 === $i ) : ?>
-        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-pathologie.jpg', '60% 22%', 'cover' ) ); ?>"><em><?php echo esc_html( ka_t( 'Pathologie' ) ); ?></em></span></div>
+        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-pathologie.jpg', '70% 30%', 'cover' ) ); ?>"><em><?php echo esc_html( ka_t( 'Pathologie' ) ); ?></em></span></div>
         <?php elseif ( 3 === $i ) : ?>
         <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-aesthetik.jpg', '60% 72%', 'cover' ) ); ?>"><em><?php echo esc_html( ka_t( 'Ästhetische Medizin' ) ); ?></em></span></div>
         <?php else : ?>

@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 218
+Version: 219
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -6022,7 +6022,7 @@ html:not(#ka) .tl-back.n2{grid-template-columns:1fr 1fr;gap:2px}
 html:not(#ka) .tl-img{position:relative;display:block!important;opacity:1!important;background-size:cover;background-repeat:no-repeat}
 html:not(#ka) .tl-img em{position:absolute;left:0;right:0;bottom:0;padding:1.3rem .4rem .5rem;font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#fff;text-align:center;background:linear-gradient(180deg,transparent,rgba(1,24,78,.72))}
 html:not(#ka) #tl .tl-front>b{opacity:1!important;transform:none!important}
-html:not(#ka) #tl .tl-front>span:not(.node){display:none!important}
+html:not(#ka) #tl .tl-front>span:not(.node):not(.tl-wic){display:none!important}
 html:not(#ka) #tl .tl-turn{position:absolute;right:10px;bottom:10px;color:#012265;opacity:.3}
 :root[data-theme="dark"] #tl>li.ka-card>.tl-front{background:linear-gradient(#1a45a6,#123a98);border-color:rgba(214,227,250,.18);box-shadow:0 0 24px 1px rgba(110,150,235,.2)}
 :root[data-theme="dark"] #tl .tl-turn{color:#fff}
@@ -6688,8 +6688,89 @@ html:not(#ka)[data-theme="dark"] .zt-main b{color:#fff}
 html:not(#ka)[data-theme="dark"] .zt-main span{color:#9be8b0}
 html:not(#ka)[data-theme="dark"] .zt-atlas{color:#dfe7f8!important}
 @media (max-width:700px){
-  html:not(#ka) .zt{max-width:270px}
-  html:not(#ka) .zt-pop{left:var(--x)!important;right:auto!important;top:calc(var(--y) + 26px);translate:-50% 0;max-width:210px;padding:10px 13px}
-  html:not(#ka) .zt-pop::before{left:50%!important;right:auto!important;top:-26px;width:1px;height:26px}
   html:not(#ka) .zt-main b{font-size:15.5px}
+}
+/* v219: Logo exakt auf der Mittellinie der Büste (Mittellinie liegt bei 48,4 % der Bildbreite, das Bild ist in der Box zentriert) */
+html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::before{left:var(--bmid,48.9%)}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::before{left:var(--bmid,49%)}}
+/* v219: Punkte hinter dem Schild als Verlängerung der Linie (hochkant): einer nach dem anderen, bleiben stehen, nach unten blasser; Schild genau auf der Linie */
+@keyframes ka-dots-grow{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@media (max-width:700px) and (orientation:portrait){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh) body #tl>li:last-child>.node{translate:-4px 0}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh) body #tl>li:last-child::after{left:33px!important;margin-left:0!important;top:58px!important;bottom:-130px!important;height:auto!important;width:6px!important;opacity:.9!important;background:radial-gradient(circle,#004d17 1.8px,transparent 2.4px) 50% 0/6px 18px repeat-y!important;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 40%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,#000 40%,transparent 100%)!important;-webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;-webkit-mask-position:0 0!important;mask-position:0 0!important;clip-path:inset(0 0 100% 0);animation:none!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh) body #tl>li.tl-dots:last-child::after{clip-path:inset(0 0 0 0)}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(.calm) body #tl>li.tl-dots:last-child::after{animation:ka-dots-grow 3.2s steps(26,end) 1 both!important}
+}
+@media (max-width:700px) and (orientation:portrait){html[data-theme="dark"]:not(#ka) body #tl>li:last-child::after{background-image:radial-gradient(circle,#7fb58c 1.8px,transparent 2.4px)!important}}
+/* v219: Büste und Text mit den zwei Knöpfen liegen gemeinsam in einer Karte; Büste kleiner */
+html:not(#ka) .sum-lei .lei-sum>.zt{position:relative;z-index:1;max-width:240px;margin:8px auto 26px}
+@media (max-width:700px){html:not(#ka) .sum-lei .lei-sum>.zt{max-width:200px}}
+html:not(#ka) .sum-lei .lei-sum{padding-top:1.6rem!important}
+/* v219: Zeitleiste-Punkte hochkant: weniger Punkte, schneller blasser, schnellere Animation */
+@media (max-width:700px) and (orientation:portrait){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki) body #tl>li:last-child::after{bottom:-70px!important;background-size:6px 32px!important;-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.7) 45%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.7) 45%,transparent 100%)!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(.calm) body #tl>li.tl-dots:last-child::after{animation:ka-dots-grow 1.1s steps(10,end) 1 both!important}
+}
+/* v219: Punkte der Zeitleiste (hochkant) laufen mit dem Scrollen: --dn = Anzahl sichtbarer Punkte (per Skript) */
+@media (max-width:700px) and (orientation:portrait){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj) body #tl>li:last-child::after,
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(.calm) body #tl>li.tl-dots:last-child::after{animation:none!important;clip-path:inset(0 0 calc(100% - var(--dn,0)*32px) 0)!important}
+  html.calm:not(#ka) body #tl>li:last-child::after{clip-path:none!important}
+}
+/* v219: gewählter Punkt wird dunkelblau gefüllt, die Linie endet dann „blau in blau“ im Kreis */
+html:not(#ka) .zt-item.on .zt-dot::before{background:#012265;border-color:#012265}
+html:not(#ka)[data-theme="dark"] .zt-item.on .zt-dot::before{background:#dfe7f8;border-color:#dfe7f8}
+html:not(#ka):not(.calm) .zt-dot::before{transition:background .3s cubic-bezier(.25,.8,.35,1),border-color .3s cubic-bezier(.25,.8,.35,1)}
+html:not(#ka) .zt-item.on .zt-dot::before{box-shadow:0 0 0 2px #fff!important;animation:none}
+html:not(#ka)[data-theme="dark"] .zt-item.on .zt-dot::before{box-shadow:0 0 0 2px #16234b!important}
+/* v219: Pop-ups sitzen immer seitlich neben dem Punkt (Platz per Skript gewählt, verdecken keine anderen Punkte); Linie führt mittig zum Kreis */
+html:not(#ka) .zt-pop{translate:0 calc(var(--k,.5)*-100%)}
+html:not(#ka) .zt-pop::before{top:calc(var(--k,.5)*100%);width:var(--g,34px);height:1px}
+html:not(#ka) .zt-r .zt-pop{left:calc(var(--x) + var(--g,34px));right:auto}
+html:not(#ka) .zt-l .zt-pop{right:calc(100% - var(--x) + var(--g,34px));left:auto}
+html:not(#ka) .zt-r .zt-pop::before{right:100%;left:auto}
+html:not(#ka) .zt-l .zt-pop::before{left:100%;right:auto}
+@media (max-width:700px){
+  html:not(#ka) .zt{--g:24px}
+  html:not(#ka) .zt-pop{max-width:158px;padding:7px 9px}
+  html:not(#ka) .zt-main small{font-size:11.5px}
+  html:not(#ka) .zt-main b{font-size:14px}
+  html:not(#ka) .zt-atlas{font-size:12.5px}
+}
+/* v219: Querformat – Karte zweispaltig (Büste links, Text und Knöpfe rechts), Pop-ups außerhalb der Büste an langen Linien */
+@media (orientation:landscape) and (min-width:700px){
+  html:not(#ka) .sum-lei .lei-sum{max-width:1000px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:2rem;align-items:center;text-align:left;padding:1.6rem 2rem!important}
+  html:not(#ka) .sum-lei .lei-sum>.zt{grid-column:1;grid-row:1/span 2;max-width:210px;margin:0 auto}
+  html:not(#ka) .sum-lei .lei-sum>p{grid-column:2;grid-row:1;align-self:end;text-align:left;margin:0 0 1rem}
+  html:not(#ka) .sum-lei .lei-sum>.lei-btns{grid-column:2;grid-row:2;align-self:start;justify-content:flex-start;flex-wrap:wrap}
+  html:not(#ka) .zt-out .zt-r .zt-pop{left:calc(100% + 40px);right:auto}
+  html:not(#ka) .zt-out .zt-l .zt-pop{right:calc(100% + 40px);left:auto}
+  html:not(#ka) .zt-out .zt-pop::before{width:var(--ln,var(--g,34px))}
+}
+@media (max-width:380px){html:not(#ka) .zt-main b{font-size:13px}html:not(#ka) .zt-pop{padding:7px 8px}}
+/* v219: Halo hinter der Nofretete-Büste wie beim Porträt; Halo des Porträts weiter hinter den Körper */
+html:not(#ka) .sum-lei .zt-ex{isolation:auto}
+html:not(#ka) .sum-lei .zt{isolation:isolate}
+html:not(#ka) .sum-lei .zt::before{content:"";position:absolute;left:-70%;right:-70%;top:-8%;height:112%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side at 50% 50%,rgba(1,34,101,.30) 0,rgba(1,34,101,.22) 28%,rgba(1,34,101,.12) 54%,rgba(1,34,101,.05) 78%,rgba(1,34,101,0) 100%)}
+html:not(#ka)[data-theme="dark"] .sum-lei .zt::before{background:radial-gradient(closest-side at 50% 50%,rgba(170,198,245,.40) 0,rgba(150,182,236,.24) 38%,rgba(140,175,232,.09) 68%,rgba(140,175,232,0) 100%)}
+html:not(#ka) .sum-hello .h7-portrait::before{top:-6%;height:112%;background-position:center}
+@media (min-width:701px){
+  html:not(#ka) .sum-hello .h7-portrait::before{top:calc(-1 * (22px + min(10cqw,44px)) - 2cqw);height:min(160cqw,700px)}
+}
+/* v219: Das Icon der Station steht als Wasserzeichen rechts angeschnitten auf der Karte */
+html:not(#ka) #tl>li.ka-card>.tl-front{overflow:hidden}
+html:not(#ka) #tl .tl-wic{display:block!important;position:absolute;left:50%;top:50%;translate:-50% -50%;height:72%;aspect-ratio:1;color:#012265;opacity:.07;pointer-events:none;z-index:0}
+html:not(#ka) #tl .tl-wic svg{width:100%;height:100%;display:block;stroke-width:1.2}
+html:not(#ka)[data-theme="dark"] #tl .tl-wic{color:#dfe7f8;opacity:.09}
+html:not(#ka) #tl>li.ka-card .tl-front>b,html:not(#ka) #tl>li.ka-card .tl-front>span:not(.tl-wic){position:relative;z-index:1}
+html:not(#ka) #tl>li.ka-card:not(.hit) .tl-wic{opacity:0!important}
+/* v219: Hochformat – Büste etwas nach links, damit rechts Platz für die Pop-ups bleibt */
+@media (max-width:700px) and (orientation:portrait){
+  html:not(#ka) .sum-lei .lei-sum>.zt{max-width:172px;translate:-24px 0}
+}
+@media (max-width:700px) and (orientation:portrait){
+  html:not(#ka) .zt-pop{padding:7px 8px}
+  html:not(#ka) .zt-main b{font-size:13px}
+  html:not(#ka) .zt-main small{font-size:11px}
+  html:not(#ka) .zt-atlas{font-size:12px}
 }
