@@ -6764,3 +6764,13 @@ html:not(#ka) #tl .tl-wic svg{width:100%;height:100%;display:block;stroke-width:
 html:not(#ka)[data-theme="dark"] #tl .tl-wic{color:#dfe7f8;opacity:.09}
 html:not(#ka) #tl>li.ka-card .tl-front>b,html:not(#ka) #tl>li.ka-card .tl-front>span:not(.tl-wic){position:relative;z-index:1}
 html:not(#ka) #tl>li.ka-card:not(.hit) .tl-wic{opacity:0!important}
+/* v219: Hochformat – Büste etwas nach links, damit rechts Platz für die Pop-ups bleibt */
+@media (max-width:700px) and (orientation:portrait){
+  html:not(#ka) .sum-lei .lei-sum>.zt{max-width:172px;translate:-24px 0}
+}
+@media (max-width:700px) and (orientation:portrait){
+  html:not(#ka) .zt-pop{padding:7px 8px}
+  html:not(#ka) .zt-main b{font-size:13px}
+  html:not(#ka) .zt-main small{font-size:11px}
+  html:not(#ka) .zt-atlas{font-size:12px}
+}
