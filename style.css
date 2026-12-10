@@ -6895,3 +6895,6 @@ html:not(#ka) .hero6 .h6-bust::after{z-index:-1}
 .h6-flogo{z-index:28!important}
 .h6-fb{position:fixed;z-index:29;pointer-events:none;max-width:none}
 @media (prefers-reduced-motion:reduce){.h6-fb{display:none!important}}
+
+/* v220 Büste, Sockel und Logo-Ring auf einer senkrechten Mittelachse (Achse des Bildes liegt bei 48 % der Breite) */
+html:not(#ka) .hero6 .h6-img{translate:1.95% 0}

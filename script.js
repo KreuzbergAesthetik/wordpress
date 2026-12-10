@@ -938,7 +938,7 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
   var bu=document.querySelector('.hero6 .h6-bust');if(!bu)return;
   function mid(){var im=[].slice.call(bu.querySelectorAll('.h6-img')).filter(function(x){return x.offsetParent!==null})[0];if(!im)return;
     var r=im.getBoundingClientRect(),b=bu.getBoundingClientRect();if(!r.width||!b.width)return;
-    bu.style.setProperty('--bmid',(r.left-b.left+.484*r.width).toFixed(2)+'px')}
+    bu.style.setProperty('--bmid',(r.left-b.left+.4805*r.width).toFixed(2)+'px')}
   window.kaBustMid=mid;mid();
   addEventListener('resize',mid);addEventListener('load',mid);
   if(window.ResizeObserver){new ResizeObserver(mid).observe(bu)}
