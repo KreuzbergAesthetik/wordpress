@@ -6974,3 +6974,7 @@ html #kafix-mimik .kafix-bar .kafix-vrow>i{display:none}
 html #kafix-mimik .kafix-paper{padding-bottom:74px}
 html #kafix-mimik .kafix-paper .kafix-bar{bottom:16px}
 html #kafix-mimik .kafix-paper .kafix-skulltoggle{bottom:16px}
+
+/* v220 Hero: Schlagwörter und Titel als Einheit – Quicksand, nicht kursiv, Breite wie der Titel (Schriftgröße setzt das Skript) */
+html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not([data-theme="dark"]) .hero6 .h6-tag{font-family:var(--sans);font-style:normal;font-weight:600;line-height:1.3;white-space:nowrap}
+html:not(#ka) .hero6 .h6-brand{white-space:nowrap}
