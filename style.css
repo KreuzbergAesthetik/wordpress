@@ -6022,7 +6022,7 @@ html:not(#ka) .tl-back.n2{grid-template-columns:1fr 1fr;gap:2px}
 html:not(#ka) .tl-img{position:relative;display:block!important;opacity:1!important;background-size:cover;background-repeat:no-repeat}
 html:not(#ka) .tl-img em{position:absolute;left:0;right:0;bottom:0;padding:1.3rem .4rem .5rem;font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#fff;text-align:center;background:linear-gradient(180deg,transparent,rgba(1,24,78,.72))}
 html:not(#ka) #tl .tl-front>b{opacity:1!important;transform:none!important}
-html:not(#ka) #tl .tl-front>span:not(.node){display:none!important}
+html:not(#ka) #tl .tl-front>span:not(.node):not(.tl-wic){display:none!important}
 html:not(#ka) #tl .tl-turn{position:absolute;right:10px;bottom:10px;color:#012265;opacity:.3}
 :root[data-theme="dark"] #tl>li.ka-card>.tl-front{background:linear-gradient(#1a45a6,#123a98);border-color:rgba(214,227,250,.18);box-shadow:0 0 24px 1px rgba(110,150,235,.2)}
 :root[data-theme="dark"] #tl .tl-turn{color:#fff}
@@ -6757,3 +6757,9 @@ html:not(#ka) .sum-hello .h7-portrait::before{top:-6%;height:112%;background-pos
 @media (min-width:701px){
   html:not(#ka) .sum-hello .h7-portrait::before{top:calc(-1 * (22px + min(10cqw,44px)) - 2cqw);height:min(160cqw,700px)}
 }
+/* v219: Das Icon der Station steht als Wasserzeichen rechts angeschnitten auf der Karte */
+html:not(#ka) #tl>li.ka-card>.tl-front{overflow:hidden}
+html:not(#ka) #tl .tl-wic{display:block!important;position:absolute;right:-12%;top:50%;translate:0 -50%;height:72%;aspect-ratio:1;color:#012265;opacity:.07;pointer-events:none;z-index:0}
+html:not(#ka) #tl .tl-wic svg{width:100%;height:100%;display:block;stroke-width:1.2}
+html:not(#ka)[data-theme="dark"] #tl .tl-wic{color:#dfe7f8;opacity:.09}
+html:not(#ka) #tl>li.ka-card .tl-front>b,html:not(#ka) #tl>li.ka-card .tl-front>span:not(.tl-wic){position:relative;z-index:1}
