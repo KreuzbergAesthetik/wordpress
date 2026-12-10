@@ -6922,3 +6922,9 @@ html #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow:first-child .kafix-vlabel{
 html #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow:last-child .kafix-vlabel{left:auto;right:0;transform:none}
 html #kafix-mimik .kafix-paper .kafix-skulltoggle{left:auto;right:10px;bottom:10px;transform:none;width:38px;height:38px}
 @media (max-width:420px){html #kafix-mimik .kafix-paper .kafix-bar{right:46px;padding-left:6px;gap:5px}html #kafix-mimik .kafix-paper .kafix-bar .kafix-seg button{min-width:25px;padding:5px 3px}html #kafix-mimik .kafix-paper .kafix-skulltoggle{right:6px;width:36px;height:36px}}
+
+/* v220 Hero-Buttons: beim Überfahren füllt sich das Icon und der Rand wechselt dabei von Hellgrün nach Dunkelgrün */
+@keyframes v220-ico-s{from{stroke:#9be8b0}to{stroke:var(--ie,#004d17)}}
+html:not(#ka):not(.never):not(.calm) .hero6 .h6-btn:is(:hover,:focus-visible) svg.fillable path.fl{clip-path:inset(0 0 0 0)!important}
+html:not(#ka):not(.never):not(.calm) .hero6 .h6-btn:is(:hover,:focus-visible) svg.fillable path:not(.fl){animation:v220-ico-s .7s ease both}
+html:not(#ka):not(.never):not(.calm)[data-theme="dark"] .hero6 .h6-btn-line:is(:hover,:focus-visible) svg.fillable path:not(.fl){--ie:#7fb58c}
