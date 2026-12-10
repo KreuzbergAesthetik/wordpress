@@ -6759,7 +6759,8 @@ html:not(#ka) .sum-hello .h7-portrait::before{top:-6%;height:112%;background-pos
 }
 /* v219: Das Icon der Station steht als Wasserzeichen rechts angeschnitten auf der Karte */
 html:not(#ka) #tl>li.ka-card>.tl-front{overflow:hidden}
-html:not(#ka) #tl .tl-wic{display:block!important;position:absolute;right:-12%;top:50%;translate:0 -50%;height:72%;aspect-ratio:1;color:#012265;opacity:.07;pointer-events:none;z-index:0}
+html:not(#ka) #tl .tl-wic{display:block!important;position:absolute;left:50%;top:50%;translate:-50% -50%;height:72%;aspect-ratio:1;color:#012265;opacity:.07;pointer-events:none;z-index:0}
 html:not(#ka) #tl .tl-wic svg{width:100%;height:100%;display:block;stroke-width:1.2}
 html:not(#ka)[data-theme="dark"] #tl .tl-wic{color:#dfe7f8;opacity:.09}
 html:not(#ka) #tl>li.ka-card .tl-front>b,html:not(#ka) #tl>li.ka-card .tl-front>span:not(.tl-wic){position:relative;z-index:1}
+html:not(#ka) #tl>li.ka-card:not(.hit) .tl-wic{opacity:0!important}

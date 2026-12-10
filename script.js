@@ -255,7 +255,13 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
 
 (function(){
   var tl=document.getElementById('tl');if(!tl)return;
-  function fill(){var r=tl.getBoundingClientRect(),vh=kaVH(),land=window.innerWidth>700&&vh<600,p=window.innerWidth>700?(vh*.75-r.top)/(vh*.55):(vh*.75-r.top)/(r.height||1);var q=Math.min(1,Math.max(0,p));tl.style.setProperty('--tlp',Math.round(q*100)+'%');var li=tl.children,n=li.length;for(var i=0;i<n;i++){li[i].classList.toggle('hit',q>=(n>1?i/(n-1):0)-.001&&q>0)}}
+  function fill(){var r=tl.getBoundingClientRect(),vh=kaVH(),land=window.innerWidth>700&&vh<600,p=window.innerWidth>700?(vh*.75-r.top)/(vh*.55):(vh*.75-r.top)/(r.height||1);var q=Math.min(1,Math.max(0,p));tl.style.setProperty('--tlp',Math.round(q*100)+'%');var li=tl.children,n=li.length;
+    /* Ein Schild gilt als erreicht, sobald die gefüllte Linie den Rand seines Icons erreicht (nicht schon die Karte) */
+    var cs=getComputedStyle(tl,'::before'),lw=parseFloat(cs.width),lh=parseFloat(cs.height),lt=parseFloat(cs.top),ll=parseFloat(cs.left),tr=tl.getBoundingClientRect(),ok=lw>0&&lh>0&&!isNaN(lt)&&!isNaN(ll),vert=lh>lw,fe=ok?(vert?lt+q*lh:ll+q*lw):0;
+    for(var i=0;i<n;i++){var nd=li[i].querySelector('.node'),hit;
+      if(ok&&nd&&nd.offsetParent!==null){var nr=nd.getBoundingClientRect(),ed=vert?nr.top-tr.top:nr.left-tr.left;hit=q>0&&fe>=ed-1}
+      else hit=q>=(n>1?i/(n-1):0)-.001&&q>0;
+      li[i].classList.toggle('hit',hit)}}
   window.addEventListener('scroll',fill,{passive:true});window.addEventListener('resize',fill);fill();
 })();
 
@@ -932,13 +938,14 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
 (function(){
   var tl=document.getElementById('tl');if(!tl)return;
   var last=tl.lastElementChild;if(!last)return;
-  var mq=window.matchMedia('(max-width:700px) and (orientation:portrait)'),tick=false,N=9;
+  var mq=window.matchMedia('(max-width:700px) and (orientation:portrait)'),tick=false,N=9,hy=null;
   function upd(){
     tick=false;
     if(!mq.matches){last.style.removeProperty('--dn');return}
-    var r=last.getBoundingClientRect(),vh=window.innerHeight;
-    var p=(vh*.8-r.top-r.height*.25)/(vh*.45);
-    p=Math.max(0,Math.min(1,p));
+    var vh=window.innerHeight,y=window.pageYOffset||0;
+    if(!last.classList.contains('hit')){hy=null;last.style.setProperty('--dn',0);return}
+    if(hy===null)hy=y;
+    var p=Math.max(0,Math.min(1,(y-hy)/(vh*.3)));
     last.style.setProperty('--dn',Math.round(p*N));
   }
   function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
