@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 219
+Version: 220
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -6743,8 +6743,8 @@ html:not(#ka) .zt-l .zt-pop::before{left:100%;right:auto}
   html:not(#ka) .sum-lei .lei-sum>.zt{grid-column:1;grid-row:1/span 2;max-width:210px;margin:0 auto}
   html:not(#ka) .sum-lei .lei-sum>p{grid-column:2;grid-row:1;align-self:end;text-align:left;margin:0 0 1rem}
   html:not(#ka) .sum-lei .lei-sum>.lei-btns{grid-column:2;grid-row:2;align-self:start;justify-content:flex-start;flex-wrap:wrap}
-  html:not(#ka) .zt-out .zt-r .zt-pop{left:calc(100% + 40px);right:auto}
-  html:not(#ka) .zt-out .zt-l .zt-pop{right:calc(100% + 40px);left:auto}
+  html:not(#ka) .zt-out .zt-r .zt-pop{left:calc(100% + 28px);right:auto}
+  html:not(#ka) .zt-out .zt-l .zt-pop{right:calc(100% + 28px);left:auto}
   html:not(#ka) .zt-out .zt-pop::before{width:var(--ln,var(--g,34px))}
 }
 @media (max-width:380px){html:not(#ka) .zt-main b{font-size:13px}html:not(#ka) .zt-pop{padding:7px 8px}}
@@ -6766,7 +6766,7 @@ html:not(#ka) #tl>li.ka-card .tl-front>b,html:not(#ka) #tl>li.ka-card .tl-front>
 html:not(#ka) #tl>li.ka-card:not(.hit) .tl-wic{opacity:0!important}
 /* v219: Hochformat – Büste etwas nach links, damit rechts Platz für die Pop-ups bleibt */
 @media (max-width:700px) and (orientation:portrait){
-  html:not(#ka) .sum-lei .lei-sum>.zt{max-width:172px;translate:-24px 0}
+  html:not(#ka) .sum-lei .lei-sum>.zt{max-width:172px}
 }
 @media (max-width:700px) and (orientation:portrait){
   html:not(#ka) .zt-pop{padding:7px 8px}
@@ -6774,3 +6774,167 @@ html:not(#ka) #tl>li.ka-card:not(.hit) .tl-wic{opacity:0!important}
   html:not(#ka) .zt-main small{font-size:11px}
   html:not(#ka) .zt-atlas{font-size:12px}
 }
+/* v220: Sockel der Büste blendet früher und deutlicher aus */
+@media (min-width:701px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd) .hero6 .h6-img{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .5),transparent calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .84))!important;mask-image:linear-gradient(180deg,#000 calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .5),transparent calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .84))!important}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd) .hero6 .h6-img{-webkit-mask-image:linear-gradient(180deg,#000 calc(80% / var(--bk)),transparent calc(97% / var(--bk)))!important;mask-image:linear-gradient(180deg,#000 calc(80% / var(--bk)),transparent calc(97% / var(--bk)))!important}
+}
+/* v220: Slogan über dem Schriftzug: hell nur dunkelgrün, dunkel als Pille wie bei den Behandlungskarten */
+html:not(#ka) .hero6 .h6-tag{margin:0 0 .6rem;font-style:italic;color:#004d17}
+html:not(#ka)[data-theme="dark"] .hero6 .h6-tag{display:table;margin:0 auto .9rem;padding:.4em 1.1em;font:700 clamp(.62rem,.9vw,.72rem)/1.2 var(--sans);font-style:normal;letter-spacing:.2em;text-transform:uppercase;border-radius:999px;background:rgba(127,181,140,.16);color:#bfe6cb;white-space:nowrap}
+/* v220: Longevity: Hinweis nicht mehr mintgrün, im Dunkelmodus helles Grau */
+html:not(#ka):not(#kb):not(#kc):not(#kd)[data-theme="dark"] .lon-box.lon-services>p.lon-cta{color:#dbe3f4!important}
+/* v220: ausgewählter Punkt: dunkelblau mit weißem Halo, ohne Rand */
+html:not(#ka) .zt-item.on .zt-dot::before{background:#012265!important;border-color:#012265!important;box-shadow:0 0 0 2px rgba(255,255,255,.3),0 0 10px 5px rgba(255,255,255,.75),0 0 22px 10px rgba(255,255,255,.35)!important;animation:none}
+html:not(#ka)[data-theme="dark"] .zt-item.on .zt-dot::before{background:#012265!important;border-color:#012265!important;box-shadow:0 0 0 2px rgba(255,255,255,.3),0 0 10px 5px rgba(255,255,255,.7),0 0 22px 10px rgba(255,255,255,.3)!important}
+/* v220: Behandlungskarte im Querformat: Spalten durch eine Linie getrennt, Wasserzeichen in der Textspalte, Knöpfe immer nebeneinander */
+html:not(#ka) .zt-pop{min-width:min-content}
+@media (orientation:landscape) and (min-width:700px){
+  html:not(#ka) .sum-lei .lei-sum{grid-template-columns:minmax(0,1.75fr) 1px minmax(0,1fr);column-gap:2rem}
+  html:not(#ka) .sum-lei .lei-sum>.zt{max-width:196px}
+  html:not(#ka) .sum-lei .lei-sum::after{content:"";grid-column:2;grid-row:1/span 2;align-self:stretch;width:1px;background:linear-gradient(180deg,transparent 0,rgba(1,34,101,.2) 18%,rgba(1,34,101,.2) 82%,transparent 100%);pointer-events:none}
+  html:not(#ka)[data-theme="dark"] .sum-lei .lei-sum::after{background:linear-gradient(180deg,transparent 0,rgba(214,227,250,.32) 18%,rgba(214,227,250,.32) 82%,transparent 100%)}
+  html:not(#ka) .sum-lei .lei-sum>p{grid-column:3}
+  html:not(#ka) .sum-lei .lei-sum>.lei-btns{grid-column:3;flex-wrap:nowrap;gap:.6rem}
+  html:not(#ka) .sum-lei .lei-sum>.lei-btns .lei-btn{flex:1 1 0;min-width:0;padding-left:.7em;padding-right:.7em;white-space:nowrap}
+  html:not(#ka) .sum-lei .lei-sum>.lei-ico{grid-column:3;grid-row:1/span 2}
+  html:not(#ka) .sum-lei .lei-sum>.lei-ico-a{left:-4px!important;right:auto!important}
+  html:not(#ka) .sum-lei .lei-sum>.lei-ico-b{right:-6px!important;left:auto!important}
+}
+@media (max-width:700px){html:not(#ka)[data-theme="dark"] .hero6 .h6-tag{letter-spacing:.13em;font-size:.6rem;padding:.4em .9em}}
+
+/* v220 Stethoskop-Wasserzeichen: ganz sichtbar, innerhalb der Textfläche */
+.vlist .vrow p>.vrow-wm-steth{position:absolute;z-index:-1;right:18px;top:50%;bottom:auto;left:auto;width:92px;height:92px;transform:translateY(-50%);display:block;opacity:.1}
+:root[data-theme="dark"] .vlist .vrow p>.vrow-wm-steth{opacity:.14}
+@media (max-width:700px){.vlist .vrow p>.vrow-wm-steth{width:72px;height:72px;right:10px}}
+.vlist .vrow p>svg.vrow-wm-steth{width:92px!important;height:92px!important;max-width:92px!important;max-height:92px!important;position:absolute!important;right:18px!important;top:50%!important;left:auto!important;transform:translateY(-50%)!important;margin:0!important}
+@media (max-width:700px){.vlist .vrow p>svg.vrow-wm-steth{width:72px!important;height:72px!important;max-width:72px!important;max-height:72px!important;right:10px!important}}
+.vpanel p{position:relative;isolation:isolate}
+.vpanel p>svg.vrow-wm-steth{position:absolute!important;z-index:-1;right:22px!important;top:50%!important;left:auto!important;bottom:auto!important;width:92px!important;height:92px!important;transform:translateY(-50%)!important;opacity:.1;color:#012265;pointer-events:none;display:block}
+:root[data-theme="dark"] .vpanel p>svg.vrow-wm-steth{color:#fff;opacity:.14}
+.vpanel p>svg.vrow-wm-steth{width:60px!important;height:60px!important;right:26px!important}
+
+/* v220 Stationsüberschriften: hell dunkelgrün, dunkel als Pille */
+.st-h,.st-block.on .st-h{color:#004d17!important}
+:root[data-theme="dark"] .st-h,:root[data-theme="dark"] .st-block.on .st-h{display:table;color:#bfe6cb!important;background:rgba(127,181,140,.16);padding:.3rem .75rem;border-radius:14px;letter-spacing:.12em}
+
+/* v220 Startseite: Trenner im Hero entfernt, mehr Luft um die Vorteils-Zeile, Halo um das ganze Porträt, Dunkelmodus-Karte */
+html:not(#ka) .ka-trust{margin-top:clamp(34px,4.5vw,56px)!important}
+html:not(#ka) .h6-after{margin-top:clamp(18px,2.4vw,30px)!important;margin-bottom:clamp(30px,4vw,56px)!important}
+html:not(#ka) .sum-hello .h7-portrait::before{top:-10%!important;height:128%!important;left:-34%!important;right:-34%!important;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 96%);mask-image:linear-gradient(180deg,#000 55%,transparent 96%)}
+html:not(#ka)[data-theme="dark"] .sum-hello .h7-portrait::before{background:radial-gradient(closest-side at 50% 50%,rgba(170,198,245,.40) 0,rgba(150,182,236,.25) 42%,rgba(140,175,232,.10) 72%,rgba(140,175,232,0) 100%)!important}
+html:not(#ka)[data-theme="dark"] .hero6 .h6-card{background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.03))!important;box-shadow:0 30px 50px -34px rgba(0,6,40,.55),0 0 0 1px rgba(207,218,243,.16)!important}
+
+/* v220 Querformat schmal: breitere Büstenspalte, damit die Pop-ups nie in den Text ragen */
+@media (orientation:landscape) and (min-width:700px) and (max-width:1000px){
+  html:not(#ka) .sum-lei .lei-sum{grid-template-columns:minmax(0,2.7fr) 1px minmax(0,1fr)!important;column-gap:1.1rem!important}
+  html:not(#ka) .sum-lei .lei-sum>.zt{max-width:176px!important}
+  html:not(#ka) .sum-lei .lei-sum>p{font-size:.84rem!important;line-height:1.5!important}
+  html:not(#ka) .sum-lei .lei-sum>.lei-btns .lei-btn{font-size:.8rem!important}
+}
+@media (max-width:380px){html:not(#ka) .zt-main b{font-size:12px!important}html:not(#ka) .zt-main small{font-size:10px!important}html:not(#ka) .zt-pop{padding:6px 7px!important}html:not(#ka) .zt-atlas{font-size:11px!important}}
+
+/* v220 Querformat: Büste rückt zur Mitte, Text steht spiegelbildlich daneben, Pop-ups erscheinen immer links */
+@media (orientation:landscape) and (min-width:700px){
+  html:not(#ka) .sum-lei .lei-sum{grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr)!important;column-gap:clamp(1.2rem,3vw,2.6rem)!important}
+  html:not(#ka) .sum-lei .lei-sum>.zt{justify-self:end!important;margin:0!important}
+  html:not(#ka) .sum-lei .lei-sum>p,html:not(#ka) .sum-lei .lei-sum>.lei-btns{justify-self:start;max-width:34rem}
+}
+
+/* v220 Hero: Pille dicht am Schriftzug, mehr Luft um „Berlin-Kreuzberg", Sockel blendet früher und fast ganz aus */
+html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) .hero6 .h6-tag{margin-bottom:5px!important}
+html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) .hero6 .h6-loc{margin-top:32px!important}
+html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) .hero6 .h6-actions{margin-top:44px!important}
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) .hero6 .h6-brand{margin-top:8px!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) .hero6 .h6-loc{margin-top:26px!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) .hero6 .h6-actions{margin-top:30px!important}
+}
+@media (min-width:701px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) .hero6 .h6-img{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .22),rgba(0,0,0,.4) calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .5),rgba(0,0,0,.06) calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .8),transparent calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .94))!important;mask-image:linear-gradient(180deg,#000 calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .22),rgba(0,0,0,.4) calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .5),rgba(0,0,0,.06) calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .8),transparent calc(100% / var(--bk) + (100% - 100% / var(--bk)) * .94))!important}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke) .hero6 .h6-img{-webkit-mask-image:linear-gradient(180deg,#000 74%,rgba(0,0,0,.4) calc(74% + (100% / var(--bk) - 74%) * .4),rgba(0,0,0,.07) calc(74% + (100% / var(--bk) - 74%) * .78),transparent calc(100% / var(--bk)))!important;mask-image:linear-gradient(180deg,#000 74%,rgba(0,0,0,.4) calc(74% + (100% / var(--bk) - 74%) * .4),rgba(0,0,0,.07) calc(74% + (100% / var(--bk) - 74%) * .78),transparent calc(100% / var(--bk)))!important}
+}
+
+/* v220 Ring-Ghost: bleibt während des Flugs an Ort und Stelle und blendet ein */
+html:not(#ka) .hero6 .h6-bust::after{content:"";position:absolute;z-index:0;left:50%;top:calc(var(--bt) + var(--bh) * .37);height:calc(var(--bh) * .66);aspect-ratio:1;transform:translate(-50%,-50%);background:#012265;-webkit-mask:url(assets/logo-light.png) center/contain no-repeat;mask:url(assets/logo-light.png) center/contain no-repeat;pointer-events:none}
+html:not(#ka) .hero6 .h6-bust::after{transform-origin:0 0}
+html:not(#ka):not(#kb) .hero6 .h6-bust::after{left:48.9%}
+@media (max-width:700px){html:not(#ka):not(#kb) .hero6 .h6-bust::after{left:49%}}
+html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::after{top:50%;height:86%;width:auto}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::after{height:82%}}
+html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::after{left:var(--bmid,48.9%)}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::after{left:var(--bmid,49%)}}
+html:not(#ka)[data-theme="dark"] .hero6 .h6-bust::after{background:#dbe6f8}
+html:not(#ka) .hero6 .h6-bust::after{display:none;opacity:calc(var(--rb,0)*.92)}
+html:not(#ka) body.intro-seq:not(.intro-quiet) .hero6 .h6-bust::after{display:block}
+html:not(#ka) body.intro-quiet .hero6 .h6-bust::before{animation:none!important}
+html:not(#ka) body.intro-quiet .hero6 .h6-brand{animation:none!important}
+html:not(#ka) .hero6 .h6-brand{transition:opacity .8s ease}
+html:not(#ka) .wmfly .hero-brand.is-slot{visibility:visible}
+html:not(#ka) .hero6 .h6-tag{margin-bottom:8px!important}
+/* v220 Punkte unter dem letzten Schild im Dunkelmodus: dasselbe helle Grün wie die Linie (setzt sich gegen die Hellmodus-Regel durch) */
+html[data-theme="dark"]:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk) body #tl>li:last-child::after{background-image:radial-gradient(circle,#7fb58c 1.8px,transparent 2.4px)!important}
+
+/* v220 Einflug: Ring und Schriftzug wachsen aus der Ferne heran, erst blass, dann kräftiger */
+html:not(#ka) .hero6 .h6-bust::after{scale:calc(.55 + .45*var(--rb,0));opacity:calc(.92*var(--rb,0)*var(--rb,0))}
+html:not(#ka) .hero6 .h6-brand{transition:opacity .8s ease,transform .8s ease}
+
+/* v220 Querformat: Büste mittig in ihrer Spalte, Pop-ups links oder rechts, nie im Text */
+@media (orientation:landscape) and (min-width:700px){
+  html:not(#ka) .sum-lei .lei-sum{grid-template-columns:minmax(0,1.35fr) 1px minmax(0,1fr)!important}
+  html:not(#ka) .sum-lei .lei-sum>.zt{justify-self:center!important;max-width:168px!important}
+}
+
+/* v220 Logo nie vor der Büste: Ring-Ghost hinter dem Bild, fliegendes Logo unter einer Büsten-Kopie, Schriftzug darüber */
+html:not(#ka) .hero6 .h6-bust{isolation:isolate}
+html:not(#ka) .hero6 .h6-bust::after{z-index:-1}
+.h6-flogo{z-index:28!important}
+.h6-fb{position:fixed;z-index:29;pointer-events:none;max-width:none}
+@media (prefers-reduced-motion:reduce){.h6-fb{display:none!important}}
+
+/* v220 Büste, Sockel und Logo-Ring auf einer senkrechten Mittelachse (Achse des Bildes liegt bei 48 % der Breite) */
+html:not(#ka) .hero6 .h6-img{translate:1.95% 0}
+
+@media (max-width:420px){html:not(#ka) .zt{--g:16px}html:not(#ka) .zt-main b{font-size:12.5px!important}html:not(#ka) .zt-pop{padding:6px 8px!important}}
+
+html:not(#ka) .zt-measure .zt-pop{opacity:0;visibility:hidden;display:block}
+html:not(#ka) .zt-pop.zt-sm{padding:5px 6px!important}
+html:not(#ka) .zt-pop.zt-sm .zt-main b{font-size:11px!important}
+html:not(#ka) .zt-pop.zt-sm .zt-main small{font-size:9.5px!important}
+html:not(#ka) .zt-pop.zt-sm .zt-atlas{font-size:10.5px!important}
+/* v220 Ablauf: Foto entfernt, Kopf wieder einspaltig */
+html:not(#ka) .abl-intro{display:block!important;grid-template-columns:none!important}
+
+/* v220 Muskelatlas: Gesicht im Dunkelmodus weniger grell */
+html[data-theme="dark"] #kafix-mimik .kafix-scheme{filter:brightness(.7)}
+
+/* v220 Muskelatlas: Anzeigeregler waagerecht in einer unteren Leiste, Knochen-Knopf am Ende */
+html #kafix-mimik .kafix-paper .kafix-bar{left:0;right:52px;top:auto;bottom:10px;padding:0 0 0 10px;flex-direction:row;justify-content:center;align-items:flex-end;gap:8px}
+html #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow,html #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow-r{margin:0}
+html #kafix-mimik .kafix-paper .kafix-bar .kafix-seg{flex-direction:row;border-radius:20px}
+html #kafix-mimik .kafix-paper .kafix-bar .kafix-seg button{min-width:28px;min-height:30px;padding:5px 5px}
+html #kafix-mimik .kafix-paper .kafix-bar .kafix-vlabel{left:50%;right:auto;bottom:calc(100% + 6px);top:auto;transform:translateX(-50%)}
+html #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow:first-child .kafix-vlabel{left:0;transform:none}
+html #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow:last-child .kafix-vlabel{left:auto;right:0;transform:none}
+html #kafix-mimik .kafix-paper .kafix-skulltoggle{left:auto;right:10px;bottom:10px;transform:none;width:38px;height:38px}
+@media (max-width:420px){html #kafix-mimik .kafix-paper .kafix-bar{right:46px;padding-left:6px;gap:5px}html #kafix-mimik .kafix-paper .kafix-bar .kafix-seg button{min-width:25px;padding:5px 3px}html #kafix-mimik .kafix-paper .kafix-skulltoggle{right:6px;width:36px;height:36px}}
+
+/* v220 Hero-Buttons: beim Überfahren füllt sich das Icon und der Rand wechselt dabei von Hellgrün nach Dunkelgrün */
+@keyframes v220-ico-s{from{stroke:#9be8b0}to{stroke:var(--ie,#004d17)}}
+html:not(#ka):not(.never):not(.calm) .hero6 .h6-btn:is(:hover,:focus-visible) svg.fillable path.fl{clip-path:inset(0 0 0 0)!important}
+html:not(#ka):not(.never):not(.calm) .hero6 .h6-btn:is(:hover,:focus-visible) svg.fillable path:not(.fl){animation:v220-ico-s .7s ease both}
+html:not(#ka):not(.never):not(.calm)[data-theme="dark"] .hero6 .h6-btn-line:is(:hover,:focus-visible) svg.fillable path:not(.fl){--ie:#7fb58c}
+
+/* v220 Startkarte: Inhalt darunter folgt dem Scrollen direkt per CSS (scrollgesteuert) statt per Skript – kein Zittern mehr beim Touch-Scrollen */
+@supports (animation-timeline:scroll()){
+  @keyframes v220-pin{from{translate:0 calc(var(--pinlen,0px)*-1)}to{translate:0 0}}
+  html:not(#ka) .hero-only~*{animation:v220-pin linear both;animation-timeline:scroll(root block);animation-range:0px var(--pinlen,0px)}
+}
+
+/* v220 Einflug: Logo-Ring und Schriftzug wachsen exakt gleich (Größe und Deckkraft linear mit dem Scrollen), ohne Verzögerung und ohne Nachpoppen */
+html:not(#ka) .hero6 .h6-bust::after{scale:calc(.7 + .3*var(--rb,0));opacity:var(--rb,0)}
+html:not(#ka) body.intro-seq .hero6 .h6-brand{transition:none!important}
