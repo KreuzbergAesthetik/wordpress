@@ -6696,3 +6696,12 @@ html:not(#ka)[data-theme="dark"] .zt-atlas{color:#dfe7f8!important}
 /* v219: Logo exakt auf der Mittellinie der Büste (Mittellinie liegt bei 48,4 % der Bildbreite, das Bild ist in der Box zentriert) */
 html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::before{left:var(--bmid,48.9%)}
 @media (max-width:700px){html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::before{left:var(--bmid,49%)}}
+/* v219: Punkte hinter dem Schild als Verlängerung der Linie (hochkant): einer nach dem anderen, bleiben stehen, nach unten blasser; Schild genau auf der Linie */
+@keyframes ka-dots-grow{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@media (max-width:700px) and (orientation:portrait){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh) body #tl>li:last-child>.node{translate:-4px 0}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh) body #tl>li:last-child::after{left:33px!important;margin-left:0!important;top:58px!important;bottom:-130px!important;height:auto!important;width:6px!important;opacity:.9!important;background:radial-gradient(circle,#004d17 1.8px,transparent 2.4px) 50% 0/6px 18px repeat-y!important;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 40%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,#000 40%,transparent 100%)!important;-webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;-webkit-mask-position:0 0!important;mask-position:0 0!important;clip-path:inset(0 0 100% 0);animation:none!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh) body #tl>li.tl-dots:last-child::after{clip-path:inset(0 0 0 0)}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(.calm) body #tl>li.tl-dots:last-child::after{animation:ka-dots-grow 3.2s steps(26,end) 1 both!important}
+}
+@media (max-width:700px) and (orientation:portrait){html[data-theme="dark"]:not(#ka) body #tl>li:last-child::after{background-image:radial-gradient(circle,#9be8b0 1.8px,transparent 2.4px)!important}}
