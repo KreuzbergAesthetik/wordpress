@@ -76,7 +76,7 @@ function ka_fields() {
 	$s = 'Behandlungen';
 	$add( $s, 'lei_eyebrow', 'Kleine Zeile über der Überschrift', 'text', 'Behandlungen' );
 	$add( $s, 'nav_services', 'Kopfleiste: Beschriftung für Behandlungen', 'text', 'Behandlungen' );
-	$add( $s, 'lei_h2', 'Überschrift', 'text', 'Was ich für Dich tun kann' );
+	$add( $s, 'lei_h2', 'Überschrift', 'text', 'Was ich für Dich machen kann' );
 	$add( $s, 'zones', 'Startseite: beschriftete Büste (Zone | Behandlung | Preis | Gruppe | Muskelatlas)', 'lines', "Stirn und Zornesfalte | Neuromodulator | ab 179,- | wave | glabella\nKrähenfüße | Neuromodulator | ab 179,- | wave | kraehen\nWangen und Kontur | Hyaluron-Filler | ab 249,- | face |\nLippen und Kinn | Hyaluron-Filler | ab 249,- | face |\nHaut, Hals und Dekolleté | Booster, Peelings, Needling | ab 149,- | leaf |", 'Fünf Zeilen, Reihenfolge wie an der Büste: Stirn, Augen, Wangen, Lippen, Haut. Gruppe: wave = Neuromodulator, face = Filler, leaf = Haut. Muskelatlas: Kennung des Eintrags (z. B. glabella, stirn, kraehen) oder leer.' );
 	$add( $s, 'lei_intro', 'Einleitung', 'area', 'Hier siehst Du alle Behandlungen mit Preisen. Nach einem ausführlichen Gespräch entscheiden wir gemeinsam, was für Dich sinnvoll ist.' );
 	$add( $s, 'chat_h', 'Überschrift über dem Gespräch', 'text', 'Unsicher, was zu Dir passt?' );

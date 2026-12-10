@@ -293,11 +293,10 @@ function ka_view_home() {
       <p class="eyebrow"><a class="eyebrow-link" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><?php echo ka( 'lei_eyebrow' ); ?></a></p>
       <h2 id="sum-lei-h"><?php echo ka( 'lei_h2' ); ?></h2>
     </div>
-    <?php ka_zone_plate(); ?>
     <div class="lei-sum glow">
+      <?php ka_zone_plate(); ?>
       <span class="lei-ico lei-ico-a"><?php echo ka_icon( 'document' ); ?></span>
       <span class="lei-ico lei-ico-b"><?php echo ka_icon( 'bubble' ); ?></span>
-      <h3><?php echo esc_html( ka_t( 'Behandlungsübersicht' ) ); ?></h3>
       <p><?php echo ka( 'home_lei_intro' ); ?> <?php echo esc_html( ka_t( 'Bist Du unsicher, was zu Dir passt? Im interaktiven Chat tippst Du ein paar Antworten an und siehst, was für Dich in Frage kommt.' ) ); ?></p>
       <div class="lei-btns">
         <a class="btn lei-btn lei-btn-main" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><?php echo ka_icon( 'list' ); ?><span><?php echo esc_html( ka_t( 'Zur Liste' ) ); ?></span></a>
