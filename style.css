@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 220
+Version: 221
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -6938,3 +6938,16 @@ html:not(#ka):not(.never):not(.calm)[data-theme="dark"] .hero6 .h6-btn-line:is(:
 /* v220 Einflug: Logo-Ring und Schriftzug wachsen exakt gleich (Größe und Deckkraft linear mit dem Scrollen), ohne Verzögerung und ohne Nachpoppen */
 html:not(#ka) .hero6 .h6-bust::after{scale:calc(.7 + .3*var(--rb,0));opacity:var(--rb,0)}
 html:not(#ka) body.intro-seq .hero6 .h6-brand{transition:none!important}
+
+/* v220 Zonen-Punkte: sanftes, langsames An- und Abschwellen statt eines sich lösenden Rings */
+@keyframes zt-breathe{0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,0),0 0 3px 0 rgba(255,255,255,.18)}50%{box-shadow:0 0 0 4px rgba(255,255,255,.26),0 0 13px 4px rgba(255,255,255,.55)}}
+html:not(#ka):not(.calm) .zt-item:not(.on) .zt-dot::before{animation:zt-breathe 4.6s ease-in-out infinite}
+
+/* v220 Zonen-Punkte: ausfadendes Halo hinter dem Punkt (kein Ring), schneller */
+@keyframes zt-halo{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.8);opacity:0}}
+html:not(#ka):not(.calm) .zt-item:not(.on) .zt-dot::before{animation:none}
+html:not(#ka) .zt-dot::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,255,255,.5) 38%,rgba(255,255,255,0) 72%);z-index:-1;pointer-events:none;opacity:0}
+html:not(#ka):not(.calm) .zt-item:not(.on) .zt-dot::after{animation:zt-halo 2.2s ease-out infinite}
+
+/* v220 Logo-Ring und Büste exakt auf einer Mittellinie: Ringmitte fest auf 50 % der Büstenfläche (die Bildachse liegt dort), statt per Skript gemessen */
+html:not(#ka):not(#kb):not(#kc):not(#kd) .hero6 .h6-bust::before,html:not(#ka):not(#kb):not(#kc):not(#kd) .hero6 .h6-bust::after{left:50%}
