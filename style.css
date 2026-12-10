@@ -6693,3 +6693,6 @@ html:not(#ka)[data-theme="dark"] .zt-atlas{color:#dfe7f8!important}
   html:not(#ka) .zt-pop::before{left:50%!important;right:auto!important;top:-26px;width:1px;height:26px}
   html:not(#ka) .zt-main b{font-size:15.5px}
 }
+/* v219: Logo exakt auf der Mittellinie der Büste (Mittellinie liegt bei 48,4 % der Bildbreite, das Bild ist in der Box zentriert) */
+html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::before{left:var(--bmid,48.9%)}
+@media (max-width:700px){html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::before{left:var(--bmid,49%)}}
