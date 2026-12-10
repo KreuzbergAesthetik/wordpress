@@ -6701,7 +6701,7 @@ html:not(#ka):not(#kb):not(#kc) .hero6 .h6-bust::before{left:var(--bmid,48.9%)}
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh) body #tl>li.tl-dots:last-child::after{clip-path:inset(0 0 0 0)}
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(.calm) body #tl>li.tl-dots:last-child::after{animation:ka-dots-grow 3.2s steps(26,end) 1 both!important}
 }
-@media (max-width:700px) and (orientation:portrait){html[data-theme="dark"]:not(#ka) body #tl>li:last-child::after{background-image:radial-gradient(circle,#9be8b0 1.8px,transparent 2.4px)!important}}
+@media (max-width:700px) and (orientation:portrait){html[data-theme="dark"]:not(#ka) body #tl>li:last-child::after{background-image:radial-gradient(circle,#7fb58c 1.8px,transparent 2.4px)!important}}
 /* v219: Büste und Text mit den zwei Knöpfen liegen gemeinsam in einer Karte; Büste kleiner */
 html:not(#ka) .sum-lei .lei-sum>.zt{position:relative;z-index:1;max-width:240px;margin:8px auto 26px}
 @media (max-width:700px){html:not(#ka) .sum-lei .lei-sum>.zt{max-width:200px}}
@@ -6748,3 +6748,12 @@ html:not(#ka) .zt-l .zt-pop::before{left:100%;right:auto}
   html:not(#ka) .zt-out .zt-pop::before{width:var(--ln,var(--g,34px))}
 }
 @media (max-width:380px){html:not(#ka) .zt-main b{font-size:13px}html:not(#ka) .zt-pop{padding:7px 8px}}
+/* v219: Halo hinter der Nofretete-Büste wie beim Porträt; Halo des Porträts weiter hinter den Körper */
+html:not(#ka) .sum-lei .zt-ex{isolation:auto}
+html:not(#ka) .sum-lei .zt{isolation:isolate}
+html:not(#ka) .sum-lei .zt::before{content:"";position:absolute;left:-70%;right:-70%;top:-8%;height:112%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side at 50% 50%,rgba(1,34,101,.30) 0,rgba(1,34,101,.22) 28%,rgba(1,34,101,.12) 54%,rgba(1,34,101,.05) 78%,rgba(1,34,101,0) 100%)}
+html:not(#ka)[data-theme="dark"] .sum-lei .zt::before{background:radial-gradient(closest-side at 50% 50%,rgba(170,198,245,.40) 0,rgba(150,182,236,.24) 38%,rgba(140,175,232,.09) 68%,rgba(140,175,232,0) 100%)}
+html:not(#ka) .sum-hello .h7-portrait::before{top:-6%;height:112%;background-position:center}
+@media (min-width:701px){
+  html:not(#ka) .sum-hello .h7-portrait::before{top:calc(-1 * (22px + min(10cqw,44px)) - 2cqw);height:min(160cqw,700px)}
+}
