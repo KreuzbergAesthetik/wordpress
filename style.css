@@ -6951,3 +6951,21 @@ html:not(#ka):not(.calm) .zt-item:not(.on) .zt-dot::after{animation:zt-halo 2.2s
 
 /* v220 Logo-Ring und Büste exakt auf einer Mittellinie: Ringmitte fest auf 50 % der Büstenfläche (die Bildachse liegt dort), statt per Skript gemessen */
 html:not(#ka):not(#kb):not(#kc):not(#kd) .hero6 .h6-bust::before,html:not(#ka):not(#kb):not(#kc):not(#kd) .hero6 .h6-bust::after{left:50%}
+
+/* v220 Muskelatlas: Farbcodierung in der Reglerleiste – jede Gruppe blass in ihrer Farbe, die Auswahl kräftig */
+html #kafix-mimik .kafix-bar .kafix-seg[data-grp=t]{--gc:light-dark(#1a45a6,#8aaeea);--gt:light-dark(#fff,#012265)}
+html #kafix-mimik .kafix-bar .kafix-seg[data-grp=r]{--gc:light-dark(#b4547a,#e7a9c2);--gt:light-dark(#fff,#4a1330)}
+html #kafix-mimik .kafix-bar .kafix-seg[data-grp=c]{--gc:light-dark(#009b77,#4fd1ae);--gt:light-dark(#fff,#04372b)}
+html #kafix-mimik .kafix-bar .kafix-seg[data-grp]{background:color-mix(in srgb,var(--gc) 16%,light-dark(#fff,#0d2f86));border-color:color-mix(in srgb,var(--gc) 38%,transparent)}
+html #kafix-mimik .kafix-bar .kafix-seg[data-grp] button{color:var(--gc)}
+html #kafix-mimik .kafix-bar .kafix-seg[data-grp] button[aria-checked=true]{background:var(--gc);color:var(--gt)}
+
+/* v220 Muskelatlas: Pfeilspitzen an den Kategorie- und Muskelzeilen weiter nach innen, nicht am Rand */
+html #kafix-mimik .kafix-regbtn::after{margin-right:18px}
+html #kafix-mimik .kafix-regbtn[aria-expanded=false]::after{margin-right:18px}
+html #kafix-mimik .kafix-chevron{margin-right:16px}
+html #kafix-mimik select.kafix-catsel{appearance:none;-webkit-appearance:none;padding-right:50px!important;background-repeat:no-repeat!important;background-position:right 22px center!important;background-size:14px 9px!important}
+html:not([data-theme="dark"]) #kafix-mimik select.kafix-catsel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%23012265' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
+html[data-theme="dark"] #kafix-mimik select.kafix-catsel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%23e7efff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
+/* v220 Muskelatlas: die kleinen Farbpunkte über den Reglern entfallen (die Leiste selbst trägt jetzt die Farbe) */
+html #kafix-mimik .kafix-bar .kafix-vrow>i{display:none}
