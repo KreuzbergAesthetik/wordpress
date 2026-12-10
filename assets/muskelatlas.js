@@ -26,8 +26,8 @@ regions.forEach(r=>{r[1]=r[1].filter(t=>offLabel.includes(t.id)?(reviewItems.pus
 for(let i=regions.length-1;i>=0;i--)if(!regions[i][1].length)regions.splice(i,1);
 regions[0][0]='Zugelassene Anwendungsgebiete';
 
-regions.push(['Weitere mimische Muskeln',reviewItems]);
-regions.push(['Weitere Gesichtsmuskeln',additional.filter(m=>m.context&&!reviewItems.includes(m)&&!['temp','depBrow'].includes(m.id))]);
+regions.push(['Muskeln mit Einzelfallprüfung',reviewItems]);
+regions.push(['Muskeln zur Orientierung',additional.filter(m=>m.context&&!reviewItems.includes(m)&&!['temp','depBrow'].includes(m.id))]);
 tr(regions);tr(additional);tr(treatmentDetails);tr(anatomyBands);
 const treatments=regions.flatMap(r=>r[1]);
 const byId=Object.fromEntries(treatments.map(t=>[t.id,t]));

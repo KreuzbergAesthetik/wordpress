@@ -6911,3 +6911,14 @@ html:not(#ka) .abl-intro{display:block!important;grid-template-columns:none!impo
 
 /* v220 Muskelatlas: Gesicht im Dunkelmodus weniger grell */
 html[data-theme="dark"] #kafix-mimik .kafix-scheme{filter:brightness(.7)}
+
+/* v220 Muskelatlas: Anzeigeregler waagerecht in einer unteren Leiste, Knochen-Knopf am Ende */
+html #kafix-mimik .kafix-paper .kafix-bar{left:0;right:52px;top:auto;bottom:10px;padding:0 0 0 10px;flex-direction:row;justify-content:center;align-items:flex-end;gap:8px}
+html #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow,html #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow-r{margin:0}
+html #kafix-mimik .kafix-paper .kafix-bar .kafix-seg{flex-direction:row;border-radius:20px}
+html #kafix-mimik .kafix-paper .kafix-bar .kafix-seg button{min-width:28px;min-height:30px;padding:5px 5px}
+html #kafix-mimik .kafix-paper .kafix-bar .kafix-vlabel{left:50%;right:auto;bottom:calc(100% + 6px);top:auto;transform:translateX(-50%)}
+html #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow:first-child .kafix-vlabel{left:0;transform:none}
+html #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow:last-child .kafix-vlabel{left:auto;right:0;transform:none}
+html #kafix-mimik .kafix-paper .kafix-skulltoggle{left:auto;right:10px;bottom:10px;transform:none;width:38px;height:38px}
+@media (max-width:420px){html #kafix-mimik .kafix-paper .kafix-bar{right:46px;padding-left:6px;gap:5px}html #kafix-mimik .kafix-paper .kafix-bar .kafix-seg button{min-width:25px;padding:5px 3px}html #kafix-mimik .kafix-paper .kafix-skulltoggle{right:6px;width:36px;height:36px}}
