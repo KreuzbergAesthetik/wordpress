@@ -582,7 +582,6 @@ function ka_view_process() {
         <p class="eyebrow"><?php echo ka( 'abl_eyebrow' ); ?></p>
         <h2><?php echo ka( 'abl_h2' ); ?></h2>
       </div>
-      <img class="abl-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/abl-sanduhr.webp' ) ); ?>" width="720" height="960" loading="lazy" decoding="async" alt="<?php echo esc_attr( ka_t( 'Sanduhr mit Schatten an der Wand' ) ); ?>">
     </div>
     <ol class="steps">
       <?php $si = array( 'bubble', 'talk', 'clipboard', 'document' ); foreach ( ka_steps() as $i => $s ) : ?>
