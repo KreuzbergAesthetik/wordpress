@@ -6938,3 +6938,7 @@ html:not(#ka):not(.never):not(.calm)[data-theme="dark"] .hero6 .h6-btn-line:is(:
 /* v220 Einflug: Logo-Ring und Schriftzug wachsen exakt gleich (Größe und Deckkraft linear mit dem Scrollen), ohne Verzögerung und ohne Nachpoppen */
 html:not(#ka) .hero6 .h6-bust::after{scale:calc(.7 + .3*var(--rb,0));opacity:var(--rb,0)}
 html:not(#ka) body.intro-seq .hero6 .h6-brand{transition:none!important}
+
+/* v220 Zonen-Punkte: sanftes, langsames An- und Abschwellen statt eines sich lösenden Rings */
+@keyframes zt-breathe{0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,0),0 0 3px 0 rgba(255,255,255,.18)}50%{box-shadow:0 0 0 4px rgba(255,255,255,.26),0 0 13px 4px rgba(255,255,255,.55)}}
+html:not(#ka):not(.calm) .zt-item:not(.on) .zt-dot::before{animation:zt-breathe 4.6s ease-in-out infinite}
