@@ -651,8 +651,9 @@ function ka_view_contact() {
       <input type="hidden" name="action" value="ka_contact">
       <input type="hidden" name="ka_lang" value="<?php echo esc_attr( ka_lang() ); ?>">
       <input type="hidden" name="ka_back" value="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>">
-      <?php wp_nonce_field( 'ka_contact', 'ka_nonce' ); ?>
-      <p id="note" class="form-note<?php echo 'sent' === $ka ? ' ok' : ( $ka ? ' err' : '' ); ?>" role="status" tabindex="-1"<?php echo $ka ? '' : ' hidden'; ?>><?php echo 'sent' === $ka ? ka( 'kon_ok' ) : ( $ka ? ka( 'kon_err' ) : '' ); ?></p>
+      <?php wp_nonce_field( 'ka_contact', 'ka_nonce' ); $ka_t = time(); ?>
+      <input type="hidden" name="ka_ts" value="<?php echo esc_attr( $ka_t . '.' . wp_hash( 'ka_ts|' . $ka_t ) ); ?>">
+      <p id="note" class="form-note<?php echo ( 'sent' === $ka || 'check' === $ka ) ? ' ok' : ( $ka ? ' err' : '' ); ?>" role="status" tabindex="-1"<?php echo $ka ? '' : ' hidden'; ?>><?php echo 'sent' === $ka ? ka( 'kon_ok' ) : ( 'check' === $ka ? ka( 'kon_check' ) : ( $ka ? ka( 'kon_err' ) : '' ) ); ?></p>
       <div class="hp" aria-hidden="true"><label><?php echo esc_html( ka_t( 'Bitte leer lassen' ) ); ?><input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label for="vorname"><?php echo esc_html( ka_t( 'Vorname' ) ); ?><input id="vorname" name="vorname" autocomplete="given-name" required></label>
       <label for="nachname"><?php echo esc_html( ka_t( 'Nachname' ) ); ?><input id="nachname" name="nachname" autocomplete="family-name" required></label>

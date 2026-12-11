@@ -227,6 +227,7 @@ Ich dokumentiere jede Behandlung genau und sage Dir, worauf Du danach achten sol
 	$add( $s, 'kon_consent', 'Text der Einwilligung', 'area', 'Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verarbeitet werden. Mehr dazu steht in der Datenschutzerklärung.' );
 	$add( $s, 'kon_send', 'Beschriftung des Absende-Knopfs', 'text', 'Anfrage senden' );
 	$add( $s, 'kon_ok', 'Meldung nach dem Absenden', 'text', 'Danke, Deine Nachricht ist bei mir angekommen. Ich melde mich persönlich bei Dir.' );
+	$add( $s, 'kon_check', 'Meldung: Bestätigungs-E-Mail verschickt', 'text', 'Fast geschafft: Ich habe Dir eine E-Mail geschickt. Bitte klicke dort auf den Bestätigungslink, dann geht Deine Anfrage bei mir ein. Schau bitte auch im Spam-Ordner nach.' );
 	$add( $s, 'kon_err', 'Meldung bei Fehlern', 'text', 'Das hat leider nicht geklappt. Bitte fülle alle Felder aus und stimme der Datenverarbeitung zu, oder schreibe mir direkt.' );
 
 	return $f;

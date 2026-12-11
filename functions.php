@@ -132,6 +132,17 @@ function ka_contact_handler() {
 		wp_safe_redirect( add_query_arg( 'ka', 'sent', $back ) . '#kontakt' );
 		exit;
 	}
+	// Mindestzeit: Das Formular wird erst nach ein paar Sekunden akzeptiert (Zeitstempel ist serverseitig signiert).
+	$ts = isset( $_POST['ka_ts'] ) ? sanitize_text_field( wp_unslash( $_POST['ka_ts'] ) ) : '';
+	$parts = explode( '.', $ts );
+	if ( 2 !== count( $parts ) || ! hash_equals( wp_hash( 'ka_ts|' . $parts[0] ), $parts[1] ) ) { $fail(); }
+	$age = time() - (int) $parts[0];
+	if ( $age < 4 || $age > 3 * DAY_IN_SECONDS ) { $fail(); }
+	// Mengenbegrenzung: höchstens 3 Anfragen pro Stunde und Absender.
+	$ip   = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '';
+	$rkey = 'ka_rl_' . md5( $ip . wp_salt() );
+	$cnt  = (int) get_transient( $rkey );
+	if ( $cnt >= 3 ) { $fail(); }
 	$first = isset( $_POST['vorname'] ) ? sanitize_text_field( wp_unslash( $_POST['vorname'] ) ) : '';
 	$last  = isset( $_POST['nachname'] ) ? sanitize_text_field( wp_unslash( $_POST['nachname'] ) ) : '';
 	$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
@@ -139,16 +150,49 @@ function ka_contact_handler() {
 	if ( '' === $first || '' === $last || ! is_email( $email ) || '' === $msg || empty( $_POST['consent'] ) ) {
 		$fail();
 	}
-	$lang    = isset( $_POST['ka_lang'] ) && in_array( $_POST['ka_lang'], array( 'en', 'es' ), true ) ? sanitize_key( wp_unslash( $_POST['ka_lang'] ) ) : 'de';
-	$subject = 'Terminanfrage über die Website' . ( 'de' !== $lang ? ' (' . strtoupper( $lang ) . ')' : '' );
-	$body    = "Name: $first $last\nE-Mail: $email\n\n$msg\n\nDie Person hat der Verarbeitung ihrer Angaben zur Beantwortung der Anfrage zugestimmt.";
-	$headers = array( 'Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . $first . ' ' . $last . ' <' . $email . '>' );
-	$ok = wp_mail( ka_raw( 'email' ), $subject, $body, $headers );
-	wp_safe_redirect( add_query_arg( 'ka', $ok ? 'sent' : 'error', $back ) . '#kontakt' );
+	set_transient( $rkey, $cnt + 1, HOUR_IN_SECONDS );
+	$lang  = isset( $_POST['ka_lang'] ) && in_array( $_POST['ka_lang'], array( 'en', 'es' ), true ) ? sanitize_key( wp_unslash( $_POST['ka_lang'] ) ) : 'de';
+	// Bestätigung per E-Mail: Die Anfrage wird erst weitergeleitet, wenn die Person den Link in der Bestätigungsmail anklickt.
+	$token = wp_generate_password( 32, false, false );
+	set_transient( 'ka_pend_' . $token, array( 'first' => $first, 'last' => $last, 'email' => $email, 'msg' => $msg, 'lang' => $lang, 'back' => $back ), 2 * DAY_IN_SECONDS );
+	$link = add_query_arg( array( 'action' => 'ka_confirm', 't' => $token ), admin_url( 'admin-post.php' ) );
+	$brand = wp_specialchars_decode( ka_raw( 'brand' ), ENT_QUOTES );
+	if ( 'en' === $lang ) {
+		$sub = 'Please confirm your request – ' . $brand;
+		$txt = "Hello $first,\n\nplease confirm your request by clicking this link (valid for 48 hours):\n\n$link\n\nIf you did not send a request, simply ignore this email.\n\n$brand";
+	} elseif ( 'es' === $lang ) {
+		$sub = 'Confirma tu solicitud – ' . $brand;
+		$txt = "Hola $first,\n\nconfirma tu solicitud con este enlace (válido durante 48 horas):\n\n$link\n\nSi no has enviado ninguna solicitud, ignora este correo.\n\n$brand";
+	} else {
+		$sub = 'Bitte bestätige Deine Anfrage – ' . $brand;
+		$txt = "Hallo $first,\n\nbitte bestätige Deine Anfrage mit einem Klick auf diesen Link (48 Stunden gültig):\n\n$link\n\nWenn Du keine Anfrage gesendet hast, ignoriere diese E-Mail einfach.\n\n$brand";
+	}
+	$ok = wp_mail( $email, $sub, $txt, array( 'Content-Type: text/plain; charset=UTF-8' ) );
+	wp_safe_redirect( add_query_arg( 'ka', $ok ? 'check' : 'error', $back ) . '#kontakt' );
 	exit;
 }
 add_action( 'admin_post_nopriv_ka_contact', 'ka_contact_handler' );
 add_action( 'admin_post_ka_contact', 'ka_contact_handler' );
+
+/* Klick auf den Bestätigungslink: erst jetzt geht die Anfrage an die Praxis. */
+function ka_confirm_handler() {
+	$token = isset( $_GET['t'] ) ? preg_replace( '/[^A-Za-z0-9]/', '', wp_unslash( $_GET['t'] ) ) : '';
+	$d     = '' !== $token ? get_transient( 'ka_pend_' . $token ) : false;
+	if ( ! is_array( $d ) ) {
+		wp_safe_redirect( add_query_arg( 'ka', 'error', home_url( '/' ) ) . '#kontakt' );
+		exit;
+	}
+	delete_transient( 'ka_pend_' . $token );
+	$lang    = $d['lang'];
+	$subject = 'Terminanfrage über die Website' . ( 'de' !== $lang ? ' (' . strtoupper( $lang ) . ')' : '' );
+	$body    = "Name: {$d['first']} {$d['last']}\nE-Mail: {$d['email']} (per Bestätigungslink verifiziert)\n\n{$d['msg']}\n\nDie Person hat der Verarbeitung ihrer Angaben zur Beantwortung der Anfrage zugestimmt.";
+	$headers = array( 'Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . $d['first'] . ' ' . $d['last'] . ' <' . $d['email'] . '>' );
+	$ok = wp_mail( ka_raw( 'email' ), $subject, $body, $headers );
+	wp_safe_redirect( add_query_arg( 'ka', $ok ? 'sent' : 'error', $d['back'] ) . '#kontakt' );
+	exit;
+}
+add_action( 'admin_post_nopriv_ka_confirm', 'ka_confirm_handler' );
+add_action( 'admin_post_ka_confirm', 'ka_confirm_handler' );
 
 
 
