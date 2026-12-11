@@ -316,6 +316,7 @@ function ka_view_home() {
   $tu = static function ( $f ) { return esc_url( get_theme_file_uri( 'assets/' . $f ) ); };
   $turn = '<svg class="tl-turn" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>';
   $pl = static function ( $t ) { return preg_replace( '/(Würzburg|München|Munich|Múnich|Valencia|Berlin|Berlín|Kreuzberg Ästhetik)/u', '<i class="pl">$1</i>', str_replace( ' / ', '<br>', esc_html( $t ) ) ); };
+  $pl = static function ( $t ) use ( $pl ) { return preg_replace( '/\s+(<i class="pl">Valencia<\/i>)$/u', '<br>$1', $pl( $t ) ); };
   $bg = static function ( $f, $pos, $size = '' ) use ( $tu ) { return 'background-image:url(' . $tu( $f ) . ');background-position:' . $pos . ( $size ? ';background-size:' . $size : '' ); };
   ?>
   <div class="wrap tl-wrap">
@@ -411,7 +412,7 @@ function ka_story_blocks( $html, $tl ) {
 	$flush = function () use ( &$out, &$open, &$buf, &$newp, $tl ) {
 		if ( '' === $buf ) { return; }
 		if ( null === $open || $open < 0 ) { $out .= '<p>' . trim( $buf ) . '</p>'; }
-		else { $t = str_replace( ' / ', ' ', $tl[ $open ][0] ); $out .= '<div class="st-block' . ( $newp ? ' st-newp' : '' ) . '" data-st="' . (int) $open . '"><h4 class="st-h">' . preg_replace( '/\s+(Valencia)$/u', '<br>$1', esc_html( $t ) ) . '</h4><p>' . trim( $buf ) . '</p></div>'; }
+		else { $t = str_replace( ' / ', ' ', $tl[ $open ][0] ); $out .= '<div class="st-block' . ( $newp ? ' st-newp' : '' ) . '" data-st="' . (int) $open . '"><h4 class="st-h">' . esc_html( $t ) . '</h4><p>' . trim( $buf ) . '</p></div>'; }
 		$buf = '';
 	};
 	foreach ( $groups as $g ) {
