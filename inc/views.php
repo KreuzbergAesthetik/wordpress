@@ -183,7 +183,7 @@ function ka_contact_band( $with_next = true ) {
 /** Teaser-Kacheln der Startseite. */
 /** Startseite: Büste mit Zonen, Linien führen zu Behandlung, Preis und Muskelatlas. */
 function ka_zone_plate() {
-	$pos = array( array( 'l', .52, .35 ), array( 'r', .76, .47 ), array( 'r', .64, .56 ), array( 'l', .52, .66 ), array( 'r', .50, .86 ) );
+	$pos = array( array( 'l', .52, .35 ), array( 'l', .31, .47 ), array( 'r', .64, .56 ), array( 'l', .52, .66 ), array( 'r', .50, .86 ) );
 	$z   = array();
 	foreach ( ka_lines( 'zones' ) as $i => $l ) {
 		if ( ! isset( $pos[ $i ] ) ) { break; }
