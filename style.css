@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 221
+Version: 222
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -6951,3 +6951,38 @@ html:not(#ka):not(.calm) .zt-item:not(.on) .zt-dot::after{animation:zt-halo 2.2s
 
 /* v220 Logo-Ring und Büste exakt auf einer Mittellinie: Ringmitte fest auf 50 % der Büstenfläche (die Bildachse liegt dort), statt per Skript gemessen */
 html:not(#ka):not(#kb):not(#kc):not(#kd) .hero6 .h6-bust::before,html:not(#ka):not(#kb):not(#kc):not(#kd) .hero6 .h6-bust::after{left:50%}
+
+/* v220 Muskelatlas: Farbcodierung in der Reglerleiste – jede Gruppe blass in ihrer Farbe, die Auswahl kräftig */
+html #kafix-mimik .kafix-bar .kafix-seg[data-grp=t]{--gc:light-dark(#1a45a6,#8aaeea);--gt:light-dark(#fff,#012265)}
+html #kafix-mimik .kafix-bar .kafix-seg[data-grp=r]{--gc:light-dark(#b4547a,#e7a9c2);--gt:light-dark(#fff,#4a1330)}
+html #kafix-mimik .kafix-bar .kafix-seg[data-grp=c]{--gc:light-dark(#009b77,#4fd1ae);--gt:light-dark(#fff,#04372b)}
+html #kafix-mimik .kafix-bar .kafix-seg[data-grp]{background:color-mix(in srgb,var(--gc) 16%,light-dark(#fff,#0d2f86));border-color:color-mix(in srgb,var(--gc) 38%,transparent)}
+html #kafix-mimik .kafix-bar .kafix-seg[data-grp] button{color:var(--gc)}
+html #kafix-mimik .kafix-bar .kafix-seg[data-grp] button[aria-checked=true]{background:var(--gc);color:var(--gt)}
+
+/* v220 Muskelatlas: Pfeilspitzen an den Kategorie- und Muskelzeilen weiter nach innen, nicht am Rand */
+html #kafix-mimik .kafix-regbtn::after{margin-right:18px}
+html #kafix-mimik .kafix-regbtn[aria-expanded=false]::after{margin-right:18px}
+html #kafix-mimik .kafix-chevron{margin-right:16px}
+html #kafix-mimik select.kafix-catsel{appearance:none;-webkit-appearance:none;padding-right:50px!important;background-repeat:no-repeat!important;background-position:right 22px center!important;background-size:14px 9px!important}
+html:not([data-theme="dark"]) #kafix-mimik select.kafix-catsel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%23012265' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
+html[data-theme="dark"] #kafix-mimik select.kafix-catsel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%23e7efff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
+/* v220 Muskelatlas: die kleinen Farbpunkte über den Reglern entfallen (die Leiste selbst trägt jetzt die Farbe) */
+html #kafix-mimik .kafix-bar .kafix-vrow>i{display:none}
+
+/* v220 Muskelatlas: mehr Abstand zwischen Reglerleiste und Halsmuskeln */
+html #kafix-mimik .kafix-paper{padding-bottom:74px}
+html #kafix-mimik .kafix-paper .kafix-bar{bottom:16px}
+html #kafix-mimik .kafix-paper .kafix-skulltoggle{bottom:16px}
+
+/* v220 Hero: Schlagwörter und Titel als Einheit – Quicksand, nicht kursiv, Breite wie der Titel (Schriftgröße setzt das Skript) */
+html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not([data-theme="dark"]) .hero6 .h6-tag{font-family:var(--sans);font-style:normal;font-weight:600;line-height:1.3;white-space:nowrap}
+html:not(#ka) .hero6 .h6-brand{white-space:nowrap}
+
+/* v220 Breit/Querformat: Karte endet direkt am Sockel (--cut setzt das Skript), Sockel etwas höher sichtbar */
+@media (min-width:701px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg) .hero6 .h6-card{background:none!important;box-shadow:none!important;isolation:isolate}
+  html:not(#ka) .hero6 .h6-card::before{content:"";position:absolute;inset:0 0 var(--cut,0px) 0;border-radius:44px;background:#fff;box-shadow:0 40px 60px -30px rgba(1,34,101,.35),0 14px 30px rgba(1,34,101,.10);z-index:-1;pointer-events:none}
+  html:not(#ka)[data-theme="dark"] .hero6 .h6-card::before{background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.03));box-shadow:0 30px 50px -34px rgba(0,6,40,.55),0 0 0 1px rgba(207,218,243,.16)}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh) .hero6 .h6-img{-webkit-mask-image:linear-gradient(180deg,#000 90%,rgba(0,0,0,.4) 94.5%,rgba(0,0,0,.07) 98%,transparent 99.8%)!important;mask-image:linear-gradient(180deg,#000 90%,rgba(0,0,0,.4) 94.5%,rgba(0,0,0,.07) 98%,transparent 99.8%)!important}
+}
