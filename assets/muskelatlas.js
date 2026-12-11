@@ -229,6 +229,31 @@ regions.forEach(([title,items],ri)=>{
   detailsById.set(t.id,{row,btn,info});regionOf.set(t.id,[region,hb]);
  });
 });
+
+const paperEl=svg.closest('.kafix-paper'),panelEl=mobileDetail.parentNode;
+function placePop(t){
+ const mob=getComputedStyle(list).display==='none';
+ if(!mob||!t){if(mobileDetail.parentNode!==panelEl)panelEl.append(mobileDetail);mobileDetail.classList.remove('is-pop');mobileDetail.style.cssText='';return}
+ if(mobileDetail.parentNode!==paperEl)paperEl.append(mobileDetail);
+ let x=1e9,y=1e9,x2=-1e9,y2=-1e9;
+ svg.querySelectorAll('.kafix-muscle.is-on').forEach(m=>{const r=m.getBoundingClientRect();if(!r.width)return;x=Math.min(x,r.left);y=Math.min(y,r.top);x2=Math.max(x2,r.right);y2=Math.max(y2,r.bottom)});
+ const pr=paperEl.getBoundingClientRect();
+ mobileDetail.classList.add('is-pop');mobileDetail.style.cssText='visibility:hidden';
+ if(!isFinite(x)||x2<0){x=pr.left+pr.width/2;x2=x;y=pr.top+pr.height/2;y2=y}
+ const sr=svg.getBoundingClientRect();
+ const cx=(x+x2)/2-pr.left,w=pr.width-16;
+ const sb=sr.bottom-y2-12,sa=y-sr.top-12;
+ const below=sb>=sa||sb>=170;
+ const room=Math.max(110,Math.min(below?sb:sa,pr.height*.62));
+ mobileDetail.style.cssText='visibility:hidden;--ph:'+Math.round(room)+'px';
+ const h=Math.min(mobileDetail.offsetHeight,room);
+ let top=below?(y2-pr.top+10):(y-pr.top-10-h);
+ top=Math.max(6,top);
+ const arrow=Math.max(18,Math.min(w-18,cx-8));
+ mobileDetail.style.cssText='left:8px;width:'+w+'px;top:'+top+'px;--ar:'+arrow+'px;--ph:'+Math.round(room)+'px';
+ mobileDetail.classList.toggle('pop-up',!below);
+ const close=mobileDetail.querySelector('.kafix-pop-x')||html('button','kafix-pop-x','×',mobileDetail);close.type='button';close.setAttribute('aria-label','Schließen');close.onclick=()=>choose('');if(!mobileDetail.querySelector('.kafix-pop-ar'))html('i','kafix-pop-ar','',mobileDetail);
+}
 let selected='';
 window.kaAtlasChoose=id=>choose(id);
 function choose(id){
@@ -253,6 +278,7 @@ function choose(id){
   html('h3','',t.title,mobileDetail);
   const info=makeDetail(t);info.querySelector('.kafix-latin').remove();mobileDetail.append(info);
  }
+ placePop(t);
  $('#kafix-live').textContent=t?t.title+'. '+T('Hervorgehoben')+': '+t.brief+'.':T('Alle Muskeln werden angezeigt.');
 }
 catSels.forEach(c=>c.addEventListener('change',()=>choose(c.value)));
