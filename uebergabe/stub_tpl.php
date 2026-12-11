@@ -3,7 +3,7 @@ define('ABSPATH','/');define('KA_DRAFT',false);
 function esc_url($u){return $u;} function esc_html($s){return htmlspecialchars($s,ENT_QUOTES,'UTF-8',false);} function esc_attr($s){return htmlspecialchars($s,ENT_QUOTES);}
 function esc_textarea($s){return htmlspecialchars($s);}
 function get_theme_file_uri($p){return $p;} function get_theme_file_path($p){return __DIR__.'/'.$p;} function home_url($p=''){return $p;} function admin_url($p=''){return '/'.$p;}
-function wp_nonce_field(){echo '<input type="hidden" name="ka_nonce" value="x">';} function sanitize_key($s){return $s;} function wp_unslash($s){return $s;}
+function wp_hash($s){return "x";} function wp_nonce_field(){echo '<input type="hidden" name="ka_nonce" value="x">';} function sanitize_key($s){return $s;} function wp_unslash($s){return $s;}
 function get_option($k,$d=null){return $d;} function wp_kses($s,$a){return strip_tags($s,'<strong><em><br>');} function wp_kses_post($s){return $s;}
 function wpautop($s){$p=preg_split('/\n\s*\n/',trim($s));return implode("\n",array_map(fn($x)=>'<p>'.trim($x).'</p>',$p));}
 function antispambot($s){return $s;} function wp_strip_all_tags($s){return strip_tags($s);} function wp_json_encode($d,$f=0){return json_encode($d,$f);}

@@ -232,6 +232,7 @@ function ka_view_home() {
       <figure class="h6-bust" aria-hidden="true">
         <img class="h6-img h6-img-l" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust.webp' ) ); ?>" width="1120" height="1452" alt="" fetchpriority="high">
         <img class="h6-img h6-img-d" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust-dark.webp' ) ); ?>" width="1120" height="1452" alt="" loading="lazy">
+        <img class="h6-img h6-img-p" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust-card.webp' ) ); ?>" width="1012" height="1412" alt="" loading="lazy">
       </figure>
       <div class="h6-copy">
         <p class="h6-tag"><?php echo ka_inline( 'hero_tag' ); ?></p>
