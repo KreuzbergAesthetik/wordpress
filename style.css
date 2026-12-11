@@ -7059,3 +7059,12 @@ html:not(#ka) .hero6 .h6-brand{white-space:nowrap}
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks) .hero6 .h6-actions::before{width:calc((100vw - 36px)*.66 + 13px + 30px)}
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks) .hero6 .h6-actions::after{left:50%;right:auto;transform:translateX(-50%);width:calc((100vw - 36px)*.66 + 13px + 22px)}
 }
+
+/* v220 Hochformat: Ortszeile liegt unter der Karte (die Karte endet weiter mittig am Sockel), sie vergrössert die Karte nicht */
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt) .hero6 .h6-loc{height:0!important;line-height:20px!important;margin:calc(var(--ah,18px) + 20px) 0 0!important;overflow:visible;position:relative;z-index:2}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku) .hero6 .h6-loc{margin:0!important;transform:translateY(calc(var(--ah,18px) + 22px))}
+}
+@media (max-width:700px){ html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv) .hero6 .h6-card{margin-bottom:26px} }
