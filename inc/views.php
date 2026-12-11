@@ -183,7 +183,7 @@ function ka_contact_band( $with_next = true ) {
 /** Teaser-Kacheln der Startseite. */
 /** Startseite: Büste mit Zonen, Linien führen zu Behandlung, Preis und Muskelatlas. */
 function ka_zone_plate() {
-	$pos = array( array( 'l', .52, .35 ), array( 'r', .76, .47 ), array( 'r', .64, .56 ), array( 'l', .52, .66 ), array( 'r', .50, .86 ) );
+	$pos = array( array( 'l', .52, .35 ), array( 'l', .31, .47 ), array( 'r', .64, .56 ), array( 'l', .52, .66 ), array( 'r', .50, .86 ) );
 	$z   = array();
 	foreach ( ka_lines( 'zones' ) as $i => $l ) {
 		if ( ! isset( $pos[ $i ] ) ) { break; }
@@ -232,6 +232,7 @@ function ka_view_home() {
       <figure class="h6-bust" aria-hidden="true">
         <img class="h6-img h6-img-l" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust.webp' ) ); ?>" width="1120" height="1452" alt="" fetchpriority="high">
         <img class="h6-img h6-img-d" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust-dark.webp' ) ); ?>" width="1120" height="1452" alt="" loading="lazy">
+        <img class="h6-img h6-img-p" src="<?php echo esc_url( get_theme_file_uri( 'assets/hero-bust-card.webp' ) ); ?>" width="1012" height="1412" alt="" loading="lazy">
       </figure>
       <div class="h6-copy">
         <p class="h6-tag"><?php echo ka_inline( 'hero_tag' ); ?></p>
@@ -651,8 +652,9 @@ function ka_view_contact() {
       <input type="hidden" name="action" value="ka_contact">
       <input type="hidden" name="ka_lang" value="<?php echo esc_attr( ka_lang() ); ?>">
       <input type="hidden" name="ka_back" value="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>">
-      <?php wp_nonce_field( 'ka_contact', 'ka_nonce' ); ?>
-      <p id="note" class="form-note<?php echo 'sent' === $ka ? ' ok' : ( $ka ? ' err' : '' ); ?>" role="status" tabindex="-1"<?php echo $ka ? '' : ' hidden'; ?>><?php echo 'sent' === $ka ? ka( 'kon_ok' ) : ( $ka ? ka( 'kon_err' ) : '' ); ?></p>
+      <?php wp_nonce_field( 'ka_contact', 'ka_nonce' ); $ka_t = time(); ?>
+      <input type="hidden" name="ka_ts" value="<?php echo esc_attr( $ka_t . '.' . wp_hash( 'ka_ts|' . $ka_t ) ); ?>">
+      <p id="note" class="form-note<?php echo ( 'sent' === $ka || 'check' === $ka ) ? ' ok' : ( $ka ? ' err' : '' ); ?>" role="status" tabindex="-1"<?php echo $ka ? '' : ' hidden'; ?>><?php echo 'sent' === $ka ? ka( 'kon_ok' ) : ( 'check' === $ka ? ka( 'kon_check' ) : ( $ka ? ka( 'kon_err' ) : '' ) ); ?></p>
       <div class="hp" aria-hidden="true"><label><?php echo esc_html( ka_t( 'Bitte leer lassen' ) ); ?><input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label for="vorname"><?php echo esc_html( ka_t( 'Vorname' ) ); ?><input id="vorname" name="vorname" autocomplete="given-name" required></label>
       <label for="nachname"><?php echo esc_html( ka_t( 'Nachname' ) ); ?><input id="nachname" name="nachname" autocomplete="family-name" required></label>

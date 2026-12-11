@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 222
+Version: 223
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -6985,4 +6985,198 @@ html:not(#ka) .hero6 .h6-brand{white-space:nowrap}
   html:not(#ka) .hero6 .h6-card::before{content:"";position:absolute;inset:0 0 var(--cut,0px) 0;border-radius:44px;background:#fff;box-shadow:0 40px 60px -30px rgba(1,34,101,.35),0 14px 30px rgba(1,34,101,.10);z-index:-1;pointer-events:none}
   html:not(#ka)[data-theme="dark"] .hero6 .h6-card::before{background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.03));box-shadow:0 30px 50px -34px rgba(0,6,40,.55),0 0 0 1px rgba(207,218,243,.16)}
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh) .hero6 .h6-img{-webkit-mask-image:linear-gradient(180deg,#000 90%,rgba(0,0,0,.4) 94.5%,rgba(0,0,0,.07) 98%,transparent 99.8%)!important;mask-image:linear-gradient(180deg,#000 90%,rgba(0,0,0,.4) 94.5%,rgba(0,0,0,.07) 98%,transparent 99.8%)!important}
+}
+
+/* v220 Hochformat (Handy): Titel und Schlagwörter oben als Einheit, darunter die Büste mit überstehendem Sockel, Karte endet auf halber Sockelhöhe, Knöpfe mittig auf der Kartenkante */
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl) .hero6 .h6-card{padding:26px 0 0!important;overflow:visible}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl) .hero6 .h6-copy{display:contents}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl) .hero6 .h6-brand{order:1;margin:0!important;padding:0 20px;text-align:center}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl) .hero6 .h6-tag{order:2;margin:6px 0 0!important;padding:0 20px!important;text-align:center;text-transform:uppercase;font-weight:500}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not([data-theme="dark"]) .hero6 .h6-tag::before{content:"- "}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not([data-theme="dark"]) .hero6 .h6-tag::after{content:" -"}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl) .hero6 .h6-lead{order:0}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl) .hero6 .h6-bust{order:3}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl) .hero6 .h6-actions{order:4;position:relative;z-index:3;margin:var(--am,0px) 0 calc(var(--ah,18px)*-1)!important;padding:0 20px}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl) .hero6 .h6-bust{margin-top:-14px}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not([data-theme="dark"]) .hero6 .h6-btn-line{background:#fff!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl)[data-theme="dark"] .hero6 .h6-btn-line{background:#0f1a3c!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl)[data-theme="dark"] .hero6 .h6-tag{display:block;width:fit-content;justify-self:center;margin:8px auto 0!important;padding:.4em .9em!important}
+}
+
+/* v220 Zonen Hochformat: Beschriftungslinie mit Knick (schräg vom Punkt, dann waagerecht zum Kasten) */
+@media (max-width:700px) and (orientation:portrait){
+  html:not(#ka) .zt-item.zt-kink .zt-pop{translate:0 calc(var(--k,.5)*-100% + var(--dy,0px))}
+  html:not(#ka) .zt-item.zt-kink .zt-pop::before{width:calc(var(--g,34px) - var(--kd,22px))}
+  html:not(#ka) .zt-item.zt-kink .zt-pop::after{content:"";position:absolute;top:calc(var(--k,.5)*100%);height:1px;width:calc(var(--kd,22px)*1.4142);background:#012265}
+  html:not(#ka)[data-theme="dark"] .zt-item.zt-kink .zt-pop::after{background:#dfe7f8}
+  html:not(#ka) .zt-item.zt-kink.zt-r .zt-pop::after{right:calc(100% + var(--g,34px) - var(--kd,22px));transform-origin:100% 50%;transform:rotate(calc(var(--ks,1)*45deg))}
+  html:not(#ka) .zt-item.zt-kink.zt-l .zt-pop::after{left:calc(100% + var(--g,34px) - var(--kd,22px));transform-origin:0 50%;transform:rotate(calc(var(--ks,1)*-45deg))}
+}
+
+/* v220 Hochformat nach Vorlage: grössere Büste, Ring und Sockel (Sockel ≈ 0,73 der Kartenbreite), kleinere Knöpfe */
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km) .hero6 .h6-bust{height:clamp(340px,104vw,470px)}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km) .hero6 .h6-bust::before,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km) .hero6 .h6-bust::after{height:70%}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km) .hero6 .h6-actions{gap:13px;justify-content:center}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km) .hero6 .h6-actions .h6-btn{flex:0 0 auto;width:calc((100vw - 36px)*.33);min-height:0;height:calc((100vw - 36px)*.099);padding:0 6px;font-size:clamp(12px,3.6vw,15px);white-space:nowrap}
+}
+
+/* v220 Hochformat nach Vorlage (2): Ring höher, Titel schmaler, Knöpfe fest, Sockel nicht ausgeblendet */
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn) .hero6 .h6-bust::before,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn) .hero6 .h6-bust::after{top:34%!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn) .hero6 .h6-brand,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn) .hero6 .h6-tag{padding-left:32px!important;padding-right:32px!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn) .hero6 .h6-tag{font-weight:400}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn) .hero6 .h6-actions{gap:13px!important;justify-content:center!important;padding:0!important;flex-wrap:nowrap!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn) .hero6 .h6-actions .h6-btn,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn) .hero6 .h6-actions a{flex:0 0 auto!important;width:calc((100vw - 36px)*.33)!important;min-width:0!important;height:calc((100vw - 36px)*.099)!important;min-height:0!important;padding:0 4px!important;font-size:clamp(12px,3.6vw,15px)!important;white-space:nowrap;justify-content:center}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn) .hero6 .h6-img{-webkit-mask-image:linear-gradient(180deg,#000 90%,rgba(0,0,0,.4) 94.5%,rgba(0,0,0,.07) 98%,transparent 99.8%)!important;mask-image:linear-gradient(180deg,#000 90%,rgba(0,0,0,.4) 94.5%,rgba(0,0,0,.07) 98%,transparent 99.8%)!important}
+}
+
+/* v220 Hochformat nach Vorlage (3): Ring etwas tiefer, Knopfschrift kleiner */
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko) .hero6 .h6-bust::before,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko) .hero6 .h6-bust::after{top:39%!important}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko) .hero6 .h6-actions .h6-btn,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko) .hero6 .h6-actions a{font-size:clamp(11px,3.3vw,14px)!important;gap:5px}
+}
+
+/* v220 Hochformat (4): Titel, Schlagwörter und Büste nie breiter als die Karte */
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp) .hero6 .h6-brand,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp) .hero6 .h6-tag,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp) .hero6 .h6-bust,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp) .hero6 .h6-actions{min-width:0!important;max-width:100%!important;box-sizing:border-box}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp) .hero6 .h6-brand,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp) .hero6 .h6-tag,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp) .hero6 .h6-bust{width:100%}
+}
+@media (max-width:700px){ html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq)[data-theme="dark"] .hero6 .h6-tag{width:fit-content}}
+
+/* v220 Hochformat: Metallschild hinter den Knöpfen (wie die Beschriftung eines Kunstwerks), Ortszeile darunter */
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr) .hero6 .h6-actions{isolation:isolate}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr) .hero6 .h6-actions::before{content:"";position:absolute;z-index:-1;left:50%;transform:translateX(-50%);width:calc(100% - 4px);top:-9px;bottom:-9px;border-radius:5px;
+    background:linear-gradient(100deg,#aeb6c2 0%,#e9edf2 22%,#c4cbd5 48%,#f2f4f7 70%,#b3bbc7 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 -1px 0 rgba(60,70,90,.35),0 0 0 1px rgba(70,80,100,.4),0 6px 14px rgba(1,24,78,.28)}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr) .hero6 .h6-actions::after{content:"";position:absolute;z-index:-1;top:-5px;bottom:-5px;left:calc(2px + 4px);right:calc(2px + 4px);border-radius:3px;box-shadow:inset 0 0 0 1px rgba(70,80,100,.25);pointer-events:none}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr)[data-theme="dark"] .hero6 .h6-actions::before{background:linear-gradient(100deg,#5a6372 0%,#98a2b3 22%,#6c7585 48%,#a9b2c1 70%,#5c6575 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.5)}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr) .hero6 .h6-loc{display:block!important;order:5;margin:calc(var(--ah,18px) + 24px) 0 0!important;padding:0 20px;text-align:center;font-size:13px;letter-spacing:.04em}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks) .hero6 .h6-actions::before{width:calc((100vw - 36px)*.66 + 13px + 30px)}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks) .hero6 .h6-actions::after{left:50%;right:auto;transform:translateX(-50%);width:calc((100vw - 36px)*.66 + 13px + 22px)}
+}
+
+/* v220 Hochformat: Ortszeile liegt unter der Karte (die Karte endet weiter mittig am Sockel), sie vergrössert die Karte nicht */
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt) .hero6 .h6-loc{height:0!important;line-height:20px!important;margin:calc(var(--ah,18px) + 20px) 0 0!important;overflow:visible;position:relative;z-index:2}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku) .hero6 .h6-loc{margin:0!important;transform:translateY(calc(var(--ah,18px) + 22px))}
+}
+@media (max-width:700px){ html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv) .hero6 .h6-card{margin-bottom:26px} }
+
+/* v220 Hochformat, neues Design: Knöpfe im getönten Kopfstreifen unter den Schlagwörtern, darunter die Büste; kein Metallschild */
+@media (max-width:700px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-actions{order:3;margin:22px 0 0!important;padding:0!important;gap:14px!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-actions::before,html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-actions::after{content:none!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-actions .h6-btn,html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-actions a{width:calc((100vw - 36px)*.31)!important;height:34px!important;font-size:12.5px!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-actions .h6-btn svg,html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-actions a svg{display:none!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-loc{display:none!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust{order:4;margin-top:0!important;margin-bottom:calc(var(--am,0px) + var(--ah,18px))}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-card{margin-bottom:0}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-card::after{content:"";position:absolute;z-index:0;left:0;right:0;top:0;height:var(--hh,0px);background:#e4e9f1;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;pointer-events:none}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz)[data-theme="dark"] .hero6 .h6-card::after{background:rgba(255,255,255,.08)}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-brand,html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-tag,html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-actions{position:relative;z-index:1}
+}
+
+/* v220 Querformat/breit: rechte Kartenseite (Text und Knöpfe) grau hinterlegt, wie der Kopfstreifen im Hochformat */
+@media (min-width:701px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-card::after{content:"";position:absolute;z-index:0;top:0;right:0;bottom:var(--cut,0px);left:48%;background:#e4e9f1;border-top-right-radius:inherit;border-bottom-right-radius:inherit;pointer-events:none}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz)[data-theme="dark"] .hero6 .h6-card::after{background:rgba(255,255,255,.08)}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-copy{position:relative;z-index:1}
+}
+
+/* v220 Ring mit "BERLIN" im oberen Bogen (ausgespart, zeigt die Kartenfarbe) */
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::before,html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::after{-webkit-mask-image:url(assets/logo-berlin.png);mask-image:url(assets/logo-berlin.png)}
+
+/* v220 Hochformat: 1:1 nach Vorlage (alle Masse als Anteil der Kartenbreite --cw) */
+@media (max-width:700px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6{--cw:calc(100vw - 36px)}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-card{border-radius:calc(var(--cw)*.11)!important;padding:0!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-card::after{height:calc(var(--cw)*.4387)!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-brand{display:flex!important;align-items:center;justify-content:center;height:calc(var(--cw)*.12);margin:calc(var(--cw)*.084) 0 0!important;padding:0 calc(var(--cw)*.085)!important;line-height:1}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-tag{display:flex!important;align-items:center;justify-content:center;height:calc(var(--cw)*.06);margin:0!important;padding:0 calc(var(--cw)*.04)!important;line-height:1;font-weight:400;white-space:nowrap;background:none!important;border:0!important;box-shadow:none!important;width:100%!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-actions{margin:calc(var(--cw)*.057) 0 0!important;gap:calc(var(--cw)*.0435)!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-actions .h6-btn,html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-actions a{width:calc(var(--cw)*.2927)!important;height:calc(var(--cw)*.0712)!important;min-height:0!important;padding:0!important;font-size:calc(var(--cw)*.034)!important;font-weight:400!important;line-height:1}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz):not([data-theme="dark"]) .hero6 .h6-btn-line{background:transparent!important;border:1px solid #012265!important;color:#012265!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust{--bk:1!important;height:calc(var(--cw)*1.381)!important;margin:calc(var(--cw)*.0155) 0 calc(var(--cw)*-.1755)!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-img{top:0!important;height:calc(var(--cw)*1.381)!important;clip-path:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::before,html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::after{top:calc(var(--cw)*.451)!important;height:calc(var(--cw)*.774)!important;width:auto!important;left:50%!important}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-tag{display:block!important;line-height:calc(var(--cw)*.06)!important;text-align:center}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-brand{font-weight:400!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust{height:calc(var(--cw)*1.505)!important;margin:calc(var(--cw)*-.1069) 0 calc(var(--cw)*-.177)!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-img{height:calc(var(--cw)*1.505)!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::before,html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::after{top:calc(var(--cw)*.5734)!important}
+}
+
+/* v220 Hochformat: Büste (heller) und Sockel als eigenes Bild nach Vorlage */
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-img-p{display:none!important}
+@media (max-width:700px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-img-l,html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-img-d{display:none!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-img-p{display:block!important;position:absolute;left:0!important;top:calc(var(--cw)*.1104)!important;width:100%!important;height:calc(var(--cw)*1.395)!important;transform:none!important;translate:none!important;max-width:none}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz)[data-theme="dark"] .hero6 .h6-img-p{filter:brightness(.8) saturate(1.05)}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust{filter:none!important}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-brand{margin-top:calc(var(--cw)*.076)!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-tag{margin-top:calc(var(--cw)*.006)!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-actions{margin-top:calc(var(--cw)*.053)!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust{margin-top:calc(var(--cw)*-.1009)!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::before,html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::after{top:calc(var(--cw)*.539)!important}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::before,html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::after{top:calc(var(--cw)*.567)!important}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::before,html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::after{height:calc(var(--cw)*.852)!important}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::before,html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::after{top:calc(var(--cw)*.581)!important}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::before,html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::after{height:calc(var(--cw)*.759)!important}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::before,html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust::after{height:calc(var(--cw)*.789)!important;top:calc(var(--cw)*.571)!important}
+}
+
+/* v220 Hochformat: dünner Rahmen um die Karte; Titel in Lora */
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-brand{font-family:'Lora',Georgia,serif!important;font-weight:400!important}
+@media (max-width:700px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-card{outline:1px solid #0e0e0e;outline-offset:-1px}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz)[data-theme="dark"] .hero6 .h6-card{outline-color:rgba(223,231,248,.45)}
+}
+
+/* v220 Hochformat Dunkelmodus: dunklere Kartenfläche, damit die Büste und der helle Ring hervortreten */
+@media (max-width:700px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz)[data-theme="dark"] .hero6 .h6-card{background:#071641!important;box-shadow:0 18px 40px rgba(0,0,0,.45)!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz)[data-theme="dark"] .hero6 .h6-card::after{background:rgba(255,255,255,.1)}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz)[data-theme="dark"] .hero6 .h6-img-p{filter:brightness(.92) saturate(1.1) contrast(1.04)}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz)[data-theme="dark"] .hero6 .h6-tag{font-size:max(11px,calc(var(--cw)*.031))!important;letter-spacing:.14em!important;color:#9be8b0!important}
+}
+
+/* v220 Hochformat: Schattenwurf (hell) und Halo (dunkel) um Büste und Sockel */
+@media (max-width:700px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-img-p{filter:drop-shadow(calc(var(--cw)*.03) calc(var(--cw)*.03) calc(var(--cw)*.025) rgba(1,24,78,.34)) drop-shadow(calc(var(--cw)*.06) calc(var(--cw)*.06) calc(var(--cw)*.06) rgba(1,24,78,.16))}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz)[data-theme="dark"] .hero6 .h6-img-p{filter:brightness(.92) saturate(1.1) contrast(1.04) drop-shadow(0 0 calc(var(--cw)*.03) rgba(140,190,255,.55)) drop-shadow(0 0 calc(var(--cw)*.09) rgba(90,150,255,.4))}
+}
+
+/* v220 Hochformat: Sockel unten etwas ausfaden (Rahmen und Schatten wie zuvor) */
+@media (max-width:700px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-img-p{-webkit-mask-image:linear-gradient(180deg,#000 82%,rgba(0,0,0,.6) 91%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 82%,rgba(0,0,0,.6) 91%,transparent 100%)!important}
+}
+
+/* v220 Hochformat: Rahmen liegt hinter Büste und Sockel (Sockel vor Karte und Rahmen); Ausfaden beginnt erst unterhalb der Karte */
+@media (max-width:700px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-card{outline:none!important}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-card::before{content:""!important;display:block!important;position:absolute;inset:0;z-index:1;border:1px solid #0e0e0e;border-radius:inherit;background:none!important;box-shadow:none!important;pointer-events:none}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz)[data-theme="dark"] .hero6 .h6-card::before{border-color:rgba(223,231,248,.45)}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-bust{z-index:2}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-img-p{-webkit-mask-image:linear-gradient(180deg,#000 87%,rgba(0,0,0,.5) 93%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 87%,rgba(0,0,0,.5) 93%,transparent 100%)!important}
 }
