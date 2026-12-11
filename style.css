@@ -6997,7 +6997,6 @@ html:not(#ka) .hero6 .h6-brand{white-space:nowrap}
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not([data-theme="dark"]) .hero6 .h6-tag::after{content:" -"}
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl) .hero6 .h6-lead{order:0}
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl) .hero6 .h6-bust{order:3}
-  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl) .hero6 .h6-loc{display:none!important}
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl) .hero6 .h6-actions{order:4;position:relative;z-index:3;margin:var(--am,0px) 0 calc(var(--ah,18px)*-1)!important;padding:0 20px}
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl) .hero6 .h6-bust{margin-top:-14px}
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not([data-theme="dark"]) .hero6 .h6-btn-line{background:#fff!important}
@@ -7045,3 +7044,18 @@ html:not(#ka) .hero6 .h6-brand{white-space:nowrap}
   html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp) .hero6 .h6-brand,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp) .hero6 .h6-tag,html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp) .hero6 .h6-bust{width:100%}
 }
 @media (max-width:700px){ html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq)[data-theme="dark"] .hero6 .h6-tag{width:fit-content}}
+
+/* v220 Hochformat: Metallschild hinter den Knöpfen (wie die Beschriftung eines Kunstwerks), Ortszeile darunter */
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr) .hero6 .h6-actions{isolation:isolate}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr) .hero6 .h6-actions::before{content:"";position:absolute;z-index:-1;left:50%;transform:translateX(-50%);width:calc(100% - 4px);top:-9px;bottom:-9px;border-radius:5px;
+    background:linear-gradient(100deg,#aeb6c2 0%,#e9edf2 22%,#c4cbd5 48%,#f2f4f7 70%,#b3bbc7 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 -1px 0 rgba(60,70,90,.35),0 0 0 1px rgba(70,80,100,.4),0 6px 14px rgba(1,24,78,.28)}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr) .hero6 .h6-actions::after{content:"";position:absolute;z-index:-1;top:-5px;bottom:-5px;left:calc(2px + 4px);right:calc(2px + 4px);border-radius:3px;box-shadow:inset 0 0 0 1px rgba(70,80,100,.25);pointer-events:none}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr)[data-theme="dark"] .hero6 .h6-actions::before{background:linear-gradient(100deg,#5a6372 0%,#98a2b3 22%,#6c7585 48%,#a9b2c1 70%,#5c6575 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.5)}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr) .hero6 .h6-loc{display:block!important;order:5;margin:calc(var(--ah,18px) + 24px) 0 0!important;padding:0 20px;text-align:center;font-size:13px;letter-spacing:.04em}
+}
+@media (max-width:700px){
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks) .hero6 .h6-actions::before{width:calc((100vw - 36px)*.66 + 13px + 30px)}
+  html:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks) .hero6 .h6-actions::after{left:50%;right:auto;transform:translateX(-50%);width:calc((100vw - 36px)*.66 + 13px + 22px)}
+}
