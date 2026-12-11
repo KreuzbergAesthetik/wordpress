@@ -7160,3 +7160,9 @@ html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not
   html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz)[data-theme="dark"] .hero6 .h6-img-p{filter:brightness(.92) saturate(1.1) contrast(1.04)}
   html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz)[data-theme="dark"] .hero6 .h6-tag{font-size:max(11px,calc(var(--cw)*.031))!important;letter-spacing:.14em!important;color:#9be8b0!important}
 }
+
+/* v220 Hochformat: Schattenwurf (hell) und Halo (dunkel) um Büste und Sockel */
+@media (max-width:700px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-img-p{filter:drop-shadow(calc(var(--cw)*.03) calc(var(--cw)*.03) calc(var(--cw)*.025) rgba(1,24,78,.34)) drop-shadow(calc(var(--cw)*.06) calc(var(--cw)*.06) calc(var(--cw)*.06) rgba(1,24,78,.16))}
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz)[data-theme="dark"] .hero6 .h6-img-p{filter:brightness(.92) saturate(1.1) contrast(1.04) drop-shadow(0 0 calc(var(--cw)*.03) rgba(140,190,255,.55)) drop-shadow(0 0 calc(var(--cw)*.09) rgba(90,150,255,.4))}
+}
