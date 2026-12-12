@@ -276,7 +276,7 @@ function choose(id){
  mobileDetail.replaceChildren();
  if(t){
   html('h3','',t.title,mobileDetail);
-  const info=makeDetail(t);info.querySelector('.kafix-latin').remove();mobileDetail.append(info);
+  const info=makeDetail(t);mobileDetail.append(info);
  }
  placePop(t);
  $('#kafix-live').textContent=t?t.title+'. '+T('Hervorgehoben')+': '+t.brief+'.':T('Alle Muskeln werden angezeigt.');

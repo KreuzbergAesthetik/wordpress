@@ -386,3 +386,7 @@ html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-
   #kafix-mimik .kafix-pop-x{position:absolute;top:4px;right:6px;width:28px;height:28px;border:0;background:none;font:400 22px/1 var(--sans);color:var(--navy);cursor:pointer}
   #kafix-mimik .kafix-mobile-detail.is-pop h3{font-size:19px}
 }
+@container ka (max-width:570px){
+  #kafix-mimik .kafix-mobile-detail .kafix-latin{margin:0 0 8px;font-size:13px}
+  #kafix-mimik .kafix-mobile-detail h3{margin-bottom:1px}
+}
