@@ -350,7 +350,8 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
 (function(){
   function fit(){document.querySelectorAll('.about-head').forEach(function(h){var t=h.querySelector('.about-h2 span'),s=h.querySelector('.about-sub'),ss=s&&s.querySelector('span');if(!t||!ss||!t.offsetWidth)return;s.style.fontSize='20px';var w=ss.getBoundingClientRect().width;if(w)s.style.fontSize=(20*t.getBoundingClientRect().width/w).toFixed(2)+'px'})}
   window.addEventListener('resize',fit);window.addEventListener('hashchange',function(){setTimeout(fit,60)});if(window.MutationObserver)new MutationObserver(function(){fit()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit();setTimeout(fit,400);
+  if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(fit);if(document.fonts.load)document.fonts.load('400 40px Lora').then(fit,function(){});if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',fit)}fit();setTimeout(fit,400);setTimeout(fit,1500);setTimeout(fit,4000);
+  if(window.ResizeObserver){var hc=document.querySelector('.hero6 .h6-card');if(hc){var lw=hc.clientWidth;new ResizeObserver(function(){if(hc.clientWidth!==lw){lw=hc.clientWidth;fit()}}).observe(hc)}}
 })();
 
 /* Über mich: Werte als Kacheln, Text klappt darunter über die volle Breite auf */
@@ -860,7 +861,8 @@ t.addEventListener("click",function(e){var cm=e.target.closest(".tl-cmp");if(cm&
     }
   }
   window.addEventListener('resize',fit);window.addEventListener('hashchange',function(){setTimeout(fit,60)});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit();setTimeout(fit,400);
+  if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(fit);if(document.fonts.load)document.fonts.load('400 40px Lora').then(fit,function(){});if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',fit)}fit();setTimeout(fit,400);setTimeout(fit,1500);setTimeout(fit,4000);
+  if(window.ResizeObserver){var hc=document.querySelector('.hero6 .h6-card');if(hc){var lw=hc.clientWidth;new ResizeObserver(function(){if(hc.clientWidth!==lw){lw=hc.clientWidth;fit()}}).observe(hc)}}
 })();
 
 /* v218: Startseite – Büste mit Zonen: Punkte; Pop-up beim Überfahren, Fokus oder Antippen, beim Wegfahren wieder weg */
