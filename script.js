@@ -993,3 +993,29 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
   function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
   window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);upd();
 })();
+
+/* v226: Stationsbilder der Zeitleiste in voller Größe, losgelöst von der Karte */
+(function(){
+  var t=document.getElementById('tl');if(!t)return;
+  var de=(document.documentElement.lang||'de').slice(0,2),L={de:['Bild vergrößern','Schließen'],en:['Enlarge image','Close'],es:['Ampliar imagen','Cerrar']}[de]||['Bild vergrößern','Schließen'];
+  [].forEach.call(t.querySelectorAll('li.ka-card>.tl-back'),function(b){
+    var z=document.createElement('button');z.type='button';z.className='tl-zoom';z.setAttribute('aria-label',L[0]);z.title=L[0];
+    z.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+    b.appendChild(z);
+  });
+  var box=null,last=null;
+  function close(){if(!box)return;box.parentNode.removeChild(box);box=null;document.removeEventListener('keydown',key,true);if(last)try{last.focus()}catch(_){}}
+  function key(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}}
+  function open(back){
+    var imgs=[].slice.call(back.querySelectorAll('.tl-img')),figs=[];
+    imgs.forEach(function(i){var m=/url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(i).backgroundImage||'');if(!m)return;var em=i.querySelector('em');figs.push([m[1],em?em.textContent:'']);});
+    if(!figs.length)return;
+    box=document.createElement('div');box.className='ka-lb';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
+    var inner=document.createElement('div');inner.className='ka-lb-in'+(figs.length>1?' two':'');
+    figs.forEach(function(f){var fg=document.createElement('figure'),im=document.createElement('img');im.src=f[0];im.alt=f[1];fg.appendChild(im);if(f[1]){var c=document.createElement('figcaption');c.textContent=f[1];fg.appendChild(c)}inner.appendChild(fg)});
+    var x=document.createElement('button');x.type='button';x.className='ka-lb-x';x.setAttribute('aria-label',L[1]);x.textContent='×';
+    box.appendChild(inner);box.appendChild(x);document.body.appendChild(box);
+    box.addEventListener('click',close);document.addEventListener('keydown',key,true);x.focus();
+  }
+  t.addEventListener('click',function(e){var z=e.target.closest&&e.target.closest('.tl-zoom');if(!z)return;e.stopPropagation();e.preventDefault();last=z;open(z.closest('.tl-back'))},true);
+})();
