@@ -7266,3 +7266,15 @@ html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not
 @media (min-width:701px){.ka-lb-in.two{flex-direction:row;gap:18px}.ka-lb-in.two img{max-width:44vw;max-height:78vh}}
 .ka-lb-x{position:absolute;top:10px;right:14px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:300 30px/1 var(--sans,sans-serif);cursor:pointer}
 @media (prefers-reduced-motion:reduce){.ka-lb{animation:none}}
+
+/* v226 Rahmen um Hero-Karte (breit) und Zonen-Karte mit der Büste */
+@media (min-width:701px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-card::before{border:1px solid #0e0e0e!important}
+  html:not(#ka)[data-theme="dark"]:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-card::before{border-color:rgba(223,231,248,.45)!important}
+}
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .sum-lei .lei-sum{border:1px solid #0e0e0e!important}
+html:not(#ka)[data-theme="dark"]:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .sum-lei .lei-sum{border-color:rgba(223,231,248,.45)!important}
+@media (min-width:701px){
+  html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-card::after{box-shadow:inset -1px 0 0 #0e0e0e,inset 0 1px 0 #0e0e0e,inset 0 -1px 0 #0e0e0e!important}
+  html:not(#ka)[data-theme="dark"]:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-card::after{box-shadow:inset -1px 0 0 rgba(223,231,248,.45),inset 0 1px 0 rgba(223,231,248,.45),inset 0 -1px 0 rgba(223,231,248,.45)!important}
+}
