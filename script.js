@@ -63,7 +63,7 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
     M.k0=1;M.c0=null;M.c1=null;
     if(M.on&&slot&&slot.classList.contains('hero-brand')){
       var st0=slot.style.transform;slot.style.transform='';var r0=document.createRange();r0.selectNodeContents(slot);var rr0=r0.getBoundingClientRect();slot.style.transform=st0;M.k0=(rr0.width||M.w0)/M.w0;M.S0=rr0.top+rr0.height/2+(window.scrollY||0);
-      wm.style.color='';M.c1=(getComputedStyle(wm).color.match(/\d+(\.\d+)?/g)||[1,34,101]).map(Number);M.c0=(getComputedStyle(slot).color.match(/\d+(\.\d+)?/g)||[255,255,255]).map(Number);
+      wm.style.color='';M.c1=(getComputedStyle(wm).color.match(/\d+(\.\d+)?/g)||[1,34,101]).map(Number);M.c0=M.c1.slice();
     }
     if(M.on&&M.c0&&M.S0>M.top+30){PIN=Math.max(180,Math.min(PIN,Math.round((M.S0-(M.top+29))*3.4)));COLLAPSE_AT=PIN+140;document.documentElement.style.setProperty('--pinlen',Math.max(0,PIN-(M.on?pt0:0))+'px')}
     document.body.classList.toggle('wmfly',M.on&&!!M.c0);
