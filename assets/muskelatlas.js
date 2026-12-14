@@ -246,11 +246,11 @@ function placePop(t){
  const cx=(x+x2)/2-pr.left,w=pr.width-16;
  const sb=sr.bottom-y2-12,sa=y-sr.top-12;
  const below=sb>=sa||sb>=170;
- const room=Math.max(110,Math.min(below?sb:sa,pr.height*.62));
+ const room=Math.max(250,Math.min(below?sb:sa,pr.height*.8));
  mobileDetail.style.cssText='visibility:hidden;--ph:'+Math.round(room)+'px';
  const h=Math.min(mobileDetail.offsetHeight,room);
  let top=below?(y2-pr.top+10):(y-pr.top-10-h);
- top=Math.max(6,top);
+ top=Math.max(6,Math.min(top,pr.height-h-8));
  const arrow=Math.max(18,Math.min(w-18,cx-8));
  mobileDetail.style.cssText='left:8px;width:'+w+'px;top:'+top+'px;--ar:'+arrow+'px;--ph:'+Math.round(room)+'px';
  mobileDetail.classList.toggle('pop-up',!below);
@@ -477,7 +477,8 @@ mq.addEventListener&&mq.addEventListener('change',show);
 app.dataset.dk='a';show();
 const sb=document.getElementById('kafix-skull');app.dataset.skull='off';
 const setSkull=on=>{app.dataset.skull=on?'on':'off';sb.setAttribute('aria-pressed',String(on));const lb=on?T('Knochen ausblenden'):T('Knochen einblenden');sb.setAttribute('aria-label',lb);sb.title=lb};
-sb.addEventListener('click',()=>setSkull(app.dataset.skull!=='on'));app.showSkull=()=>setSkull(true);
+sb.addEventListener('click',()=>setSkull(app.dataset.skull!=='on'));
+const barEl=$('.kafix-bar');const seat=()=>{const mob=getComputedStyle(list).display==='none';if(mob&&sb.parentNode!==barEl){barEl.append(sb);sb.classList.add('in-bar')}else if(!mob&&sb.parentNode===barEl){paperEl.append(sb);sb.classList.remove('in-bar')}};seat();window.addEventListener('resize',seat);app.showSkull=()=>setSkull(true);
 })();
 })();
 
