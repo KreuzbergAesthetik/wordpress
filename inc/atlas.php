@@ -83,17 +83,26 @@ function ka_atlas() {
           </g>
         </svg>
         <div class="kafix-bar" role="group" aria-label="Anzeige der Muskeln">
-<div class="kafix-vrow"><i class="kafix-swatch" aria-hidden="true"></i><span class="kafix-vlabel" id="kafix-l-t">Muskeln</span><div class="kafix-seg" role="radiogroup" aria-labelledby="kafix-l-t" data-grp="t">
+<div class="kafix-vrow"><i class="kafix-swatch" aria-hidden="true"></i><span class="kafix-vlabel" id="kafix-l-t">Zugelassene Anwendungsgebiete</span><div class="kafix-seg" role="radiogroup" aria-labelledby="kafix-l-t" data-grp="t">
 <button type="button" role="radio" aria-checked="true" data-v="all" aria-label="Beide Seiten"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg></button>
 <button type="button" role="radio" aria-checked="false" data-v="half" aria-label="Eine Seite"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15z" fill="currentColor"/></svg></button>
 <button type="button" role="radio" aria-checked="false" data-v="off" aria-label="Aus"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 </div></div>
-</div><button type="button" id="kafix-skull" class="kafix-skulltoggle" aria-pressed="false" aria-label="Knochen einblenden" title="Knochen einblenden"><svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="6" y="10" width="12" height="4" rx="1"/><circle cx="5.2" cy="9.2" r="2.6"/><circle cx="5.2" cy="14.8" r="2.6"/><circle cx="18.8" cy="9.2" r="2.6"/><circle cx="18.8" cy="14.8" r="2.6"/></g></svg></button><figcaption class="kafix-fig-caption">
+<div class="kafix-vrow kafix-vrow-r"><i class="kafix-review-dot" aria-hidden="true"></i><span class="kafix-vlabel" id="kafix-l-r">Muskeln mit Einzelfallprüfung</span><div class="kafix-seg" role="radiogroup" aria-labelledby="kafix-l-r" data-grp="r">
+<button type="button" role="radio" aria-checked="true" data-v="all" aria-label="Beide Seiten"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-v="half" aria-label="Eine Seite"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15z" fill="currentColor"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-v="off" aria-label="Aus"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+</div></div>
+<div class="kafix-vrow"><i class="kafix-context-dot" aria-hidden="true"></i><span class="kafix-vlabel" id="kafix-l-c">Muskeln zur Orientierung</span><div class="kafix-seg" role="radiogroup" aria-labelledby="kafix-l-c" data-grp="c">
+<button type="button" role="radio" aria-checked="true" data-v="all" aria-label="Beide Seiten"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-v="half" aria-label="Eine Seite"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15z" fill="currentColor"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-v="off" aria-label="Aus"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+</div></div></div><button type="button" id="kafix-skull" class="kafix-skulltoggle" aria-pressed="false" aria-label="Knochen einblenden" title="Knochen einblenden"><svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="6" y="10" width="12" height="4" rx="1"/><circle cx="5.2" cy="9.2" r="2.6"/><circle cx="5.2" cy="14.8" r="2.6"/><circle cx="18.8" cy="9.2" r="2.6"/><circle cx="18.8" cy="14.8" r="2.6"/></g></svg></button><figcaption class="kafix-fig-caption">
           <span class="kafix-caption-title" id="kafix-caption-title">Alle Muskeln im Überblick</span>
           <span class="kafix-caption-name" id="kafix-caption-name">Mimische Muskeln und Kaumuskulatur</span>
         </figcaption>
       </div>
-      <div class="kafix-legend"><span><i class="kafix-swatch"></i><span id="kafix-legend-label">Muskeln</span></span><span class="kafix-skull-key"><i class="kafix-bone-dot"></i>Knochen</span><span><b aria-hidden="true">↗</b> Bewegungsrichtung</span><button type="button" class="kafix-reset cursor-interaction" hidden>Zur Übersicht</button></div>
+      <div class="kafix-legend"><span><i class="kafix-swatch"></i><span id="kafix-legend-label">Zugelassene Anwendungsgebiete</span></span><span><i class="kafix-review-dot"></i>Muskeln mit Einzelfallprüfung</span><span><i class="kafix-context-dot"></i>Muskeln zur Orientierung</span><span class="kafix-skull-key"><i class="kafix-bone-dot"></i>Knochen</span><span><b aria-hidden="true">↗</b> Bewegungsrichtung</span><button type="button" class="kafix-reset cursor-interaction" hidden>Zur Übersicht</button></div>
     <div id="kafix-inspect" aria-live="polite" hidden><strong id="kafix-inspect-name"></strong><span id="kafix-inspect-note"></span></div></figure>
     <div class="kafix-panel" role="region" aria-label="Muskeln des Gesichts und Halses und ihre Funktion">
       <h3 class="kafix-panel-title">Muskeln des Gesichts und Halses und ihre Funktion</h3>
@@ -101,7 +110,10 @@ function ka_atlas() {
     </div>
   </div>
   <div class="kafix-footer">
-    <div class="kafix-basics kafix-notice">Dieser Atlas dient der allgemeinen Information über Anatomie und Funktion der Gesichtsmuskeln und zeigt sie vereinfacht. Er ist keine Werbung für eine Behandlung und ersetzt keine ärztliche Beratung.</div>
+    <button type="button" class="kafix-ibtn kafix-footbtn" aria-expanded="false" aria-controls="kafix-footer-txt" aria-label="Hinweise"><i aria-hidden="true">i</i></button>
+    <div id="kafix-footer-txt" hidden>
+    <div class="kafix-basics kafix-notice" style="margin-top:8px">Dieser Atlas dient der allgemeinen Information über Anatomie und Funktion der Gesichtsmuskeln und zeigt sie vereinfacht. Er ist keine Werbung für eine Behandlung und ersetzt keine ärztliche Beratung.</div>
+    </div>
   </div>
   <span class="kafix-sr" id="kafix-live" aria-live="polite"></span>
 </div>

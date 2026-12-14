@@ -20,13 +20,15 @@ for(const muscle of additional){
   regions[index][1].push(muscle);
  }
 }
-regions[0][0]='Obere Gesichtshälfte';
-const placeIn={levPalp:0,restEye:0,zyMajor:1,zyMinor:1,levLab:1,levAng:1,bucc:1,nasAla:1,risorius:2,depLab:2,restLip:2};
-for(const m of additional){if(Object.hasOwn(placeIn,m.id)&&m.context)regions[placeIn[m.id]][1].push(m)}
-regions.forEach(r=>r[1].forEach(t=>{if(t.id!=='glabella'&&t.brief)t.title=t.brief}));
 const offLabel=['bunny','gummy','lippe','mundwinkel','kinn','masseter','platysma','lowerEye','depSept'];
-regions.forEach(r=>r[1].forEach(t=>{if(offLabel.includes(t.id)){t.review=true;t.context=false}}));
-const byTitleFix=regions.find(r=>r[1].some(t=>t.id==='glabella'));if(byTitleFix){const g=byTitleFix[1].find(t=>t.id==='glabella');g.title='Muskeln zwischen den Brauen'}
+const reviewItems=[];
+regions.forEach(r=>{r[1]=r[1].filter(t=>offLabel.includes(t.id)?(reviewItems.push(Object.assign(t,{review:true,info:true,context:false,effect:'',title:t.brief||t.title})),false):true)});
+for(let i=regions.length-1;i>=0;i--)if(!regions[i][1].length)regions.splice(i,1);
+regions[0][1].forEach(t=>{if(t.id==='glabella')t.title='Muskeln zwischen den Brauen';else if(t.id==='stirn')t.title='Stirnmuskel';else if(t.id==='kraehen')t.title='Seitlicher Augenringmuskel'});
+regions[0][0]='Zugelassene Anwendungsgebiete';
+
+regions.push(['Muskeln mit Einzelfallprüfung',reviewItems]);
+regions.push(['Muskeln zur Orientierung',additional.filter(m=>m.context&&!reviewItems.includes(m)&&!['temp','depBrow'].includes(m.id))]);
 tr(regions);tr(additional);tr(treatmentDetails);tr(anatomyBands);
 const treatments=regions.flatMap(r=>r[1]);
 const byId=Object.fromEntries(treatments.map(t=>[t.id,t]));
@@ -78,7 +80,7 @@ function tissue(g,key,label,color,d,filaments,arrows=[],opts={}){
  const [sx,sy,dx,dy]=(Object.hasOwn(ringSections,key)?null:alignment[key])||[1,1,0,0];
  const tilt='';
  const aligned=group(g,{transform:tilt+'matrix('+[sx,0,0,sy,dx,dy].join(' ')+')'});
- const m=group(aligned,{class:'kafix-muscle'+(pick?' cursor-interaction':''),'data-part':key,'data-anatomy':byId[pick]?.context?'context':byId[pick]?.review?'review':'target','data-ctx':byId[pick]?.context?'1':'0',style:'--surf:'+color,...(pick?{'data-pick':pick,'aria-label':T(label)}:{'aria-hidden':'true'}),...(opts.window?{'clip-path':opts.window}:{})});
+ const m=group(aligned,{class:'kafix-muscle'+(pick?' cursor-interaction':''),'data-part':key,'data-anatomy':byId[pick]?.context?'context':byId[pick]?.review?'review':'target',style:'--surf:'+color,...(pick?{'data-pick':pick,'aria-label':T(label)}:{'aria-hidden':'true'}),...(opts.window?{'clip-path':opts.window}:{})});
  path(m,d,{class:'kafix-body',fill:'#012265',stroke:'none','fill-rule':'evenodd'});
  const interior=group(m,{'clip-path':clip(key+'-'+tissue.serial++,d)});
  filaments?.(interior);
@@ -190,7 +192,7 @@ function html(tag,cls,txt,parent){
  if(parent)parent.append(e);return e;
 }
 const rationale={
- levPalp:'Er öffnet das Auge. Gelangt der Neuromodulator unbeabsichtigt bis zu ihm, kann das Oberlid herabhängen (Ptosis). Deshalb bleibt ein Sicherheitsabstand zu Braue und Zornesfalte.',
+ levPalp:'Er öffnet das Auge. Ist seine Funktion geschwächt, kann das Oberlid herabhängen (Ptosis).',
  zyMajor:'Sein Zug hebt den Mundwinkel. Eine Abschwächung könnte das Lächeln einseitig wirken lassen.',
  zyMinor:'Sein Zug hebt die Oberlippe beim Lächeln. Diese Bewegung soll erhalten bleiben.',
  risorius:'Er zieht den Mundwinkel seitwärts. Eine Abschwächung könnte das Lächeln auf dieser Seite verschmälern.',
@@ -203,7 +205,7 @@ const rationale={
  restLip:'Der untere Anteil hilft beim Lippenschluss, etwa beim Trinken. Hier soll diese Funktion erhalten bleiben.'
 };
 tr(rationale);
-
+(()=>{const fb=$('.kafix-footbtn'),ft=$('#kafix-footer-txt');if(fb&&ft)fb.addEventListener('click',()=>{const o=ft.hidden;ft.hidden=!o;fb.setAttribute('aria-expanded',String(o))})})();
 function makeDetail(t){
  const info=html('div','kafix-info');
  html('p','kafix-latin',t.latin,info);
@@ -216,9 +218,9 @@ function makeDetail(t){
 const regionOf=new Map();const catSels=[];
 regions.forEach(([title,items],ri)=>{
  const region=html('div','kafix-region',null,list);
- region.dataset.cat='ok';
+ region.dataset.cat=['ok','review','context'][ri]||'ok';
  const h3=html('h3','',null,region);const hb=html('button','kafix-regbtn',title,h3);hb.type='button';region.classList.toggle('is-collapsed',ri!==0);hb.setAttribute('aria-expanded',String(ri===0));hb.addEventListener('click',()=>{const c=region.classList.toggle('is-collapsed');hb.setAttribute('aria-expanded',String(!c))});
- select.hidden=true;const csel=html('select','kafix-catsel',null,select.parentNode);csel.setAttribute('aria-label',title);csel.dataset.cat='ok';catSels.push(csel);html('option','',title,csel).value='';const optgroup=csel;
+ select.hidden=true;const csel=html('select','kafix-catsel',null,select.parentNode);csel.setAttribute('aria-label',title);csel.dataset.cat=['ok','review','context'][ri]||'ok';catSels.push(csel);html('option','',title,csel).value='';const optgroup=csel;
  items.forEach(t=>{
   const option=html('option','',t.title,optgroup);option.value=t.id;
   const row=html('div','kafix-row',null,region);
@@ -293,7 +295,7 @@ function choose(id){
  $('#kafix-caption-title').textContent=t?t.brief:T('Alle Muskeln im Überblick');
  $('#kafix-caption-name').textContent=t?t.latin:T('Mimische Muskeln im Gesicht und am Hals');
  $('#kafix-glabella-labels').setAttribute('visibility','hidden');
- $('#kafix-legend-label').textContent=T('Muskeln');
+ $('#kafix-legend-label').textContent=T('Zugelassene Anwendungsgebiete');
  reset.hidden=!t;
  mobileDetail.replaceChildren();
  if(t){
@@ -475,7 +477,7 @@ appearance();selectEntry(entries.find(e=>e.m.dataset.part==='frontalis'));entrie
 
 (()=>{const map=document.getElementById('kafix-map');
 document.querySelectorAll('.kafix-seg').forEach(g=>{const k=g.dataset.grp,bs=[...g.querySelectorAll('button')];
-const set=v=>{bs.forEach(b=>b.setAttribute('aria-checked',String(b.dataset.v===v)));(k==='t'?['t','r','c']:[k]).forEach(kk=>['half','off'].forEach(c=>map.classList.toggle(kk+'-'+c,v===c)))};
+const set=v=>{bs.forEach(b=>b.setAttribute('aria-checked',String(b.dataset.v===v)));['half','off'].forEach(c=>map.classList.toggle(k+'-'+c,v===c))};
 bs.forEach((b,i)=>{b.addEventListener('click',()=>set(b.dataset.v));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=bs[(i+(e.key==='ArrowRight'?1:2))%3];n.focus();n.click()}})});set('half')});
 })();
 (()=>{const map=document.getElementById('kafix-map');
