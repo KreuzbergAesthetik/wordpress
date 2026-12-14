@@ -219,7 +219,7 @@ regions.forEach(([title,items],ri)=>{
  const region=html('div','kafix-region',null,list);
  region.dataset.cat=['ok','review','context'][ri]||'ok';
  const h3=html('h3','',null,region);const hb=html('button','kafix-regbtn',title,h3);hb.type='button';region.classList.toggle('is-collapsed',ri!==0);hb.setAttribute('aria-expanded',String(ri===0));hb.addEventListener('click',()=>{const c=region.classList.toggle('is-collapsed');hb.setAttribute('aria-expanded',String(!c))});
- select.hidden=true;const csel=html('select','kafix-catsel',null,select.parentNode);csel.setAttribute('aria-label',title);csel.dataset.cat=['ok','review','context'][ri]||'ok';catSels.push(csel);html('option','',title,csel).value='';const optgroup=csel;
+ select.hidden=true;const csel=html('select','kafix-catsel',null,select.parentNode);csel.setAttribute('aria-label',T('Muskel wählen'));csel.dataset.cat=['ok','review','context'][ri]||'ok';catSels.push(csel);const optgroup=csel;
  items.forEach(t=>{
   const option=html('option','',t.title,optgroup);option.value=t.id;
   const row=html('div','kafix-row',null,region);
@@ -270,7 +270,7 @@ function choose(id){
  inspect(null);
  const t=byId[id];selected=t?id:'';
  const g=t&&regionOf.get(id);if(g){g[0].classList.remove('is-collapsed');g[1].setAttribute('aria-expanded','true')}
- catSels.forEach(c=>{c.value=[...c.options].some(o=>o.value===selected)?selected:''});
+ catSels.forEach(c=>{const has=[...c.options].some(o=>o.value===selected);if(has)c.value=selected;c.classList.toggle('is-active',has)});
  svg.classList.toggle('is-focusing',!!t);
  const on=new Set(t?.parts||[]);
  svg.querySelectorAll('.kafix-muscle').forEach(m=>m.classList.toggle('is-on',on.has(m.dataset.part)));
@@ -281,7 +281,6 @@ function choose(id){
  $('#kafix-caption-title').textContent=t?t.brief:T('Alle Muskeln im Überblick');
  $('#kafix-caption-name').textContent=t?t.latin:T('Mimische Muskeln im Gesicht und am Hals');
  $('#kafix-glabella-labels').setAttribute('visibility','hidden');
- $('#kafix-legend-label').textContent=T('Blaue Kategorie');
  reset.hidden=!t;
  mobileDetail.replaceChildren();
  if(t){

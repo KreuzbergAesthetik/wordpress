@@ -435,3 +435,15 @@ html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-
 :root[data-theme="dark"] #kafix-mimik .kafix-display{border-color:#c5d1e3}
 :root[data-theme="dark"] #kafix-mimik .kafix-pill{border-color:#8aaeea;color:#8aaeea}
 :root[data-theme="dark"] #kafix-mimik .kafix-pill[aria-pressed="true"]{background:#8aaeea;color:#012265}
+
+/* v231 Kategorien werden nicht benannt: Auswahlfelder zeigen immer einen Muskel (blass = nicht angezeigt, kräftig = angezeigt) */
+#kafix-mimik select.kafix-catsel{opacity:.5;transition:opacity .25s ease}
+#kafix-mimik select.kafix-catsel.is-active{opacity:1}
+#kafix-mimik .kafix-vlabel{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:701px){
+#kafix-mimik .kafix-region h3{display:none}
+#kafix-mimik .kafix-region .kafix-trigger{border-left:3px solid transparent;padding-left:10px}
+#kafix-mimik .kafix-region[data-cat=ok] .kafix-trigger{border-left-color:light-dark(#1a45a6,#8aaeea)}
+#kafix-mimik .kafix-region[data-cat=review] .kafix-trigger{border-left-color:light-dark(#b0446f,#e7a9c2)}
+#kafix-mimik .kafix-region[data-cat=context] .kafix-trigger{border-left-color:light-dark(#0f7a55,#7fe0b4)}
+}
