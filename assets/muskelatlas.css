@@ -398,3 +398,39 @@ html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-
 /* v230 Aufgeklappte Muskelnamen und Zwischenüberschriften nicht mehr grün */
 #kafix-mimik .open .kafix-trigger,#kafix-mimik .kafix-trigger:hover{color:light-dark(#012265,#dfe7f8)!important}
 #kafix-mimik .kafix-info dt{color:light-dark(#3d5f9f,#9fb8e6)!important}
+
+/* v231 Pfeile nur an blauen und roten Muskeln, grüne (Orientierung) ohne */
+#kafix-mimik .kafix-muscle[data-anatomy="context"] .kafix-arrows{display:none!important}
+/* v231 Info-Symbole und Sternchen */
+#kafix-mimik .kafix-region h3{position:relative}
+#kafix-mimik .kafix-ibtn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:#012265;font:700 12px/1 Georgia,serif;font-style:italic;cursor:pointer}
+#kafix-mimik .kafix-ibtn i{font:inherit}
+#kafix-mimik .kafix-ibtn[aria-expanded="true"]{background:#012265;color:#fff}
+#kafix-mimik .kafix-footbtn-r{position:absolute;right:36px;top:50%;transform:translateY(-50%)}
+#kafix-mimik .kafix-star{margin-left:6px;padding:0 4px;border:0;background:none;color:#012265;font:700 1.15em/1 inherit;cursor:pointer;vertical-align:baseline}
+#kafix-mimik .kafix-foot::before{content:"* ";font-weight:700}
+#kafix-mimik .kafix-foot[hidden],#kafix-mimik #kafix-footer-txt[hidden]{display:none!important}
+#kafix-mimik .kafix-footer{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+:root[data-theme="dark"] #kafix-mimik .kafix-ibtn,:root[data-theme="dark"] #kafix-mimik .kafix-star{color:#c5d1e3}
+:root[data-theme="dark"] #kafix-mimik .kafix-ibtn[aria-expanded="true"]{background:#c5d1e3;color:#012265}
+
+/* v231 Info-Feld unter dem Gesicht mit Verbindungslinie (breite Ansicht) */
+#kafix-mimik .kafix-paper{position:relative}
+#kafix-mimik .kafix-callout{position:absolute;left:10%;right:10%;bottom:74px;z-index:3;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.94);border:1.5px solid #012265;box-shadow:0 4px 14px rgba(1,34,101,.16);text-align:center;font-size:.88rem;line-height:1.35;color:#012265;pointer-events:none}
+#kafix-mimik .kafix-callout strong{display:block;font-weight:700}
+#kafix-mimik .kafix-callout span{display:block;color:#3b4d73;font-size:.82rem}
+#kafix-mimik .kafix-callout[hidden]{display:none!important}
+#kafix-mimik .kafix-link{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+#kafix-mimik .kafix-link path{stroke:#012265;stroke-width:1.5;stroke-dasharray:4 3;fill:none}
+#kafix-mimik .kafix-link circle{fill:#012265}
+:root[data-theme="dark"] #kafix-mimik .kafix-callout{background:rgba(10,46,120,.95);border-color:#c5d1e3;color:#e8eef9}
+:root[data-theme="dark"] #kafix-mimik .kafix-callout span{color:#c5d1e3}
+:root[data-theme="dark"] #kafix-mimik .kafix-link path{stroke:#c5d1e3}
+:root[data-theme="dark"] #kafix-mimik .kafix-link circle{fill:#c5d1e3}
+#kafix-mimik .kafix-callout.at-top{bottom:auto;top:14px}
+
+/* v231 Rad-Liste: Die Liste rechts läuft wie ein Rad, der gewählte Muskel rutscht an die feste Stelle oben */
+@media (min-width:701px){
+#kafix-mimik .kafix-list{max-height:min(560px,72vh);overflow-y:auto;overscroll-behavior:contain;padding:6px 4px 220px 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22px,#000 calc(100% - 60px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 22px,#000 calc(100% - 60px),transparent 100%)}
+#kafix-mimik .kafix-list::-webkit-scrollbar{display:none}
+}

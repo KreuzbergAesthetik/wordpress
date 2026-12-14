@@ -144,7 +144,7 @@ const skullParts=[];
  skullParts.forEach(p=>{p.m.dataset.part=p.part});
 })();
 // Unterlippensenker: unten am Kieferrand, oben an der Unterkante der Unterlippe
-const bandArrows={depSept:['M195.5 251Q196.5 257 195.5 264'],temp:['M92 166Q80 132 86 100']};
+const bandArrows={depSept:['M195.5 251Q196.5 257 195.5 264'],temp:['M92 166Q80 132 86 100'],depBrow:['M183 146Q184 154 183 163']};
 const shapes={depLab:'M139 342 C151 326 161 308 166 293 Q178 292.5 189 295 C181 311 173 333 163 361 Q150 354 139 342Z'};
 function drawBands(g,keys){
  for(const [id,title,latin,normal,a,b] of anatomyBands){
@@ -169,6 +169,7 @@ function drawSection(parent,key){
  ' L'+inner.at(-1).slice(6).join(' ')+inner.slice().reverse().map(v=>' C'+[...v.slice(4,6),...v.slice(2,4),...v.slice(0,2)].join(' ')).join('')+'Z';
  const m=tissue(parent,key,name,'#012265',boundary,p=>bands.forEach(([a,b])=>flow(p,a,b,7)));
  for(const [x,y] of starts)path(m,'',{class:'kafix-arrows radial','data-x':x,'data-y':y,fill:'none','marker-end':'url(#kafix-tip)'});
+ if(key==='lowerEye')path(m,'M150 196Q150 191 150 186',{fill:'none',class:'kafix-arrows','marker-end':'url(#kafix-tip)'});
 }
 reflected(z,g=>{
  tissue(g,'eyeBase','Augenringmuskel','#009b77','M100 164 C102 150 112 142 130 138 C150 135 172 138 182 146 C188 156 186 176 173 193 C160 201 140 202 125 198 C108 192 98 178 100 164Z M120 175 C130 165 160 160 175 178 C160 188 132 187 120 175Z',p=>{flow(p,[100,168,104,138,178,132,184,168],[120,175,130,160,162,160,175,178],9);flow(p,[100,168,102,200,176,204,184,168],[120,175,132,187,160,188,175,178],9)},[],{pick:'restEye'});
@@ -203,13 +204,15 @@ const rationale={
  restLip:'Der untere Anteil hilft beim Lippenschluss, etwa beim Trinken. Hier soll diese Funktion erhalten bleiben.'
 };
 tr(rationale);
+(()=>{const fb=$('.kafix-footbtn'),ft=$('#kafix-footer-txt');if(fb&&ft)fb.addEventListener('click',()=>{const o=ft.hidden;ft.hidden=!o;fb.setAttribute('aria-expanded',String(o))})})();
+function toggleFoot(force){const f=$('.kafix-foot');if(!f)return;const open=force===true?true:f.hidden;f.hidden=!open;document.querySelectorAll('.kafix-footbtn-r').forEach(b=>b.setAttribute('aria-expanded',String(open)));if(open)f.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function makeDetail(t){
  const info=html('div','kafix-info');
  html('p','kafix-latin',t.latin,info);
  const dl=html('dl','',null,info);
  html('dt','',T('So arbeitet der Muskel'),dl);html('dd','',t.normal,dl);
  if(t.review&&!t.info){html('dt','',T('Nur im Einzelfall möglich'),dl);html('dd','',T('Dieser Bereich gehört nicht zu den zugelassenen Anwendungsgebieten. Eine Behandlung kommt nur im Einzelfall in Frage und setzt eine ausführliche Aufklärung voraus.'),dl)}
- else if(!t.context&&!t.info){html('dt','',T('Das macht der Neuromodulator'),dl);html('dd','',t.effect,dl)}
+ else if(!t.context&&!t.info){const dt=html('dt','',T('Das macht der Neuromodulator'),dl);const st=html('button','kafix-star','*',dt);st.type='button';st.setAttribute('aria-label',T('Hinweis zum Neuromodulator'));st.addEventListener('click',e=>{e.stopPropagation();toggleFoot(true)});html('dd','',t.effect,dl)}
  if(rationale[t.id]){html('dt','',T('Gut zu wissen'),dl);html('dd','',rationale[t.id],dl)}
  return info;
 }
@@ -217,7 +220,8 @@ const regionOf=new Map();const catSels=[];
 regions.forEach(([title,items],ri)=>{
  const region=html('div','kafix-region',null,list);
  region.dataset.cat=['ok','review','context'][ri]||'ok';
- const h3=html('h3','',null,region);const hb=html('button','kafix-regbtn',title,h3);hb.type='button';region.classList.toggle('is-collapsed',ri!==0);hb.setAttribute('aria-expanded',String(ri===0));hb.addEventListener('click',()=>{const c=region.classList.toggle('is-collapsed');hb.setAttribute('aria-expanded',String(!c))});
+ const h3=html('h3','',null,region);const hb=html('button','kafix-regbtn',title,h3);hb.type='button';
+ if(ri===regions.length-1){const ib=html('button','kafix-ibtn kafix-footbtn-r','i',h3);ib.type='button';ib.setAttribute('aria-label',T('Hinweis zum Neuromodulator'));ib.setAttribute('aria-expanded','false');ib.addEventListener('click',e=>{e.stopPropagation();toggleFoot()})}region.classList.toggle('is-collapsed',ri!==0);hb.setAttribute('aria-expanded',String(ri===0));hb.addEventListener('click',()=>{const c=region.classList.toggle('is-collapsed');hb.setAttribute('aria-expanded',String(!c))});
  select.hidden=true;const csel=html('select','kafix-catsel',null,select.parentNode);csel.setAttribute('aria-label',title);csel.dataset.cat=['ok','review','context'][ri]||'ok';catSels.push(csel);html('option','',title,csel).value='';const optgroup=csel;
  items.forEach(t=>{
   const option=html('option','',t.title,optgroup);option.value=t.id;
@@ -255,6 +259,26 @@ function placePop(t){
  mobileDetail.classList.toggle('pop-up',!below);
  const close=mobileDetail.querySelector('.kafix-pop-x')||html('button','kafix-pop-x','×',mobileDetail);close.type='button';close.setAttribute('aria-label','Schließen');close.onclick=()=>choose('');if(!mobileDetail.querySelector('.kafix-pop-ar'))html('i','kafix-pop-ar','',mobileDetail);
 }
+const callout=html('div','kafix-callout',null,paperEl);callout.hidden=true;callout.setAttribute('aria-hidden','true');
+const linkSvg=document.createElementNS(NS,'svg');linkSvg.setAttribute('class','kafix-link');linkSvg.setAttribute('aria-hidden','true');paperEl.append(linkSvg);
+function placeCallout(t){
+ linkSvg.replaceChildren();
+ const mob=getComputedStyle(list).display==='none';
+ if(!t||mob){callout.hidden=true;return}
+ callout.replaceChildren();html('strong','',t.title,callout);html('span','',t.latin||t.brief,callout);
+ callout.classList.remove('at-top');callout.hidden=false;
+ let best=null;
+ svg.querySelectorAll('.kafix-muscle.is-on').forEach(m=>{const r=m.getBoundingClientRect();if(!r.width)return;if(!best||r.bottom>best.bottom+2)best=r});
+ const pr=paperEl.getBoundingClientRect(),cr=callout.getBoundingClientRect();
+ if(!best)return;
+ let top=false;if(best.bottom>cr.top-14){callout.classList.add('at-top');top=true}
+ const cr2=callout.getBoundingClientRect();
+ const mx=(best.left+best.right)/2-pr.left,my=(top?best.top:best.bottom)-pr.top,cx=cr2.left+cr2.width/2-pr.left,cy=(top?cr2.bottom:cr2.top)-pr.top;
+ linkSvg.setAttribute('viewBox','0 0 '+pr.width+' '+pr.height);
+ const l=document.createElementNS(NS,'path');l.setAttribute('d','M'+mx+' '+my+' L'+cx+' '+cy);linkSvg.append(l);
+ const d=document.createElementNS(NS,'circle');d.setAttribute('cx',mx);d.setAttribute('cy',my);d.setAttribute('r',3.2);linkSvg.append(d);
+}
+window.addEventListener('resize',()=>placeCallout(byId[selected]));
 let selected='';
 window.kaAtlasChoose=id=>choose(id);
 function choose(id){
@@ -279,7 +303,8 @@ function choose(id){
   html('h3','',t.title,mobileDetail);
   const info=makeDetail(t);mobileDetail.append(info);
  }
- placePop(t);
+ placePop(t);placeCallout(t);
+ requestAnimationFrame(()=>{const d=t&&detailsById.get(t.id);if(!d||getComputedStyle(list).display==='none')return;const lr=list.getBoundingClientRect(),rr=d.row.getBoundingClientRect();const target=list.scrollTop+(rr.top-lr.top)-Math.round(list.clientHeight*.16);list.scrollTo({top:Math.max(0,target),behavior:'smooth'})});
  $('#kafix-live').textContent=t?t.title+'. '+T('Hervorgehoben')+': '+t.brief+'.':T('Alle Muskeln werden angezeigt.');
 }
 catSels.forEach(c=>c.addEventListener('change',()=>choose(c.value)));
@@ -303,6 +328,14 @@ svg.addEventListener('pointerleave',()=>inspect(null));
 svg.addEventListener('click',e=>{
  if(!editor.hidden)return;
  const hit=e.target.closest('[data-pick]');
+ if(hit&&selected==='glabella'&&['corrugator','procerus','depBrow'].includes(hit.dataset.part)){
+  const grp=hit.dataset.part==='corrugator'?['corrugator']:['procerus','depBrow'];
+  const cur=[...svg.querySelectorAll('.kafix-muscle.is-on')].map(m=>m.dataset.part).filter((v,i,a)=>a.indexOf(v)===i);
+  const only=cur.length===grp.length&&grp.every(g=>cur.includes(g));
+  const on=new Set(only?['corrugator','procerus','depBrow']:grp);
+  svg.querySelectorAll('.kafix-muscle').forEach(m=>m.classList.toggle('is-on',on.has(m.dataset.part)));
+  return;
+ }
  if(hit)choose(selected===hit.dataset.pick?'':hit.dataset.pick);
 });
 reset.addEventListener('click',()=>{

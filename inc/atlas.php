@@ -106,13 +106,16 @@ function ka_atlas() {
     <div id="kafix-inspect" aria-live="polite" hidden><strong id="kafix-inspect-name"></strong><span id="kafix-inspect-note"></span></div></figure>
     <div class="kafix-panel" role="region" aria-label="Muskeln des Gesichts und Halses und ihre Funktion">
       <h3 class="kafix-panel-title">Muskeln des Gesichts und Halses und ihre Funktion</h3>
-      <div class="kafix-list"></div><p class="kafix-foot">Ein Neuromodulator ist in Deutschland für Zornesfalte, Stirnfalten und Krähenfüße zugelassen. Für die übrigen Muskeln zeigt der Atlas nur Lage und Funktion.</p>
+      <div class="kafix-list"></div><p class="kafix-foot" hidden>Ein Neuromodulator ist in Deutschland für Zornesfalte, Stirnfalten und Krähenfüße zugelassen. Für die übrigen Muskeln zeigt der Atlas nur Lage und Funktion.</p>
       <div class="kafix-mobile-detail"></div>
     </div>
   </div>
   <div class="kafix-footer">
+    <button type="button" class="kafix-ibtn kafix-footbtn" aria-expanded="false" aria-controls="kafix-footer-txt" aria-label="Hinweise"><i aria-hidden="true">i</i></button>
+    <div id="kafix-footer-txt" hidden>
     <div class="kafix-basics">Vereinfachte Darstellung zur Orientierung. Angaben zum Neuromodulator (Botulinumtoxin Typ A) nur für die zugelassenen Anwendungsgebiete: Wirkung nach 3–7 Tagen, voll nach etwa 2 Wochen, hält meist 3–6 Monate.</div>
     <div class="kafix-basics kafix-notice" style="margin-top:8px">Dieser Atlas dient der allgemeinen Information über Anatomie und Funktion der Gesichtsmuskeln und zeigt sie vereinfacht. Er ist keine Werbung für eine Behandlung und ersetzt keine ärztliche Beratung.</div>
+    </div>
   </div>
   <span class="kafix-sr" id="kafix-live" aria-live="polite"></span>
 </div>
