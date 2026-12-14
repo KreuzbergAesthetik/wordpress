@@ -1021,3 +1021,9 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
   }
   t.addEventListener('click',function(e){var z=e.target.closest&&e.target.closest('.tl-zoom');if(!z)return;e.stopPropagation();e.preventDefault();last=z;open(z.closest('.tl-back'))},true);
 })();
+
+(function(){
+  function tog(b,e){e.preventDefault();e.stopPropagation();var n=document.getElementById('lei-note');if(!n)return;var on=n.hidden;n.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false')}
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.all-info');if(b)tog(b,e)},true);
+  document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('all-info'))tog(e.target,e)},true);
+})();

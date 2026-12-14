@@ -216,8 +216,9 @@ function makeDetail(t){
 const regionOf=new Map();const catSels=[];
 regions.forEach(([title,items],ri)=>{
  const region=html('div','kafix-region',null,list);
+ region.dataset.cat=['ok','review','context'][ri]||'ok';
  const h3=html('h3','',null,region);const hb=html('button','kafix-regbtn',title,h3);hb.type='button';region.classList.toggle('is-collapsed',ri!==0);hb.setAttribute('aria-expanded',String(ri===0));hb.addEventListener('click',()=>{const c=region.classList.toggle('is-collapsed');hb.setAttribute('aria-expanded',String(!c))});
- select.hidden=true;const csel=html('select','kafix-catsel',null,select.parentNode);csel.setAttribute('aria-label',title);catSels.push(csel);html('option','',title,csel).value='';const optgroup=csel;
+ select.hidden=true;const csel=html('select','kafix-catsel',null,select.parentNode);csel.setAttribute('aria-label',title);csel.dataset.cat=['ok','review','context'][ri]||'ok';catSels.push(csel);html('option','',title,csel).value='';const optgroup=csel;
  items.forEach(t=>{
   const option=html('option','',t.title,optgroup);option.value=t.id;
   const row=html('div','kafix-row',null,region);
@@ -448,7 +449,7 @@ appearance();selectEntry(entries.find(e=>e.m.dataset.part==='frontalis'));entrie
 (()=>{const map=document.getElementById('kafix-map');
 document.querySelectorAll('.kafix-seg').forEach(g=>{const k=g.dataset.grp,bs=[...g.querySelectorAll('button')];
 const set=v=>{bs.forEach(b=>b.setAttribute('aria-checked',String(b.dataset.v===v)));['half','off'].forEach(c=>map.classList.toggle(k+'-'+c,v===c))};
-bs.forEach((b,i)=>{b.addEventListener('click',()=>set(b.dataset.v));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=bs[(i+(e.key==='ArrowRight'?1:2))%3];n.focus();n.click()}})})});
+bs.forEach((b,i)=>{b.addEventListener('click',()=>set(b.dataset.v));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=bs[(i+(e.key==='ArrowRight'?1:2))%3];n.focus();n.click()}})});set('half')});
 })();
 (()=>{const map=document.getElementById('kafix-map');
 const clear=()=>map.querySelectorAll('.kafix-muscle.peek').forEach(m=>m.classList.remove('peek'));

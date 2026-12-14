@@ -135,6 +135,7 @@ function ka_render( $view ) {
 
 /** Link zur nächsten Seite („Hier geht’s weiter zu: …“), steht über dem Kontakt-Band bzw. über der Fußzeile. */
 function ka_next_link() {
+	return; /* „Hier geht’s weiter zu …“ entfällt auf allen Seiten */
 	$view = isset( $GLOBALS['ka_view'] ) ? $GLOBALS['ka_view'] : 'home';
 	$next = array(
 		'home'     => array( ka_url( 'leistungen' ), ka_raw( 'lei_eyebrow' ) ),
@@ -501,7 +502,8 @@ function ka_view_services() {
       <p><?php echo ka( 'lei_intro' ); ?></p>
     </div>
     <details class="all" open>
-      <summary><?php echo ka( 'all_summary' ); ?></summary>
+      <summary><?php echo ka( 'all_summary' ); ?><span class="tinfo-btn all-info" role="button" tabindex="0" aria-expanded="false" aria-controls="lei-note" aria-label="<?php echo esc_attr( ka_t( 'Hinweis zu den Preisen' ) ); ?>">i</span></summary>
+      <p class="note all-note" id="lei-note" hidden><?php echo ka( 'lei_note' ); ?></p>
       <div class="search" id="suche">
         <button class="search-toggle" type="button" aria-label="<?php echo esc_attr( ka_t( 'Behandlung suchen' ) ); ?>" aria-expanded="false" aria-controls="preissuche"><?php echo ka_icon( 'search' ); ?></button>
         <label for="preissuche" class="screen-reader-text"><?php echo esc_html( ka_t( 'Behandlung suchen' ) ); ?></label>
@@ -547,7 +549,6 @@ function ka_view_services() {
         </article>
       <?php endforeach; ?>
       </div>
-      <p class="note note-bottom"><?php echo ka( 'lei_note' ); ?></p>
       <?php if ( $lon_grp ) : ?>
       <div class="div lon-div" aria-hidden="true"><span class="hgi"></span></div>
       <div class="lon-box lon-services">

@@ -40,6 +40,13 @@ function ka_icon_paths() {
 
 /** SVG-Code für ein Icon. */
 function ka_icon( $name, $class = 'ico' ) {
+	if ( 'rainbow' === $name ) {
+		// Regenbogenflagge (farbig, kein Currentcolor)
+		$c = array( '#e40303', '#ff8c00', '#ffed00', '#008026', '#004dff', '#750787' );
+		$r = '';
+		foreach ( $c as $i => $col ) { $r .= '<rect x="3" y="' . ( 4 + $i * 2.7 ) . '" width="18" height="2.8" fill="' . $col . '"/>'; }
+		return '<svg class="' . esc_attr( $class ) . ' ico-rainbow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><defs><clipPath id="ka-rb"><rect x="3" y="4" width="18" height="16.2" rx="3"/></clipPath></defs><g clip-path="url(#ka-rb)">' . $r . '</g></svg>';
+	}
 	$p = ka_icon_paths();
 	$d = isset( $p[ $name ] ) ? $p[ $name ] : $p['sparkle'];
 	$fillable = in_array( $name, array( 'star', 'heart', 'people', 'person', 'leaf', 'drop', 'sparkle', 'hourglass', 'bubble', 'shield' ), true ) || false !== strpos( $class, 'fillable' );
@@ -76,7 +83,7 @@ function ka_icon_for( $label ) {
 		'sparkle'   => array( 'haut', 'peel', 'needling', 'qualität', 'skin', 'piel', 'calidad', 'quality' ),
 		'shield'    => array( 'professional', 'profesional' ),
 		'heart'     => array( 'authentiz', 'authentic', 'autentic' ),
-		'people'    => array( 'inklusiv', 'inclusiv' ),
+		'rainbow'   => array( 'inklusiv', 'inclusiv' ),
 	);
 	foreach ( $map as $icon => $words ) {
 		foreach ( $words as $w ) {
