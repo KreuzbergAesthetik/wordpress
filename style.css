@@ -7471,3 +7471,7 @@ html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not
 @media (min-width:701px){
 html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz):not([data-theme="dark"]) .sum-lei .lei-sum{background:linear-gradient(90deg,#fff 0,#fff calc(50% - 1px),#c9d4e8 calc(50% - 1px),#c9d4e8 50%,#eef2f9 50%,#eef2f9 100%)!important}
 }
+
+/* v230 Hero-Titel im Grau-Zustand: dunkler, kräftiger, weniger verschwommen */
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) body.hero-ghost .hero6 .h6-brand{color:#8a98b4!important;opacity:.9!important;font-weight:600!important;filter:blur(1.2px)!important}
+html:not(#ka)[data-theme="dark"]:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) body.hero-ghost .hero6 .h6-brand{color:rgba(255,255,255,.55)!important;opacity:.9!important}
