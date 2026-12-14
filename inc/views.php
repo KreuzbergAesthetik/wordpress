@@ -345,7 +345,7 @@ function ka_view_home() {
         <?php elseif ( 1 === $i ) : ?>
         <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-valencia.webp', '0% 50%' ) ); ?>"><em>Valencia</em></span></div>
         <?php elseif ( 2 === $i ) : ?>
-        <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-pathologie.jpg', '0% 30%', 'cover' ) ); ?>"><em><?php echo esc_html( ka_t( 'Pathologie' ) ); ?></em></span></div>
+        <div class="tl-back n1"><span class="tl-img" data-zoom="<?php echo esc_url( $tu( 'tl-gal-pathologie.webp' ) ); ?>" style="<?php echo esc_attr( $bg( 'tl-pathologie.jpg', '0% 30%', 'cover' ) ); ?>"><em><?php echo esc_html( ka_t( 'Pathologie' ) ); ?></em></span></div>
         <?php elseif ( 3 === $i ) : ?>
         <div class="tl-back n1"><span class="tl-img" style="<?php echo esc_attr( $bg( 'tl-aesthetik.jpg', '60% 72%', 'cover' ) ); ?>"><em><?php echo esc_html( ka_t( 'Ästhetische Medizin' ) ); ?></em></span></div>
         <?php else : ?>

@@ -510,11 +510,12 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
     /* Ablauf: Start, wenn die Liste 25 % in den Bildschirm geschoben ist, fertig bei 80 %; am Seitenende alles gefüllt */
     steps.forEach(function(li){
       var home=!!li.closest('.sum-abl');
-      if(!home){var lr=li.getBoundingClientRect();if(!lr.width)return;var cy=lr.top+Math.min(40,lr.height/2),lim=cy-(maxS-sy)+30,ix=[].indexOf.call(li.parentNode.children,li);li.classList.toggle('st-hit',cy<Math.max(vh*(window.innerWidth<=700?.6:.45)-ix*40,lim));return}
       var ol=li.parentNode,r=ol.getBoundingClientRect();if(!r.width)return;
-      var n=ol.children.length,idx=[].indexOf.call(ol.children,li);
+      var n=ol.children.length,idx=[].indexOf.call(ol.children,li);li.style.setProperty('--i',idx);
+      /* Punkte füllen sich nacheinander von oben nach unten, sobald die Liste in den Bildschirm hineinscrollt */
       var q=(vh*.75-r.top)/(vh*.55),th=n>1?.08+.92*idx/(n-1):.5,end=sy>=maxS-2;
-      li.classList.toggle('st-hit',q>=th||(end&&q>0));
+      if(home){li.classList.toggle('st-hit',q>=th||(end&&q>0))}
+      else{var lr=li.getBoundingClientRect();if(!lr.width)return;var cy=lr.top+lr.height/2;li.classList.toggle('st-hit',cy<vh*.38||(end&&q>0))}
     });
   }
   function req(){if(!tick){tick=true;requestAnimationFrame(check)}}
@@ -1010,7 +1011,7 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
   function key(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}}
   function open(back){
     var imgs=[].slice.call(back.querySelectorAll('.tl-img')),figs=[];
-    imgs.forEach(function(i){var m=/url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(i).backgroundImage||'');if(!m)return;var em=i.querySelector('em');figs.push([m[1],em?em.textContent:'']);});
+    imgs.forEach(function(i){var em=i.querySelector('em'),z=i.getAttribute('data-zoom');if(z){figs.push([z,em?em.textContent:'']);return}var m=/url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(i).backgroundImage||'');if(!m)return;figs.push([m[1],em?em.textContent:'']);});
     if(!figs.length)return;
     box=document.createElement('div');box.className='ka-lb';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
     var inner=document.createElement('div');inner.className='ka-lb-in'+(figs.length>1?' two':'');
