@@ -259,26 +259,27 @@ function placePop(t){
  mobileDetail.classList.toggle('pop-up',!below);
  const close=mobileDetail.querySelector('.kafix-pop-x')||html('button','kafix-pop-x','×',mobileDetail);close.type='button';close.setAttribute('aria-label','Schließen');close.onclick=()=>choose('');if(!mobileDetail.querySelector('.kafix-pop-ar'))html('i','kafix-pop-ar','',mobileDetail);
 }
-const callout=html('div','kafix-callout',null,paperEl);callout.hidden=true;callout.setAttribute('aria-hidden','true');
-const linkSvg=document.createElementNS(NS,'svg');linkSvg.setAttribute('class','kafix-link');linkSvg.setAttribute('aria-hidden','true');paperEl.append(linkSvg);
-function placeCallout(t){
- linkSvg.replaceChildren();
- const mob=getComputedStyle(list).display==='none';
- if(!t||mob){callout.hidden=true;return}
- callout.replaceChildren();html('strong','',t.title,callout);html('span','',t.latin||t.brief,callout);
- callout.classList.remove('at-top');callout.hidden=false;
- let best=null;
- svg.querySelectorAll('.kafix-muscle.is-on').forEach(m=>{const r=m.getBoundingClientRect();if(!r.width)return;if(!best||r.bottom>best.bottom+2)best=r});
- const pr=paperEl.getBoundingClientRect(),cr=callout.getBoundingClientRect();
- if(!best)return;
- let top=false;if(best.bottom>cr.top-14){callout.classList.add('at-top');top=true}
- const cr2=callout.getBoundingClientRect();
- const mx=(best.left+best.right)/2-pr.left,my=(top?best.top:best.bottom)-pr.top,cx=cr2.left+cr2.width/2-pr.left,cy=(top?cr2.bottom:cr2.top)-pr.top;
- linkSvg.setAttribute('viewBox','0 0 '+pr.width+' '+pr.height);
- const l=document.createElementNS(NS,'path');l.setAttribute('d','M'+mx+' '+my+' L'+cx+' '+cy);linkSvg.append(l);
- const d=document.createElementNS(NS,'circle');d.setAttribute('cx',mx);d.setAttribute('cy',my);d.setAttribute('r',3.2);linkSvg.append(d);
+const display=html('div','kafix-display');panelEl.insertBefore(display,list);
+let subParts=null;
+function setSub(parts){
+ subParts=parts;const on=new Set(parts||[...(byId.glabella?.parts||[])]);
+ if(selected==='glabella')svg.querySelectorAll('.kafix-muscle').forEach(m=>m.classList.toggle('is-on',on.has(m.dataset.part)));
+ display.querySelectorAll('.kafix-pill').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.k||'')===(parts?parts.join():'all'))));
 }
-window.addEventListener('resize',()=>placeCallout(byId[selected]));
+function renderDisplay(t){
+ display.replaceChildren();
+ if(!t){html('p','kafix-display-hint',T('Wähle einen Muskel oder eine Gesichtsregion durch Tippen auf das Bild oder im Menü.'),display);return}
+ html('h4','kafix-display-title',t.title,display);
+ if(t.id==='glabella'){
+  const w=html('div','kafix-pills',null,display);w.setAttribute('role','group');
+  [[T('Alle'),null],[T('Brauenrunzler'),['corrugator']],[T('Nasenwurzel- und Brauensenker'),['procerus','depBrow']]].forEach(([lab,parts])=>{
+   const b=html('button','kafix-pill',lab,w);b.type='button';b.dataset.k=parts?parts.join():'all';b.setAttribute('aria-pressed',String(!parts));
+   b.addEventListener('click',()=>setSub(parts));
+  });
+ }
+ const info=makeDetail(t);info.hidden=false;info.removeAttribute('id');info.removeAttribute('role');info.removeAttribute('aria-labelledby');display.append(info);
+}
+renderDisplay(null);
 let selected='';
 window.kaAtlasChoose=id=>choose(id);
 function choose(id){
@@ -303,8 +304,8 @@ function choose(id){
   html('h3','',t.title,mobileDetail);
   const info=makeDetail(t);mobileDetail.append(info);
  }
- placePop(t);placeCallout(t);
- requestAnimationFrame(()=>{const d=t&&detailsById.get(t.id);if(!d||getComputedStyle(list).display==='none')return;const lr=list.getBoundingClientRect(),rr=d.row.getBoundingClientRect();const target=list.scrollTop+(rr.top-lr.top)-Math.round(list.clientHeight*.16);list.scrollTo({top:Math.max(0,target),behavior:'smooth'})});
+ placePop(t);subParts=null;renderDisplay(t);
+ requestAnimationFrame(()=>{if(getComputedStyle(list).display==='none')return;const d=t&&detailsById.get(t.id);if(!d){list.scrollTo({top:0,behavior:'smooth'});return}const lr=list.getBoundingClientRect(),rr=d.row.getBoundingClientRect();const target=list.scrollTop+(rr.top-lr.top)-(list.clientHeight/2-rr.height/2);list.scrollTo({top:Math.max(0,target),behavior:'smooth'})});
  $('#kafix-live').textContent=t?t.title+'. '+T('Hervorgehoben')+': '+t.brief+'.':T('Alle Muskeln werden angezeigt.');
 }
 catSels.forEach(c=>c.addEventListener('change',()=>choose(c.value)));
@@ -330,10 +331,7 @@ svg.addEventListener('click',e=>{
  const hit=e.target.closest('[data-pick]');
  if(hit&&selected==='glabella'&&['corrugator','procerus','depBrow'].includes(hit.dataset.part)){
   const grp=hit.dataset.part==='corrugator'?['corrugator']:['procerus','depBrow'];
-  const cur=[...svg.querySelectorAll('.kafix-muscle.is-on')].map(m=>m.dataset.part).filter((v,i,a)=>a.indexOf(v)===i);
-  const only=cur.length===grp.length&&grp.every(g=>cur.includes(g));
-  const on=new Set(only?['corrugator','procerus','depBrow']:grp);
-  svg.querySelectorAll('.kafix-muscle').forEach(m=>m.classList.toggle('is-on',on.has(m.dataset.part)));
+  setSub(subParts&&subParts.join()===grp.join()?null:grp);
   return;
  }
  if(hit)choose(selected===hit.dataset.pick?'':hit.dataset.pick);
