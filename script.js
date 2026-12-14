@@ -514,8 +514,8 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
       var n=ol.children.length,idx=[].indexOf.call(ol.children,li);li.style.setProperty('--i',idx);
       /* Punkte füllen sich nacheinander von oben nach unten, sobald die Liste in den Bildschirm hineinscrollt */
       var q=(vh*.75-r.top)/(vh*.55),th=n>1?.08+.92*idx/(n-1):.5,end=sy>=maxS-2;
-      if(home){li.classList.toggle('st-hit',q>=th||(end&&q>0))}
-      else{var lr=li.getBoundingClientRect();if(!lr.width)return;var cy=lr.top+lr.height/2;li.classList.toggle('st-hit',cy<vh*.38||(end&&q>0))}
+      var lr=li.getBoundingClientRect();if(!lr.width)return;var cy=lr.top+lr.height/2;
+      li.classList.toggle('st-hit',(home?cy+idx*70:cy)<vh*(home?.6:.38)||(end&&q>0))
     });
   }
   function req(){if(!tick){tick=true;requestAnimationFrame(check)}}
