@@ -24,6 +24,8 @@ regions[0][0]='Obere Gesichtshälfte';
 const placeIn={levPalp:0,restEye:0,zyMajor:1,zyMinor:1,levLab:1,levAng:1,bucc:1,nasAla:1,risorius:2,depLab:2,restLip:2};
 for(const m of additional){if(Object.hasOwn(placeIn,m.id)&&m.context)regions[placeIn[m.id]][1].push(m)}
 regions.forEach(r=>r[1].forEach(t=>{if(t.id!=='glabella'&&t.brief)t.title=t.brief}));
+const offLabel=['bunny','gummy','lippe','mundwinkel','kinn','masseter','platysma','lowerEye','depSept'];
+regions.forEach(r=>r[1].forEach(t=>{if(offLabel.includes(t.id)){t.review=true;t.context=false}}));
 const byTitleFix=regions.find(r=>r[1].some(t=>t.id==='glabella'));if(byTitleFix){const g=byTitleFix[1].find(t=>t.id==='glabella');g.title='Muskeln zwischen den Brauen'}
 tr(regions);tr(additional);tr(treatmentDetails);tr(anatomyBands);
 const treatments=regions.flatMap(r=>r[1]);
@@ -76,7 +78,7 @@ function tissue(g,key,label,color,d,filaments,arrows=[],opts={}){
  const [sx,sy,dx,dy]=(Object.hasOwn(ringSections,key)?null:alignment[key])||[1,1,0,0];
  const tilt='';
  const aligned=group(g,{transform:tilt+'matrix('+[sx,0,0,sy,dx,dy].join(' ')+')'});
- const m=group(aligned,{class:'kafix-muscle'+(pick?' cursor-interaction':''),'data-part':key,'data-anatomy':'target','data-ctx':byId[pick]?.context?'1':'0',style:'--surf:'+color,...(pick?{'data-pick':pick,'aria-label':T(label)}:{'aria-hidden':'true'}),...(opts.window?{'clip-path':opts.window}:{})});
+ const m=group(aligned,{class:'kafix-muscle'+(pick?' cursor-interaction':''),'data-part':key,'data-anatomy':byId[pick]?.context?'context':byId[pick]?.review?'review':'target','data-ctx':byId[pick]?.context?'1':'0',style:'--surf:'+color,...(pick?{'data-pick':pick,'aria-label':T(label)}:{'aria-hidden':'true'}),...(opts.window?{'clip-path':opts.window}:{})});
  path(m,d,{class:'kafix-body',fill:'#012265',stroke:'none','fill-rule':'evenodd'});
  const interior=group(m,{'clip-path':clip(key+'-'+tissue.serial++,d)});
  filaments?.(interior);
@@ -473,7 +475,7 @@ appearance();selectEntry(entries.find(e=>e.m.dataset.part==='frontalis'));entrie
 
 (()=>{const map=document.getElementById('kafix-map');
 document.querySelectorAll('.kafix-seg').forEach(g=>{const k=g.dataset.grp,bs=[...g.querySelectorAll('button')];
-const set=v=>{bs.forEach(b=>b.setAttribute('aria-checked',String(b.dataset.v===v)));['half','off'].forEach(c=>map.classList.toggle(k+'-'+c,v===c))};
+const set=v=>{bs.forEach(b=>b.setAttribute('aria-checked',String(b.dataset.v===v)));(k==='t'?['t','r','c']:[k]).forEach(kk=>['half','off'].forEach(c=>map.classList.toggle(kk+'-'+c,v===c)))};
 bs.forEach((b,i)=>{b.addEventListener('click',()=>set(b.dataset.v));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=bs[(i+(e.key==='ArrowRight'?1:2))%3];n.focus();n.click()}})});set('half')});
 })();
 (()=>{const map=document.getElementById('kafix-map');
