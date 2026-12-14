@@ -390,3 +390,11 @@ html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-
   #kafix-mimik .kafix-mobile-detail .kafix-latin{margin:0 0 8px;font-size:13px}
   #kafix-mimik .kafix-mobile-detail h3{margin-bottom:1px}
 }
+
+/* v230 Kategorien farblich: zugelassen blau, Einzelfallprüfung rot, Orientierung grün */
+#kafix-mimik .kafix-region[data-cat=ok] .kafix-regbtn,#kafix-mimik select.kafix-catsel[data-cat=ok]{color:light-dark(#1a45a6,#8aaeea)!important}
+#kafix-mimik .kafix-region[data-cat=review] .kafix-regbtn,#kafix-mimik select.kafix-catsel[data-cat=review]{color:light-dark(#b0446f,#e7a9c2)!important}
+#kafix-mimik .kafix-region[data-cat=context] .kafix-regbtn,#kafix-mimik select.kafix-catsel[data-cat=context]{color:light-dark(#0f7a55,#7fe0b4)!important}
+/* v230 Aufgeklappte Muskelnamen und Zwischenüberschriften nicht mehr grün */
+#kafix-mimik .open .kafix-trigger,#kafix-mimik .kafix-trigger:hover{color:light-dark(#012265,#dfe7f8)!important}
+#kafix-mimik .kafix-info dt{color:light-dark(#3d5f9f,#9fb8e6)!important}

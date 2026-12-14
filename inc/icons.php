@@ -58,6 +58,17 @@ function ka_icon( $name, $class = 'ico' ) {
 		$inner = '<path d="' . $body . '"/><path class="fl" d="' . $body . '"/><path class="chk" d="' . $check . '"/><path class="chkw" d="' . $check . '"/>';
 	} else {
 		$fl    = $fillable ? '<path class="fl" d="' . esc_attr( isset( $fill_d[ $name ] ) ? $fill_d[ $name ] : $d ) . '"/>' : '';
+		if ( 'people' === $name && $fillable ) {
+			// Inklusivität: Füllung in Regenbogenfarben statt Grün
+			static $rbn = 0;
+			$rbn++;
+			$gid   = 'ka-rbg' . $rbn;
+			$stops = '';
+			foreach ( array( '#e40303', '#ff8c00', '#ffed00', '#008026', '#004dff', '#750787' ) as $k => $col ) {
+				$stops .= '<stop offset="' . round( $k * 20, 1 ) . '%" stop-color="' . $col . '"/><stop offset="' . round( $k * 20 + 16.67, 1 ) . '%" stop-color="' . $col . '"/>';
+			}
+			$fl = '<defs><linearGradient id="' . $gid . '" x1="0" y1="0" x2="0" y2="1">' . $stops . '</linearGradient></defs><path class="fl" style="fill:url(#' . $gid . ');stroke:none" d="' . esc_attr( $fill_d['people'] ) . '"/>';
+		}
 		$inner = 'mail' === $name ? $fl . '<path d="' . esc_attr( $d ) . '"/>' : '<path d="' . esc_attr( $d ) . '"/>' . $fl;
 	}
 	return '<svg class="' . $cls . '" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $inner . '</svg>';
