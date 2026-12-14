@@ -40,13 +40,6 @@ function ka_icon_paths() {
 
 /** SVG-Code für ein Icon. */
 function ka_icon( $name, $class = 'ico' ) {
-	if ( 'rainbow' === $name ) {
-		// Regenbogenflagge (farbig, kein Currentcolor)
-		$c = array( '#e40303', '#ff8c00', '#ffed00', '#008026', '#004dff', '#750787' );
-		$r = '';
-		foreach ( $c as $i => $col ) { $r .= '<rect x="3" y="' . ( 4 + $i * 2.7 ) . '" width="18" height="2.8" fill="' . $col . '"/>'; }
-		return '<svg class="' . esc_attr( $class ) . ' ico-rainbow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><defs><clipPath id="ka-rb"><rect x="3" y="4" width="18" height="16.2" rx="3"/></clipPath></defs><g clip-path="url(#ka-rb)">' . $r . '</g></svg>';
-	}
 	$p = ka_icon_paths();
 	$d = isset( $p[ $name ] ) ? $p[ $name ] : $p['sparkle'];
 	$fillable = in_array( $name, array( 'star', 'heart', 'people', 'person', 'leaf', 'drop', 'sparkle', 'hourglass', 'bubble', 'shield' ), true ) || false !== strpos( $class, 'fillable' );
@@ -65,6 +58,17 @@ function ka_icon( $name, $class = 'ico' ) {
 		$inner = '<path d="' . $body . '"/><path class="fl" d="' . $body . '"/><path class="chk" d="' . $check . '"/><path class="chkw" d="' . $check . '"/>';
 	} else {
 		$fl    = $fillable ? '<path class="fl" d="' . esc_attr( isset( $fill_d[ $name ] ) ? $fill_d[ $name ] : $d ) . '"/>' : '';
+		if ( 'people' === $name && $fillable ) {
+			// Inklusivität: Füllung in Regenbogenfarben statt Grün
+			static $rbn = 0;
+			$rbn++;
+			$gid   = 'ka-rbg' . $rbn;
+			$stops = '';
+			foreach ( array( '#e40303', '#ff8c00', '#ffed00', '#008026', '#004dff', '#750787' ) as $k => $col ) {
+				$stops .= '<stop offset="' . round( $k * 20, 1 ) . '%" stop-color="' . $col . '"/><stop offset="' . round( $k * 20 + 16.67, 1 ) . '%" stop-color="' . $col . '"/>';
+			}
+			$fl = '<defs><linearGradient id="' . $gid . '" x1="0" y1="0" x2="0" y2="1">' . $stops . '</linearGradient></defs><path class="fl" style="fill:url(#' . $gid . ');stroke:none" d="' . esc_attr( $fill_d['people'] ) . '"/>';
+		}
 		$inner = 'mail' === $name ? $fl . '<path d="' . esc_attr( $d ) . '"/>' : '<path d="' . esc_attr( $d ) . '"/>' . $fl;
 	}
 	return '<svg class="' . $cls . '" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $inner . '</svg>';
@@ -83,7 +87,7 @@ function ka_icon_for( $label ) {
 		'sparkle'   => array( 'haut', 'peel', 'needling', 'qualität', 'skin', 'piel', 'calidad', 'quality' ),
 		'shield'    => array( 'professional', 'profesional' ),
 		'heart'     => array( 'authentiz', 'authentic', 'autentic' ),
-		'rainbow'   => array( 'inklusiv', 'inclusiv' ),
+		'people'    => array( 'inklusiv', 'inclusiv' ),
 	);
 	foreach ( $map as $icon => $words ) {
 		foreach ( $words as $w ) {
