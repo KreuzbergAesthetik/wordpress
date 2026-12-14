@@ -20,14 +20,11 @@ for(const muscle of additional){
   regions[index][1].push(muscle);
  }
 }
-const offLabel=['bunny','gummy','lippe','mundwinkel','kinn','masseter','platysma','lowerEye','depSept'];
-const reviewItems=[];
-regions.forEach(r=>{r[1]=r[1].filter(t=>offLabel.includes(t.id)?(reviewItems.push(Object.assign(t,{review:true,info:true,context:false,effect:'',title:t.brief||t.title})),false):true)});
-for(let i=regions.length-1;i>=0;i--)if(!regions[i][1].length)regions.splice(i,1);
-regions[0][0]='Zugelassene Anwendungsgebiete';
-
-regions.push(['Muskeln mit Einzelfallprüfung',reviewItems]);
-regions.push(['Muskeln zur Orientierung',additional.filter(m=>m.context&&!reviewItems.includes(m)&&!['temp','depBrow'].includes(m.id))]);
+regions[0][0]='Obere Gesichtshälfte';
+const placeIn={levPalp:0,restEye:0,zyMajor:1,zyMinor:1,levLab:1,levAng:1,bucc:1,nasAla:1,risorius:2,depLab:2,restLip:2};
+for(const m of additional){if(Object.hasOwn(placeIn,m.id)&&m.context)regions[placeIn[m.id]][1].push(m)}
+regions.forEach(r=>r[1].forEach(t=>{if(t.id!=='glabella'&&t.brief)t.title=t.brief}));
+const byTitleFix=regions.find(r=>r[1].some(t=>t.id==='glabella'));if(byTitleFix){const g=byTitleFix[1].find(t=>t.id==='glabella');g.title='Muskeln zwischen den Brauen'}
 tr(regions);tr(additional);tr(treatmentDetails);tr(anatomyBands);
 const treatments=regions.flatMap(r=>r[1]);
 const byId=Object.fromEntries(treatments.map(t=>[t.id,t]));
@@ -79,7 +76,7 @@ function tissue(g,key,label,color,d,filaments,arrows=[],opts={}){
  const [sx,sy,dx,dy]=(Object.hasOwn(ringSections,key)?null:alignment[key])||[1,1,0,0];
  const tilt='';
  const aligned=group(g,{transform:tilt+'matrix('+[sx,0,0,sy,dx,dy].join(' ')+')'});
- const m=group(aligned,{class:'kafix-muscle'+(pick?' cursor-interaction':''),'data-part':key,'data-anatomy':byId[pick]?.context?'context':byId[pick]?.review?'review':'target',style:'--surf:'+color,...(pick?{'data-pick':pick,'aria-label':T(label)}:{'aria-hidden':'true'}),...(opts.window?{'clip-path':opts.window}:{})});
+ const m=group(aligned,{class:'kafix-muscle'+(pick?' cursor-interaction':''),'data-part':key,'data-anatomy':'target','data-ctx':byId[pick]?.context?'1':'0',style:'--surf:'+color,...(pick?{'data-pick':pick,'aria-label':T(label)}:{'aria-hidden':'true'}),...(opts.window?{'clip-path':opts.window}:{})});
  path(m,d,{class:'kafix-body',fill:'#012265',stroke:'none','fill-rule':'evenodd'});
  const interior=group(m,{'clip-path':clip(key+'-'+tissue.serial++,d)});
  filaments?.(interior);
@@ -204,25 +201,22 @@ const rationale={
  restLip:'Der untere Anteil hilft beim Lippenschluss, etwa beim Trinken. Hier soll diese Funktion erhalten bleiben.'
 };
 tr(rationale);
-(()=>{const fb=$('.kafix-footbtn'),ft=$('#kafix-footer-txt');if(fb&&ft)fb.addEventListener('click',()=>{const o=ft.hidden;ft.hidden=!o;fb.setAttribute('aria-expanded',String(o))})})();
-function toggleFoot(force){const f=$('.kafix-foot');if(!f)return;const open=force===true?true:f.hidden;f.hidden=!open;document.querySelectorAll('.kafix-footbtn-r').forEach(b=>b.setAttribute('aria-expanded',String(open)));if(open)f.scrollIntoView({block:'nearest',behavior:'smooth'})}
+
 function makeDetail(t){
  const info=html('div','kafix-info');
  html('p','kafix-latin',t.latin,info);
  const dl=html('dl','',null,info);
  html('dt','',T('So arbeitet der Muskel'),dl);html('dd','',t.normal,dl);
- if(t.review&&!t.info){html('dt','',T('Nur im Einzelfall möglich'),dl);html('dd','',T('Dieser Bereich gehört nicht zu den zugelassenen Anwendungsgebieten. Eine Behandlung kommt nur im Einzelfall in Frage und setzt eine ausführliche Aufklärung voraus.'),dl)}
- else if(!t.context&&!t.info){const dt=html('dt','',T('Das macht der Neuromodulator'),dl);const st=html('button','kafix-star','*',dt);st.type='button';st.setAttribute('aria-label',T('Hinweis zum Neuromodulator'));st.addEventListener('click',e=>{e.stopPropagation();toggleFoot(true)});html('dd','',t.effect,dl)}
+ if(t.id==='glabella')html('dd','kafix-note',T('Diese Muskeln sind Teil des Komplexes, der die Zornesfalte bildet.'),dl);
  if(rationale[t.id]){html('dt','',T('Gut zu wissen'),dl);html('dd','',rationale[t.id],dl)}
  return info;
 }
 const regionOf=new Map();const catSels=[];
 regions.forEach(([title,items],ri)=>{
  const region=html('div','kafix-region',null,list);
- region.dataset.cat=['ok','review','context'][ri]||'ok';
- const h3=html('h3','',null,region);const hb=html('button','kafix-regbtn',title,h3);hb.type='button';
- if(ri===regions.length-1){const ib=html('button','kafix-ibtn kafix-footbtn-r','i',h3);ib.type='button';ib.setAttribute('aria-label',T('Hinweis zum Neuromodulator'));ib.setAttribute('aria-expanded','false');ib.addEventListener('click',e=>{e.stopPropagation();toggleFoot()})}region.classList.toggle('is-collapsed',ri!==0);hb.setAttribute('aria-expanded',String(ri===0));hb.addEventListener('click',()=>{const c=region.classList.toggle('is-collapsed');hb.setAttribute('aria-expanded',String(!c))});
- select.hidden=true;const csel=html('select','kafix-catsel',null,select.parentNode);csel.setAttribute('aria-label',title);csel.dataset.cat=['ok','review','context'][ri]||'ok';catSels.push(csel);html('option','',title,csel).value='';const optgroup=csel;
+ region.dataset.cat='ok';
+ const h3=html('h3','',null,region);const hb=html('button','kafix-regbtn',title,h3);hb.type='button';region.classList.toggle('is-collapsed',ri!==0);hb.setAttribute('aria-expanded',String(ri===0));hb.addEventListener('click',()=>{const c=region.classList.toggle('is-collapsed');hb.setAttribute('aria-expanded',String(!c))});
+ select.hidden=true;const csel=html('select','kafix-catsel',null,select.parentNode);csel.setAttribute('aria-label',title);csel.dataset.cat='ok';catSels.push(csel);html('option','',title,csel).value='';const optgroup=csel;
  items.forEach(t=>{
   const option=html('option','',t.title,optgroup);option.value=t.id;
   const row=html('div','kafix-row',null,region);
@@ -297,7 +291,7 @@ function choose(id){
  $('#kafix-caption-title').textContent=t?t.brief:T('Alle Muskeln im Überblick');
  $('#kafix-caption-name').textContent=t?t.latin:T('Mimische Muskeln im Gesicht und am Hals');
  $('#kafix-glabella-labels').setAttribute('visibility','hidden');
- $('#kafix-legend-label').textContent=T('Zugelassene Anwendungsgebiete');
+ $('#kafix-legend-label').textContent=T('Muskeln');
  reset.hidden=!t;
  mobileDetail.replaceChildren();
  if(t){
