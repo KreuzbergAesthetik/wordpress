@@ -260,7 +260,7 @@ function placePop(t){
 const display=html('div','kafix-display');panelEl.insertBefore(display,list);
 function renderDisplay(t){
  display.replaceChildren();
- if(!t){html('p','kafix-display-hint',T('Wähle einen Muskel oder eine Gesichtsregion durch Tippen auf das Bild oder im Menü.'),display);return}
+ if(!t){html('p','kafix-display-hint',T('Wähle einen Muskel durch Tippen auf das Bild oder im Menü.'),display);return}
  html('h4','kafix-display-title',t.title,display);
  const info=makeDetail(t);info.hidden=false;info.removeAttribute('id');info.removeAttribute('role');info.removeAttribute('aria-labelledby');display.append(info);
 }
