@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 234
+Version: 235
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -7499,4 +7499,23 @@ html:not(#ka)[data-theme="dark"]:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):no
 }
 @container ka (min-width:680px) and (max-width:899px){@media (max-height:560px){
   html:not(#ka) #kafix-mimik .kafix-paper .kafix-skulltoggle{width:36px;height:36px;right:8px;bottom:15px}
+}}
+
+/* v234 Longevity-Bild: Ausschnitt mit der Blüte füllt das Feld (kein Unschärfe-Rand) */
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .lon-box .lon-wm::before{display:none!important}
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .lon-box .lon-wm::after{background-size:cover!important;background-position:50% 46%!important}
+@media (max-width:700px){html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .lon-box .lon-wm::after{background-position:50% 48%!important}}
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .lon-box.lon-services .lon-wm{min-height:360px!important}
+@media (max-width:700px){html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .lon-box.lon-services .lon-wm{flex:0 0 235px!important;min-height:235px!important}}
+@container ka (min-width:900px){
+  html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px;padding:0 0 6px}
+  html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper .kafix-map{flex:0 0 100%;width:100%;height:min(80vh,720px);max-height:none;margin:0}
+  html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper .kafix-bar{position:static!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;flex-direction:row;justify-content:center;align-items:center;gap:6px;pointer-events:auto;width:auto!important;zoom:.72}
+  html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper .kafix-skulltoggle{position:static!important;inset:auto!important;transform:none!important;margin:0!important;width:36px;height:36px;flex:none;zoom:.72}
+}
+@container ka (min-width:680px) and (max-width:899px){@media (max-height:560px){
+  html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px;padding:0 0 6px}
+  html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper .kafix-map{flex:0 0 100%;width:100%;height:min(74vh,310px);max-height:none;margin:0}
+  html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper .kafix-bar{position:static!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;flex-direction:row;justify-content:center;align-items:center;gap:6px;pointer-events:auto;width:auto!important;zoom:.66}
+  html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper .kafix-skulltoggle{position:static!important;inset:auto!important;transform:none!important;margin:0!important;width:36px;height:36px;flex:none;zoom:.66}
 }}

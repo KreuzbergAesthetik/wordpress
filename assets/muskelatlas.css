@@ -472,7 +472,7 @@ html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-
   #kafix-mimik .kafix-list{grid-column:3;grid-row:1;align-self:center;height:300px;padding:90px 4px 90px 12px;border-left:1px solid light-dark(rgba(1,34,101,.12),rgba(255,255,255,.16))}
   #kafix-mimik .kafix-figure{padding-right:16px;border-right:1px solid light-dark(rgba(1,34,101,.12),rgba(255,255,255,.16))}
   #kafix-mimik[data-list=off] .kafix-list{display:none}
-  #kafix-mimik .kafix-list .kafix-regbtn,#kafix-mimik .kafix-list .kafix-trigger{font-size:.84rem;overflow-wrap:anywhere}
+  #kafix-mimik .kafix-list .kafix-regbtn,#kafix-mimik .kafix-list .kafix-trigger{font-size:clamp(.66rem,1.15cqw,.84rem);overflow-wrap:normal;word-break:normal;hyphens:none}
   #kafix-mimik .kafix-listtoggle{display:grid;position:absolute;right:10px;top:10px;z-index:4;width:30px;height:30px;place-items:center;padding:0;border:1px solid light-dark(rgba(1,34,101,.18),rgba(255,255,255,.25));border-radius:50%;background:light-dark(#fff,#0d2f86);color:var(--navy);cursor:pointer}
   #kafix-mimik .kafix-listtoggle::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);margin-left:-2px}
   #kafix-mimik[data-list=off] .kafix-listtoggle::before{transform:rotate(135deg);margin-left:2px}
@@ -488,12 +488,12 @@ html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-
   #kafix-mimik .kafix-list{grid-column:3;grid-row:1;align-self:center;height:240px;padding:90px 4px 90px 12px;border-left:1px solid light-dark(rgba(1,34,101,.12),rgba(255,255,255,.16))}
   #kafix-mimik .kafix-figure{padding-right:10px;border-right:1px solid light-dark(rgba(1,34,101,.12),rgba(255,255,255,.16))}
   #kafix-mimik[data-list=off] .kafix-list{display:none}
-  #kafix-mimik .kafix-list .kafix-regbtn,#kafix-mimik .kafix-list .kafix-trigger{font-size:.84rem;overflow-wrap:anywhere}
+  #kafix-mimik .kafix-list .kafix-regbtn,#kafix-mimik .kafix-list .kafix-trigger{font-size:clamp(.66rem,1.15cqw,.84rem);overflow-wrap:normal;word-break:normal;hyphens:none}
   #kafix-mimik .kafix-listtoggle{display:grid;position:absolute;right:10px;top:10px;z-index:4;width:30px;height:30px;place-items:center;padding:0;border:1px solid light-dark(rgba(1,34,101,.18),rgba(255,255,255,.25));border-radius:50%;background:light-dark(#fff,#0d2f86);color:var(--navy);cursor:pointer}
   #kafix-mimik .kafix-listtoggle::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);margin-left:-2px}
   #kafix-mimik[data-list=off] .kafix-listtoggle::before{transform:rotate(135deg);margin-left:2px}
   #kafix-mimik .kafix-display{max-height:300px;overflow:auto;padding:10px 12px}
-  #kafix-mimik .kafix-list .kafix-regbtn,#kafix-mimik .kafix-list .kafix-trigger{font-size:.78rem}
+  #kafix-mimik .kafix-list .kafix-regbtn,#kafix-mimik .kafix-list .kafix-trigger{font-size:.66rem}
 }}
 
 /* v231 Liste: Schrift in der Kategorie-Farbe, kein Strich davor */
