@@ -7500,3 +7500,8 @@ html:not(#ka)[data-theme="dark"]:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):no
 @container ka (min-width:680px) and (max-width:899px){@media (max-height:560px){
   html:not(#ka) #kafix-mimik .kafix-paper .kafix-skulltoggle{width:36px;height:36px;right:8px;bottom:15px}
 }}
+
+/* v234 Longevity-Bild: Ausschnitt mit der Blüte füllt das Feld (kein Unschärfe-Rand) */
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .lon-box .lon-wm::before{display:none!important}
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .lon-box .lon-wm::after{background-size:cover!important;background-position:50% 46%!important}
+@media (max-width:700px){html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .lon-box .lon-wm::after{background-position:50% 52%!important}}
