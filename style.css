@@ -7519,3 +7519,12 @@ html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not
   html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper .kafix-bar{position:static!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;flex-direction:row;justify-content:center;align-items:center;gap:6px;pointer-events:auto;width:auto!important;zoom:.66}
   html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper .kafix-skulltoggle{position:static!important;inset:auto!important;transform:none!important;margin:0!important;width:36px;height:36px;flex:none;zoom:.66}
 }}
+
+/* v236 Desktop: Zeile "Ästhetische Medizin & Longevity" steht unter dem Namen */
+@media (min-width:701px) and (min-height:501px){
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-copy{display:flex!important;flex-direction:column!important;align-items:flex-start}
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-copy .h6-brand{order:1!important}
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-copy .h6-tag{order:2!important;margin:8px 0 18px!important}
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-copy .h6-actions{order:3!important;display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-start}
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .hero6 .h6-copy .h6-actions>*{flex:none;white-space:nowrap;width:auto!important;min-width:0!important;padding-left:22px!important;padding-right:22px!important}
+}
