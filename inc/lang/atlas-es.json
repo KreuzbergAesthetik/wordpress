@@ -129,7 +129,7 @@
  "Knochen ausblenden": "Ocultar huesos",
  "Der Augenringmuskel schließt das Auge. Beim Lachen zieht sein äußerer Teil die Haut zum Auge hin und es bilden sich fächerförmige Fältchen. Sein oberer äußerer Anteil zieht zudem das äußere Brauenende abwärts.": "El músculo anular del ojo cierra el ojo. Al reír, su parte externa tira de la piel hacia el ojo y se forman pequeñas arrugas en abanico. Su porción superior externa también tira del extremo externo de la ceja hacia abajo.",
  "M. orbicularis oculi · seitlicher und oberer äußerer Anteil": "M. orbicularis oculi · porción lateral y porción superior externa",
- "Wähle einen Muskel oder eine Gesichtsregion durch Tippen auf das Bild oder im Menü.": "Elige un músculo o una zona del rostro tocando la imagen o en el menú.",
+ "Wähle einen Muskel durch Tippen auf das Bild oder im Menü.": "Elige un músculo tocando la imagen o en el menú.",
  "Alle Muskeln im Überblick": "Todos los músculos de un vistazo",
  "Muskel wählen": "Elige un músculo",
  "Muskeln des Gesichts und Halses und ihre Funktion": "Los músculos del rostro y el cuello y su función",
@@ -166,5 +166,7 @@
  "Der Nasenwurzelmuskel zieht die Haut zwischen den Brauen nach unten. So entsteht die Querfalte an der Nasenwurzel.": "El prócer baja la piel entre las cejas. Así se forma la arruga horizontal en la raíz de la nariz.",
  "Der Kaumuskel schließt den Kiefer mit großer Kraft. Nächtliches Pressen und Knirschen (Bruxismus) kann zu Kieferschmerzen, Kopfschmerzen und abgeriebenen Zähnen führen.": "El masetero cierra la mandíbula con gran fuerza. Apretar y rechinar por la noche (bruxismo) puede causar dolor de mandíbula, dolor de cabeza y desgaste dental.",
  "Der Schläfenmuskel hebt den Unterkiefer und arbeitet beim Zubeißen mit. Seine hinteren Fasern ziehen den Kiefer zurück.": "El temporal eleva la mandíbula y participa al morder. Sus fibras posteriores echan la mandíbula hacia atrás.",
- "Dieser Muskelanteil bildet die Krähenfüße. Er zieht auch das Brauenende nach unten und ist deshalb beim Browlift wichtig.": "Esta parte del músculo forma las patas de gallo. También tira del extremo de la ceja hacia abajo, por eso es importante en el lifting de cejas."
+ "Dieser Muskelanteil bildet die Krähenfüße. Er zieht auch das Brauenende nach unten und ist deshalb beim Browlift wichtig.": "Esta parte del músculo forma las patas de gallo. También tira del extremo de la ceja hacia abajo, por eso es importante en el lifting de cejas.",
+ "Muskelliste ausblenden": "Ocultar lista de músculos",
+ "Muskelliste einblenden": "Mostrar lista de músculos"
 }

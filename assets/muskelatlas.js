@@ -260,7 +260,7 @@ function placePop(t){
 const display=html('div','kafix-display');panelEl.insertBefore(display,list);
 function renderDisplay(t){
  display.replaceChildren();
- if(!t){html('p','kafix-display-hint',T('Wähle einen Muskel oder eine Gesichtsregion durch Tippen auf das Bild oder im Menü.'),display);return}
+ if(!t){html('p','kafix-display-hint',T('Wähle einen Muskel durch Tippen auf das Bild oder im Menü.'),display);return}
  html('h4','kafix-display-title',t.title,display);
  const info=makeDetail(t);info.hidden=false;info.removeAttribute('id');info.removeAttribute('role');info.removeAttribute('aria-labelledby');display.append(info);
 }
@@ -314,7 +314,9 @@ svg.addEventListener('click',e=>{
  if(!editor.hidden)return;
  const hit=e.target.closest('[data-pick]');
  if(hit)choose(selected===hit.dataset.pick?'':hit.dataset.pick);
+ else if(selected)choose('');
 });
+paperEl.addEventListener('click',e=>{if(e.target===paperEl&&editor.hidden&&selected)choose('')});
 reset.addEventListener('click',()=>{
  const last=selected;choose('');
  const vs=catSels.find(c=>c.getClientRects().length);if(vs) vs.focus({preventScroll:true});else detailsById.get(last)?.btn.focus({preventScroll:true});
@@ -476,6 +478,7 @@ const show=()=>{const d=cur()==='dark';app.dataset.mode=d?'dark':'light';if(img)
 new MutationObserver(show).observe(r,{attributes:true,attributeFilter:['data-theme']});
 mq.addEventListener&&mq.addEventListener('change',show);
 app.dataset.dk='a';show();
+const lt=html('button','kafix-listtoggle','',panelEl);lt.type='button';app.dataset.list='on';const setList=on=>{app.dataset.list=on?'on':'off';const l=on?T('Muskelliste ausblenden'):T('Muskelliste einblenden');lt.setAttribute('aria-label',l);lt.title=l;lt.setAttribute('aria-expanded',String(on))};setList(true);lt.addEventListener('click',()=>setList(app.dataset.list!=='on'));
 const sb=document.getElementById('kafix-skull');app.dataset.skull='off';
 const setSkull=on=>{app.dataset.skull=on?'on':'off';sb.setAttribute('aria-pressed',String(on));const lb=on?T('Knochen ausblenden'):T('Knochen einblenden');sb.setAttribute('aria-label',lb);sb.title=lb};
 sb.addEventListener('click',()=>setSkull(app.dataset.skull!=='on'));

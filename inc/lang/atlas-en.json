@@ -128,7 +128,7 @@
  "Knochen ausblenden": "Hide bones",
  "Der Augenringmuskel schließt das Auge. Beim Lachen zieht sein äußerer Teil die Haut zum Auge hin und es bilden sich fächerförmige Fältchen. Sein oberer äußerer Anteil zieht zudem das äußere Brauenende abwärts.": "The eye ring muscle closes the eye. When you laugh, its outer part pulls the skin toward the eye and fan-shaped fine lines form. Its upper outer part also pulls the outer end of the brow downwards.",
  "M. orbicularis oculi · seitlicher und oberer äußerer Anteil": "M. orbicularis oculi · lateral part and upper outer part",
- "Wähle einen Muskel oder eine Gesichtsregion durch Tippen auf das Bild oder im Menü.": "Choose a muscle or an area of the face by tapping the image or using the menu.",
+ "Wähle einen Muskel durch Tippen auf das Bild oder im Menü.": "Choose a muscle by tapping the image or using the menu.",
  "Alle Muskeln im Überblick": "All muscles at a glance",
  "Muskel wählen": "Choose a muscle",
  "Muskeln des Gesichts und Halses und ihre Funktion": "Muscles of the face and neck and their function",
@@ -165,5 +165,7 @@
  "Der Nasenwurzelmuskel zieht die Haut zwischen den Brauen nach unten. So entsteht die Querfalte an der Nasenwurzel.": "The procerus pulls the skin between the brows downward. This creates the horizontal line at the root of the nose.",
  "Der Kaumuskel schließt den Kiefer mit großer Kraft. Nächtliches Pressen und Knirschen (Bruxismus) kann zu Kieferschmerzen, Kopfschmerzen und abgeriebenen Zähnen führen.": "The masseter closes the jaw with great force. Clenching and grinding at night (bruxism) can cause jaw pain, headaches and worn teeth.",
  "Der Schläfenmuskel hebt den Unterkiefer und arbeitet beim Zubeißen mit. Seine hinteren Fasern ziehen den Kiefer zurück.": "The temporalis lifts the lower jaw and helps when biting. Its rear fibres pull the jaw back.",
- "Dieser Muskelanteil bildet die Krähenfüße. Er zieht auch das Brauenende nach unten und ist deshalb beim Browlift wichtig.": "This part of the muscle forms the crow's feet. It also pulls the tail of the brow down, which is why it matters for a brow lift."
+ "Dieser Muskelanteil bildet die Krähenfüße. Er zieht auch das Brauenende nach unten und ist deshalb beim Browlift wichtig.": "This part of the muscle forms the crow's feet. It also pulls the tail of the brow down, which is why it matters for a brow lift.",
+ "Muskelliste ausblenden": "Hide muscle list",
+ "Muskelliste einblenden": "Show muscle list"
 }

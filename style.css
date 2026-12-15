@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 233
+Version: 234
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -7491,3 +7491,12 @@ html:not(#ka)[data-theme="dark"]:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):no
 @media (max-width:700px){
 html:not(#ka)[data-theme="dark"]:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) :is(.st-h,.st-block.on .st-h){display:none!important}
 }
+
+/* v231 Muskelatlas-Karte auf Desktop breiter */
+@media (min-width:1000px){html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .atlas-sec .atlas-card{max-width:1180px}}
+@container ka (min-width:900px){
+  html:not(#ka) #kafix-mimik .kafix-paper .kafix-skulltoggle{width:36px;height:36px;right:14px;bottom:15px}
+}
+@container ka (min-width:680px) and (max-width:899px){@media (max-height:560px){
+  html:not(#ka) #kafix-mimik .kafix-paper .kafix-skulltoggle{width:36px;height:36px;right:8px;bottom:15px}
+}}
