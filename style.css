@@ -7494,15 +7494,9 @@ html:not(#ka)[data-theme="dark"]:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):no
 
 /* v231 Muskelatlas-Karte auf Desktop breiter */
 @media (min-width:1000px){html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .atlas-sec .atlas-card{max-width:1180px}}
-@container ka (min-width:900px){@media (min-height:561px){
-  html:not(#ka) #kafix-mimik .kafix-paper .kafix-bar{left:14px;right:auto;top:40px;bottom:auto;padding:0;flex-direction:column;justify-content:flex-start;align-items:center;gap:12px;pointer-events:auto}
-  html:not(#ka) #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow,html:not(#ka) #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow-r{opacity:1;margin:0;flex-direction:column}
-  html:not(#ka) #kafix-mimik .kafix-paper .kafix-bar .kafix-seg{flex-direction:column;border-radius:20px}
-  html:not(#ka) #kafix-mimik .kafix-paper .kafix-skulltoggle{right:auto;left:14px;bottom:auto;top:var(--skull-top,380px);transform:none;width:34px;height:34px}
-}}
+@container ka (min-width:900px){
+  html:not(#ka) #kafix-mimik .kafix-paper .kafix-skulltoggle{width:36px;height:36px;right:14px;bottom:15px}
+}
 @container ka (min-width:680px) and (max-width:899px){@media (max-height:560px){
-  html:not(#ka) #kafix-mimik .kafix-paper .kafix-bar{left:8px;right:auto;top:14px;bottom:auto;padding:0;flex-direction:column;justify-content:flex-start;align-items:center;gap:8px;pointer-events:auto;transform:scale(.72);transform-origin:top left}
-  html:not(#ka) #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow,html:not(#ka) #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow-r{opacity:1;margin:0;flex-direction:column}
-  html:not(#ka) #kafix-mimik .kafix-paper .kafix-bar .kafix-seg{flex-direction:column;border-radius:20px}
-  html:not(#ka) #kafix-mimik .kafix-paper .kafix-skulltoggle{right:auto;left:8px;bottom:auto;top:250px;transform:none;width:26px;height:26px}
+  html:not(#ka) #kafix-mimik .kafix-paper .kafix-skulltoggle{width:36px;height:36px;right:8px;bottom:15px}
 }}

@@ -478,6 +478,7 @@ const show=()=>{const d=cur()==='dark';app.dataset.mode=d?'dark':'light';if(img)
 new MutationObserver(show).observe(r,{attributes:true,attributeFilter:['data-theme']});
 mq.addEventListener&&mq.addEventListener('change',show);
 app.dataset.dk='a';show();
+const lt=html('button','kafix-listtoggle','',panelEl);lt.type='button';app.dataset.list='on';const setList=on=>{app.dataset.list=on?'on':'off';const l=on?T('Muskelliste ausblenden'):T('Muskelliste einblenden');lt.setAttribute('aria-label',l);lt.title=l;lt.setAttribute('aria-expanded',String(on))};setList(true);lt.addEventListener('click',()=>setList(app.dataset.list!=='on'));
 const sb=document.getElementById('kafix-skull');app.dataset.skull='off';
 const setSkull=on=>{app.dataset.skull=on?'on':'off';sb.setAttribute('aria-pressed',String(on));const lb=on?T('Knochen ausblenden'):T('Knochen einblenden');sb.setAttribute('aria-label',lb);sb.title=lb};
 sb.addEventListener('click',()=>setSkull(app.dataset.skull!=='on'));
