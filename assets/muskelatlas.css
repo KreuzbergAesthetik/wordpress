@@ -398,3 +398,57 @@ html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-
 /* v230 Aufgeklappte Muskelnamen und Zwischenüberschriften nicht mehr grün */
 #kafix-mimik .open .kafix-trigger,#kafix-mimik .kafix-trigger:hover{color:light-dark(#012265,#dfe7f8)!important}
 #kafix-mimik .kafix-info dt{color:light-dark(#3d5f9f,#9fb8e6)!important}
+
+/* v231 Pfeile nur an blauen und roten Muskeln, grüne (Orientierung) ohne */
+#kafix-mimik .kafix-muscle[data-anatomy="context"] .kafix-arrows{display:none!important}
+/* v231 Info-Symbole und Sternchen */
+#kafix-mimik .kafix-region h3{position:relative}
+#kafix-mimik .kafix-ibtn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:#012265;font:700 12px/1 Georgia,serif;font-style:italic;cursor:pointer}
+#kafix-mimik .kafix-ibtn i{font:inherit}
+#kafix-mimik .kafix-ibtn[aria-expanded="true"]{background:#012265;color:#fff}
+#kafix-mimik .kafix-footbtn-r{position:absolute;right:36px;top:50%;transform:translateY(-50%)}
+#kafix-mimik .kafix-star{margin-left:6px;padding:0 4px;border:0;background:none;color:#012265;font:700 1.15em/1 inherit;cursor:pointer;vertical-align:baseline}
+#kafix-mimik .kafix-foot::before{content:"* ";font-weight:700}
+#kafix-mimik .kafix-foot[hidden],#kafix-mimik #kafix-footer-txt[hidden]{display:none!important}
+#kafix-mimik .kafix-footer{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+:root[data-theme="dark"] #kafix-mimik .kafix-ibtn,:root[data-theme="dark"] #kafix-mimik .kafix-star{color:#c5d1e3}
+:root[data-theme="dark"] #kafix-mimik .kafix-ibtn[aria-expanded="true"]{background:#c5d1e3;color:#012265}
+
+/* v231 Breite Ansicht: oben fester Textbereich, darunter ein Rad (Liste), das den gewählten Muskel an die feste Stelle dreht */
+#kafix-mimik .kafix-display{display:none}
+@media (min-width:701px){
+#kafix-mimik .kafix-display{display:block;min-height:330px;margin:0 0 12px;padding:14px 16px;border:1.5px solid #012265;border-radius:14px;background:light-dark(#fff,#0d2f86)}
+#kafix-mimik .kafix-display-title{margin:0 0 4px;font:400 1.35rem/1.25 var(--serif);color:var(--navy)}
+#kafix-mimik .kafix-display-hint{margin:0;color:var(--quiet);font-size:.95rem;line-height:1.5}
+#kafix-mimik .kafix-display .kafix-info{padding:0}
+#kafix-mimik .kafix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+#kafix-mimik .kafix-pill{border:1.5px solid #1a45a6;border-radius:999px;background:transparent;color:#1a45a6;padding:4px 12px;font:600 .8rem/1.2 var(--sans);cursor:pointer}
+#kafix-mimik .kafix-pill[aria-pressed="true"]{background:#1a45a6;color:#fff}
+#kafix-mimik .kafix-list{height:230px;overflow-y:auto;overscroll-behavior:contain;padding:90px 4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 32%,#000 68%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 32%,#000 68%,transparent 100%)}
+#kafix-mimik .kafix-list::-webkit-scrollbar{display:none}
+#kafix-mimik .kafix-list .kafix-info{display:none!important}
+#kafix-mimik .kafix-region.is-collapsed .kafix-row{display:block}
+#kafix-mimik .kafix-regbtn{pointer-events:none}
+#kafix-mimik .kafix-regbtn::after,#kafix-mimik .kafix-chevron{display:none}
+#kafix-mimik .kafix-footbtn-r{display:none}
+}
+:root[data-theme="dark"] #kafix-mimik .kafix-display{border-color:#c5d1e3}
+:root[data-theme="dark"] #kafix-mimik .kafix-pill{border-color:#8aaeea;color:#8aaeea}
+:root[data-theme="dark"] #kafix-mimik .kafix-pill[aria-pressed="true"]{background:#8aaeea;color:#012265}
+
+/* v231 Kategorien werden nicht benannt: Auswahlfelder zeigen immer einen Muskel (blass = nicht angezeigt, kräftig = angezeigt) */
+#kafix-mimik select.kafix-catsel{opacity:.5;transition:opacity .25s ease}
+#kafix-mimik select.kafix-catsel.is-active{opacity:1}
+#kafix-mimik .kafix-vlabel{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:701px){
+#kafix-mimik .kafix-region h3{display:none}
+#kafix-mimik .kafix-region .kafix-trigger{border-left:3px solid transparent;padding-left:10px}
+#kafix-mimik .kafix-region[data-cat=ok] .kafix-trigger{border-left-color:light-dark(#1a45a6,#8aaeea)}
+#kafix-mimik .kafix-region[data-cat=review] .kafix-trigger{border-left-color:light-dark(#b0446f,#e7a9c2)}
+#kafix-mimik .kafix-region[data-cat=context] .kafix-trigger{border-left-color:light-dark(#0f7a55,#7fe0b4)}
+}
+
+/* v231 Handy: Knochen-Symbol direkt neben den Reglern */
+#kafix-mimik .kafix-paper .kafix-skulltoggle.in-bar{position:static!important;transform:none!important;width:36px;height:36px;flex:none;align-self:center;pointer-events:auto;margin:0}
+#kafix-mimik .kafix-paper .kafix-bar:has(.kafix-skulltoggle.in-bar){justify-content:center!important;gap:6px!important;padding:0 6px!important}
+#kafix-mimik .kafix-paper .kafix-bar:has(.kafix-skulltoggle.in-bar) .kafix-vrow{margin:0!important}

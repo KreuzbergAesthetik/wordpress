@@ -4,7 +4,7 @@ const app=document.getElementById('kafix-mimik');
 const $=q=>app.querySelector(q);
 const TX=window.KA_ATLAS_T||{},T=s=>TX[s]??s;
 const tr=o=>{if(Array.isArray(o)){o.forEach((v,i)=>{if(typeof v==='string')o[i]=T(v);else tr(v)})}else if(o&&typeof o==='object'){for(const k in o){const v=o[k];if(typeof v==='string')o[k]=T(v);else tr(v)}}};
-const regions=[["Obere Gesichtshälfte", [{"id": "glabella", "title": "Zornesfalte", "brief": "Brauenrunzler, Nasenwurzelmuskel und Brauensenker", "latin": "M. corrugator supercilii · M. procerus · M. depressor supercilii", "parts": ["corrugator", "procerus", "depBrow"], "normal": "Der Augenbrauenrunzler zieht die Brauen nach innen und unten, der Nasenwurzelmuskel und der Brauensenker (M. depressor supercilii) ziehen die Haut zwischen den Brauen und die innere Braue nach unten. So entstehen die senkrechten „11“-Falten und die Querfalte an der Nasenwurzel.", "effect": "Ein dafür zugelassener Neuromodulator hemmt die Signalübertragung vom Nerv auf diese Muskeln. Sie ziehen sich weniger zusammen, die senkrechten Falten zwischen den Brauen werden flacher."}, {"id": "stirn", "title": "Stirnfalten", "brief": "Stirnmuskel", "latin": "M. occipitofrontalis · Venter frontalis", "parts": ["frontalis"], "normal": "Der Stirnmuskel (Venter frontalis des M. occipitofrontalis) ist der einzige Muskel, der die Augenbrauen hebt. Bei jedem Hochziehen schiebt er die Stirnhaut zusammen, es entstehen waagerechte Linien. Der M. occipitofrontalis hat auch einen hinteren Anteil am Hinterkopf (Venter occipitalis), der über die Kopfhaube (Galea aponeurotica) mit dem vorderen Anteil verbunden ist. Er kann bei geschwächtem Stirnmuskel manchmal ausgleichend einspringen.", "effect": "Ein dafür zugelassener Neuromodulator schwächt die Anspannung des Stirnmuskels. Die Querfalten werden weicher. Weil dieser Muskel die Brauen hebt, wird er zurückhaltend dosiert, damit sie nicht absinken."}, {"id": "kraehen", "title": "Krähenfüße", "brief": "Seitlicher Augenringmuskel", "latin": "M. orbicularis oculi · seitlicher und oberer äußerer Anteil", "parts": ["outerEye", "browEye"], "normal": "Der Augenringmuskel schließt das Auge. Beim Lachen zieht sein äußerer Teil die Haut zum Auge hin und es bilden sich fächerförmige Fältchen. Sein oberer äußerer Anteil zieht zudem das äußere Brauenende abwärts.", "effect": "Ein dafür zugelassener Neuromodulator schwächt nur den äußeren Rand des Augenringmuskels. Die Fältchen am Augenwinkel werden weicher. Der große Jochbeinmuskel, der Hauptheber beim Lächeln, ist davon nicht betroffen."}]], ["Mittelgesicht", [{"id": "bunny", "title": "Bunny Lines", "brief": "Querer Anteil des Nasenmuskels", "latin": "M. nasalis · Pars transversa", "parts": ["nasalis"], "normal": "Der Nasenmuskel rümpft die Nase. Dabei entstehen schräge Fältchen am Nasenrücken, oft zusammen mit der Zornesfalte.", "effect": "Wenige Punkte entspannen den Nasenmuskel, die Fältchen beim Lachen und Naserümpfen glätten sich."}, {"id": "gummy", "title": "Gummy Smile", "brief": "Oberlippen- und Nasenflügelheber", "latin": "M. levator labii superioris alaeque nasi", "parts": ["llsan"], "normal": "Dieser Muskel neben der Nase hebt Oberlippe und Nasenflügel. Ist er sehr kräftig, zeigt sich beim Lachen viel Zahnfleisch.", "effect": "Eine kleine Menge schwächt den Zug nach oben. Die Oberlippe hebt sich beim Lachen etwas weniger, das Lächeln wirkt ausgeglichener."}]], ["Untere Gesichtshälfte", [{"id": "lippe", "title": "Lippenfältchen", "brief": "Oberer Mundringmuskel", "latin": "M. orbicularis oris · oberer Lippenanteil", "parts": ["upperLip"], "normal": "Der Mundringmuskel spitzt und schließt die Lippen. Häufiges Spitzen, etwa beim Trinken mit Strohhalm, hinterlässt feine senkrechte Fältchen über der Oberlippe.", "effect": "Kleinste Mengen am Lippenrand entspannen den Ring leicht. Die Fältchen werden flacher, die Oberlippe rollt minimal nach außen (Lip Flip)."}, {"id": "mundwinkel", "title": "Hängende Mundwinkel", "brief": "Mundwinkelsenker", "latin": "M. depressor anguli oris", "parts": ["dao"], "normal": "Der Mundwinkelsenker zieht die Mundwinkel nach unten. Überwiegt er, wirkt der Mund traurig und es entstehen Marionettenfalten.", "effect": "Wird er entspannt, gewinnen die Mundheber das Gleichgewicht. Die Mundwinkel heben sich leicht, der Ausdruck wird freundlicher."}, {"id": "kinn", "title": "Pflastersteinkinn", "brief": "Kinnmuskel", "latin": "M. mentalis", "parts": ["mentalis"], "normal": "Der Kinnmuskel hebt die Kinnhaut und schiebt die Unterlippe vor. Ist er dauerhaft angespannt, wird die Haut uneben, das sogenannte Pflastersteinkinn.", "effect": "Der Muskel wird entspannt, das Kinn wird glatter und die Linie zwischen Lippe und Kinn ruhiger."}, {"id": "masseter", "title": "Zähneknirschen (Bruxismus)", "brief": "Kaumuskel und Schläfenmuskel", "latin": "M. masseter · M. temporalis", "parts": ["masseter", "temp"], "normal": "Der Kaumuskel schließt den Kiefer mit großer Kraft. Der Schläfenmuskel hebt den Unterkiefer ebenfalls und arbeitet beim Zubeißen mit. Nächtliches Pressen und Knirschen kann zu Kieferschmerzen, Kopfschmerzen und abgeriebenen Zähnen führen.", "effect": "Die Muskeln pressen weniger stark, Pressen und Verspannung nehmen ab. Wird der Schläfenmuskel mitbehandelt, kann auch die Anspannung an der Schläfe nachlassen. Mit der Zeit kann das Untergesicht etwas schmaler wirken."}]], ["Hals und Kontur", [{"id": "platysma", "title": "Halsbänder und Kieferlinie", "brief": "Oberflächlicher Halsmuskel", "latin": "Platysma", "parts": ["platysma"], "normal": "Der flache Halshautmuskel zieht Unterkiefer und Mundwinkel nach unten. Mit den Jahren zeichnen sich seine Ränder als Halsbänder ab und die Kieferlinie verliert an Schärfe.", "effect": "Entlang der Kieferlinie und an den Bändern entspannt, lässt der Zug nach unten nach. Die Kieferlinie wirkt klarer, die Halsbänder weicher."}]]];
+const regions=[["Obere Gesichtshälfte", [{"id": "corrugator", "title": "Brauenrunzler", "brief": "Augenbrauenrunzler", "latin": "M. corrugator supercilii", "parts": ["corrugator"], "normal": "Der Augenbrauenrunzler zieht die Brauen nach innen und unten. So entstehen die senkrechten „11“-Falten zwischen den Brauen.", "effect": ""}, {"id": "procerus", "title": "Nasenwurzelmuskel", "brief": "Nasenwurzelmuskel", "latin": "M. procerus", "parts": ["procerus"], "normal": "Der Nasenwurzelmuskel zieht die Haut zwischen den Brauen nach unten. So entsteht die Querfalte an der Nasenwurzel.", "effect": ""}, {"id": "depBrow", "title": "Brauensenker", "brief": "Brauensenker", "latin": "M. depressor supercilii", "parts": ["depBrow"], "normal": "Zieht den inneren Brauenabschnitt abwärts. Seine Fasern können mit dem Augenringmuskel ineinandergreifen.", "effect": ""}, {"id": "stirn", "title": "Stirnmuskel", "brief": "Stirnmuskel", "latin": "M. occipitofrontalis · Venter frontalis", "parts": ["frontalis"], "normal": "Der Stirnmuskel (Venter frontalis des M. occipitofrontalis) ist der einzige Muskel, der die Augenbrauen hebt. Bei jedem Hochziehen schiebt er die Stirnhaut zusammen, es entstehen waagerechte Linien. Der M. occipitofrontalis hat auch einen hinteren Anteil am Hinterkopf (Venter occipitalis), der über die Kopfhaube (Galea aponeurotica) mit dem vorderen Anteil verbunden ist. Er kann bei geschwächtem Stirnmuskel manchmal ausgleichend einspringen.", "effect": "Ein dafür zugelassener Neuromodulator schwächt die Anspannung des Stirnmuskels. Die Querfalten werden weicher. Weil dieser Muskel die Brauen hebt, wird er zurückhaltend dosiert, damit sie nicht absinken."}, {"id": "kraehen", "title": "Seitlicher Augenringmuskel", "brief": "Seitlicher Augenringmuskel", "latin": "M. orbicularis oculi · seitlicher und oberer äußerer Anteil", "parts": ["outerEye", "browEye"], "normal": "Der Augenringmuskel schließt das Auge. Beim Lachen zieht sein äußerer Teil die Haut zum Auge hin und es bilden sich fächerförmige Fältchen. Sein oberer äußerer Anteil zieht zudem das äußere Brauenende abwärts.", "effect": "Ein dafür zugelassener Neuromodulator schwächt nur den äußeren Rand des Augenringmuskels. Die Fältchen am Augenwinkel werden weicher. Der große Jochbeinmuskel, der Hauptheber beim Lächeln, ist davon nicht betroffen."}]], ["Mittelgesicht", [{"id": "bunny", "title": "Bunny Lines", "brief": "Querer Anteil des Nasenmuskels", "latin": "M. nasalis · Pars transversa", "parts": ["nasalis"], "normal": "Der Nasenmuskel rümpft die Nase. Dabei entstehen schräge Fältchen am Nasenrücken, oft zusammen mit der Zornesfalte.", "effect": "Wenige Punkte entspannen den Nasenmuskel, die Fältchen beim Lachen und Naserümpfen glätten sich."}, {"id": "gummy", "title": "Gummy Smile", "brief": "Oberlippen- und Nasenflügelheber", "latin": "M. levator labii superioris alaeque nasi", "parts": ["llsan"], "normal": "Dieser Muskel neben der Nase hebt Oberlippe und Nasenflügel. Ist er sehr kräftig, zeigt sich beim Lachen viel Zahnfleisch.", "effect": "Eine kleine Menge schwächt den Zug nach oben. Die Oberlippe hebt sich beim Lachen etwas weniger, das Lächeln wirkt ausgeglichener."}]], ["Untere Gesichtshälfte", [{"id": "lippe", "title": "Lippenfältchen", "brief": "Oberer Mundringmuskel", "latin": "M. orbicularis oris · oberer Lippenanteil", "parts": ["upperLip"], "normal": "Der Mundringmuskel spitzt und schließt die Lippen. Häufiges Spitzen, etwa beim Trinken mit Strohhalm, hinterlässt feine senkrechte Fältchen über der Oberlippe.", "effect": "Kleinste Mengen am Lippenrand entspannen den Ring leicht. Die Fältchen werden flacher, die Oberlippe rollt minimal nach außen (Lip Flip)."}, {"id": "mundwinkel", "title": "Hängende Mundwinkel", "brief": "Mundwinkelsenker", "latin": "M. depressor anguli oris", "parts": ["dao"], "normal": "Der Mundwinkelsenker zieht die Mundwinkel nach unten. Überwiegt er, wirkt der Mund traurig und es entstehen Marionettenfalten.", "effect": "Wird er entspannt, gewinnen die Mundheber das Gleichgewicht. Die Mundwinkel heben sich leicht, der Ausdruck wird freundlicher."}, {"id": "kinn", "title": "Pflastersteinkinn", "brief": "Kinnmuskel", "latin": "M. mentalis", "parts": ["mentalis"], "normal": "Der Kinnmuskel hebt die Kinnhaut und schiebt die Unterlippe vor. Ist er dauerhaft angespannt, wird die Haut uneben, das sogenannte Pflastersteinkinn.", "effect": "Der Muskel wird entspannt, das Kinn wird glatter und die Linie zwischen Lippe und Kinn ruhiger."}, {"id": "masseter", "title": "Kaumuskel", "brief": "Kaumuskel", "latin": "M. masseter", "parts": ["masseter"], "normal": "Der Kaumuskel schließt den Kiefer mit großer Kraft. Nächtliches Pressen und Knirschen kann zu Kieferschmerzen, Kopfschmerzen und abgeriebenen Zähnen führen.", "effect": ""}, {"id": "temp", "title": "Schläfenmuskel", "brief": "Schläfenmuskel", "latin": "M. temporalis", "parts": ["temp"], "normal": "Der Schläfenmuskel hebt den Unterkiefer und arbeitet beim Zubeißen mit. Seine hinteren Fasern ziehen den Kiefer zurück.", "effect": ""}]], ["Hals und Kontur", [{"id": "platysma", "title": "Halsbänder und Kieferlinie", "brief": "Oberflächlicher Halsmuskel", "latin": "Platysma", "parts": ["platysma"], "normal": "Der flache Halshautmuskel zieht Unterkiefer und Mundwinkel nach unten. Mit den Jahren zeichnen sich seine Ränder als Halsbänder ab und die Kieferlinie verliert an Schärfe.", "effect": "Entlang der Kieferlinie und an den Bändern entspannt, lässt der Zug nach unten nach. Die Kieferlinie wirkt klarer, die Halsbänder weicher."}]]];
 const anatomyBands=[["levPalp","Oberlidheber","M. levator palpebrae superioris","Hebt das Oberlid und öffnet das Auge. Der Muskel liegt tief in der Augenhöhle und setzt am Oberlid an, deutlich hinter dem Augenringmuskel.",[138,197,137,191,138,185,140,178],[151,197,152,191,152,185,150,178]],["zyMajor","Großer Jochbeinmuskel","M. zygomaticus major","Zieht den Mundwinkel beim Lächeln nach oben und außen.",[103,208,121,220,136,255,154,281],[111,204,132,223,147,252,158,282]],["zyMinor","Kleiner Jochbeinmuskel","M. zygomaticus minor","Hebt die Oberlippe und vertieft die Nasolabialfalte.",[119,208,139,216,153,247,165,271],[128,204,149,222,164,253,174,270]],["risorius","Lachmuskel","M. risorius","Zieht den Mundwinkel seitwärts und verbreitert die Mundöffnung.",[101,267,118,268,140,278,155,281],[101,275,121,279,141,286,155,284]],["levLab","Oberlippenheber","M. levator labii superioris","Hebt die Oberlippe. Sein Ursprung liegt unterhalb der Augenhöhle.",[141,203,149,225,159,253,173,272],[163,201,167,221,170,251,183,271]],["levAng","Mundwinkelheber","M. levator anguli oris","Hebt den Mundwinkel. Er liegt unter dem Oberlippenheber und ist hier in Projektion sichtbar.",[151,240,155,253,151,271,153,281],[164,233,170,248,162,269,158,280]],["bucc","Wangenmuskel","M. buccinator","Drückt die Wange an die Zähne und hält Nahrung beim Kauen zwischen den Zahnreihen. Die tiefe Muskelschicht ist schematisch durch die oberflächlichen Muskeln hindurch dargestellt.",[110,249,130,246,140,264,155,280],[116,293,134,301,146,289,155,285]],["depLab","Unterlippensenker","M. depressor labii inferioris","Zieht die Unterlippe nach unten und etwas nach außen.",[139,342,151,326,161,308,166,293],[163,361,173,333,181,311,189,295]],["depBrow","Brauen­senker","M. depressor supercilii","Zieht den inneren Brauenabschnitt abwärts. Seine Fasern können mit dem Augenringmuskel ineinandergreifen.",[179,140,181,148,180,157,181,164],[186,143,187,150,186,159,184,165]],["nasAla","Nasenflügelanteil","M. nasalis · Pars alaris","Erweitert das Nasenloch durch Zug am Nasenflügel.",[175,236,170,239,171,248,176,252],[181,237,178,242,178,247,180,250]],["depSept","Nasenscheidewandsenker","M. depressor septi nasi","Zieht die bewegliche Nasenscheidewand nach unten und kann die Nasenspitze beim Lächeln absenken.",[192,249,193,254,193,260,191,265],[198,250,198,257,198,261,197,266]],["temp","Schläfenmuskel","M. temporalis","Hebt den Unterkiefer. Seine hinteren Fasern ziehen ihn zurück. In der Vorderansicht ist nur ein seitlicher Ausschnitt sichtbar.",[89,83,68,97,68,148,89,174],[105,84,93,112,99,147,97,171]]];
 const additional=anatomyBands.map(([id,title,latin,normal])=>({id,title,brief:title,latin,normal,parts:[id],context:true}));
 additional.push({id:'lowerEye',title:'Augenrolle am Unterlid',brief:'Unterer Augenringmuskel',latin:'M. orbicularis oculi · Unterlidanteil',parts:['lowerEye'],context:true,normal:'Der Augenringmuskel schließt die Lider. Sein Anteil im Unterlid schiebt beim Lächeln die Haut zu einem Wulst nach oben, der sogenannten Augenrolle. Mit der Zeit entstehen dort auch feine Knitterfältchen.'},{id:'restEye',title:'Augenringmuskel · übrige Anteile',brief:'Augenringmuskel',latin:'M. orbicularis oculi',normal:'Der Ringmuskel um das Auge schließt die Lider und unterstützt den Lidschlag.',parts:['eyeBase'],context:true},{id:'restLip',title:'Unterer Mundringmuskel',brief:'Unterer Mundringmuskel',latin:'M. orbicularis oris · unterer Anteil',normal:'Wirkt beim Lippenschluss und beim Spitzen der Lippen mit.',parts:['lowerLip'],context:true});
@@ -20,14 +20,14 @@ for(const muscle of additional){
   regions[index][1].push(muscle);
  }
 }
-const offLabel=['bunny','gummy','lippe','mundwinkel','kinn','masseter','platysma','lowerEye','depSept'];
+const offLabel=['bunny','gummy','lippe','mundwinkel','kinn','masseter','temp','platysma','lowerEye','depSept'];
 const reviewItems=[];
 regions.forEach(r=>{r[1]=r[1].filter(t=>offLabel.includes(t.id)?(reviewItems.push(Object.assign(t,{review:true,info:true,context:false,effect:'',title:t.brief||t.title})),false):true)});
 for(let i=regions.length-1;i>=0;i--)if(!regions[i][1].length)regions.splice(i,1);
-regions[0][0]='Zugelassene Anwendungsgebiete';
+regions[0][0]='Blaue Kategorie';
 
-regions.push(['Muskeln mit Einzelfallprüfung',reviewItems]);
-regions.push(['Muskeln zur Orientierung',additional.filter(m=>m.context&&!reviewItems.includes(m)&&!['temp','depBrow'].includes(m.id))]);
+regions.push(['Rote Kategorie',reviewItems]);
+regions.push(['Grüne Kategorie',additional.filter(m=>m.context&&!reviewItems.includes(m)&&!['temp','depBrow'].includes(m.id))]);
 tr(regions);tr(additional);tr(treatmentDetails);tr(anatomyBands);
 const treatments=regions.flatMap(r=>r[1]);
 const byId=Object.fromEntries(treatments.map(t=>[t.id,t]));
@@ -144,7 +144,7 @@ const skullParts=[];
  skullParts.forEach(p=>{p.m.dataset.part=p.part});
 })();
 // Unterlippensenker: unten am Kieferrand, oben an der Unterkante der Unterlippe
-const bandArrows={depSept:['M195.5 251Q196.5 257 195.5 264'],temp:['M92 166Q80 132 86 100']};
+const bandArrows={depSept:['M195.5 251Q196.5 257 195.5 264'],temp:['M92 166Q80 132 86 100'],depBrow:['M183 146Q184 154 183 163']};
 const shapes={depLab:'M139 342 C151 326 161 308 166 293 Q178 292.5 189 295 C181 311 173 333 163 361 Q150 354 139 342Z'};
 function drawBands(g,keys){
  for(const [id,title,latin,normal,a,b] of anatomyBands){
@@ -169,6 +169,7 @@ function drawSection(parent,key){
  ' L'+inner.at(-1).slice(6).join(' ')+inner.slice().reverse().map(v=>' C'+[...v.slice(4,6),...v.slice(2,4),...v.slice(0,2)].join(' ')).join('')+'Z';
  const m=tissue(parent,key,name,'#012265',boundary,p=>bands.forEach(([a,b])=>flow(p,a,b,7)));
  for(const [x,y] of starts)path(m,'',{class:'kafix-arrows radial','data-x':x,'data-y':y,fill:'none','marker-end':'url(#kafix-tip)'});
+ if(key==='lowerEye')path(m,'M150 196Q150 191 150 186',{fill:'none',class:'kafix-arrows','marker-end':'url(#kafix-tip)'});
 }
 reflected(z,g=>{
  tissue(g,'eyeBase','Augenringmuskel','#009b77','M100 164 C102 150 112 142 130 138 C150 135 172 138 182 146 C188 156 186 176 173 193 C160 201 140 202 125 198 C108 192 98 178 100 164Z M120 175 C130 165 160 160 175 178 C160 188 132 187 120 175Z',p=>{flow(p,[100,168,104,138,178,132,184,168],[120,175,130,160,162,160,175,178],9);flow(p,[100,168,102,200,176,204,184,168],[120,175,132,187,160,188,175,178],9)},[],{pick:'restEye'});
@@ -190,7 +191,7 @@ function html(tag,cls,txt,parent){
  if(parent)parent.append(e);return e;
 }
 const rationale={
- levPalp:'Er öffnet das Auge. Gelangt der Neuromodulator unbeabsichtigt bis zu ihm, kann das Oberlid herabhängen (Ptosis). Deshalb bleibt ein Sicherheitsabstand zu Braue und Zornesfalte.',
+ levPalp:'Er öffnet das Auge. Ist seine Funktion geschwächt, kann das Oberlid herabhängen (Ptosis).',
  zyMajor:'Sein Zug hebt den Mundwinkel. Eine Abschwächung könnte das Lächeln einseitig wirken lassen.',
  zyMinor:'Sein Zug hebt die Oberlippe beim Lächeln. Diese Bewegung soll erhalten bleiben.',
  risorius:'Er zieht den Mundwinkel seitwärts. Eine Abschwächung könnte das Lächeln auf dieser Seite verschmälern.',
@@ -203,13 +204,13 @@ const rationale={
  restLip:'Der untere Anteil hilft beim Lippenschluss, etwa beim Trinken. Hier soll diese Funktion erhalten bleiben.'
 };
 tr(rationale);
+(()=>{const fb=$('.kafix-footbtn'),ft=$('#kafix-footer-txt');if(fb&&ft)fb.addEventListener('click',()=>{const o=ft.hidden;ft.hidden=!o;fb.setAttribute('aria-expanded',String(o))})})();
 function makeDetail(t){
  const info=html('div','kafix-info');
  html('p','kafix-latin',t.latin,info);
  const dl=html('dl','',null,info);
  html('dt','',T('So arbeitet der Muskel'),dl);html('dd','',t.normal,dl);
- if(t.review&&!t.info){html('dt','',T('Nur im Einzelfall möglich'),dl);html('dd','',T('Dieser Bereich gehört nicht zu den zugelassenen Anwendungsgebieten. Eine Behandlung kommt nur im Einzelfall in Frage und setzt eine ausführliche Aufklärung voraus.'),dl)}
- else if(!t.context&&!t.info){html('dt','',T('Das macht der Neuromodulator'),dl);html('dd','',t.effect,dl)}
+ if(['corrugator','procerus','depBrow'].includes(t.id))html('dd','kafix-note',T('Dieser Muskel gehört zum Komplex, der die Zornesfalte bildet.'),dl);
  if(rationale[t.id]){html('dt','',T('Gut zu wissen'),dl);html('dd','',rationale[t.id],dl)}
  return info;
 }
@@ -218,7 +219,7 @@ regions.forEach(([title,items],ri)=>{
  const region=html('div','kafix-region',null,list);
  region.dataset.cat=['ok','review','context'][ri]||'ok';
  const h3=html('h3','',null,region);const hb=html('button','kafix-regbtn',title,h3);hb.type='button';region.classList.toggle('is-collapsed',ri!==0);hb.setAttribute('aria-expanded',String(ri===0));hb.addEventListener('click',()=>{const c=region.classList.toggle('is-collapsed');hb.setAttribute('aria-expanded',String(!c))});
- select.hidden=true;const csel=html('select','kafix-catsel',null,select.parentNode);csel.setAttribute('aria-label',title);csel.dataset.cat=['ok','review','context'][ri]||'ok';catSels.push(csel);html('option','',title,csel).value='';const optgroup=csel;
+ select.hidden=true;const csel=html('select','kafix-catsel',null,select.parentNode);csel.setAttribute('aria-label',T('Muskel wählen'));csel.dataset.cat=['ok','review','context'][ri]||'ok';catSels.push(csel);const optgroup=csel;
  items.forEach(t=>{
   const option=html('option','',t.title,optgroup);option.value=t.id;
   const row=html('div','kafix-row',null,region);
@@ -245,23 +246,31 @@ function placePop(t){
  const cx=(x+x2)/2-pr.left,w=pr.width-16;
  const sb=sr.bottom-y2-12,sa=y-sr.top-12;
  const below=sb>=sa||sb>=170;
- const room=Math.max(110,Math.min(below?sb:sa,pr.height*.62));
+ const room=Math.max(250,Math.min(below?sb:sa,pr.height*.8));
  mobileDetail.style.cssText='visibility:hidden;--ph:'+Math.round(room)+'px';
  const h=Math.min(mobileDetail.offsetHeight,room);
  let top=below?(y2-pr.top+10):(y-pr.top-10-h);
- top=Math.max(6,top);
+ top=Math.max(6,Math.min(top,pr.height-h-8));
  const arrow=Math.max(18,Math.min(w-18,cx-8));
  mobileDetail.style.cssText='left:8px;width:'+w+'px;top:'+top+'px;--ar:'+arrow+'px;--ph:'+Math.round(room)+'px';
  mobileDetail.classList.toggle('pop-up',!below);
  const close=mobileDetail.querySelector('.kafix-pop-x')||html('button','kafix-pop-x','×',mobileDetail);close.type='button';close.setAttribute('aria-label','Schließen');close.onclick=()=>choose('');if(!mobileDetail.querySelector('.kafix-pop-ar'))html('i','kafix-pop-ar','',mobileDetail);
 }
+const display=html('div','kafix-display');panelEl.insertBefore(display,list);
+function renderDisplay(t){
+ display.replaceChildren();
+ if(!t){html('p','kafix-display-hint',T('Wähle einen Muskel oder eine Gesichtsregion durch Tippen auf das Bild oder im Menü.'),display);return}
+ html('h4','kafix-display-title',t.title,display);
+ const info=makeDetail(t);info.hidden=false;info.removeAttribute('id');info.removeAttribute('role');info.removeAttribute('aria-labelledby');display.append(info);
+}
+renderDisplay(null);
 let selected='';
 window.kaAtlasChoose=id=>choose(id);
 function choose(id){
  inspect(null);
  const t=byId[id];selected=t?id:'';
  const g=t&&regionOf.get(id);if(g){g[0].classList.remove('is-collapsed');g[1].setAttribute('aria-expanded','true')}
- catSels.forEach(c=>{c.value=[...c.options].some(o=>o.value===selected)?selected:''});
+ catSels.forEach(c=>{const has=[...c.options].some(o=>o.value===selected);if(has)c.value=selected;c.classList.toggle('is-active',has)});
  svg.classList.toggle('is-focusing',!!t);
  const on=new Set(t?.parts||[]);
  svg.querySelectorAll('.kafix-muscle').forEach(m=>m.classList.toggle('is-on',on.has(m.dataset.part)));
@@ -272,14 +281,14 @@ function choose(id){
  $('#kafix-caption-title').textContent=t?t.brief:T('Alle Muskeln im Überblick');
  $('#kafix-caption-name').textContent=t?t.latin:T('Mimische Muskeln im Gesicht und am Hals');
  $('#kafix-glabella-labels').setAttribute('visibility','hidden');
- $('#kafix-legend-label').textContent=T('Zugelassene Anwendungsgebiete');
  reset.hidden=!t;
  mobileDetail.replaceChildren();
  if(t){
   html('h3','',t.title,mobileDetail);
   const info=makeDetail(t);mobileDetail.append(info);
  }
- placePop(t);
+ placePop(t);renderDisplay(t);
+ requestAnimationFrame(()=>{if(getComputedStyle(list).display==='none')return;const d=t&&detailsById.get(t.id);if(!d){list.scrollTo({top:0,behavior:'smooth'});return}const lr=list.getBoundingClientRect(),rr=d.row.getBoundingClientRect();const target=list.scrollTop+(rr.top-lr.top)-(list.clientHeight/2-rr.height/2);list.scrollTo({top:Math.max(0,target),behavior:'smooth'})});
  $('#kafix-live').textContent=t?t.title+'. '+T('Hervorgehoben')+': '+t.brief+'.':T('Alle Muskeln werden angezeigt.');
 }
 catSels.forEach(c=>c.addEventListener('change',()=>choose(c.value)));
@@ -468,7 +477,8 @@ mq.addEventListener&&mq.addEventListener('change',show);
 app.dataset.dk='a';show();
 const sb=document.getElementById('kafix-skull');app.dataset.skull='off';
 const setSkull=on=>{app.dataset.skull=on?'on':'off';sb.setAttribute('aria-pressed',String(on));const lb=on?T('Knochen ausblenden'):T('Knochen einblenden');sb.setAttribute('aria-label',lb);sb.title=lb};
-sb.addEventListener('click',()=>setSkull(app.dataset.skull!=='on'));app.showSkull=()=>setSkull(true);
+sb.addEventListener('click',()=>setSkull(app.dataset.skull!=='on'));
+const barEl=$('.kafix-bar');const seat=()=>{const mob=getComputedStyle(list).display==='none';if(mob&&sb.parentNode!==barEl){barEl.append(sb);sb.classList.add('in-bar')}else if(!mob&&sb.parentNode===barEl){paperEl.append(sb);sb.classList.remove('in-bar')}};seat();window.addEventListener('resize',seat);app.showSkull=()=>setSkull(true);
 })();
 })();
 
