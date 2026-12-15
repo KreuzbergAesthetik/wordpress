@@ -484,3 +484,11 @@ html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-
   #kafix-mimik .kafix-list .kafix-regbtn,#kafix-mimik .kafix-list .kafix-trigger{font-size:.78rem;overflow-wrap:anywhere}
   #kafix-mimik .kafix-paper{padding:10px 10px 10px 58px}
 }}
+
+/* v231 Liste: Schrift in der Kategorie-Farbe, kein Strich davor */
+html:not(#ka) #kafix-mimik .kafix-region .kafix-trigger{border-left:0!important;padding-left:10px}
+html:not(#ka) #kafix-mimik .kafix-region[data-cat=ok] .kafix-trigger,html:not(#ka) #kafix-mimik .kafix-region[data-cat=ok] .open .kafix-trigger{color:light-dark(#1a45a6,#8aaeea)!important}
+html:not(#ka) #kafix-mimik .kafix-region[data-cat=review] .kafix-trigger,html:not(#ka) #kafix-mimik .kafix-region[data-cat=review] .open .kafix-trigger{color:light-dark(#b0446f,#e7a9c2)!important}
+html:not(#ka) #kafix-mimik .kafix-region[data-cat=context] .kafix-trigger,html:not(#ka) #kafix-mimik .kafix-region[data-cat=context] .open .kafix-trigger{color:light-dark(#0f7a55,#7fe0b4)!important}
+html:not(#ka) #kafix-mimik .kafix-region[data-cat=review] .kafix-row.open{box-shadow:0 0 0 2px light-dark(#b0446f,#e7a9c2)}
+html:not(#ka) #kafix-mimik .kafix-region[data-cat=context] .kafix-row.open{box-shadow:0 0 0 2px light-dark(#0f7a55,#7fe0b4)}
