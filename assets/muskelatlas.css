@@ -452,3 +452,10 @@ html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-
 #kafix-mimik .kafix-paper .kafix-skulltoggle.in-bar{position:static!important;transform:none!important;width:36px;height:36px;flex:none;align-self:center;pointer-events:auto;margin:0}
 #kafix-mimik .kafix-paper .kafix-bar:has(.kafix-skulltoggle.in-bar){justify-content:center!important;gap:6px!important;padding:0 6px!important}
 #kafix-mimik .kafix-paper .kafix-bar:has(.kafix-skulltoggle.in-bar) .kafix-vrow{margin:0!important}
+
+/* v231 Info-Karte (Handy): alles mittig */
+#kafix-mimik .kafix-mobile-detail .kafix-info,#kafix-mimik .kafix-mobile-detail .kafix-info dl,#kafix-mimik .kafix-mobile-detail .kafix-info dt,#kafix-mimik .kafix-mobile-detail .kafix-info dd{text-align:center}
+#kafix-mimik .kafix-mobile-detail h3{padding:0 26px}
+#kafix-mimik .kafix-mobile-detail .kafix-info dd,#kafix-mimik .kafix-mobile-detail .kafix-info dt{margin-left:0;margin-right:0}
+#kafix-mimik .kafix-mobile-detail h3,#kafix-mimik .kafix-mobile-detail .kafix-latin{text-align:center;display:block;width:100%;box-sizing:border-box;margin-left:0;margin-right:0}
+#kafix-mimik .kafix-mobile-detail .kafix-latin{padding:0}
