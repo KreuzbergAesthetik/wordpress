@@ -7507,3 +7507,15 @@ html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not
 @media (max-width:700px){html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .lon-box .lon-wm::after{background-position:50% 48%!important}}
 html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .lon-box.lon-services .lon-wm{min-height:360px!important}
 @media (max-width:700px){html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz) .lon-box.lon-services .lon-wm{flex:0 0 235px!important;min-height:235px!important}}
+@container ka (min-width:900px){
+  html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;padding:0 0 10px}
+  html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper .kafix-map{flex:0 0 100%;width:100%;height:min(58vh,520px);max-height:none;margin:0}
+  html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper .kafix-bar{position:static!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;flex-direction:row;justify-content:center;align-items:center;gap:8px;pointer-events:auto;width:auto!important}
+  html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper .kafix-skulltoggle{position:static!important;inset:auto!important;transform:none!important;margin:0!important;width:36px;height:36px;flex:none}
+}
+@container ka (min-width:680px) and (max-width:899px){@media (max-height:560px){
+  html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;padding:0 0 10px}
+  html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper .kafix-map{flex:0 0 100%;width:100%;height:min(62vh,260px);max-height:none;margin:0}
+  html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper .kafix-bar{position:static!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;flex-direction:row;justify-content:center;align-items:center;gap:8px;pointer-events:auto;width:auto!important}
+  html:not(#ka) #kafix-mimik .kafix-figure .kafix-paper .kafix-skulltoggle{position:static!important;inset:auto!important;transform:none!important;margin:0!important;width:36px;height:36px;flex:none}
+}}
