@@ -101,8 +101,8 @@ Für eine bessere Hautqualität arbeite ich mit Peelings, Needling und Polynukle
 - Microneedling | ab 269,-
 - Mesotherapie (Hyaluron, Vitamine, Aminosäurenkomplex) | ab 249,-
 - Polynukleotide 2 ml | ab 349,-
-- Skinbooster 2 ml | ab 329,-
 - Skinbooster ab 1 ml | ab 219,-
+- Skinbooster 2 ml | ab 329,-
 
 ## Volumen und Kontur
 Mit Hyaluron und Biostimulatoren lassen sich Kontur und Volumen sanft anpassen. Ich wähle das Produkt passend zu Deiner Anatomie und erkläre Dir, warum.
@@ -149,8 +149,8 @@ Für Kontur, Volumen und eine bessere Hautqualität. Ich wähle das Produkt pass
 1,0 ml | ab 349,-
 ### Booster für die Hautqualität
 Polynukleotide 2 ml | ab 349,-
-Skinbooster 2 ml | ab 329,-
 Skinbooster ab 1 ml | ab 219,-
+Skinbooster 2 ml | ab 329,-
 ### Biostimulatoren
 Calciumhydroxylapatit 1,5 ml (z. B. Radiesse®) | ab 449,-
 Poly-L-Milchsäure (PLLA) 1 Vial (z. B. Sculptra®) | ab 599,-
