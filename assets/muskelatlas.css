@@ -470,3 +470,17 @@ html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-
 }
 @container ka (min-width:900px){@media (min-height:561px){#kafix-mimik .kafix-paper{padding:12px 12px 12px 84px}}}
 @container ka (min-width:900px){#kafix-mimik .kafix-list .kafix-regbtn,#kafix-mimik .kafix-list .kafix-trigger{font-size:.84rem;overflow-wrap:anywhere}}
+
+/* v231 Handy quer: dreispaltig, kompakt */
+@container ka (min-width:680px) and (max-width:899px){@media (max-height:560px){
+  #kafix-mimik .kafix-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.78fr);align-items:center;gap:12px}
+  #kafix-mimik .kafix-panel{display:contents}
+  #kafix-mimik .kafix-panel-title,#kafix-mimik .kafix-mobile-detail{display:none!important}
+  #kafix-mimik .kafix-figure{grid-column:1;grid-row:1}
+  #kafix-mimik .kafix-display{grid-column:2;grid-row:1;margin:0;min-height:0;height:100%;max-height:320px;overflow:auto;padding:10px 12px;align-self:center}
+  #kafix-mimik .kafix-display-title{font-size:1.05rem}
+  #kafix-mimik .kafix-display .kafix-info{font-size:12.5px;line-height:1.45}
+  #kafix-mimik .kafix-list{grid-column:3;grid-row:1;align-self:center;height:240px;padding:90px 2px}
+  #kafix-mimik .kafix-list .kafix-regbtn,#kafix-mimik .kafix-list .kafix-trigger{font-size:.78rem;overflow-wrap:anywhere}
+  #kafix-mimik .kafix-paper{padding:10px 10px 10px 58px}
+}}
