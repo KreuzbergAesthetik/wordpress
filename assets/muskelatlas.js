@@ -211,6 +211,7 @@ function makeDetail(t){
  const dl=html('dl','',null,info);
  html('dt','',T('So arbeitet der Muskel'),dl);html('dd','',t.normal,dl);
  if(['corrugator','procerus','depBrow'].includes(t.id))html('dd','kafix-note',T('Dieser Muskel gehört zum Komplex, der die Zornesfalte bildet.'),dl);
+ if(t.id==='kraehen')html('dd','kafix-note',T('Dieser Muskelanteil bildet die Krähenfüße. Er zieht auch das Brauenende nach unten und ist deshalb beim Browlift wichtig.'),dl);
  if(rationale[t.id]){html('dt','',T('Gut zu wissen'),dl);html('dd','',rationale[t.id],dl)}
  return info;
 }
