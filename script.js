@@ -47,7 +47,7 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
     var PH=pin?pinned.offsetHeight:0;
     /* Die Startkarte bleibt vom ersten Pixel an stehen, auch wenn sie höher als der Bildschirm ist: erst setzt sich die Leiste zusammen, dann scrollt die Seite. */
     /* Die Einflug-Animation läuft nur einmal pro Sitzung; danach steht die Leiste sofort oben. */
-    var headDone=false;try{headDone=sessionStorage.getItem(HKEY)==='1'}catch(e){}if(String(window.name).indexOf(HKEY)>=0)headDone=true;
+    var headDone=true;/* Einflug-Animation abgeschaltet: Leiste steht sofort oben */
     M.on=!!pin&&!document.body.classList.contains('sub')&&vh>=300&&!reduce&&PH<=vh*3&&!headDone&&!M.done;
     document.body.classList.toggle('head-done',headDone&&!M.done);
     M.off=0;
