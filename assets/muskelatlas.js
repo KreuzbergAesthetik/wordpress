@@ -314,7 +314,9 @@ svg.addEventListener('click',e=>{
  if(!editor.hidden)return;
  const hit=e.target.closest('[data-pick]');
  if(hit)choose(selected===hit.dataset.pick?'':hit.dataset.pick);
+ else if(selected)choose('');
 });
+paperEl.addEventListener('click',e=>{if(e.target===paperEl&&editor.hidden&&selected)choose('')});
 reset.addEventListener('click',()=>{
  const last=selected;choose('');
  const vs=catSels.find(c=>c.getClientRects().length);if(vs) vs.focus({preventScroll:true});else detailsById.get(last)?.btn.focus({preventScroll:true});
