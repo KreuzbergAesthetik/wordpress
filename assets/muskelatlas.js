@@ -219,7 +219,7 @@ const regionOf=new Map();const catSels=[];
 regions.forEach(([title,items],ri)=>{
  const region=html('div','kafix-region',null,list);
  region.dataset.cat=['ok','review','context'][ri]||'ok';
- const h3=html('h3','',null,region);const hb=html('button','kafix-regbtn',title,h3);hb.type='button';region.classList.toggle('is-collapsed',ri!==0);hb.setAttribute('aria-expanded',String(ri===0));hb.addEventListener('click',()=>{const c=region.classList.toggle('is-collapsed');hb.setAttribute('aria-expanded',String(!c))});
+ const h3=html('h3','',null,region);const hb=html('button','kafix-regbtn',title,h3);hb.type='button';html('span','kafix-count','· '+items.length,hb);region.classList.toggle('is-collapsed',ri!==0);hb.setAttribute('aria-expanded',String(ri===0));hb.addEventListener('click',()=>{const c=region.classList.toggle('is-collapsed');hb.setAttribute('aria-expanded',String(!c))});
  select.hidden=true;const csel=html('select','kafix-catsel',null,select.parentNode);csel.setAttribute('aria-label',T('Muskel wählen'));csel.dataset.cat=['ok','review','context'][ri]||'ok';catSels.push(csel);const optgroup=csel;
  items.forEach(t=>{
   const option=html('option','',t.title,optgroup);option.value=t.id;
