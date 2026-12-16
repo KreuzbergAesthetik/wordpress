@@ -507,3 +507,11 @@ html:not(#ka) #kafix-mimik .kafix-region[data-cat=context] .kafix-trigger,html:n
 html:not(#ka) #kafix-mimik .kafix-region[data-cat=review] .kafix-row.open{box-shadow:0 0 0 2px light-dark(#b0446f,#e7a9c2)}
 html:not(#ka) #kafix-mimik .kafix-region[data-cat=context] .kafix-row.open{box-shadow:0 0 0 2px light-dark(#0f7a55,#7fe0b4)}
 @container ka (min-width:900px){#kafix-mimik .kafix-display .kafix-info{font-size:clamp(11.5px,1.2cqw,13.5px)!important;line-height:1.42}#kafix-mimik .kafix-display{overflow:visible;max-height:none}}
+/* Muskelatlas: Farbpunkt + Zähler an den Gruppen-Auswahlen */
+#kafix-mimik .kafix-regbtn::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;background:var(--dot);margin-right:9px}
+#kafix-mimik .kafix-regbtn{justify-content:flex-start!important}
+#kafix-mimik .kafix-regbtn .kafix-count{margin-left:6px;opacity:.85;font-weight:600}
+#kafix-mimik .kafix-region[data-cat=ok],#kafix-mimik select.kafix-catsel[data-cat=ok]{--dot:#7f97c9}
+#kafix-mimik .kafix-region[data-cat=review],#kafix-mimik select.kafix-catsel[data-cat=review]{--dot:#d98a97}
+#kafix-mimik .kafix-region[data-cat=context],#kafix-mimik select.kafix-catsel[data-cat=context]{--dot:#8fc7a2}
+#kafix-mimik .kafix-mobile-picker select.kafix-catsel{padding-left:38px!important}
