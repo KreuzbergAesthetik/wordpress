@@ -100,6 +100,18 @@ add_filter( 'language_attributes', function ( $out ) {
 	return preg_replace( '/lang="[^"]*"/', 'lang="' . $l . '"', $out );
 } );
 
+/* Titel der Startseite (alle Sprachen) */
+add_filter( 'pre_get_document_title', function ( $t ) {
+	if ( get_query_var( 'pagename' ) || ! ( is_front_page() || is_home() ) ) { return $t; }
+	$titles = array(
+		'de' => 'Kreuzberg Ästhetik – Faltenbehandlung & Ästhetische Medizin in Berlin',
+		'en' => 'Kreuzberg Ästhetik – Wrinkle Treatment & Aesthetic Medicine in Berlin',
+		'es' => 'Kreuzberg Ästhetik – Tratamiento de arrugas y medicina estética en Berlín',
+	);
+	$l = ka_lang();
+	return isset( $titles[ $l ] ) ? $titles[ $l ] : $titles['de'];
+}, 20 );
+
 /* Seitentitel übersetzen */
 add_filter( 'document_title_parts', function ( $p ) {
 	if ( 'de' === ka_lang() ) { return $p; }
