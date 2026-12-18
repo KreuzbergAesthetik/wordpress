@@ -1027,3 +1027,17 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.all-info');if(b)tog(b,e)},true);
   document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('all-info'))tog(e.target,e)},true);
 })();
+
+/* Longevity-Karte: einklappbar. Desktop offen, Handy zu. */
+(function(){
+  var box=document.querySelector('#leistungen .lon-box');if(!box)return;
+  var h=box.querySelector('h3');if(!h)return;
+  function set(o){box.classList.toggle('open',o);h.setAttribute('aria-expanded',o?'true':'false')}
+  box.classList.add('js-fold');set(window.innerWidth>700);
+  h.setAttribute('role','button');h.setAttribute('tabindex','0');
+  function tog(){set(!box.classList.contains('open'))}
+  h.addEventListener('click',tog);
+  h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
+  var last=window.innerWidth>700;
+  window.addEventListener('resize',function(){var d=window.innerWidth>700;if(d!==last){last=d;set(d)}});
+})();
