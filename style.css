@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 247
+Version: 248
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -7757,3 +7757,6 @@ html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not
 html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) .hero6 .h6-copy{margin-right:calc(1px - clamp(24px,4vw,56px))!important;padding-right:clamp(20px,2.8vw,40px)!important;padding-left:calc(clamp(20px,2.8vw,40px) - clamp(8px,1.6vw,24px)/2)!important;box-sizing:border-box}
 html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) .hero6 .h6-copy .h6-brand{font-size:min(clamp(1.9rem,3.45vw,3.1rem),46px)!important;max-width:100%}
 }
+
+/* Dunkelmodus: Karten der Zeitleiste im Ton der Philosophie-Karte (nur sichtbare Karten) */
+html:not(#ka)[data-theme="dark"]:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tl>li.ka-card.hit>.tl-front,html.calm:not(#ka)[data-theme="dark"]:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tl>li.ka-card>.tl-front{background:#0a1a46!important;border-color:rgba(214,227,250,.16)!important}
