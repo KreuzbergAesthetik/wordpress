@@ -632,11 +632,11 @@ document.addEventListener('click',function(e){
       var order=cards.slice();
       cards.forEach(function(c){c.classList.remove('col2-start')});
       if(mq.matches && neuro && filler){
-        /* Zwei unabhängige Spalten: links Neuromodulator und Haut, rechts Filler und Pakete */
+        /* Zwei unabhängige Spalten: links Neuromodulator und Filler, rechts Haut und Pakete */
         var haut=cards.find(function(el){return /^Haut\b/i.test((el.querySelector('h3')||{}).textContent||'')});
         var pak=cards.find(function(el){return /^Pakete\b/i.test((el.querySelector('h3')||{}).textContent||'')});
-        var left=[neuro,haut].filter(Boolean),right=[filler,pak].filter(Boolean),rest=cards.filter(function(c){return left.indexOf(c)<0&&right.indexOf(c)<0});
-        order=left.concat(right,rest);filler.classList.add('col2-start');
+        var left=[neuro,filler].filter(Boolean),right=[haut,pak].filter(Boolean),rest=cards.filter(function(c){return left.indexOf(c)<0&&right.indexOf(c)<0});
+        order=left.concat(right,rest);(haut||pak||filler).classList.add('col2-start');
       }
       order.forEach(function(card){grid.appendChild(card);});
     }
