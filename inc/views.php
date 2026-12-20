@@ -196,6 +196,7 @@ function ka_zone_plate() {
     <div class="zt" id="zonen">
       <div class="zt-ex">
         <span class="zt-fig"><img class="zt-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/zone-bust.webp' ) ); ?>" width="425" height="800" alt="<?php echo esc_attr( ka_t( 'Tippe auf eine Zone' ) ); ?>" loading="lazy"></span>
+        <span class="zt-more" aria-hidden="true"><?php echo esc_html( ka_t( '… und viele mehr' ) ); ?></span>
         <?php foreach ( $z as $i => $t ) : ?>
         <div class="zt-item zt-<?php echo esc_attr( $t['p'][0] ); ?>" style="--x:<?php echo esc_attr( $t['p'][1] * 100 ); ?>%;--y:<?php echo esc_attr( $t['p'][2] * 100 ); ?>%">
           <button type="button" class="zt-dot" aria-expanded="false" aria-label="<?php echo esc_attr( $t['zone'] ); ?>"></button>
