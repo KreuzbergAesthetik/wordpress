@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 248
+Version: 249
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -7760,3 +7760,13 @@ html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not
 
 /* Dunkelmodus: Karten der Zeitleiste im Ton der Philosophie-Karte (nur sichtbare Karten) */
 html:not(#ka)[data-theme="dark"]:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tl>li.ka-card.hit>.tl-front,html.calm:not(#ka)[data-theme="dark"]:not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) #tl>li.ka-card>.tl-front{background:#0a1a46!important;border-color:rgba(214,227,250,.16)!important}
+
+/* Startseite: Hinweis unter der Büste „… und viele mehr“ */
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) .zt-more{position:absolute;right:-6%;bottom:1%;z-index:1;font-family:"Lora",Georgia,serif;font-style:italic;font-size:14px;line-height:1.2;white-space:nowrap;color:#012265;pointer-events:none}
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8)[data-theme="dark"] .zt-more{color:#4db277}
+
+/* Startseite Behandlungen, Querformat: Text und Knöpfe mit mehr Abstand zur Trennlinie */
+@media (min-width:701px){
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) .sum-lei .lei-sum>p{margin-left:clamp(14px,2.2vw,26px)!important}
+html:not(#ka):not(#ka):not(#kb):not(#kc):not(#kd):not(#ke):not(#kf):not(#kg):not(#kh):not(#ki):not(#kj):not(#kk):not(#kl):not(#km):not(#kn):not(#ko):not(#kp):not(#kq):not(#kr):not(#ks):not(#kt):not(#ku):not(#kv):not(#kw):not(#kx):not(#ky):not(#kz):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8) .sum-lei .lei-sum>.lei-btns{margin-left:clamp(14px,2.2vw,26px)!important}
+}
