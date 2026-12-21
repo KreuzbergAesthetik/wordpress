@@ -239,19 +239,20 @@ function placePop(t){
  if(!mob||!t){if(mobileDetail.parentNode!==panelEl)panelEl.append(mobileDetail);mobileDetail.classList.remove('is-pop');mobileDetail.style.cssText='';return}
  if(mobileDetail.parentNode!==paperEl)paperEl.append(mobileDetail);
  let x=1e9,y=1e9,x2=-1e9,y2=-1e9;
- svg.querySelectorAll('.kafix-muscle.is-on').forEach(m=>{const r=m.getBoundingClientRect();if(!r.width)return;x=Math.min(x,r.left);y=Math.min(y,r.top);x2=Math.max(x2,r.right);y2=Math.max(y2,r.bottom)});
+ const tgt=[...svg.querySelectorAll('.kafix-muscle.is-on')].filter(m=>m.getBoundingClientRect().width);const m1=tgt.sort((a,b)=>{const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();return ra.left-rb.left})[0];
+ if(m1){const r=m1.getBoundingClientRect();x=r.left;y=r.top;x2=r.right;y2=r.bottom}
  const pr=paperEl.getBoundingClientRect();
  mobileDetail.classList.add('is-pop');mobileDetail.style.cssText='visibility:hidden';
  if(!isFinite(x)||x2<0){x=pr.left+pr.width/2;x2=x;y=pr.top+pr.height/2;y2=y}
  const sr=svg.getBoundingClientRect();
  const cx=(x+x2)/2-pr.left,w=pr.width-16;
  const sb=sr.bottom-y2-12,sa=y-sr.top-12;
- const below=sb>=sa||sb>=170;
- const room=Math.max(250,Math.min(below?sb:sa,pr.height*.8));
+ const below=t.id!=='platysma';
+ const room=Math.max(250,Math.min(pr.height*.9,380));
  mobileDetail.style.cssText='visibility:hidden;--ph:'+Math.round(room)+'px';
  const h=Math.min(mobileDetail.offsetHeight,room);
  let top=below?(y2-pr.top+10):(y-pr.top-10-h);
- top=Math.max(6,Math.min(top,pr.height-h-8));
+
  const arrow=Math.max(18,Math.min(w-18,cx-8));
  mobileDetail.style.cssText='left:8px;width:'+w+'px;top:'+top+'px;--ar:'+arrow+'px;--ph:'+Math.round(room)+'px';
  mobileDetail.classList.toggle('pop-up',!below);
@@ -492,3 +493,5 @@ const barEl=$('.kafix-bar');const seat=()=>{const mob=getComputedStyle(list).dis
 ;(()=>{const b=document.querySelector('.kafix-dirkey'),m=document.querySelector('#kafix-map');if(!b||!m)return;b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));m.classList.toggle('kafix-noarrows',!on)})})();
 
 ;(()=>{const s=document.querySelector('.atlas-toggle summary');s&&s.addEventListener('click',e=>e.preventDefault())})();
+
+;(()=>{const fb=document.querySelector('.kafix-footbtn'),ft=document.querySelector('#kafix-footer-txt');if(!fb||!ft)return;const close=()=>{if(!ft.hidden){ft.hidden=true;fb.setAttribute('aria-expanded','false')}};const x=ft.querySelector('.kafix-infox');x&&x.addEventListener('click',close);document.addEventListener('click',e=>{if(!ft.hidden&&!ft.contains(e.target)&&!fb.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();

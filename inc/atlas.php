@@ -45,9 +45,10 @@ function ka_atlas() {
       <h2 id="atlas-h2">Eine kleine Anatomie-Exkursion</h2>
       <p class="atlas-sub">Wähle einen Muskel durch Tippen auf das Bild oder im Menü.</p>
   <div class="kafix-footer">
-    <button type="button" class="kafix-ibtn kafix-footbtn" aria-expanded="false" aria-controls="kafix-footer-txt" aria-label="Hinweise"><i aria-hidden="true">i</i></button>
-    <div id="kafix-footer-txt" hidden>
-    <div class="kafix-basics kafix-notice" style="margin-top:8px"><span>Reine Information zur Anatomie. Das ist keine Behandlungsempfehlung und kein Angebot.</span> <span>Dieser Atlas dient der allgemeinen Information über Anatomie und Funktion der Gesichtsmuskeln und zeigt sie vereinfacht. Er ist keine Werbung für eine Behandlung und ersetzt keine ärztliche Beratung.</span></div>
+    <button type="button" class="kafix-ibtn kafix-footbtn tinfo-btn" aria-expanded="false" aria-controls="kafix-footer-txt" aria-label="Hinweise"><i aria-hidden="true">i</i></button>
+    <div id="kafix-footer-txt" class="tinfo-pop kafix-infopop" hidden>
+    <button type="button" class="tinfo-x kafix-infox" aria-label="Schließen">×</button>
+    <p class="tinfo-what"><span>Reine Information zur Anatomie. Das ist keine Behandlungsempfehlung und kein Angebot.</span> <span>Dieser Atlas dient der allgemeinen Information über Anatomie und Funktion der Gesichtsmuskeln und zeigt sie vereinfacht. Er ist keine Werbung für eine Behandlung und ersetzt keine ärztliche Beratung.</span></p>
     </div>
   </div>
     </div>
