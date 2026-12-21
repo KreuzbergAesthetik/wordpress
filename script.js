@@ -450,7 +450,7 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
   }),tick=false;
   function check(){
     tick=false;
-    var line=kaVH()*0.5,dist=Math.max(180,Math.min(340,kaVH()*0.38));
+    var dist=Math.max(180,Math.min(340,kaVH()*0.38)),line=kaVH()*0.5+dist;
     items.forEach(function(it){
       var r=it.ref.getBoundingClientRect();
       if(!r.height)return;

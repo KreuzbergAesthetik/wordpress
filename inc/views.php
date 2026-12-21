@@ -267,7 +267,6 @@ function ka_view_home() {
       <h2 class="h7-name" id="hello-h"><?php echo preg_replace( '/Manuel/', '<a class="name-link" href="' . esc_url( ka_url( 'ueber-mich' ) ) . '">Manuel</a>', ka( 'hero_name' ), 1 ); ?></h2>
       <p class="h7-sub"><?php echo ka( 'hero_sub' ); ?></p>
       <p class="h7-text"><?php echo ka( 'hero_text' ); ?></p>
-      <div class="div h7-div" aria-hidden="true"><span class="hgi"></span></div>
       <div class="h7-phil">
         <h3 class="h7-phil-h"><a class="eyebrow phil-pill" href="<?php echo esc_url( ka_url( 'ueber-mich' ) . '#philosophie' ); ?>"><?php echo rtrim( ka( 'hero_phil_h' ), ':' ); ?></a></h3>
         <ul class="hero-vals h7-vals">
