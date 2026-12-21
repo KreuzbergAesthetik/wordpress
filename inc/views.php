@@ -165,8 +165,8 @@ function ka_contact_band( $with_next = true ) {
 	$mail = esc_attr( ka_mail_href() );
 	if ( $with_next ) { ka_next_link(); }
 	?>
-<div class="wrap divwrap kon-divwrap" aria-hidden="true"><div class="div"><span class="hgi"></span></div></div>
 <section class="sum sum-kon" aria-labelledby="sum-kon-h">
+  <span class="kon-hg" aria-hidden="true"><span class="hgi hg-top"></span><span class="hgi hg-bot"></span></span>
   <div class="wrap">
     <div class="intro">
       <p class="eyebrow"><a class="eyebrow-link" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><?php echo ka( 'kon_eyebrow' ); ?></a></p>
