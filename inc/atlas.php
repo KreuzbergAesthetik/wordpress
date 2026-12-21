@@ -83,6 +83,7 @@ function ka_atlas() {
             <g font-family="Arial,sans-serif" font-weight="600" font-size="12" fill="#155b50"><text x="48" y="133">A</text><text x="346" y="129">B</text></g>
           </g>
         </svg>
+        <span class="kafix-dirkey"><b aria-hidden="true">↗</b> Bewegungsrichtung</span>
         <div class="kafix-bar" role="group" aria-label="Anzeige der Muskeln">
 <div class="kafix-vrow"><i class="kafix-swatch" aria-hidden="true"></i><span class="kafix-vlabel" id="kafix-l-t">Blaue Kategorie</span><div class="kafix-seg" role="radiogroup" aria-labelledby="kafix-l-t" data-grp="t">
 <button type="button" role="radio" aria-checked="true" data-v="all" aria-label="Beide Seiten"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg></button>
@@ -103,7 +104,7 @@ function ka_atlas() {
           <span class="kafix-caption-name" id="kafix-caption-name">Mimische Muskeln und Kaumuskulatur</span>
         </figcaption>
       </div>
-      <div class="kafix-legend"><span class="kafix-skull-key"><i class="kafix-bone-dot"></i>Knochen</span><span><b aria-hidden="true">↗</b> Bewegungsrichtung</span><button type="button" class="kafix-reset cursor-interaction" hidden>Zur Übersicht</button></div>
+      <div class="kafix-legend"><span class="kafix-skull-key"><i class="kafix-bone-dot"></i>Knochen</span><button type="button" class="kafix-reset cursor-interaction" hidden>Zur Übersicht</button></div>
     <div id="kafix-inspect" aria-live="polite" hidden><strong id="kafix-inspect-name"></strong><span id="kafix-inspect-note"></span></div></figure>
     <div class="kafix-panel" role="region" aria-label="Muskeln des Gesichts und Halses und ihre Funktion">
       <h3 class="kafix-panel-title">Muskeln des Gesichts und Halses und ihre Funktion</h3>
