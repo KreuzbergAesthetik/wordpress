@@ -477,7 +477,7 @@ html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-
   #kafix-mimik .kafix-listtoggle::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);margin-left:-2px}
   #kafix-mimik[data-list=off] .kafix-listtoggle::before{transform:rotate(135deg);margin-left:2px}
 }
-@container ka (min-width:680px) and (max-width:899px){@media (max-height:560px){
+@container ka (min-width:680px) and (max-width:899px){@media (orientation:landscape){
   #kafix-mimik .kafix-layout{position:relative;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.6fr);align-items:stretch;gap:0;padding:14px;border-radius:22px;background:light-dark(#fff,rgba(255,255,255,.06));box-shadow:0 0 16px 1px rgba(1,34,101,.1),0 18px 40px -24px rgba(1,34,101,.4)}
   #kafix-mimik[data-list=off] .kafix-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
   #kafix-mimik .kafix-panel{display:contents}
