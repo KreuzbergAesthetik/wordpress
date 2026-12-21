@@ -86,9 +86,12 @@ function ka_footer() {
       'process'  => array( array( ka_t( 'Ablauf' ), ka_url( 'ablauf' ) . '#ablauf' ), array( ka_t( 'Checkliste' ), ka_url( 'ablauf' ) . '#checkliste' ), array( ka_t( 'FAQ' ), ka_url( 'ablauf' ) . '#fragen' ) ),
     );
     foreach ( $ka_items as $it ) :
-      ?><a href="<?php echo esc_url( $it[1] ); ?>"<?php echo ( $ka_cur === $it[0] ) ? ' aria-current="page"' : ''; ?>><?php echo $it[2]; ?></a>
-    <?php if ( isset( $ka_sub[ $it[0] ] ) ) : foreach ( $ka_sub[ $it[0] ] as $sb ) : ?><a class="side-sub" href="<?php echo esc_url( $sb[1] ); ?>"><?php echo esc_html( $sb[0] ); ?></a>
-    <?php endforeach; endif; ?>
+      $ka_has_sub = isset( $ka_sub[ $it[0] ] );
+      if ( $ka_has_sub ) : $ka_open = ( $ka_cur === $it[0] ); ?><div class="side-grp<?php echo $ka_open ? ' open' : ''; ?>"><?php endif; ?>
+      <a href="<?php echo esc_url( $it[1] ); ?>"<?php echo ( $ka_cur === $it[0] ) ? ' aria-current="page"' : ''; ?>><?php echo $it[2]; ?></a>
+    <?php if ( $ka_has_sub ) : ?><button type="button" class="side-tg" aria-expanded="<?php echo $ka_open ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( ka_t( 'Unterpunkte ein- oder ausklappen' ) ); ?>"><i aria-hidden="true"></i></button>
+    <div class="side-subs"><?php foreach ( $ka_sub[ $it[0] ] as $sb ) : ?><a class="side-sub" href="<?php echo esc_url( $sb[1] ); ?>"><?php echo esc_html( $sb[0] ); ?></a><?php endforeach; ?></div></div>
+    <?php endif; ?>
     <?php endforeach; ?>
   </nav>
   <div class="div side-div" aria-hidden="true"><span class="hgi"></span></div>

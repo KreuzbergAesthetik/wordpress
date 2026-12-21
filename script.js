@@ -1041,3 +1041,12 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
   var last=window.innerWidth>700;
   window.addEventListener('resize',function(){var d=window.innerWidth>700;if(d!==last){last=d;set(d)}});
 })();
+
+/* Menü: Unterpunkte ein- und ausklappen */
+(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.side-tg');if(!b)return;
+    var g=b.closest('.side-grp');if(!g)return;
+    var o=!g.classList.contains('open');g.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');
+  });
+})();
