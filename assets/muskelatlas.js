@@ -490,3 +490,5 @@ const barEl=$('.kafix-bar');const seat=()=>{const mob=getComputedStyle(list).dis
 ;(()=>{const d=document.querySelector('.atlas-toggle'),bd=document.querySelector('.atlas-body');if(!d||!bd)return;const sync=()=>{bd.hidden=!d.open};d.addEventListener('toggle',sync);const o=()=>{const m=/^#muskelatlas(?:-([a-z0-9]+))?$/i.exec(location.hash);if(m){d.open=true;sync();if(m[1]&&window.kaAtlasChoose){try{window.kaAtlasChoose(m[1])}catch(e){}}const e=document.getElementById('muskelatlas');e&&setTimeout(()=>e.scrollIntoView(),60)}};o();addEventListener('hashchange',o)})();
 
 ;(()=>{const b=document.querySelector('.kafix-dirkey'),m=document.querySelector('#kafix-map');if(!b||!m)return;b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));m.classList.toggle('kafix-noarrows',!on)})})();
+
+;(()=>{const s=document.querySelector('.atlas-toggle summary');s&&s.addEventListener('click',e=>e.preventDefault())})();
