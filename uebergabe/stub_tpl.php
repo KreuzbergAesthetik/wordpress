@@ -15,7 +15,7 @@ function the_title(){echo $GLOBALS['lt'];} function the_content(){}
 require 'inc/i18n.php'; require 'inc/icons.php'; require 'inc/content.php'; require 'inc/atlas.php'; require 'inc/views.php';
 ka_chrome();
 echo '<div class="kview" data-view="home"><main class="view view-home">'; $GLOBALS['ka_view']='home'; ka_view_home(); echo '</main></div>';
-foreach ([['ueber-mich','about'],['leistungen','services'],['ablauf','process'],['kontakt','contact']] as $v){
+foreach ([['ueber-mich','about'],['leistungen','services'],['ablauf','process'],['info','info'],['kontakt','contact']] as $v){
   echo '<div class="kview" data-view="'.$v[0].'" hidden><main class="view view-'.$v[1].'">'; $GLOBALS['ka_view']=$v[1]; call_user_func('ka_view_'.$v[1]); if($v[1]!=='contact') ka_contact_band(); else ka_next_link(); echo '</main></div>';
 }
 foreach ([['impressum','Impressum'],['datenschutz','Datenschutz']] as $v){

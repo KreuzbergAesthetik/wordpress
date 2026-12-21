@@ -59,7 +59,7 @@ function ka_url_in( $lang, $slug = '' ) {
 
 /** Slug der aktuell angezeigten Seite ('' = Startseite). */
 function ka_current_slug() {
-	$map = array( 'about' => 'ueber-mich', 'services' => 'leistungen', 'process' => 'ablauf', 'contact' => 'kontakt' );
+	$map = array( 'about' => 'ueber-mich', 'services' => 'leistungen', 'process' => 'ablauf', 'info' => 'info', 'contact' => 'kontakt' );
 	$v   = isset( $GLOBALS['ka_view'] ) ? $GLOBALS['ka_view'] : 'home';
 	return isset( $map[ $v ] ) ? $map[ $v ] : '';
 }
@@ -69,11 +69,11 @@ add_filter( 'query_vars', function ( $v ) { $v[] = 'ka_lang'; return $v; } );
 
 add_action( 'init', function () {
 	add_rewrite_rule( '^(en|es)/?$', 'index.php?ka_lang=$matches[1]', 'top' );
-	add_rewrite_rule( '^(en|es)/(ueber-mich|leistungen|ablauf|kontakt)/?$', 'index.php?pagename=$matches[2]&ka_lang=$matches[1]', 'top' );
+	add_rewrite_rule( '^(en|es)/(ueber-mich|leistungen|ablauf|info|kontakt)/?$', 'index.php?pagename=$matches[2]&ka_lang=$matches[1]', 'top' );
 	// Regeln einmalig neu schreiben, wenn sich die Sprach-Regeln ändern.
-	if ( get_option( 'ka_i18n_rules' ) !== '1' ) {
+	if ( get_option( 'ka_i18n_rules' ) !== '2' ) {
 		flush_rewrite_rules( false );
-		update_option( 'ka_i18n_rules', '1' );
+		update_option( 'ka_i18n_rules', '2' );
 	}
 } );
 
@@ -115,7 +115,7 @@ add_filter( 'pre_get_document_title', function ( $t ) {
 /* Seitentitel übersetzen */
 add_filter( 'document_title_parts', function ( $p ) {
 	if ( 'de' === ka_lang() ) { return $p; }
-	$titles = array( 'ueber-mich' => 'Über mich', 'leistungen' => 'Behandlungen', 'ablauf' => 'Ablauf und FAQ', 'kontakt' => 'Kontakt' );
+	$titles = array( 'ueber-mich' => 'Über mich', 'leistungen' => 'Behandlungen', 'ablauf' => 'Ablauf und FAQ', 'info' => 'Info', 'kontakt' => 'Kontakt' );
 	$s = get_query_var( 'pagename' );
 	if ( $s && isset( $titles[ $s ] ) ) { $p['title'] = ka_t( $titles[ $s ] ); }
 	elseif ( ! $s ) { $p['title'] = ka_raw( 'brand' ); unset( $p['tagline'] ); }
@@ -126,7 +126,7 @@ add_filter( 'document_title_parts', function ( $p ) {
 add_action( 'wp_head', function () {
 	if ( ! is_front_page() && ! get_query_var( 'pagename' ) && 'de' === ka_lang() ) { return; }
 	$s = get_query_var( 'pagename' );
-	if ( $s && ! in_array( $s, array( 'ueber-mich', 'leistungen', 'ablauf', 'kontakt' ), true ) ) { return; }
+	if ( $s && ! in_array( $s, array( 'ueber-mich', 'leistungen', 'ablauf', 'info', 'kontakt' ), true ) ) { return; }
 	foreach ( array_keys( ka_langs() ) as $l ) {
 		echo '<link rel="alternate" hreflang="' . esc_attr( $l ) . '" href="' . esc_url( ka_url_in( $l, $s ? $s : '' ) ) . '">' . "\n";
 	}

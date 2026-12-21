@@ -40,7 +40,7 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_add_inline_script( 'ka-script', 'window.KA_DATA=' . wp_json_encode( ka_js_data(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . ';', 'before' );
 	}
 	// Muskelatlas: Seite Ablauf und FAQ (de, en, es). Texte für en/es kommen aus inc/lang/atlas-*.json.
-	if ( 'ablauf' === get_query_var( 'pagename' ) ) {
+	if ( in_array( get_query_var( 'pagename' ), array( 'info', 'ablauf' ), true ) ) {
 		wp_enqueue_style( 'ka-atlas', get_theme_file_uri( 'assets/muskelatlas.css' ), array( 'ka-style' ), $vf( 'assets/muskelatlas.css' ) );
 		wp_enqueue_script( 'ka-atlas', get_theme_file_uri( 'assets/muskelatlas.js' ), array(), $vf( 'assets/muskelatlas.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		$ka_atlas_t = ka_atlas_dict();
@@ -204,3 +204,13 @@ add_action( 'admin_bar_menu', function ( $bar ) {
 add_action( 'wp_footer', function () {
 	echo "\n<!-- Kreuzberg Ästhetik Theme " . esc_html( wp_get_theme()->get( 'Version' ) ) . " -->\n";
 }, 99 );
+
+/* Seite „Info“ (Muskelatlas) einmalig anlegen, falls es sie noch nicht gibt. */
+add_action( 'init', function () {
+	if ( get_option( 'ka_info_page' ) === '1' || ! function_exists( 'wp_insert_post' ) ) { return; }
+	if ( ! get_page_by_path( 'info' ) ) {
+		wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Info', 'post_name' => 'info' ) );
+	}
+	update_option( 'ka_info_page', '1' );
+	flush_rewrite_rules( false );
+}, 30 );

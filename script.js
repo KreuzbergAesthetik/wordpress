@@ -709,7 +709,7 @@ document.addEventListener('click',function(e){
 /* Seitenmenü: aktuelle Seite markieren (auch wenn die Vorschau Ansichten per Adresszusatz wechselt) */
 (function(){
   var links=[].slice.call(document.querySelectorAll('.side-links a'));if(!links.length)return;
-  var known=['ueber-mich','leistungen','ablauf','kontakt'];
+  var known=['ueber-mich','leistungen','ablauf','info','kontakt'];
   function cur(){
     var kv=document.querySelectorAll('.kview[data-view]');
     var h=(location.hash||'').slice(1).split('#')[0];
