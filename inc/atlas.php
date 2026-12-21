@@ -33,8 +33,8 @@ function ka_atlas() {
 <section id="muskelatlas" class="atlas-sec" aria-labelledby="atlas-h2">
   <div class="wrap">
     <div class="atlas-card">
-    <div class="atlas-pillwrap"><details class="atlas-toggle"><summary class="eyebrow"><span class="atlas-pill-t">Muskelatlas</span><i class="atlas-pm" aria-hidden="true"></i></summary></details></div>
-    <div class="atlas-body" hidden>
+    <div class="atlas-pillwrap"><details class="atlas-toggle"<?php echo ( isset( $GLOBALS['ka_view'] ) && 'info' === $GLOBALS['ka_view'] ) ? ' open' : ''; ?>><summary class="eyebrow"><span class="atlas-pill-t">Muskelatlas</span><i class="atlas-pm" aria-hidden="true"></i></summary></details></div>
+    <div class="atlas-body"<?php echo ( isset( $GLOBALS['ka_view'] ) && 'info' === $GLOBALS['ka_view'] ) ? '' : ' hidden'; ?>>
 <div id="kafix-mimik" lang="<?php echo esc_attr( ka_lang() ); ?>" data-mode="light">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 </defs></svg>

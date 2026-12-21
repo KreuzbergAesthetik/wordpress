@@ -39,6 +39,7 @@ function ka_chrome() {
         array( 'services', ka_url( 'leistungen' ), ka( 'lei_eyebrow' ) ),
         array( 'about', ka_url( 'ueber-mich' ), ka( 'about_eyebrow' ) ),
         array( 'process', ka_url( 'ablauf' ), ka( 'abl_eyebrow' ) ),
+        array( 'info', ka_url( 'info' ), esc_html( ka_t( 'Info' ) ) ),
         array( 'contact', ka_url( 'kontakt' ), ka( 'kon_eyebrow' ) ),
       ) as $it ) : ?><a href="<?php echo esc_url( $it[1] ); ?>"<?php echo ( $ka_cur === $it[0] ) ? ' aria-current="page"' : ''; ?>><?php echo $it[2]; ?></a><?php endforeach; ?>
     </div>
@@ -78,6 +79,7 @@ function ka_footer() {
       array( 'services', ka_url( 'leistungen' ), 'de' === ka_lang() ? ka( 'lei_eyebrow' ) : esc_html( ka_t( 'Behandlungen und Preise' ) ) ),
       array( 'about', ka_url( 'ueber-mich' ), ka( 'about_eyebrow' ) ),
       array( 'process', ka_url( 'ablauf' ), ka( 'abl_eyebrow' ) ),
+      array( 'info', ka_url( 'info' ), esc_html( ka_t( 'Info' ) ) ),
       array( 'contact', ka_url( 'kontakt' ), ka( 'kon_eyebrow' ) ),
     );
     $ka_sub = array(
@@ -114,8 +116,8 @@ function ka_footer() {
       <?php foreach ( ka_langs() as $lc => $ln ) : ?><a class="<?php echo ka_lang() === $lc ? 'on' : ''; ?>" href="<?php echo esc_url( ka_url_in( $lc, ka_current_slug() ) ); ?>" hreflang="<?php echo esc_attr( $lc ); ?>" lang="<?php echo esc_attr( $lc ); ?>" title="<?php echo esc_attr( $ln ); ?>"<?php echo ka_lang() === $lc ? ' aria-current="true"' : ''; ?>><?php echo esc_html( strtoupper( $lc ) ); ?></a><?php endforeach; ?>
     </div>
   </div>
-  <label class="calm-control"><span class="calm-t"><?php echo esc_html( ka_t( 'Animationen' ) ); ?></span><span class="calm-state" aria-hidden="true" data-on="<?php echo esc_attr( ka_t( 'An' ) ); ?>" data-off="<?php echo esc_attr( ka_t( 'Aus' ) ); ?>"></span><span class="calm-sw"><input type="checkbox" id="ka-calm" aria-label="<?php echo esc_attr( ka_t( 'Animationen reduzieren' ) ); ?>"><i class="sw" aria-hidden="true"></i></span></label>
   <div class="wmk side-wm" aria-hidden="true"><span class="lg-s"></span><span class="lg-f"></span></div>
+  <label class="calm-control"><span class="calm-t"><?php echo esc_html( ka_t( 'Animationen' ) ); ?></span><span class="calm-state" aria-hidden="true" data-on="<?php echo esc_attr( ka_t( 'An' ) ); ?>" data-off="<?php echo esc_attr( ka_t( 'Aus' ) ); ?>"></span><span class="calm-sw"><input type="checkbox" id="ka-calm" aria-label="<?php echo esc_attr( ka_t( 'Animationen reduzieren' ) ); ?>"><i class="sw" aria-hidden="true"></i></span></label>
   <div class="side-contact">
     <a class="btn btn-wa-ico side-form" href="<?php echo $sms; ?>" aria-label="<?php echo esc_attr( ka_raw( 'msg_label' ) ); ?>"><?php echo ka_icon( 'whatsapp' ); ?></a>
     <a class="btn btn-wa-ico side-form" href="<?php echo $mail; ?>" aria-label="<?php echo esc_attr( ka_t( 'E-Mail schreiben an' ) ); ?> <?php echo esc_attr( wp_strip_all_tags( ka( 'email' ) ) ); ?>"><?php echo ka_icon( 'mail' ); ?></a>
@@ -131,7 +133,7 @@ function ka_render( $view ) {
 	$GLOBALS['ka_view'] = $view;
 	get_header();
 	ka_chrome();
-	$slug = array( 'home' => 'home', 'about' => 'ueber-mich', 'services' => 'leistungen', 'process' => 'ablauf', 'contact' => 'kontakt', 'legal' => 'impressum' );
+	$slug = array( 'home' => 'home', 'about' => 'ueber-mich', 'services' => 'leistungen', 'process' => 'ablauf', 'contact' => 'kontakt', 'info' => 'info', 'legal' => 'impressum' );
 	echo '<div class="kview" data-view="' . esc_attr( isset( $slug[ $view ] ) ? $slug[ $view ] : $view ) . '">';
 	echo '<main class="view view-' . esc_attr( $view ) . '">';
 	call_user_func( 'ka_view_' . $view );
@@ -622,6 +624,10 @@ function ka_view_process() {
 <div class="wrap divwrap" aria-hidden="true"><div class="div"><span class="hgi"></span></div></div>
 <?php
 	ka_view_faq();
+}
+
+/** Seite: Info (Muskelatlas). */
+function ka_view_info() {
 	ka_atlas();
 }
 
