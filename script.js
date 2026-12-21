@@ -450,7 +450,7 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
   }),tick=false;
   function check(){
     tick=false;
-    var line=kaVH()*0.5,dist=Math.max(180,Math.min(340,kaVH()*0.38));
+    var dist=Math.max(180,Math.min(340,kaVH()*0.38)),line=kaVH()*0.5+dist;
     items.forEach(function(it){
       var r=it.ref.getBoundingClientRect();
       if(!r.height)return;
@@ -1040,4 +1040,13 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
   h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
   var last=window.innerWidth>700;
   window.addEventListener('resize',function(){var d=window.innerWidth>700;if(d!==last){last=d;set(d)}});
+})();
+
+/* Menü: Unterpunkte ein- und ausklappen */
+(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.side-tg');if(!b)return;
+    var g=b.closest('.side-grp');if(!g)return;
+    var o=!g.classList.contains('open');g.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');
+  });
 })();

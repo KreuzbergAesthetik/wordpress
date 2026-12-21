@@ -101,7 +101,7 @@ Für eine bessere Hautqualität arbeite ich mit Peelings, Needling und Polynukle
 - Microneedling | ab 269,-
 - Mesotherapie (Hyaluron, Vitamine, Aminosäurenkomplex) | ab 249,-
 - Polynukleotide 2 ml | ab 349,-
-- Skinbooster ab 1 ml | ab 219,-
+- Skinbooster 1 ml | ab 219,-
 - Skinbooster 2 ml | ab 329,-
 
 ## Volumen und Kontur
@@ -149,8 +149,9 @@ Für Kontur, Volumen und eine bessere Hautqualität. Ich wähle das Produkt pass
 1,0 ml | ab 349,-
 ### Booster für die Hautqualität
 Polynukleotide 2 ml | ab 349,-
-Skinbooster ab 1 ml | ab 219,-
-Skinbooster 2 ml | ab 329,-
+### Skinbooster
+1 ml (z. B. Profhilo) | ab 219,-
+2 ml (z. B. Profhilo) | ab 329,-
 ### Biostimulatoren
 Calciumhydroxylapatit 1,5 ml (z. B. Radiesse®) | ab 449,-
 Poly-L-Milchsäure (PLLA) 1 Vial (z. B. Sculptra®) | ab 599,-
@@ -319,9 +320,6 @@ function ka_treat_box( $p ) {
 	foreach ( $rows as $k => $v ) { if ( '' !== $v ) { $h .= '<dt>' . esc_html( $k ) . '</dt><dd>' . esc_html( $v ) . '</dd>'; } }
 	$h .= '</dl>';
 	if ( '' !== $p[7] ) { $h .= '<p class="tinfo-note">' . esc_html( $p[7] ) . '</p>'; }
-	if ( false !== stripos( $p[1], 'Neuromodulator' ) || false !== stripos( $p[1], 'neuromodulator' ) ) {
-		$h .= '<p class="tinfo-atlas"><a href="' . esc_url( ka_url( 'ablauf' ) . '#muskelatlas' ) . '">' . esc_html( ka_t( 'Muskelatlas ansehen' ) ) . ' &rarr;</a></p>';
-	}
 	return $h . '</div>';
 }
 

@@ -80,8 +80,18 @@ function ka_footer() {
       array( 'process', ka_url( 'ablauf' ), ka( 'abl_eyebrow' ) ),
       array( 'contact', ka_url( 'kontakt' ), ka( 'kon_eyebrow' ) ),
     );
+    $ka_sub = array(
+      'services' => array( array( ka_t( 'Liste' ), ka_url( 'leistungen' ) . '#preisliste' ), array( ka_t( 'Chat' ), ka_url( 'leistungen' ) . '#chat-hilfe' ) ),
+      'about'    => array( array( ka_t( 'Lebenslauf' ), ka_url( 'ueber-mich' ) ), array( ka_t( 'Philosophie & Werte' ), ka_url( 'ueber-mich' ) . '#philosophie' ) ),
+      'process'  => array( array( ka_t( 'Ablauf' ), ka_url( 'ablauf' ) . '#ablauf' ), array( ka_t( 'Checkliste' ), ka_url( 'ablauf' ) . '#checkliste' ), array( ka_t( 'FAQ' ), ka_url( 'ablauf' ) . '#fragen' ) ),
+    );
     foreach ( $ka_items as $it ) :
-      ?><a href="<?php echo esc_url( $it[1] ); ?>"<?php echo ( $ka_cur === $it[0] ) ? ' aria-current="page"' : ''; ?>><?php echo $it[2]; ?></a>
+      $ka_has_sub = isset( $ka_sub[ $it[0] ] );
+      if ( $ka_has_sub ) : $ka_open = ( $ka_cur === $it[0] ); ?><div class="side-grp<?php echo $ka_open ? ' open' : ''; ?>"><?php endif; ?>
+      <a href="<?php echo esc_url( $it[1] ); ?>"<?php echo ( $ka_cur === $it[0] ) ? ' aria-current="page"' : ''; ?>><?php echo $it[2]; ?></a>
+    <?php if ( $ka_has_sub ) : ?><button type="button" class="side-tg" aria-expanded="<?php echo $ka_open ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( ka_t( 'Unterpunkte ein- oder ausklappen' ) ); ?>"><i aria-hidden="true"></i></button>
+    <div class="side-subs"><?php foreach ( $ka_sub[ $it[0] ] as $sb ) : ?><a class="side-sub" href="<?php echo esc_url( $sb[1] ); ?>"><?php echo esc_html( $sb[0] ); ?></a><?php endforeach; ?></div></div>
+    <?php endif; ?>
     <?php endforeach; ?>
   </nav>
   <div class="div side-div" aria-hidden="true"><span class="hgi"></span></div>
@@ -202,7 +212,6 @@ function ka_zone_plate() {
           <button type="button" class="zt-dot" aria-expanded="false" aria-label="<?php echo esc_attr( $t['zone'] ); ?>"></button>
           <div class="zt-pop">
             <a class="zt-main" href="<?php echo esc_url( ka_url( 'leistungen' ) . ( $t['grp'] ? '#grp-' . $t['grp'] : '' ) ); ?>"><small><?php echo esc_html( $t['zone'] ); ?></small><b><?php echo esc_html( $t['treat'] ); ?></b><span><?php echo esc_html( $t['price'] ); ?></span></a>
-            <?php if ( $t['atlas'] ) : ?><a class="zt-atlas" href="<?php echo esc_url( ka_url( 'ablauf' ) . '#muskelatlas-' . $t['atlas'] ); ?>"><?php echo esc_html( ka_t( 'Im Muskelatlas' ) ); ?></a><?php endif; ?>
           </div>
         </div>
         <?php endforeach; ?>
@@ -261,7 +270,6 @@ function ka_view_home() {
       <h2 class="h7-name" id="hello-h"><?php echo preg_replace( '/Manuel/', '<a class="name-link" href="' . esc_url( ka_url( 'ueber-mich' ) ) . '">Manuel</a>', ka( 'hero_name' ), 1 ); ?></h2>
       <p class="h7-sub"><?php echo ka( 'hero_sub' ); ?></p>
       <p class="h7-text"><?php echo ka( 'hero_text' ); ?></p>
-      <div class="div h7-div" aria-hidden="true"><span class="hgi"></span></div>
       <div class="h7-phil">
         <h3 class="h7-phil-h"><a class="eyebrow phil-pill" href="<?php echo esc_url( ka_url( 'ueber-mich' ) . '#philosophie' ); ?>"><?php echo rtrim( ka( 'hero_phil_h' ), ':' ); ?></a></h3>
         <ul class="hero-vals h7-vals">
@@ -502,7 +510,7 @@ function ka_view_services() {
       <h2><?php echo ka( 'lei_h2' ); ?></h2>
       <p><?php echo ka( 'lei_intro' ); ?></p>
     </div>
-    <details class="all" open>
+    <details class="all" id="preisliste" open>
       <summary><?php echo ka( 'all_summary' ); ?><span class="tinfo-btn all-info" role="button" tabindex="0" aria-expanded="false" aria-controls="lei-note" aria-label="<?php echo esc_attr( ka_t( 'Hinweis zu den Preisen' ) ); ?>">i</span></summary>
       <p class="note all-note" id="lei-note" hidden><?php echo ka( 'lei_note' ); ?></p>
       <div class="search" id="suche">
