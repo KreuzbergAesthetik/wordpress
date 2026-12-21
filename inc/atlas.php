@@ -33,8 +33,8 @@ function ka_atlas() {
 <section id="muskelatlas" class="atlas-sec" aria-labelledby="atlas-h2">
   <div class="wrap">
     <div class="atlas-card">
-    <div class="atlas-pillwrap"><details class="atlas-toggle"<?php echo ( isset( $GLOBALS['ka_view'] ) && 'info' === $GLOBALS['ka_view'] ) ? ' open' : ''; ?>><summary class="eyebrow"><span class="atlas-pill-t">Muskelatlas</span><i class="atlas-pm" aria-hidden="true"></i></summary></details></div>
-    <div class="atlas-body"<?php echo ( isset( $GLOBALS['ka_view'] ) && 'info' === $GLOBALS['ka_view'] ) ? '' : ' hidden'; ?>>
+    <div class="atlas-pillwrap"><details class="atlas-toggle" open><summary class="eyebrow" tabindex="-1"><span class="atlas-pill-t">Muskelatlas</span></summary></details></div>
+    <div class="atlas-body">
 <div id="kafix-mimik" lang="<?php echo esc_attr( ka_lang() ); ?>" data-mode="light">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 </defs></svg>
@@ -44,10 +44,15 @@ function ka_atlas() {
       <p class="atlas-kick"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/><path d="M12 .8v.9M4.4 4.4l.6.6M19.6 4.4l-.6.6M1.5 11h.9M21.6 11h.9"/></svg><span>Für besonders Interessierte</span></p>
       <h2 id="atlas-h2">Eine kleine Anatomie-Exkursion</h2>
       <p class="atlas-sub">Wähle einen Muskel durch Tippen auf das Bild oder im Menü.</p>
-      <p class="atlas-note">Reine Information zur Anatomie. Das ist keine Behandlungsempfehlung und kein Angebot.</p>
+  <div class="kafix-footer">
+    <button type="button" class="kafix-ibtn kafix-footbtn tinfo-btn" aria-expanded="false" aria-controls="kafix-footer-txt" aria-label="Hinweise"><i aria-hidden="true">i</i></button>
+    <div id="kafix-footer-txt" class="tinfo-pop kafix-infopop" hidden>
+    <button type="button" class="tinfo-x kafix-infox" aria-label="Schließen">×</button>
+    <p class="tinfo-what"><span>Reine Information zur Anatomie. Das ist keine Behandlungsempfehlung und kein Angebot.</span> <span>Dieser Atlas dient der allgemeinen Information über Anatomie und Funktion der Gesichtsmuskeln und zeigt sie vereinfacht. Er ist keine Werbung für eine Behandlung und ersetzt keine ärztliche Beratung.</span></p>
+    </div>
+  </div>
     </div>
     <div class="kafix-mobile-picker">
-      <label for="kafix-select">Muskel wählen</label>
       <select id="kafix-select"><option value="">Alle Muskeln im Überblick</option></select>
     </div>
     <figure class="kafix-figure">
@@ -84,7 +89,7 @@ function ka_atlas() {
           </g>
         </svg>
         <div class="kafix-bar" role="group" aria-label="Anzeige der Muskeln">
-<div class="kafix-vrow kafix-dirrow"><span class="kafix-vlabel">Bewegungsrichtung</span><span class="kafix-dirkey" tabindex="0"><b aria-hidden="true">↗</b></span></div>
+<div class="kafix-vrow kafix-dirrow"><span class="kafix-vlabel">Bewegungsrichtung</span><button type="button" class="kafix-dirkey" aria-pressed="true"><b aria-hidden="true">↗</b></button></div>
 <div class="kafix-vrow"><i class="kafix-swatch" aria-hidden="true"></i><span class="kafix-vlabel" id="kafix-l-t">Blaue Kategorie</span><div class="kafix-seg" role="radiogroup" aria-labelledby="kafix-l-t" data-grp="t">
 <button type="button" role="radio" aria-checked="true" data-v="all" aria-label="Beide Seiten"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg></button>
 <button type="button" role="radio" aria-checked="false" data-v="half" aria-label="Eine Seite"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15z" fill="currentColor"/></svg></button>
@@ -109,12 +114,6 @@ function ka_atlas() {
     <div class="kafix-panel" role="region" aria-label="Muskeln des Gesichts und Halses und ihre Funktion">
       <h3 class="kafix-panel-title">Muskeln des Gesichts und Halses und ihre Funktion</h3>
       <div class="kafix-list"></div>      <div class="kafix-mobile-detail"></div>
-    </div>
-  </div>
-  <div class="kafix-footer">
-    <button type="button" class="kafix-ibtn kafix-footbtn" aria-expanded="false" aria-controls="kafix-footer-txt" aria-label="Hinweise"><i aria-hidden="true">i</i></button>
-    <div id="kafix-footer-txt" hidden>
-    <div class="kafix-basics kafix-notice" style="margin-top:8px">Dieser Atlas dient der allgemeinen Information über Anatomie und Funktion der Gesichtsmuskeln und zeigt sie vereinfacht. Er ist keine Werbung für eine Behandlung und ersetzt keine ärztliche Beratung.</div>
     </div>
   </div>
   <span class="kafix-sr" id="kafix-live" aria-live="polite"></span>

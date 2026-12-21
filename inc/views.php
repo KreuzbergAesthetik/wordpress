@@ -628,6 +628,17 @@ function ka_view_process() {
 
 /** Seite: Info (Muskelatlas). */
 function ka_view_info() {
+	?>
+<section class="sub-sec info-intro">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow"><?php echo esc_html( ka_t( 'Info' ) ); ?></p>
+      <h2><?php echo esc_html( ka_t( 'Anatomie zum Nachschauen' ) ); ?></h2>
+      <p><?php echo esc_html( ka_t( 'Hier findest Du den Muskelatlas: eine kleine, interaktive Reise durch die Muskeln von Gesicht und Hals. Tippe einen Muskel an und sieh, wo er liegt und was er bewegt. Das ist reine Information und keine Behandlungsempfehlung.' ) ); ?></p>
+    </div>
+  </div>
+</section>
+<?php
 	ka_atlas();
 }
 
