@@ -83,8 +83,8 @@ function ka_atlas() {
             <g font-family="Arial,sans-serif" font-weight="600" font-size="12" fill="#155b50"><text x="48" y="133">A</text><text x="346" y="129">B</text></g>
           </g>
         </svg>
-        <span class="kafix-dirkey"><b aria-hidden="true">↗</b> Bewegungsrichtung</span>
         <div class="kafix-bar" role="group" aria-label="Anzeige der Muskeln">
+<div class="kafix-vrow kafix-dirrow"><span class="kafix-vlabel">Bewegungsrichtung</span><span class="kafix-dirkey" tabindex="0"><b aria-hidden="true">↗</b></span></div>
 <div class="kafix-vrow"><i class="kafix-swatch" aria-hidden="true"></i><span class="kafix-vlabel" id="kafix-l-t">Blaue Kategorie</span><div class="kafix-seg" role="radiogroup" aria-labelledby="kafix-l-t" data-grp="t">
 <button type="button" role="radio" aria-checked="true" data-v="all" aria-label="Beide Seiten"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></svg></button>
 <button type="button" role="radio" aria-checked="false" data-v="half" aria-label="Eine Seite"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15z" fill="currentColor"/></svg></button>
