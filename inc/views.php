@@ -513,7 +513,7 @@ function ka_view_services() {
       <p><?php echo ka( 'lei_intro' ); ?></p>
     </div>
     <details class="all" id="preisliste" open>
-      <summary><?php echo ka( 'all_summary' ); ?><span class="tinfo-btn all-info" role="button" tabindex="0" aria-expanded="false" aria-controls="lei-note" aria-label="<?php echo esc_attr( ka_t( 'Hinweis zu den Preisen' ) ); ?>">i</span></summary>
+      <summary tabindex="-1"><?php echo ka( 'all_summary' ); ?><span class="tinfo-btn all-info" role="button" tabindex="0" aria-expanded="false" aria-controls="lei-note" aria-label="<?php echo esc_attr( ka_t( 'Hinweis zu den Preisen' ) ); ?>">i</span></summary>
       <p class="note all-note" id="lei-note" hidden><?php echo ka( 'lei_note' ); ?></p>
       <div class="search" id="suche">
         <button class="search-toggle" type="button" aria-label="<?php echo esc_attr( ka_t( 'Behandlung suchen' ) ); ?>" aria-expanded="false" aria-controls="preissuche"><?php echo ka_icon( 'search' ); ?></button>
