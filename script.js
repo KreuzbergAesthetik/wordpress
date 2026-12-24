@@ -982,15 +982,15 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
 (function(){
   var tl=document.getElementById('tl');if(!tl)return;
   var last=tl.lastElementChild;if(!last)return;
-  var mq=window.matchMedia('(max-width:700px) and (orientation:portrait)'),tick=false,N=9,hy=null;
+  var mq=window.matchMedia('(max-width:700px) and (orientation:portrait), (min-width:701px)'),mw=window.matchMedia('(min-width:701px)'),tick=false,N=9,hy=null;
   function upd(){
     tick=false;
-    if(!mq.matches){last.style.removeProperty('--dn');return}
+    if(!mq.matches){last.style.removeProperty('--dn');tl.style.removeProperty('--dn');return}
     var vh=window.innerHeight,y=window.pageYOffset||0;
-    if(!last.classList.contains('hit')){hy=null;last.style.setProperty('--dn',0);return}
+    if(!last.classList.contains('hit')){hy=null;last.style.setProperty('--dn',0);tl.style.setProperty('--dn',0);return}
     if(hy===null)hy=y;
     var p=Math.max(0,Math.min(1,(y-hy)/(vh*.3)));
-    last.style.setProperty('--dn',Math.round(p*N));
+    last.style.setProperty('--dn',Math.round(p*(mw.matches?6:N)));tl.style.setProperty('--dn',last.style.getPropertyValue('--dn'));
   }
   function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
   window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);upd();
