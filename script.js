@@ -678,6 +678,12 @@ document.addEventListener('click',function(e){
     var limit=kaVH()*.45,act=-1;
     nodes.forEach(function(n,i){var b=n.getBoundingClientRect(),c=b.top+b.height/2,done=c<limit;if(done)act=i;if(done!==n.classList.contains('passed')){n.classList.toggle('passed',done);var sv=n.querySelector('svg.fillable');if(sv)sv.classList.toggle('fill-on',done);var lf=n.querySelector('.wmk .lg-f');if(lf&&done){n._ang=(n._ang||0)-180;lf.style.transform='rotate('+n._ang+'deg)'}}});
     blocks.forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-st')===act)});
+    /* grüner Strahl: reicht bis zur Lesehöhe; danach laufen die Punkte beim Weiterscrollen nacheinander aus */
+    var t0=tl.getBoundingClientRect().top,fy=parseFloat(tl.style.getPropertyValue('--fy'))||0,ly=parseFloat(tl.style.getPropertyValue('--ly'))||0;
+    tl.style.setProperty('--bp',Math.round(Math.max(fy,Math.min(ly,limit-t0)))+'px');
+    var lastN=nodes[nodes.length-1],y=window.pageYOffset||0;
+    if(lastN&&lastN.classList.contains('passed')){if(tl._hy==null)tl._hy=y;tl.style.setProperty('--adn',Math.round(Math.max(0,Math.min(1,(y-tl._hy)/(kaVH()*.3)))*3))}
+    else{tl._hy=null;tl.style.setProperty('--adn',0)}
   }
   function req(){if(!tick){tick=true;requestAnimationFrame(check)}}
   function all(){measure();check()}
