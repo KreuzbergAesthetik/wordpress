@@ -223,6 +223,8 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
       [].forEach.call(g.querySelectorAll('.subgrp'),function(sg){
         var h=sg.querySelector('.subgrp-h'),hm=all||(h&&(h.textContent+' '+tx(h)).toLowerCase().indexOf(t)>-1),cnt=0;
         [].forEach.call(sg.querySelectorAll('tr:not(.tinfo-row)'),function(tr){var m=hm||(tr.textContent+' '+tx(tr)).toLowerCase().indexOf(t)>-1;tr.hidden=!m;if(m)cnt++;var n=tr.nextElementSibling;if(n&&n.classList.contains('tinfo-row')&&!m){n.hidden=true;var bt=tr.querySelector('.tinfo-btn');if(bt)bt.setAttribute('aria-expanded','false')}});
+        /* Behandlung mit Varianten (Skinbooster: 1 ml, 2 ml): Kopfzeile und Varianten bleiben bei der Suche zusammen */
+        [].forEach.call(sg.querySelectorAll('tr.row-top'),function(top){var grp=[top],n=top.nextElementSibling;while(n&&(n.classList.contains('row-part')||n.classList.contains('tinfo-row'))){if(n.classList.contains('row-part'))grp.push(n);n=n.nextElementSibling}if(grp.some(function(x){return !x.hidden}))grp.forEach(function(x){if(x.hidden){x.hidden=false;cnt++}})});
         sg.hidden=cnt===0;shown+=cnt;
       });
       g.hidden=shown===0;if(shown)any=true;

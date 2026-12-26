@@ -319,3 +319,6 @@ Alle Karten-Wasserzeichen haben dieselbe Farbe und Stärke: dunkel rgb(200,210,2
 
 ## Werte-Symbole (ab 268)
 Bei „Meine Philosophie und Werte" sind die Symbole Umrisse, bis der Reiter einmal geöffnet war; danach bleiben sie gefüllt (Inklusivität im Regenbogen). Hell und dunkel gleich. So gewollt (Manuel), nicht dauerhaft füllen.
+
+## Preisliste: Varianten (ab 268)
+Zeile „Name |" ohne Preis ist die Kopfzeile, darunter „+ 1 ml | ab 219,-" als Variante (Anzeige mit Spiegelstrich). Genutzt für Skinbooster in „Booster für die Hautqualität" (de/en/es). Die Suche hält Kopfzeile und Varianten zusammen.
