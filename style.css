@@ -7092,8 +7092,6 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum .lei-ico-b { disp
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] #leistungen .grp .subgrp { background-color: #21376a !important; border: 0 !important; box-shadow: inset 0 3px 9px rgba(0,0,0,.38),inset 0 -1px 0 rgba(255,255,255,.07) !important; }
 html:not(#k#k#k#k#k)[data-theme="dark"] #leistungen .grp .subgrp::before { display: none !important; }
 /* v266 Wasserzeichen nur, wo kein Fließtext darüber liegt */
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) article.grp.open>.grp-sym,
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .lon-box.lon-services.open .lon-wm { display: none !important; }
 /* v266 Lange Texte am Handy: zwei Sätze, Rest auf Tippen (ka-mehr in script.js) */
 .ka-mehr { display: none; }
 @media (max-width:700px) {
@@ -7175,3 +7173,10 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #leistungen .subgrp tr.row-pa
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #leistungen .subgrp tr.row-part>td:first-child::before { content: "–" !important; position: static !important; display: inline-block !important; width: 1rem !important; height: auto !important; margin-left: -1rem !important; background: none !important; opacity: 1 !important; }
 /* v268 Trennstriche der Preistabellen gerade (dritte Zeile hatte abgerundete Enden) */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #leistungen .subgrp :is(table,tbody,tr,td) { border-radius: 0 !important; }
+/* v269 Aufgeklappte Karten: Wasserzeichen bleibt oben rechts hinter dem Pfeil stehen und läuft vor dem Text aus */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) article.grp.open>.grp-sym, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .lon-box.lon-services.js-fold.open>.lon-wm { display: block !important; visibility: visible !important; inset: 49px -6% auto auto !important; width: min(150px,44%) !important; transform: translateY(-50%) !important; translate: none !important; margin: 0 !important; -webkit-mask-image: linear-gradient(#000 58%,transparent 82%) !important; mask-image: linear-gradient(#000 58%,transparent 82%) !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .lon-box.lon-services.js-fold.open>.lon-wm { top: 54px !important; }
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) article.grp.open>.grp-sym { top: 45px !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .lon-box.lon-services.js-fold.open>.lon-wm { top: 50px !important; }
+}
