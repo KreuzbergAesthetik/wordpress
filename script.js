@@ -269,13 +269,18 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
 
 (function(){
   var tl=document.getElementById('tl');if(!tl)return;
-  function fill(){var r=tl.getBoundingClientRect(),vh=kaVH(),land=window.innerWidth>700&&vh<600,p=window.innerWidth>700?(vh*.92-r.top)/(vh*.4):(vh*.75-r.top)/(r.height||1);var q=Math.min(1,Math.max(0,p));tl.style.setProperty('--tlp',Math.round(q*100)+'%');var li=tl.children,n=li.length;
+  /* Die Linie läuft dem Scrollen höchstens in 1,4 s für die ganze Strecke nach; Schilder erscheinen so immer der Reihe nach */
+  var cur=0,raf=0,lt0=0,calm=document.documentElement.classList;
+  function fill(){var r=tl.getBoundingClientRect(),vh=kaVH(),land=window.innerWidth>700&&vh<600,p=window.innerWidth>700?(vh*.92-r.top)/(vh*.4):(vh*.75-r.top)/(r.height||1);var ziel=Math.min(1,Math.max(0,p)),jetzt=performance.now();
+    if(calm.contains('calm'))cur=ziel;else{var st=raf?Math.min(50,jetzt-lt0)/1400:.012;cur=Math.abs(ziel-cur)<=st?ziel:cur+(ziel>cur?st:-st)}
+    lt0=jetzt;raf=cur!==ziel?(raf&&cancelAnimationFrame(raf),requestAnimationFrame(fill)):(raf&&cancelAnimationFrame(raf),0);
+    var q=cur;tl.style.setProperty('--tlp',(q*100).toFixed(1)+'%');var li=tl.children,n=li.length;
     /* Ein Schild gilt als erreicht, sobald die gefüllte Linie den Rand seines Icons erreicht (nicht schon die Karte) */
     var cs=getComputedStyle(tl,'::before'),lw=parseFloat(cs.width),lh=parseFloat(cs.height),lt=parseFloat(cs.top),ll=parseFloat(cs.left),tr=tl.getBoundingClientRect(),ok=lw>0&&lh>0&&!isNaN(lt)&&!isNaN(ll),vert=lh>lw,fe=ok?(vert?lt+q*lh:ll+q*lw):0;
     for(var i=0;i<n;i++){var nd=li[i].querySelector('.node'),hit;
       if(ok&&nd&&nd.offsetParent!==null){var nr=nd.getBoundingClientRect(),ed=vert?nr.top-tr.top:nr.left-tr.left;hit=q>0&&fe>=ed-1}
       else hit=q>=(n>1?i/(n-1):0)-.001&&q>0;
-      li[i].classList.toggle('hit',hit)}}
+      if(hit!==li[i].classList.contains('hit')){li[i].classList.toggle('hit',hit);if(i===n-1)window.dispatchEvent(new CustomEvent('ka-tl-last'))}}}
   window.addEventListener('scroll',fill,{passive:true});window.addEventListener('resize',fill);fill();
 })();
 
@@ -581,7 +586,7 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
     was=now;
   }
   function req(){if(!tick){tick=true;requestAnimationFrame(check)}}
-  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);check();
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('ka-tl-last',req);window.addEventListener('resize',req);check();
 })();
 
 /* Anfrage-Karte: ein Klick irgendwo auf die Karte öffnet die Kontaktseite */
@@ -1024,7 +1029,7 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
     last.style.setProperty('--dn',Math.round(p*(mw.matches?6:N)));tl.style.setProperty('--dn',last.style.getPropertyValue('--dn'));
   }
   function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
-  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);upd();
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('ka-tl-last',req);window.addEventListener('resize',req);upd();
 })();
 
 /* v226: Stationsbilder der Zeitleiste in voller Größe, losgelöst von der Karte */
@@ -1081,3 +1086,22 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
     var o=!g.classList.contains('open');g.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');
   });
 })();
+
+/* Lange Texte am Handy: zwei Sätze zeigen, den Rest auf Tippen. Ohne Skript und ab 701px steht der ganze Text da. */
+window.kaMehr=function(root,sel,cb){
+  var l=(document.documentElement.lang||'de').slice(0,2),L={de:['Mehr lesen','Weniger'],en:['Read more','Show less'],es:['Leer más','Leer menos']}[l]||['Mehr lesen','Weniger'];
+  [].forEach.call(root.querySelectorAll(sel),function(p){
+    if(p.querySelector('.ka-rest'))return;
+    var t=p.textContent;if(t.length<190)return;
+    var re=/[.!?]["“”)]*\s+(?=["„¿¡]?[A-ZÄÖÜÁÉÍÓÚÑ])/g,m,n=0,cut=0;
+    while((m=re.exec(t))){if(/(^|[\s(])([A-Za-z]|Dr|ca|bzw|Mm|Nr)\.\s*$/.test(t.slice(0,m.index+m[0].length)))continue;if(++n===2){cut=m.index+m[0].length;break}}
+    if(!cut||t.length-cut<50)return;
+    var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),x,pos=0,r=document.createRange(),ok=false;
+    while((x=w.nextNode())){if(pos+x.length>cut){r.setStart(x,cut-pos);ok=true;break}pos+=x.length}
+    if(!ok)return;r.setEnd(p,p.childNodes.length);
+    var s=document.createElement('span');s.className='ka-rest';s.setAttribute('data-zu','');s.appendChild(r.extractContents());p.appendChild(s);
+    var b=document.createElement('button');b.type='button';b.className='ka-mehr';b.textContent=L[0];b.setAttribute('aria-expanded','false');p.appendChild(document.createTextNode(' '));p.appendChild(b);
+    b.addEventListener('click',function(e){e.stopPropagation();var zu=!s.hasAttribute('data-zu');if(zu)s.setAttribute('data-zu','');else s.removeAttribute('data-zu');b.textContent=L[zu?0:1];b.setAttribute('aria-expanded',zu?'false':'true');if(cb)cb();window.dispatchEvent(new Event('resize'))});
+  });
+};
+kaMehr(document,'.st-block>p,.phil-box .vrow p,.phil-box .vpanel p,.lon-box>p:not(.lon-cta)');
