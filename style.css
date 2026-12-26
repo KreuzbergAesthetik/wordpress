@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 266
+Version: 267
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -7155,3 +7155,17 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .lon-box.lon-services.js-fold
 @media (min-width:701px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .steps .sico .ico { width: 44px !important; height: 44px !important; right: -9px !important; } }
 /* v266 Longevity-Wasserzeichen: Größe und Lage wie bei den Behandlungskarten */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .lon-box.lon-services.js-fold:not(.open)>.lon-wm { inset: 50% -6% auto auto !important; width: min(150px,44%) !important; transform: translateY(-50%) !important; translate: none !important; margin: 0 !important; }
+/* v267 Zeitleiste: Wasserzeichen in der Ecke unten rechts statt hinter der Schrift */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #tl .tl-front>:is(.tl-wic,.tl-wm) { left: auto !important; top: auto !important; right: -14px !important; bottom: -28px !important; translate: none !important; width: 92px !important; height: 92px !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #tl .tl-front>.tl-wic { width: 84px !important; height: 84px !important; bottom: -10px !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #tl .tl-front>.tl-wm { bottom: -30px !important; }
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #tl .tl-front>.tl-wic { width: 94px !important; height: 94px !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #tl .tl-front>.tl-wm { width: 108px !important; height: 108px !important; }
+}
+/* v267 Umdreh-Pfeil der Zeitleisten-Karten oben rechts (unten sitzt das Wasserzeichen), dunkel hell statt dunkelblau */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #tl .tl-front>.tl-turn { top: 11px !important; right: 11px !important; bottom: auto !important; left: auto !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #tl>li.hit .tl-front>.tl-turn { opacity: .4 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] #tl .tl-front>.tl-turn, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] #tl .tl-front>.tl-turn * { color: rgb(200,210,230) !important; }
+/* v267 Inklusivität: auch hell immer in Regenbogenfarben */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .phil-box #wert-2 .vrow-ico svg path.fl { opacity: 1 !important; clip-path: none !important; }
