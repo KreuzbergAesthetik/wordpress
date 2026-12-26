@@ -288,3 +288,9 @@ Nach dem Start von `ionos-deploy.yml` den Lauf mit `actions_list` (list_workflow
 - Schrift auf Blau: nur Gold oder Weiß.
 - Schrift auf Grün: nur Gold oder Weiß.
 - Gold auf Weiß gibt es nicht.
+
+## Einheitliches Design (v264, 26.12.)
+- Dunkel: Seite #0f3186, grüne Karten #0a3023, Innenflächen und Formularfelder rgba(5,22,74,.72), blaue Karten #0a1a46, Akzent Gold #e2b64c.
+- Hell: alle Karten derselbe Verlauf hellblau nach weiß, Akzent Grün #004d17.
+- Rundungen: große Karten 22px, kleine Kacheln und FAQ 16px, Preiskarten 14px. Ausnahme Startkarte.
+- Kategoriezeilen in Karten ohne Pille; Knopf-Symbole auf Weiß dunkelgrün, auf Blau hellgrün.
