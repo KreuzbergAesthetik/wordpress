@@ -691,6 +691,14 @@ document.addEventListener('click',function(e){
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);window.addEventListener('load',all);setTimeout(all,300);all();
 })();
 
+/* Über mich am Handy: Symbol und Linie einer Station füllen sich, sobald sie beim Scrollen die Lesehöhe erreicht */
+(function(){
+  var bl=[].slice.call(document.querySelectorAll('.st-block')),tick=false;if(!bl.length)return;
+  function go(){tick=false;if(window.innerWidth>700||bl[0].offsetParent===null)return;var l=window.innerHeight*.6;bl.forEach(function(b){b.classList.toggle('sthit',b.getBoundingClientRect().top+18<l)})}
+  function req(){if(!tick){tick=true;requestAnimationFrame(go)}}
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);window.addEventListener('hashchange',function(){setTimeout(go,120)});setTimeout(go,300);go();
+})();
+
 /* Werte im Startbereich verlinken auf die Werte-Tabelle bei „Über mich": #wert-N öffnet den passenden Reiter und scrollt dorthin (auch beim direkten Aufruf der Adresse) */
 (function(){
   function go(){

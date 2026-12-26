@@ -294,3 +294,5 @@ Nach dem Start von `ionos-deploy.yml` den Lauf mit `actions_list` (list_workflow
 - Hell: alle Karten derselbe Verlauf hellblau nach weiß, Akzent Grün #004d17.
 - Rundungen: große Karten 22px, kleine Kacheln und FAQ 16px, Preiskarten 14px. Ausnahme Startkarte.
 - Kategoriezeilen in Karten ohne Pille; Knopf-Symbole auf Weiß dunkelgrün, auf Blau hellgrün.
+- Kontaktbereich und Fußzeile dunkel: kartenblau #0a1a46.
+- Über mich am Handy: Stationen mit Symbol, Überschrift und Text (ka_station_icon in inc/views.php).
