@@ -7238,3 +7238,6 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark
 }
 /* v271 Zeitleiste Startseite: Stationsnamen in Lora wie bei „Über mich" */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl .tl-front>b, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl .tl-front>b .pl { font-family: Lora,Georgia,serif !important; font-weight: 600 !important; }
+@media (min-width:701px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary::after { content: "" !important; display: block !important; position: absolute !important; inset: auto 0 -3px 0 !important; width: auto !important; height: 4px !important; margin: 0 !important; border: 0 !important; transform: none !important; background: #0a1a46 !important; opacity: 1 !important; }
+}
