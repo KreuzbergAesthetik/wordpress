@@ -7180,3 +7180,15 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .lon-box.lon-services.js-fold
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) article.grp.open>.grp-sym { top: 45px !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .lon-box.lon-services.js-fold.open>.lon-wm { top: 50px !important; }
 }
+/* v269 Werte am Handy: ein durchgehender Rahmen mit sauberen Ecken; geschlossene Zeilen heller, offene Zeile und ihr Text eine gemeinsame Fläche */
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box .vlist { border: 1px solid var(--vl) !important; border-radius: 16px !important; overflow: hidden !important; padding: 0 !important; gap: 0 !important; box-shadow: none !important; background: var(--vz) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow { border: 0 !important; border-radius: 0 !important; margin: 0 !important; box-shadow: none !important; outline: 0 !important; background: var(--vz) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow+details.vrow { border-top: 1px solid var(--vl) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow>summary { border: 0 !important; border-radius: 0 !important; margin: 0 !important; box-shadow: none !important; background: var(--vz) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open], html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary { background: var(--vo) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow>p { border: 0 !important; border-radius: 0 !important; margin: 0 !important; box-shadow: none !important; background-color: var(--vo) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary .vrow-t { color: var(--vt) !important; -webkit-text-fill-color: var(--vt) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box .vlist { --vl: rgba(200,210,230,.28); --vz: #21376a; --vo: #0a1a46; --vt: #e2b64c; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .kview[data-view=ueber-mich] .phil-box .vlist { --vl: rgba(1,34,101,.2); --vz: #dfe8f7; --vo: #fff; --vt: #004d17; }
+}

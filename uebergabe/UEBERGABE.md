@@ -322,3 +322,7 @@ Bei „Meine Philosophie und Werte" sind die Symbole Umrisse, bis der Reiter ein
 
 ## Preisliste: Varianten (ab 268)
 Zeile „Name |" ohne Preis ist die Kopfzeile, darunter „+ 1 ml | ab 219,-" als Variante (Anzeige mit Spiegelstrich). Genutzt für Skinbooster in „Booster für die Hautqualität" (de/en/es). Die Suche hält Kopfzeile und Varianten zusammen.
+
+## Wasserzeichen und Werte am Handy (ab 269)
+- Aufgeklappte Behandlungskarten und Longevity: Wasserzeichen bleibt oben rechts hinter dem Pfeil und läuft vor dem Text aus.
+- Werte bis 700 px: Rahmen liegt allein auf der Liste (.vlist). Geschlossene Zeilen #21376a bzw. #dfe8f7, offene Zeile samt Text #0a1a46 bzw. weiß, offene Überschrift gold bzw. grün.
