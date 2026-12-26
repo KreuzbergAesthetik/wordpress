@@ -7274,3 +7274,9 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more { l
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more { transition: opacity .25s ease !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt:has(.zt-r .zt-dot[aria-expanded="true"]) .zt-more { opacity: 0 !important; pointer-events: none !important; }
 }
+/* v271 Sockel hochkant: die drei Zeilen linksbündig untereinander, als Block mittig auf der Vorderseite; Trenner immer unter dem Sockel */
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) ul.ka-trust { display: grid !important; grid-template-columns: max-content !important; justify-content: center !important; justify-items: start !important; margin-top: calc(-.2*(100vw - 36px) + max(3px,.21*(100vw - 400px))) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) ul.ka-trust li { justify-content: flex-start !important; text-align: left !important; }
+}
+@media (max-width:700px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) ul.ka-trust+.h6-after { padding-top: calc(var(--h6ap,16px) + max(0px,.17*(100vw - 430px))) !important; } }

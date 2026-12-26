@@ -340,3 +340,4 @@ Zeile „Name |" ohne Preis ist die Kopfzeile, darunter „+ 1 ml | ab 219,-" al
 - Zeitleiste Startseite: Stationsnamen bleiben in Quicksand (Lora ausprobiert, gefiel nicht).
 - Startkarte: Zeile unter dem Titel ohne Striche, so breit wie der Titel; hochkant gleiche Abstände über Titel, vor und unter den Knöpfen; heller Modus Symbole blau (Behandlungen) und gold (Kontakt).
 - „… und vieles mehr" zweizeilig rechts neben der Büste (schmale Geräte und kleine Tablets: neben dem Hals), auch auf Englisch und Spanisch übersetzt.
+- Sockel hochkant: drei Zeilen linksbündig, als Block mittig auf der Vorderseite; Sanduhr-Trenner steht immer unter dem Sockel.
