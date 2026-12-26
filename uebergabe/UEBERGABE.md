@@ -316,3 +316,6 @@ Nach dem Start von `ionos-deploy.yml` den Lauf mit `actions_list` (list_workflow
 
 ## Wasserzeichen (ab 266)
 Alle Karten-Wasserzeichen haben dieselbe Farbe und Stärke: dunkel rgb(200,210,230) 20 %, hell #012265 7 % (Behandlungskarten, Longevity, Zeitleiste, Ablauf). Kein Gold. Ausnahme: Regenbogen hinter „Inklusivität", Logo im Chat und im Menü. Zeitleiste ab 267: unten rechts in der Ecke, nie hinter der Schrift.
+
+## Werte-Symbole (ab 268)
+Bei „Meine Philosophie und Werte" sind die Symbole Umrisse, bis der Reiter einmal geöffnet war; danach bleiben sie gefüllt (Inklusivität im Regenbogen). Hell und dunkel gleich. So gewollt (Manuel), nicht dauerhaft füllen.
