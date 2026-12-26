@@ -569,8 +569,8 @@ function ka_view_services() {
       <?php if ( $lon_grp ) : ?>
       <div class="div lon-div" aria-hidden="true"><span class="hgi"></span></div>
       <div class="lon-box lon-services">
-        <span class="lon-wm" aria-hidden="true"><?php echo ka_icon( 'leaf', 'ico' ); ?></span>
-        <?php if ( $lon_grp['tag'] ) : ?><span class="lon-tag"><?php echo ka_icon( 'leaf', 'ico tag-ico' ); ?><?php echo esc_html( $lon_grp['tag'] ); ?></span><?php endif; ?>
+        <span class="lon-wm" aria-hidden="true"><?php echo ka_icon( 'lotus', 'ico' ); ?></span>
+        <?php if ( $lon_grp['tag'] ) : ?><span class="lon-tag"><?php echo ka_icon( 'lotus', 'ico tag-ico' ); ?><?php echo esc_html( $lon_grp['tag'] ); ?></span><?php endif; ?>
         <h3 class="lon-h"><?php echo esc_html( $lon_grp['title'] ); ?></h3>
         <?php if ( $lon_grp['desc'] ) : ?><p><?php echo ka_mark( esc_html( implode( ' ', $lon_grp['desc'] ) ) ); ?></p><?php endif; ?>
         <p class="lon-cta"><?php echo ka( 'about_lon_cta' ); ?></p>
