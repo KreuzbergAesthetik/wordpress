@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 267
+Version: 268
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -6634,10 +6634,10 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .ka-trust li svg pat
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vrow-ico svg { background: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vrow-ico svg:not(:has(defs)),
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vrow-ico svg:not(:has(defs)) path:not(.fl):not(.chk):not(.chkw) { color: #e2b64c !important; stroke: #e2b64c !important; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vrow-ico svg:not(:has(defs)) path.fl { fill: #e2b64c !important; stroke: none !important; opacity: 1 !important; fill-opacity: 1 !important; clip-path: none !important; display: inline !important; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vrow-ico svg path.chk,
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vrow-ico svg path.chkw { stroke: #012265 !important; opacity: 1 !important; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vrow-ico svg:has(defs) path.fl { opacity: 1 !important; fill-opacity: 1 !important; clip-path: none !important; display: inline !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vrow-ico svg:not(:has(defs)) path.fl { fill: #e2b64c !important; stroke: none !important; fill-opacity: 1 !important; clip-path: none !important; display: inline !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vrow-ico svg.fill-on path.chk,
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vrow-ico svg.fill-on path.chkw { stroke: #012265 !important; opacity: 1 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vrow-ico svg:has(defs) path.fl { fill-opacity: 1 !important; clip-path: none !important; display: inline !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vrow-ico svg:has(defs) path:not(.fl) { stroke: #e2b64c !important; }
 @media (min-width:701px) {
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box .vrow-ico svg { width: 28px !important; height: 28px !important; }
@@ -7167,5 +7167,11 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #tl .tl-front>.tl-wm { bottom
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #tl .tl-front>.tl-turn { top: 11px !important; right: 11px !important; bottom: auto !important; left: auto !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #tl>li.hit .tl-front>.tl-turn { opacity: .4 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] #tl .tl-front>.tl-turn, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] #tl .tl-front>.tl-turn * { color: rgb(200,210,230) !important; }
-/* v267 Inklusivität: auch hell immer in Regenbogenfarben */
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .phil-box #wert-2 .vrow-ico svg path.fl { opacity: 1 !important; clip-path: none !important; }
+/* v268 Werte-Symbole: Umriss, bis der Reiter einmal geöffnet war; dann bleiben sie gefüllt (Klasse fill-on aus script.js). Gilt hell, dunkel und bei „Animationen aus“ */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .phil-box .vrow-ico svg.fillable:not(.fill-on) :is(path.fl,path.chkw) { opacity: 0 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vrow-ico svg.fillable:not(.fill-on) path:not(.fl):not(.chkw) { color: #e2b64c !important; stroke: #e2b64c !important; opacity: 1 !important; }
+/* v268 Behandlung mit Varianten in einer Tabelle: Name, darunter „– 1 ml“, „– 2 ml“, mit Trennstrich wie alle Zeilen */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #leistungen .subgrp tr.row-part>td:first-child { padding-left: 2.1rem !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #leistungen .subgrp tr.row-part>td:first-child::before { content: "–" !important; position: static !important; display: inline-block !important; width: 1rem !important; height: auto !important; margin-left: -1rem !important; background: none !important; opacity: 1 !important; }
+/* v268 Trennstriche der Preistabellen gerade (dritte Zeile hatte abgerundete Enden) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #leistungen .subgrp :is(table,tbody,tr,td) { border-radius: 0 !important; }
