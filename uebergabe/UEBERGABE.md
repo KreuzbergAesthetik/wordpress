@@ -291,6 +291,8 @@ Nach dem Start von `ionos-deploy.yml` den Lauf mit `actions_list` (list_workflow
 
 ## Einheitliches Design (v264, 26.12.)
 - Dunkel: Seite #0f3186, grüne Karten #0a3023, Innenflächen und Formularfelder rgba(5,22,74,.72), blaue Karten #0a1a46, Akzent Gold #e2b64c.
+
+**Ab 266 gedämpft** (Manuel: „zu poppig“): Seite #21355f, grüne Karten #18322b, Blau #172340, Gold #cbae74; Preistabellen dunkel = Ausschnitt in Seitenfarbe mit Innenschatten. Die alten Werte darüber gelten nicht mehr.
 - Hell: alle Karten derselbe Verlauf hellblau nach weiß, Akzent Grün #004d17.
 - Rundungen: große Karten 22px, kleine Kacheln und FAQ 16px, Preiskarten 14px. Ausnahme Startkarte.
 - Kategoriezeilen in Karten ohne Pille; Knopf-Symbole auf Weiß dunkelgrün, auf Blau hellgrün.
