@@ -296,3 +296,4 @@ Nach dem Start von `ionos-deploy.yml` den Lauf mit `actions_list` (list_workflow
 - Kategoriezeilen in Karten ohne Pille; Knopf-Symbole auf Weiß dunkelgrün, auf Blau hellgrün.
 - Kontaktbereich und Fußzeile dunkel: kartenblau #0a1a46.
 - Über mich am Handy: Stationen mit Symbol, Überschrift und Text (ka_station_icon in inc/views.php).
+- Leuchteffekt unter der Maus (v264): alle dunklen Karten, blau und grün. Kartenfarben daher nicht per `background` nach dem v264-Block überschreiben, sonst verschwindet er (nur `background-color`).
