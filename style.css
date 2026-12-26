@@ -7189,8 +7189,8 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .lon-box.lon-services.js-fold
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open], html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary { background: var(--vo) !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow>p { border: 0 !important; border-radius: 0 !important; margin: 0 !important; box-shadow: none !important; background-color: var(--vo) !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary .vrow-t { color: var(--vt) !important; -webkit-text-fill-color: var(--vt) !important; }
-  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box .vlist { --vl: #435ea1; --vz: #0f3186; --vo: #0a1a46; --vt: #e2b64c; }
-  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .kview[data-view=ueber-mich] .phil-box .vlist { --vl: #b3bdda; --vz: #dfe8f7; --vo: #fff; --vt: #004d17; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box .vlist { --vl: #435ea1; --vz: #0f3186; --vo: #0a1a46; --vt: #fff; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .kview[data-view=ueber-mich] .phil-box .vlist { --vl: #b3bdda; --vz: #dfe8f7; --vo: #fff; --vt: #012265; }
 }
 /* v269 Stationen „Über mich": noch nicht erreichte Kreise auch auf Tablets im Hochformat dunkelblau statt grün */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .about-tl-node:not(.passed) { background: #0a1a46 !important; }
@@ -7198,4 +7198,9 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .a
 @media (max-width:700px) {
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary { border-bottom: 1px solid var(--vl) !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>p { padding-top: 14px !important; }
+}
+/* v269 Werte am Handy: Überschrift normal, bei Auswahl fett (keine andere Farbe) */
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow>summary, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow>summary .vrow-t { font-weight: 500 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary .vrow-t { font-weight: 700 !important; }
 }
