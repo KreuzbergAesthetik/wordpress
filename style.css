@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 268
+Version: 269
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -3691,7 +3691,7 @@ html:not(#k) section.sum-kon p.sum-contact .btn.btn-wa-ico:focus-visible { backg
   .calm .about-tl-node svg.fillable path.fl { opacity: 1 !important; }
   /* Gliederung nur ab 701 px (dort gibt es den Zeitstrahl); am Handy hochkant bleibt der Werdegang Fließtext */
   @media (min-width:701px) {
-    .st-block { margin: 1.1rem 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid rgba(1,34,101,.14); transition: border-color .5s ease,background-color .5s ease; }
+    .st-block { margin: 1.1rem 0; padding: .1rem 0 .1rem 1rem; border-left: 2px solid rgba(1,34,101,.14); transition: background-color .5s ease; }
   }
 }
 /* v180: Über mich – Werdegang nach Stationen gegliedert; der Abschnitt, dessen Station gerade hinter dem Porträt liegt, ist hervorgehoben. Station füllt sich leise (ohne Pop). */
@@ -7092,8 +7092,6 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum .lei-ico-b { disp
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] #leistungen .grp .subgrp { background-color: #21376a !important; border: 0 !important; box-shadow: inset 0 3px 9px rgba(0,0,0,.38),inset 0 -1px 0 rgba(255,255,255,.07) !important; }
 html:not(#k#k#k#k#k)[data-theme="dark"] #leistungen .grp .subgrp::before { display: none !important; }
 /* v266 Wasserzeichen nur, wo kein Fließtext darüber liegt */
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) article.grp.open>.grp-sym,
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .lon-box.lon-services.open .lon-wm { display: none !important; }
 /* v266 Lange Texte am Handy: zwei Sätze, Rest auf Tippen (ka-mehr in script.js) */
 .ka-mehr { display: none; }
 @media (max-width:700px) {
@@ -7175,3 +7173,39 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #leistungen .subgrp tr.row-pa
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #leistungen .subgrp tr.row-part>td:first-child::before { content: "–" !important; position: static !important; display: inline-block !important; width: 1rem !important; height: auto !important; margin-left: -1rem !important; background: none !important; opacity: 1 !important; }
 /* v268 Trennstriche der Preistabellen gerade (dritte Zeile hatte abgerundete Enden) */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #leistungen .subgrp :is(table,tbody,tr,td) { border-radius: 0 !important; }
+/* v269 Aufgeklappte Karten: Wasserzeichen bleibt oben rechts hinter dem Pfeil stehen und läuft vor dem Text aus */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) article.grp.open>.grp-sym, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .lon-box.lon-services.js-fold.open>.lon-wm { display: block !important; visibility: visible !important; inset: 49px -6% auto auto !important; width: min(150px,44%) !important; transform: translateY(-50%) !important; translate: none !important; margin: 0 !important; -webkit-mask-image: linear-gradient(#000 58%,transparent 82%) !important; mask-image: linear-gradient(#000 58%,transparent 82%) !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .lon-box.lon-services.js-fold.open>.lon-wm { top: 54px !important; }
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) article.grp.open>.grp-sym { top: 45px !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .lon-box.lon-services.js-fold.open>.lon-wm { top: 50px !important; }
+}
+/* v269 Werte am Handy: ein durchgehender Rahmen mit sauberen Ecken; geschlossene Zeilen heller, offene Zeile und ihr Text eine gemeinsame Fläche */
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box .vlist { border: 1px solid var(--vl) !important; border-radius: 16px !important; overflow: hidden !important; padding: 0 !important; gap: 0 !important; box-shadow: none !important; background: var(--vz) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow { border: 0 !important; border-radius: 0 !important; margin: 0 !important; box-shadow: none !important; outline: 0 !important; background: var(--vz) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow+details.vrow { border-top: 1px solid var(--vl) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow>summary { border: 0 !important; border-radius: 0 !important; margin: 0 !important; box-shadow: none !important; background: var(--vz) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open], html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary { background: var(--vo) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow>p { border: 0 !important; border-radius: 0 !important; margin: 0 !important; box-shadow: none !important; background-color: var(--vo) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary .vrow-t { color: var(--vt) !important; -webkit-text-fill-color: var(--vt) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box .vlist { --vl: #435ea1; --vz: #0f3186; --vo: #0a1a46; --vt: #fff; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .kview[data-view=ueber-mich] .phil-box .vlist { --vl: #b3bdda; --vz: #dfe8f7; --vo: #fff; --vt: #012265; }
+}
+/* v269 Stationen „Über mich": noch nicht erreichte Kreise auch auf Tablets im Hochformat dunkelblau statt grün */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .about-tl-node:not(.passed) { background: #0a1a46 !important; }
+/* v269 Werte am Handy: Linie trennt die offene Überschrift vom Text */
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary { border-bottom: 1px solid var(--vl) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>p { padding-top: 14px !important; }
+}
+/* v269 Werte am Handy: Überschrift normal, bei Auswahl fett (keine andere Farbe) */
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow>summary, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow>summary .vrow-t { font-weight: 500 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary .vrow-t { font-weight: 700 !important; }
+}
+/* v269 Überschriften einheitlich in Lora: Werte (Reiter und Handy) und „Alle Behandlungen" */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow>summary .vrow-t { font-family: Lora,Georgia,serif !important; letter-spacing: 0 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=leistungen] details.all>summary { font-family: Lora,Georgia,serif !important; font-weight: 600 !important; }
+@media (max-width:700px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow>summary .vrow-t { font-size: clamp(14px,4.35vw,17px) !important; font-weight: 400 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary .vrow-t { font-weight: 700 !important; } }
