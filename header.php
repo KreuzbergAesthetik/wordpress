@@ -14,6 +14,8 @@ document.documentElement.setAttribute('data-theme',dark?'dark':'light');
 document.documentElement.setAttribute('data-appearance',p);
 })();
 </script>
+<?php foreach ( array( 'linie', 'flaeche', 'sand' ) as $ka_hg ) : ?><link rel="preload" as="image" type="image/png" crossorigin href="<?php echo esc_url( get_theme_file_uri( 'assets/sanduhr-' . $ka_hg . '.png' ) ); ?>"><?php endforeach; ?>
+
 <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>

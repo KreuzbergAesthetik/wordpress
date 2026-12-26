@@ -299,3 +299,8 @@ Nach dem Start von `ionos-deploy.yml` den Lauf mit `actions_list` (list_workflow
 - Kontaktbereich und Fußzeile dunkel: kartenblau #0a1a46.
 - Über mich am Handy: Stationen mit Symbol, Überschrift und Text (ka_station_icon in inc/views.php).
 - Leuchteffekt unter der Maus (v264): alle dunklen Karten, blau und grün. Kartenfarben daher nicht per `background` nach dem v264-Block überschreiben, sonst verschwindet er (nur `background-color`).
+
+## Stylesheet aufgeräumt (ab 266)
+- style.css von 1,8 MB auf rund 0,6 MB: wirkungslose und nie passende Regeln entfernt, eingebettete Sanduhr-Bilder als assets/sanduhr-*.png ausgelagert. Aussehen in 96 Zuständen verglichen.
+- Verstärker heißen jetzt `:not(#k#k…)`: jedes `#k` ist eine Gewichtsstufe (höchstens 19). Die alten Ketten `:not(#ka):not(#kb)…` nicht mehr verwenden.
+- Neue Regeln möglichst an der vorhandenen Stelle ändern statt unten anhängen.
