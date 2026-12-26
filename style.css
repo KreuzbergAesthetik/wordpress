@@ -7241,3 +7241,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl .tl-front>b,
 @media (min-width:701px) {
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary::after { content: "" !important; display: block !important; position: absolute !important; inset: auto 0 -3px 0 !important; width: auto !important; height: 4px !important; margin: 0 !important; border: 0 !important; transform: none !important; background: #0a1a46 !important; opacity: 1 !important; }
 }
+@media (min-width:701px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow[open] { position: relative !important; z-index: 3 !important; overflow: visible !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary { overflow: visible !important; }
+}
