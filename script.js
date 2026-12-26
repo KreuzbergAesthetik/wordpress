@@ -1041,6 +1041,7 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
   [].forEach.call(t.querySelectorAll('li.ka-card>.tl-back'),function(b){
     var z=document.createElement('button');z.type='button';z.className='tl-zoom';z.setAttribute('aria-label',L[0]);z.title=L[0];
     z.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+    var fr=b.parentNode.querySelector('.tl-front b');if(fr)z.setAttribute('aria-label',L[0]+': '+(fr.innerText||fr.textContent).replace(/\s+/g,' ').trim());
     b.appendChild(z);
   });
   var box=null,last=null;
