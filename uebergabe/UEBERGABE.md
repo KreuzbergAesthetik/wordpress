@@ -339,3 +339,4 @@ Zeile „Name |" ohne Preis ist die Kopfzeile, darunter „+ 1 ml | ab 219,-" al
 - Werte am Computer dunkel wie am Handy: andere Reiter #0f3186, gewählter Reiter und Textfeld #0a1a46, Rahmen #435ea1.
 - Zeitleiste Startseite: Stationsnamen bleiben in Quicksand (Lora ausprobiert, gefiel nicht).
 - Startkarte: Zeile unter dem Titel ohne Striche, so breit wie der Titel; hochkant gleiche Abstände über Titel, vor und unter den Knöpfen; heller Modus Symbole blau (Behandlungen) und gold (Kontakt).
+- „… und vieles mehr" zweizeilig rechts neben der Büste (schmale Geräte und kleine Tablets: neben dem Hals), auch auf Englisch und Spanisch übersetzt.
