@@ -99,7 +99,7 @@ Für eine bessere Hautqualität arbeite ich mit Peelings, Needling und Polynukle
 - TCA-Peeling | ab 149,-
 - Retinol-Peeling | ab 199,-
 - Microneedling | ab 269,-
-- Mesotherapie (Hyaluron, Vitamine, Aminosäurenkomplex) | ab 249,-
+- Mesotherapie | ab 249,-
 - Polynukleotide 2 ml | ab 349,-
 - Skinbooster 1 ml | ab 219,-
 - Skinbooster 2 ml | ab 329,-
@@ -165,7 +165,7 @@ TCA-Peeling | ab 149,-
 Retinol-Peeling | ab 199,-
 ### Needling und Mesotherapie
 Microneedling | ab 269,-
-Mesotherapie (Hyaluron, Vitamine, Aminosäurenkomplex) | ab 249,-
+Mesotherapie | ab 249,-
 ### Lipolyse (Fett-weg-Spritze)
 Enzymatisch | ab 349,-
 Chemisch | ab 249,-
