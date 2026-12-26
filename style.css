@@ -7170,7 +7170,6 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] #tl .tl-fr
 /* v268 Werte-Symbole: Umriss, bis der Reiter einmal geöffnet war; dann bleiben sie gefüllt (Klasse fill-on aus script.js). Gilt hell, dunkel und bei „Animationen aus“ */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .phil-box .vrow-ico svg.fillable:not(.fill-on) :is(path.fl,path.chkw) { opacity: 0 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vrow-ico svg.fillable:not(.fill-on) path:not(.fl):not(.chkw) { color: #e2b64c !important; stroke: #e2b64c !important; opacity: 1 !important; }
-/* v268 Behandlung mit Varianten in einer Tabelle: Name, darunter „– 1 ml“, „– 2 ml“ ohne Trennstrich dazwischen */
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #leistungen .subgrp tr.row-part>td { border-top: 0 !important; padding-top: 0 !important; }
+/* v268 Behandlung mit Varianten in einer Tabelle: Name, darunter „– 1 ml“, „– 2 ml“, mit Trennstrich wie alle Zeilen */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #leistungen .subgrp tr.row-part>td:first-child { padding-left: 1rem !important; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #leistungen .subgrp tr.row-part>td:first-child::before { content: "–" !important; position: absolute; left: 0 !important; top: 0 !important; width: auto !important; height: auto !important; background: none !important; opacity: 1 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #leistungen .subgrp tr.row-part>td:first-child::before { content: "–" !important; position: static !important; display: inline-block !important; width: 1rem !important; height: auto !important; margin-left: -1rem !important; background: none !important; opacity: 1 !important; }
