@@ -147,9 +147,9 @@ body { margin: 0; }
 .wrap { position: relative; z-index: 1; margin-inline: auto; padding-left: max(16px,env(safe-area-inset-left,0px)); padding-right: max(16px,env(safe-area-inset-right,0px)); }
 a { color: var(--link); }
 h1 { font-family: var(--serif); color: var(--head); text-wrap: balance; line-height: 1.2; margin: 0; }
-h2,
+:is(h2,h1:where(.vh)),
 h3 { font-family: var(--serif); color: var(--head); text-wrap: balance; margin: 0; }
-h2 { font-size: clamp(1.8rem,4vw,2.5rem); }
+:is(h2,h1:where(.vh)) { font-size: clamp(1.8rem,4vw,2.5rem); }
 .eyebrow { text-transform: uppercase; margin: 0 0 .8rem; }
 .draft { text-align: center; }
 .todo { padding: 0 .3em; }
@@ -456,9 +456,9 @@ body.sub .legal-wrap { padding-top: 0; }
 :root { --wmfs: clamp(2rem,7.2vw,5.625rem); --navy: #012265; --mid: #486da9; --sky: #b6c5e0; --mist: #dce5f3; --deep-card: linear-gradient(125deg,#486da9 0%,#244e8b 40%,#012265 100%); --deep: linear-gradient(125deg,#244e8b,#012265); --shadow: 0 12px 30px rgba(1,34,101,.08); --wm-o: .045; --ta: rgba(182,197,224,.18); --tb: rgba(1,34,101,.035); --sans: 'Quicksand','Segoe UI',system-ui,sans-serif; --serif: 'Literata',Georgia,serif; scroll-padding-top: 105px; }
 body { font: 500 1rem/1.75 var(--sans); -webkit-font-smoothing: antialiased; }
 h1,
-h2,
+:is(h2,h1:where(.vh)),
 h3 { font-weight: 400; letter-spacing: -.025em; }
-h2 { font-size: clamp(1.875rem,3.7vw,2.625rem); line-height: 1.3; }
+:is(h2,h1:where(.vh)) { font-size: clamp(1.875rem,3.7vw,2.625rem); line-height: 1.3; }
 h3 { font-size: 1.5rem; line-height: 1.4; }
 .wrap { max-width: 1112px; padding-inline: max(24px,env(safe-area-inset-left,0px)); }
 section { padding-block: 5rem 0; }
@@ -485,7 +485,7 @@ p { overflow-wrap: break-word; }
 .intro p { font-size: .9375rem; }
 .about { grid-template-columns: .78fr 1.22fr; gap: 4.125rem; max-width: 1112px; }
 .about p { font-size: .9375rem; color: #425571; max-width: 36rem; line-height: 1.85; }
-.about h2+p { margin-top: 1.4rem; }
+.about :is(h2,h1:where(.vh))+p { margin-top: 1.4rem; }
 .about-h { margin-top: 2rem; }
 .pframe { filter: none; }
 .portrait { aspect-ratio: 900/1229; border-radius: 24px; box-shadow: var(--shadow); object-position: 50% 25%; }
@@ -623,7 +623,7 @@ textarea:focus { outline: 2px solid rgba(0,77,23,.25); outline-offset: 2px; bord
   .divwrap+section { padding-top: 2.5rem; }
   .intro { text-align: left; margin-bottom: 1.8rem; }
   .intro p { font-size: .875rem; }
-  h2 { font-size: 1.9375rem; }
+  :is(h2,h1:where(.vh)) { font-size: 1.9375rem; }
   .about { grid-template-columns: 1fr; gap: 2rem; }
   .pframe { position: static; max-width: 340px; width: 100%; margin: auto; }
   .portrait { border-radius: 20px; aspect-ratio: 900/1120; }
@@ -664,7 +664,7 @@ textarea:focus { outline: 2px solid rgba(0,77,23,.25); outline-offset: 2px; bord
   .faq details { padding: 0 1.1rem; }
   .faq summary { font-size: .8125rem; }
   .contact .txt p { font-size: .8125rem; }
-  .contact h2 { font-size: 2.1rem; }
+  .contact :is(h2,h1:where(.vh)) { font-size: 2.1rem; }
   form { grid-template-columns: 1fr 1fr; padding: 1.5rem 1.3rem; border-radius: 20px; gap: 1.1rem; }
   label { font-size: .6875rem; }
   .consent { font-size: .6875rem; line-height: 1.8; }
@@ -1188,7 +1188,7 @@ details.all .grp.deep { background: linear-gradient(135deg,#3b5a99 0%,#1a3a7a 45
 .home-page .sum-about { border: 1px solid rgba(255,255,255,.7); }
 .home-page .sum-abl { box-shadow: 0 18px 44px rgba(1,34,101,.08); border: 1px solid rgba(1,34,101,.06); }
 .sum-kon { color: #fff; }
-.sum-kon h2,
+.sum-kon :is(h2,h1:where(.vh)),
 .sum-kon .intro p { color: #fff !important; }
 .sum-kon .btn { background: #fff !important; color: #012265 !important; }
 .sum-kon .btn .ico { color: #004d17; }
@@ -1335,7 +1335,7 @@ footer .ft3 { gap: 1.4rem !important; font-size: .92rem; }
 /* v118: Kontakt-Band kompakter */
 .sum-kon { padding: 2.4rem 0 2.5rem !important; }
 .sum-kon .intro { margin-bottom: 1.2rem !important; }
-.sum-kon .intro h2 { margin-bottom: .4rem !important; }
+.sum-kon .intro :is(h2,h1:where(.vh)) { margin-bottom: .4rem !important; }
 .sum-kon .sum-more { margin-top: 0 !important; }
 @media (max-width:700px) {
   .sum-kon { padding: 1.9rem 0 2rem !important; }
@@ -1453,12 +1453,12 @@ details.val,
 .sum-kon .eyebrow { background: #dfeae3 !important; }
 /* Abschnittsüberschriften: überall mittig, gleiche Größe; Einleitung darunter mittig */
 .kview .intro { text-align: center !important; }
-.kview .intro h2,
-.kview section h2:not(.hero-name) { text-align: center !important; }
+.kview .intro :is(h2,h1:where(.vh)),
+.kview section :is(h2,h1:where(.vh)):not(.hero-name) { text-align: center !important; }
 .kview .intro p { margin-left: auto !important; margin-right: auto !important; max-width: 46rem; }
 @media (max-width:700px) {
-  .kview .intro h2,
-  .kview section h2:not(.hero-name) { font-size: 31px !important; }
+  .kview .intro :is(h2,h1:where(.vh)),
+  .kview section :is(h2,h1:where(.vh)):not(.hero-name) { font-size: 31px !important; }
 }
 /* Zwischenüberschriften (Literata) einheitlich */
 .about-h,
@@ -1480,8 +1480,8 @@ article.grp h3,
 .kview section .steps h3 { font-family: Quicksand,"Segoe UI",system-ui,sans-serif !important; font-weight: 700 !important; }
 .sum-contact .btn { font-size: 14px !important; }
 /* Über mich und Kontakt: zweispaltig – Etikett und Überschrift linksbündig wie der Text daneben */
-.kview[data-view=ueber-mich] h2,
-.kview[data-view=kontakt] h2,
+.kview[data-view=ueber-mich] :is(h2,h1:where(.vh)),
+.kview[data-view=kontakt] :is(h2,h1:where(.vh)),
 .kview[data-view=ueber-mich] .intro,
 .kview[data-view=kontakt] .intro { text-align: left !important; }
 /* Ablaufseite: Schritte wie auf der Startseite – Symbol als Wasserzeichen, keine Nummer */
@@ -1490,14 +1490,14 @@ article.grp h3,
 .kview[data-view=ablauf] .steps li>* { position: relative; z-index: 1; }
 .kview[data-view=ablauf] .steps .sico { position: absolute !important; z-index: 0 !important; right: -14px !important; bottom: -18px !important; top: auto !important; left: auto !important; background: none !important; box-shadow: none !important; color: rgba(1,34,101,.07) !important; width: auto !important; height: auto !important; }
 .kview[data-view=ablauf] .steps .sico .ico { width: 96px !important; height: 96px !important; stroke-width: 1.1; }
-.kview[data-view=ueber-mich] section h2:not(.hero-name),
-.kview[data-view=kontakt] section h2:not(.hero-name) { text-align: left !important; }
+.kview[data-view=ueber-mich] section :is(h2,h1:where(.vh)):not(.hero-name),
+.kview[data-view=kontakt] section :is(h2,h1:where(.vh)):not(.hero-name) { text-align: left !important; }
 .kview[data-view=ablauf] .steps li { padding-top: 1.3rem !important; }
 /* v133: Kontakt-Band auf allen Seiten gleich */
 section.sum.sum-kon { max-width: none !important; border-radius: 0 !important; border: 0 !important; box-shadow: none !important; text-align: center; color: #fff; margin-left: 0 !important; margin-right: 0 !important; }
 section.sum.sum-kon>.wrap { max-width: 1100px; margin-inline: auto; }
 .sub .sum-kon { margin-top: 4rem !important; }
-.sum-kon .intro h2 { text-align: center !important; color: #fff !important; }
+.sum-kon .intro :is(h2,h1:where(.vh)) { text-align: center !important; color: #fff !important; }
 /* schwebender WhatsApp-Knopf verschwindet, sobald Kontakt-Band oder Fußzeile sichtbar sind */
 body.kon-in .wa { opacity: 0 !important; pointer-events: none !important; transform: translateY(12px); }
 /* Fußzeile über die volle Breite, keine Einrückung rechts mehr */
@@ -1681,7 +1681,7 @@ body { line-height: 1.55 !important; }
 #ueber-mich img.portrait { background: none !important; box-shadow: none !important; border-radius: 0 !important; aspect-ratio: auto !important; height: auto !important; object-fit: contain !important; filter: none !important; }
 /* v148: Über mich – Etikett und Überschrift mittig, Unterzeile kursiv in Lora, genau so breit wie die Überschrift */
 .about-head { text-align: center !important; margin-bottom: 1.4rem; }
-.kview[data-view=ueber-mich] .about-head h2.about-h2 { text-align: center !important; margin-bottom: .35rem !important; }
+.kview[data-view=ueber-mich] .about-head :is(h2,h1:where(.vh)).about-h2 { text-align: center !important; margin-bottom: .35rem !important; }
 .about-head .about-h2 span { display: inline-block; }
 .about-head .about-sub { font-family: Lora,Georgia,serif !important; font-style: italic; color: var(--head,#012265); margin: 0 auto !important; white-space: nowrap; line-height: 1.2 !important; }
 .about-head .about-sub span { display: inline-block; }
@@ -1741,8 +1741,8 @@ body { line-height: 1.55 !important; }
 .kview[data-view=ueber-mich] h3.about-h { text-align: center !important; }
 /* Kontakt-Band überall mittig (auch auf Über mich / Kontakt) */
 section.sum-kon .intro,
-section.sum-kon .intro h2,
-.kview section.sum-kon h2 { text-align: center !important; }
+section.sum-kon .intro :is(h2,h1:where(.vh)),
+.kview section.sum-kon :is(h2,h1:where(.vh)) { text-align: center !important; }
 /* Über mich, Handy: Zeitlinie weg, Stationen bleiben als Liste */
 @media (max-width:700px) {
   #ueber-mich ~ * .tl::before,
@@ -1750,7 +1750,7 @@ section.sum-kon .intro h2,
   .view-about .tl::after { display: none !important; }
 }
 .kview[data-view] section.sum-kon .intro,
-.kview[data-view] section.sum-kon h2:not(.hero-name) { text-align: center !important; }
+.kview[data-view] section.sum-kon :is(h2,h1:where(.vh)):not(.hero-name) { text-align: center !important; }
 @media (max-width:700px) {
   .view-about .tl li,
   .view-about .tl li>* { opacity: 1 !important; transform: none !important; visibility: visible !important; }
@@ -1840,11 +1840,11 @@ section.sum-kon .eyebrow,
 .kview[data-view=ueber-mich] section .phil-box p,
 .kview[data-view=ueber-mich] section .lon-box p:not(.lon-cta) { font-size: 15px !important; }
 /* v165: Über mich – Einladung ersetzt "Schreibe mir einfach", kleiner, aber prominent */
-.kview section.sum-kon h2.kon-invite { font-size: 1.6rem !important; line-height: 1.3 !important; font-weight: 500 !important; margin: 0 auto .3rem !important; }
+.kview section.sum-kon :is(h2,h1:where(.vh)).kon-invite { font-size: 1.6rem !important; line-height: 1.3 !important; font-weight: 500 !important; margin: 0 auto .3rem !important; }
 @media (max-width:700px) {
-  .kview section.sum-kon h2.kon-invite { font-size: 1.35rem !important; }
+  .kview section.sum-kon :is(h2,h1:where(.vh)).kon-invite { font-size: 1.35rem !important; }
 }
-.kview section.sum-kon h2.kon-invite { max-width: none !important; margin-bottom: 1.1rem !important; }
+.kview section.sum-kon :is(h2,h1:where(.vh)).kon-invite { max-width: none !important; margin-bottom: 1.1rem !important; }
 /* v166: Knöpfe federn beim Überfahren leicht hoch, Inhalt wird dabei sanft größer */
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .btn,
@@ -1917,7 +1917,7 @@ section.sum-kon .eyebrow,
 }
 /* v173 */
 /* Kontakt-Band: mehr Luft zwischen Überschrift und Knöpfen */
-section.sum-kon .intro h2 { margin-bottom: 0 !important; }
+section.sum-kon .intro :is(h2,h1:where(.vh)) { margin-bottom: 0 !important; }
 /* Chat: anonymes Personen-Symbol für die Gegenseite */
 .crow.me { align-items: flex-end; }
 .cav-you { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #e6edf8; border: 1px solid rgba(1,34,101,.12); display: grid; place-items: center; color: #7d8ca3; }
@@ -1987,8 +1987,8 @@ footer .ft-home { display: inline-flex; justify-self: center; }
 /* v178 */
 /* Kontaktseite: Etikett und Überschrift mittig, E-Mail/WhatsApp-Knöpfe unter dem Text */
 .kview[data-view=kontakt] #kontakt .txt .eyebrow { display: table !important; margin-left: auto !important; margin-right: auto !important; }
-.kview[data-view=kontakt] #kontakt .txt h2,
-.kview[data-view=kontakt] section #kontakt h2:not(.hero-name),
+.kview[data-view=kontakt] #kontakt .txt :is(h2,h1:where(.vh)),
+.kview[data-view=kontakt] section #kontakt :is(h2,h1:where(.vh)):not(.hero-name),
 .kview[data-view=kontakt] #kontakt .txt { text-align: center !important; }
 .kon-page-btns { margin: 1.2rem auto 0 !important; }
 .kon-page-btns .btn { width: 100% !important; justify-content: center !important; margin: 0 !important; }
@@ -2107,10 +2107,10 @@ html.pgt-spin::after { animation: pgtspin .4s cubic-bezier(.55,0,.25,1) forwards
 #ablauf .steps .sd-frame { position: absolute; z-index: 0; border: 1.5px dashed #2f7a46; border-radius: 20px; pointer-events: none; }
 #ablauf .steps li::before { transition: background .6s ease !important; }
 /* Rechtstexte: Zwischenüberschriften dezenter */
-.legal-card h2 { font-size: 1.45rem !important; line-height: 1.3 !important; margin: 1.8rem 0 .6rem !important; }
-.legal-card h2:first-of-type { margin-top: 1rem !important; }
+.legal-card :is(h2,h1:where(.vh)) { font-size: 1.45rem !important; line-height: 1.3 !important; margin: 1.8rem 0 .6rem !important; }
+.legal-card :is(h2,h1:where(.vh)):first-of-type { margin-top: 1rem !important; }
 @media (max-width:700px) {
-  .legal-card h2 { font-size: 1.25rem !important; }
+  .legal-card :is(h2,h1:where(.vh)) { font-size: 1.25rem !important; }
 }
 /* Füll-Icons: Haken im Schild wird im gefüllten Teil weiß; grüne Icons kräftig wie der Rand; Wasserzeichen nie füllen */
 svg.fillable path.chkw { stroke: #fff; fill: none; clip-path: inset(0 0 calc(100% - var(--p,0) * 1%) 0); }
@@ -2935,7 +2935,7 @@ html:not(.never) .kon-page-btns .btn.btn-wa-ico { width: 2.5rem !important; heig
 :root[data-theme="dark"] p.eyebrow { color: var(--dk-green) !important; background: rgba(127,181,140,.12) !important; }
 :root[data-theme="dark"] .grp .tag { color: var(--dk-green) !important; }
 /* Behandlungskarte auf der Startseite */
-:root[data-theme="dark"] .lei-sum h2,
+:root[data-theme="dark"] .lei-sum :is(h2,h1:where(.vh)),
 :root[data-theme="dark"] .lei-sum h3 { color: var(--head) !important; }
 :root[data-theme="dark"] .lei-sum p { color: var(--dk-mute) !important; }
 /* Ablauf-Pillen auf der Startseite */
@@ -4969,10 +4969,10 @@ html:not(#k) .lon-box>*:not(.lon-wm) { position: relative; z-index: 1; }
 html:not(#k) .atlas-sec .atlas-card { position: relative; max-width: 760px; margin: 0 auto; border-radius: var(--r-card,22px); }
 html:not(#k) .atlas-sec .atlas-head { text-align: left; margin: 0 0 .9rem; }
 html:not(#k) .atlas-sec .atlas-kick { display: flex; align-items: center; gap: .55rem; margin: 0 0 .3rem; font: 600 .78rem/1.2 var(--sans,Quicksand,sans-serif); letter-spacing: .17em; text-transform: uppercase; color: #004d17; }
-html:not(#k) .atlas-sec .atlas-head h2 { margin: 0 0 .9rem; text-align: left; font-size: clamp(1.55rem,5.2vw,2.1rem); line-height: 1.15; }
+html:not(#k) .atlas-sec .atlas-head :is(h2,h1:where(.vh)) { margin: 0 0 .9rem; text-align: left; font-size: clamp(1.55rem,5.2vw,2.1rem); line-height: 1.15; }
 html:not(#k) .atlas-sec .atlas-sub { margin: 0; text-align: left; color: var(--muted,#5b6b8c); }
 html:not(#k#k) body .atlas-sec .atlas-head,
-html:not(#k#k) body .atlas-sec .atlas-head h2,
+html:not(#k#k) body .atlas-sec .atlas-head :is(h2,h1:where(.vh)),
 html:not(#k#k) body .atlas-sec .atlas-head p { text-align: left !important; }
 /* Muskelatlas auf- und zuklappen aus der grünen Pille (+ / −) */
 html:not(#k) .atlas-sec .atlas-pillwrap { z-index: 3; }
@@ -6084,7 +6084,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-seg button { box-sizing
 /* Kontaktband im Dunkelmodus hell */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kon-hg .hg-top { color: #dbe6f8 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] section.sum.sum-kon { border-top: 0 !important; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] section.sum-kon :is(h2,.intro p,.kon-addr,.kon-addr span,.kon-addr a) { color: #012265 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] section.sum-kon :is(:is(h2,h1:where(.vh)),.intro p,.kon-addr,.kon-addr span,.kon-addr a) { color: #012265 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] section.sum-kon .eyebrow { background: #dbe9dc !important; color: #004d17 !important; box-shadow: none !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] section.sum-kon .eyebrow a { color: #004d17 !important; -webkit-text-fill-color: #004d17 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] section.sum-kon p.sum-contact .btn { background: #012265 !important; border-color: #012265 !important; color: #fff !important; box-shadow: none !important; }
@@ -6536,11 +6536,11 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sd-frame { border-c
 }
 /* v263 Überschriften wieder in Lora (Menüpunkte bleiben Quicksand) */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body h1,
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body h2,
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body :is(h2,h1:where(.vh)),
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body h3,
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body h4,
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body .about-head h1,
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body .side h2,
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body .side :is(h2,h1:where(.vh)),
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body .side h3,
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body .side-pages-t,
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body .grp .subgrp-h,
@@ -6550,7 +6550,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body .h6-brand { font-family: Lora,Geor
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .atlas-head .atlas-kick { display: inline-flex !important; align-items: center; gap: .5rem; width: auto !important; padding: .4rem 1rem !important; border-radius: 999px !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .atlas-head .atlas-kick span { stroke: #e8eef9 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body h1,
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body h2,
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body :is(h2,h1:where(.vh)),
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body h3 { letter-spacing: 0 !important; }
 /* v263 Häkchenzeilen: Schild-Symbole wie bei Über mich, grün */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .ka-trust li svg { width: 1.15em; height: 1.15em; flex: none; }
@@ -6913,7 +6913,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] section.sum.
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] footer { background: #0a1a46 !important; color: #e6edf9 !important; border-top: 1px solid rgba(223,231,248,.18) !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] footer a,
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] footer .ft3 a,
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] section.sum-kon h2,
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] section.sum-kon :is(h2,h1:where(.vh)),
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] section.sum-kon .kon-addr,
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] section.sum-kon .kon-addr span,
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] section.sum-kon .kon-addr a { color: #e6edf9 !important; -webkit-text-fill-color: #e6edf9 !important; }
@@ -7209,3 +7209,22 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=uebe
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=leistungen] details.all>summary { font-family: Lora,Georgia,serif !important; font-weight: 600 !important; }
 @media (max-width:700px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow>summary .vrow-t { font-size: clamp(14px,4.35vw,17px) !important; font-weight: 400 !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary .vrow-t { font-weight: 700 !important; } }
+/* v270 Menü am Computer: Seiten oben und offen, Einstellungen darunter */
+@media (min-width:960px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .side .side-pages-t { display: none !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .side .side-links { order: 1 !important; display: flex !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .side .side-div { order: 2 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .side .appearance-control { order: 3 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .side .lang-control { order: 4 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .side .calm-control { order: 5 !important; }
+}
+/* v270 Größere Tippflächen (unsichtbar) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .tinfo-btn::after { inset: -10px -13px !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) :is(.ka-mehr,.chat-name) { position: relative; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) :is(.zt-more,.ka-mehr,.chat-name)::after { content: "" !important; position: absolute !important; inset: -11px -8px !important; background: none !important; opacity: 0 !important; }
+@media (min-width:960px) and (max-height:880px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .side .side-links a:not(.side-sub) { padding-top: .55rem !important; padding-bottom: .55rem !important; font-size: 1.15rem !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .side .side-links .side-tg { top: .2rem !important; }
+}
+/* v270 Kontrast: kleine Hinweise hell mindestens 4,5:1 */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .check .ck-hint { color: #4a5a7a !important; opacity: 1 !important; }

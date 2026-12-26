@@ -328,3 +328,9 @@ Zeile „Name |" ohne Preis ist die Kopfzeile, darunter „+ 1 ml | ab 219,-" al
 - Werte bis 700 px: Rahmen liegt allein auf der Liste (.vlist). Linie unter der offenen Überschrift. Geschlossene Zeilen #0f3186 (nicht #21376a, gefiel Manuel nicht) bzw. #dfe8f7, offene Zeile samt Text #0a1a46 bzw. weiß, Überschriften gleiche Farbe, offen fett, sonst normal; Rahmen und Trennlinien #435ea1 bzw. #b3bdda.
 
 - Vorgabe Manuel: Überschriften in Lora (ab 269 auch Werte-Überschriften und „Alle Behandlungen").
+
+## Ab 270 (Punkte aus dem Websitebericht vom 26.12.2026)
+- Unterseiten haben eine echte h1 (`h1.vh`, sieht aus wie bisher h2: Selektoren `:is(h2,h1:where(.vh))`); Kartenüberschriften bekommen ihre Ebene über `aria-level`.
+- Info-Knöpfe heißen „Infos zu <Behandlung>"; Zeitleiste und Untermenüs haben ebenfalls eindeutige Namen.
+- Kopfleiste „Termin anfragen"; Menü am Computer: Seiten oben und offen, Einstellungen darunter.
+- Muskelatlas und „Info" bleiben auf Wunsch von Manuel unverändert.
