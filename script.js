@@ -27,7 +27,10 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
     if(e.key==='Tab'){var f=[].slice.call(menu.querySelectorAll('a[href],button,select')),i=f.indexOf(document.activeElement);
       if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}
   });
-  document.addEventListener('pointermove',function(e){var t=e.target.closest&&e.target.closest('.glow,article.grp,article.legal-card,ul.quals,.phil-box,.steps li,.check,.faq details');if(!t)return;var b=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-b.left)+'px');t.style.setProperty('--my',(e.clientY-b.top)+'px')});
+  document.addEventListener('pointermove',function(e){ /* Leuchteffekt: auch verschachtelte Karten (Karte in Karte) bekommen je ihre eigene Mausposition */
+    var S='.glow,article.grp,.subgrp,.lon-box,.legal-card,ul.quals,.phil-box,.vpanel,.steps li,.check,.faq details,#contact-form,.atlas-body,.kafix-display,.chat-window,.tl-front,.tl-back,.h6-card',t=e.target.closest&&e.target.closest(S);
+    while(t){var b=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-b.left)+'px');t.style.setProperty('--my',(e.clientY-b.top)+'px');t=t.parentElement&&t.parentElement.closest(S)}
+  },{passive:true});
 
   /* Schalter "Animationen reduzieren" */
   var calmBox=document.getElementById('ka-calm');
@@ -691,6 +694,14 @@ document.addEventListener('click',function(e){
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);window.addEventListener('load',all);setTimeout(all,300);all();
 })();
 
+/* Über mich am Handy: Symbol und Linie einer Station füllen sich, sobald sie beim Scrollen die Lesehöhe erreicht */
+(function(){
+  var bl=[].slice.call(document.querySelectorAll('.st-block')),tick=false;if(!bl.length)return;
+  function go(){tick=false;if(window.innerWidth>700||bl[0].offsetParent===null)return;var l=window.innerHeight*.6;bl.forEach(function(b){b.classList.toggle('sthit',b.getBoundingClientRect().top+18<l)})}
+  function req(){if(!tick){tick=true;requestAnimationFrame(go)}}
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);window.addEventListener('hashchange',function(){setTimeout(go,120)});setTimeout(go,300);go();
+})();
+
 /* Werte im Startbereich verlinken auf die Werte-Tabelle bei „Über mich": #wert-N öffnet den passenden Reiter und scrollt dorthin (auch beim direkten Aufruf der Adresse) */
 (function(){
   function go(){
@@ -852,21 +863,15 @@ t.addEventListener("click",function(e){var cm=e.target.closest(".tl-cmp");if(cm&
     var b=document.querySelector('.hero6 .h6-brand'),t=document.querySelector('.hero6 .h6-tag');
     if(b&&t&&b.offsetParent!==null){
       /* v220: Schlagwörter und Titel sind eine Einheit – die Zeile ist (außer im Dunkelmodus mit Pille) immer genau so breit wie der Titel, über die Schriftgröße */
-      if(document.documentElement.getAttribute('data-theme')==='dark'){
-        /* Dunkelmodus: Titel füllt die Textspalte, die Pille ist genau so breit wie der Titel (Buchstabenabstand passt sich an) */
+      {
+        /* beide Modi: Titel füllt die Textspalte, der Untertitel ist genau so breit wie der Titel (Buchstabenabstand passt sich an) */
         var sp=function(el,p,v){el.style.setProperty(p,v,'important')};
         ['font-size'].forEach(function(p){b.style.removeProperty(p)});['letter-spacing','width','display','box-sizing','margin-left','margin-right','padding-left'].forEach(function(p){t.style.removeProperty(p)});t.style.fontSize='';
         var db=getComputedStyle(b),dav=b.clientWidth-(parseFloat(db.paddingLeft)||0)-(parseFloat(db.paddingRight)||0),dw=tw(b,db.fontSize,db.letterSpacing);
         if(dw&&dav){var nf=Math.max(18,Math.min(72,parseFloat(db.fontSize)*dav*.96/dw));sp(b,'font-size',nf.toFixed(2)+'px');
           var nw=tw(b,nf+'px',db.letterSpacing),ct=getComputedStyle(t),pad=(parseFloat(ct.paddingLeft)||0)+(parseFloat(ct.paddingRight)||0)+(parseFloat(ct.borderLeftWidth)||0)+(parseFloat(ct.borderRightWidth)||0),w0=tw(t,ct.fontSize,'0px'),n=(t.textContent||'').length;
           sp(t,'display','block');sp(t,'box-sizing','border-box');sp(t,'width',nw.toFixed(1)+'px');sp(t,'margin-left','auto');sp(t,'margin-right','auto');
-          sp(t,'letter-spacing','0px');sp(t,'width','max-content');var sw0=t.getBoundingClientRect().width;sp(t,'width',nw.toFixed(1)+'px');if(n)sp(t,'letter-spacing',Math.max(0,(nw-sw0)/n-.05).toFixed(2)+'px')}
-      }
-      else{
-        b.style.removeProperty('font-size');var cb=getComputedStyle(b),av=b.clientWidth-(parseFloat(cb.paddingLeft)||0)-(parseFloat(cb.paddingRight)||0),wn=tw(b,cb.fontSize,cb.letterSpacing);
-        if(wn&&av&&(wn>av-2||window.innerWidth<=700))b.style.setProperty('font-size',(parseFloat(cb.fontSize)*(av-2)/wn).toFixed(2)+'px','important');
-        cb=getComputedStyle(b);var wb=tw(b,cb.fontSize,cb.letterSpacing),rr=window.innerWidth<=700?.17:.05,w0=tw(t,'100px',(100*rr)+'px');
-        if(wb&&w0){var k=wb/(w0-100*rr),fs=Math.max(9,Math.min(30,100*k));t.style.fontSize=fs.toFixed(2)+'px';t.style.letterSpacing=(fs*rr).toFixed(2)+'px';t.style.paddingLeft=(fs*rr).toFixed(2)+'px'}
+          sp(t,'letter-spacing','0px');sp(t,'width','max-content');var sw0=t.getBoundingClientRect().width;sp(t,'letter-spacing','1px');var nz=Math.round(t.getBoundingClientRect().width-sw0)-1;/* Zeichen samt Strichen, ohne den Abstand nach dem letzten */sp(t,'width',nw.toFixed(1)+'px');if(nz>0)sp(t,'letter-spacing',Math.max(0,(nw-sw0)/nz-.02).toFixed(2)+'px')}
       }
     }
     /* Handy: die drei Häkchenzeilen stehen mittig auf dem Sockel und wachsen mit, bis die längste Zeile ihn ausfüllt */

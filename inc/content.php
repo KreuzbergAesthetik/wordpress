@@ -150,8 +150,8 @@ Für Kontur, Volumen und eine bessere Hautqualität. Ich wähle das Produkt pass
 ### Booster für die Hautqualität
 Polynukleotide 2 ml | ab 349,-
 ### Skinbooster
-1 ml (z. B. Profhilo) | ab 219,-
-2 ml (z. B. Profhilo) | ab 329,-
+1 ml | ab 219,-
+2 ml (z. B. Profhilo®) | ab 329,-
 ### Biostimulatoren
 Calciumhydroxylapatit 1,5 ml (z. B. Radiesse®) | ab 449,-
 Poly-L-Milchsäure (PLLA) 1 Vial (z. B. Sculptra®) | ab 599,-

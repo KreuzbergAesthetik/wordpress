@@ -32,6 +32,7 @@ function ka_icon_paths() {
 		'face'      => 'M11 4c-3.200.4-5 3.200-5 6.700 0 4.500 2.600 8.300 6 9.800 3.400-1.500 6-5.300 6-7.200M9 10.500c.8.600 1.600.6 2.400 0M12.600 10.500c.8.600 1.600.6 2.400 0M10.200 16.500c1.100.8 2.500.8 3.600 0M18 3l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z',
 		'person'    => 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20c0-3.6 3.1-6 7-6s7 2.4 7 6',
 		'whatsapp'  => 'M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6zM9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1-.4-1.9-1.3-2.3-2.3l.9-1-1-2z',
+		'lotus'     => 'M12 4.2c2.7 2.7 3.8 5.7 3.3 9-.3 2.1-1.5 4-3.3 5.3-1.8-1.3-3-3.2-3.3-5.3-.5-3.3.6-6.3 3.3-9zM8.9 9.1C7.700 8.200 6.400 7.700 5 7.500c-.5 5.100 2.100 9.500 7 11M15.100 9.100c1.200-.9 2.500-1.400 3.900-1.600.5 5.100-2.100 9.500-7 11M5.300 12.300c-1.200-.1-2.300.1-3.400.6 1.700 3.900 5.600 6.300 10.100 5.600M18.700 12.300c1.200-.1 2.300.1 3.400.6-1.700 3.900-5.600 6.300-10.100 5.600',
 		'leaf'      => 'M5 19c0-8 5-13 14-14 0 9-5 14-13 14zM5 19c3-4 6-7 10-9',
 		'search'    => 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
 		'star'      => 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',
@@ -42,7 +43,7 @@ function ka_icon_paths() {
 function ka_icon( $name, $class = 'ico' ) {
 	$p = ka_icon_paths();
 	$d = isset( $p[ $name ] ) ? $p[ $name ] : $p['sparkle'];
-	$fillable = in_array( $name, array( 'star', 'heart', 'people', 'person', 'leaf', 'drop', 'sparkle', 'hourglass', 'bubble', 'shield' ), true ) || false !== strpos( $class, 'fillable' );
+	$fillable = in_array( $name, array( 'star', 'heart', 'people', 'person', 'leaf', 'lotus', 'drop', 'sparkle', 'hourglass', 'bubble', 'shield' ), true ) || false !== strpos( $class, 'fillable' );
 	// Gefüllte Form: saubere, geschlossene Flächen (offene Linien würden komisch ausgefüllt)
 	$fill_d = array(
 		'people' => 'M11.25 6.3a2.6 2.6 0 1 0-5.2 0 2.6 2.6 0 1 0 5.2 0zM3.3 19.8V16a5.35 5.35 0 0 1 10.7 0v3.8zM18.4 6.8a2.4 2.4 0 1 0-4.8 0 2.4 2.4 0 1 0 4.8 0zM14.1 10.6a4.9 4.9 0 0 1 6.7 4.8v4.4h-4.45V16a7.7 7.7 0 0 0-2.25-5.4z',
@@ -82,7 +83,7 @@ function ka_icon_for( $label ) {
 		'drop'      => array( 'schwitz', 'zähne', 'hyperhidrose', 'bruxismus', 'sweat', 'teeth', 'grind', 'sudor', 'dientes', 'bruxism', 'hiperhidrosis' ),
 		'syringe'   => array( 'fett', 'körper', 'lipolyse', 'pölster', 'fat', 'body', 'lipolysis', 'grasa', 'cuerpo', 'lipólisis' ),
 		'layers'    => array( 'volumen', 'kontur', 'filler', 'hyaluron', 'volume', 'contour', 'relleno', 'contorno', 'hialur' ),
-		'leaf'      => array( 'longevity', 'langlebig', 'longevidad' ),
+		'lotus'     => array( 'longevity', 'langlebig', 'longevidad' ),
 		'question'  => array( 'weiß', 'unsicher', 'frage', 'not sure', "don't know", 'unsure', 'no lo sé', 'no sé', 'dudas' ),
 		'sparkle'   => array( 'haut', 'peel', 'needling', 'qualität', 'skin', 'piel', 'calidad', 'quality' ),
 		'shield'    => array( 'professional', 'profesional' ),

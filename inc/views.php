@@ -208,7 +208,7 @@ function ka_zone_plate() {
     <div class="zt" id="zonen">
       <div class="zt-ex">
         <span class="zt-fig"><img class="zt-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/zone-bust.webp' ) ); ?>" width="425" height="800" alt="<?php echo esc_attr( ka_t( 'Tippe auf eine Zone' ) ); ?>" loading="lazy"></span>
-        <a class="zt-more" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><?php echo esc_html( ka_t( '… und viele mehr' ) ); ?></a>
+        <a class="zt-more" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><?php echo esc_html( ka_t( '… und vieles mehr' ) ); ?></a>
         <?php foreach ( $z as $i => $t ) : ?>
         <div class="zt-item zt-<?php echo esc_attr( $t['p'][0] ); ?>" style="--x:<?php echo esc_attr( $t['p'][1] * 100 ); ?>%;--y:<?php echo esc_attr( $t['p'][2] * 100 ); ?>%">
           <button type="button" class="zt-dot" aria-expanded="false" aria-label="<?php echo esc_attr( $t['zone'] ); ?>"></button>
@@ -424,7 +424,7 @@ function ka_story_blocks( $html, $tl ) {
 	$flush = function () use ( &$out, &$open, &$buf, &$newp, $tl ) {
 		if ( '' === $buf ) { return; }
 		if ( null === $open || $open < 0 ) { $out .= '<p>' . trim( $buf ) . '</p>'; }
-		else { $t = str_replace( ' / ', ' ', $tl[ $open ][0] ); $out .= '<div class="st-block' . ( $newp ? ' st-newp' : '' ) . '" data-st="' . (int) $open . '"><h4 class="st-h">' . esc_html( $t ) . '</h4><p>' . trim( $buf ) . '</p></div>'; }
+		else { $t = str_replace( ' / ', ' ', $tl[ $open ][0] ); $out .= '<div class="st-block' . ( $newp ? ' st-newp' : '' ) . '" data-st="' . (int) $open . '">' . ka_station_icon( (int) $open, count( $tl ) ) . '<h4 class="st-h">' . esc_html( $t ) . '</h4><p>' . trim( $buf ) . '</p></div>'; }
 		$buf = '';
 	};
 	foreach ( $groups as $g ) {
@@ -434,8 +434,14 @@ function ka_story_blocks( $html, $tl ) {
 	$flush();
 	/* Der erste Absatz (Haltung der Praxis) rückt ans Ende, auf die Höhe der letzten Station (Kreuzberg Ästhetik) – ohne Rahmen. */
 	$t = str_replace( ' / ', ' ', $tl[ $last ][0] );
-	$out .= '<div class="st-block st-last" data-st="' . (int) $last . '"><h4 class="st-h">' . esc_html( $t ) . '</h4><p>' . trim( $m[1][0] ) . '</p></div>';
+	$out .= '<div class="st-block st-last" data-st="' . (int) $last . '">' . ka_station_icon( $last, count( $tl ) ) . '<h4 class="st-h">' . esc_html( $t ) . '</h4><p>' . trim( $m[1][0] ) . '</p></div>';
 	return $out;
+}
+
+/* Stationssymbol im Textabschnitt, nur am Handy sichtbar (ab 701 px steht der Zeitstrahl daneben) */
+function ka_station_icon( $i, $n ) {
+	$ic = array( 'cap', 'plane', 'microscope', 'face', 'hourglass' );
+	return '<span class="st-ico" aria-hidden="true">' . ( $i === $n - 1 ? '<span class="wmk wmk-node"><span class="lg-s"></span><span class="lg-f"></span></span>' : ka_icon( $ic[ $i % count( $ic ) ], 'ico fillable' ) ) . '</span>';
 }
 
 function ka_view_about() {
@@ -563,8 +569,8 @@ function ka_view_services() {
       <?php if ( $lon_grp ) : ?>
       <div class="div lon-div" aria-hidden="true"><span class="hgi"></span></div>
       <div class="lon-box lon-services">
-        <span class="lon-wm" aria-hidden="true"><?php echo ka_icon( 'leaf', 'ico' ); ?></span>
-        <?php if ( $lon_grp['tag'] ) : ?><span class="lon-tag"><?php echo ka_icon( 'leaf', 'ico tag-ico' ); ?><?php echo esc_html( $lon_grp['tag'] ); ?></span><?php endif; ?>
+        <span class="lon-wm" aria-hidden="true"><?php echo ka_icon( 'lotus', 'ico' ); ?></span>
+        <?php if ( $lon_grp['tag'] ) : ?><span class="lon-tag"><?php echo ka_icon( 'lotus', 'ico tag-ico' ); ?><?php echo esc_html( $lon_grp['tag'] ); ?></span><?php endif; ?>
         <h3 class="lon-h"><?php echo esc_html( $lon_grp['title'] ); ?></h3>
         <?php if ( $lon_grp['desc'] ) : ?><p><?php echo ka_mark( esc_html( implode( ' ', $lon_grp['desc'] ) ) ); ?></p><?php endif; ?>
         <p class="lon-cta"><?php echo ka( 'about_lon_cta' ); ?></p>
