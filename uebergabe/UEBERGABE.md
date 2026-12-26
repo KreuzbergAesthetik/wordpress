@@ -315,4 +315,4 @@ Nach dem Start von `ionos-deploy.yml` den Lauf mit `actions_list` (list_workflow
 - script.js: Die Linie läuft dem Scrollen in höchstens 1,4 s nach, dadurch erscheinen die Schilder immer der Reihe nach. Bei „Animationen aus" sofort.
 
 ## Wasserzeichen (ab 266)
-Alle Karten-Wasserzeichen haben dieselbe Farbe und Stärke: dunkel rgb(200,210,230) 20 %, hell #012265 7 % (Behandlungskarten, Longevity, Zeitleiste, Ablauf). Kein Gold. Ausnahme: Regenbogen hinter „Inklusivität", Logo im Chat und im Menü.
+Alle Karten-Wasserzeichen haben dieselbe Farbe und Stärke: dunkel rgb(200,210,230) 20 %, hell #012265 7 % (Behandlungskarten, Longevity, Zeitleiste, Ablauf). Kein Gold. Ausnahme: Regenbogen hinter „Inklusivität", Logo im Chat und im Menü. Zeitleiste ab 267: unten rechts in der Ecke, nie hinter der Schrift.
