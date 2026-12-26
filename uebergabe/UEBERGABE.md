@@ -326,3 +326,5 @@ Zeile „Name |" ohne Preis ist die Kopfzeile, darunter „+ 1 ml | ab 219,-" al
 ## Wasserzeichen und Werte am Handy (ab 269)
 - Aufgeklappte Behandlungskarten und Longevity: Wasserzeichen bleibt oben rechts hinter dem Pfeil und läuft vor dem Text aus.
 - Werte bis 700 px: Rahmen liegt allein auf der Liste (.vlist). Linie unter der offenen Überschrift. Geschlossene Zeilen #0f3186 (nicht #21376a, gefiel Manuel nicht) bzw. #dfe8f7, offene Zeile samt Text #0a1a46 bzw. weiß, Überschriften gleiche Farbe, offen fett, sonst normal; Rahmen und Trennlinien #435ea1 bzw. #b3bdda.
+
+- Vorgabe Manuel: Überschriften in Lora (ab 269 auch Werte-Überschriften und „Alle Behandlungen").
