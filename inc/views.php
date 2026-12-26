@@ -263,7 +263,7 @@ function ka_view_home() {
 </div>
 
 <ul class="ka-trust">
-  <?php foreach ( array( 'Approbierter Arzt seit 2018', 'Hintergrund Pathologie, Blick fürs Detail', 'Abrechnung nach GOÄ, Preis vorab' ) as $tr ) : ?><li><?php echo ka_icon( 'shield' ); ?><?php echo esc_html( ka_t( $tr ) ); ?></li><?php endforeach; ?>
+  <?php foreach ( array( 'Approbierter Arzt seit 2018', 'Hintergrund Pathologie', 'Abrechnung nach GOÄ, Preis vorab' ) as $tr ) : ?><li><?php echo ka_icon( 'shield' ); ?><?php echo esc_html( ka_t( $tr ) ); ?></li><?php endforeach; ?>
 </ul>
 <div class="wrap divwrap h6-after" aria-hidden="true"><div class="div"><span class="hgi"></span></div></div>
 <section class="sum-hello" aria-labelledby="hello-h">
