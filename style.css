@@ -7253,3 +7253,16 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl .tl-front>b,
 @media (max-width:700px) {
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum>p { max-width: none !important; width: auto !important; justify-self: stretch !important; padding-left: max(19.2px,calc(50% - 15.5rem)) !important; padding-right: max(19.2px,calc(50% - 15.5rem)) !important; }
 }
+/* v271 Startkarte: Zeile unter dem Titel ohne Striche (script.js passt den Buchstabenabstand an die Titelbreite an) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .hero6 .h6-copy .h6-tag::before, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .hero6 .h6-copy .h6-tag::after { content: none !important; display: none !important; }
+/* v271 Startkarte hochkant: Luft über dem Titel, vor den Knöpfen und darunter gleich groß; Kartenhöhe und Büste bleiben */
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .hero6 .h6-brand { margin-top: calc(var(--cw)*.076 + 6px - 3.47vw) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .hero6 .h6-actions { margin-top: calc(var(--cw)*.053 + 17.1px - 3.97vw) !important; margin-bottom: calc(7.44vw - 23.1px) !important; }
+}
+/* v271 Startkarte hell: Symbole nur Blau und Gold, kein Grün */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-btn-main svg, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-btn-main svg path:not(.fl) { color: #012265 !important; stroke: #012265 !important; --ie: #012265; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-btn-line svg, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-btn-line svg path:not(.fl) { color: #e2b64c !important; stroke: #e2b64c !important; --ie: #e2b64c; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-btn-main svg path.fl { fill: #012265 !important; fill-opacity: .4 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-btn-line svg path.fl { fill: #e2b64c !important; fill-opacity: .45 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-btn:is(:hover,:focus-visible) svg path:not(.fl) { animation: none !important; }
