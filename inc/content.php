@@ -38,7 +38,7 @@ function ka_fields() {
 	$add( $s, 'hero_brand', 'Praxisname groß im Startbereich', 'text', 'Kreuzberg Ästhetik' );
 	$add( $s, 'hero_name', 'Satz neben dem Bild', 'text', 'Hallo, ich bin Manuel!' );
 	$add( $s, 'hero_sub', 'Kleine Zeile unter dem Satz neben dem Bild', 'text', 'Ich lebe und arbeite in Berlin-Kreuzberg.' );
-	$add( $s, 'hero_phil_h', 'Startbereich: Zwischenüberschrift', 'text', 'Meine Philosophie:' );
+	$add( $s, 'hero_phil_h', 'Startbereich: Zwischenüberschrift', 'text', 'Meine Werte:' );
 	$add( $s, 'hero_vals', 'Startbereich: drei Werte als Kacheln (eine Zeile je Wert)', 'lines', "Professionalität\nAuthentizität\nInklusivität" );
 	$add( $s, 'hero_phil_lead', 'Startbereich: fetter Satz', 'text', 'Professionell, authentisch und offen für alle:' );
 	$add( $s, 'hero_text', 'Startbereich: Text', 'area', 'Ich biete Dir eine persönliche Beratung und nehme mir Zeit für Deine Fragen, bevor wir über eine mögliche Behandlung sprechen.' );
