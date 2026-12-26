@@ -7173,3 +7173,5 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box 
 /* v268 Behandlung mit Varianten in einer Tabelle: Name, darunter „– 1 ml“, „– 2 ml“, mit Trennstrich wie alle Zeilen */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #leistungen .subgrp tr.row-part>td:first-child { padding-left: 1rem !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #leistungen .subgrp tr.row-part>td:first-child::before { content: "–" !important; position: static !important; display: inline-block !important; width: 1rem !important; height: auto !important; margin-left: -1rem !important; background: none !important; opacity: 1 !important; }
+/* v268 Trennstriche der Preistabellen gerade (dritte Zeile hatte abgerundete Enden) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #leistungen .subgrp :is(table,tbody,tr,td) { border-radius: 0 !important; }
