@@ -112,7 +112,6 @@ function ka_atlas() {
       <div class="kafix-legend"><span class="kafix-skull-key"><i class="kafix-bone-dot"></i>Knochen</span><button type="button" class="kafix-reset cursor-interaction" hidden>Zur Übersicht</button></div>
     <div id="kafix-inspect" aria-live="polite" hidden><strong id="kafix-inspect-name"></strong><span id="kafix-inspect-note"></span></div></figure>
     <div class="kafix-panel" role="region" aria-label="Muskeln des Gesichts und Halses und ihre Funktion">
-      <h3 class="kafix-panel-title">Muskeln des Gesichts und Halses und ihre Funktion</h3>
       <div class="kafix-list"></div>      <div class="kafix-mobile-detail"></div>
     </div>
   </div>

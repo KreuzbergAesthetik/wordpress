@@ -477,7 +477,7 @@ html:not(#ka):not(#kb):not(#kc)[data-theme="dark"] .faq.atlas-faq details.atlas-
   #kafix-mimik .kafix-listtoggle::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);margin-left:-2px}
   #kafix-mimik[data-list=off] .kafix-listtoggle::before{transform:rotate(135deg);margin-left:2px}
 }
-@container ka (min-width:680px) and (max-width:899px){@media (orientation:landscape){
+@container ka (min-width:680px) and (max-width:899px){@media all{
   #kafix-mimik .kafix-layout{position:relative;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.6fr);align-items:stretch;gap:0;padding:14px;border-radius:22px;background:light-dark(#fff,rgba(255,255,255,.06));box-shadow:0 0 16px 1px rgba(1,34,101,.1),0 18px 40px -24px rgba(1,34,101,.4)}
   #kafix-mimik[data-list=off] .kafix-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
   #kafix-mimik .kafix-panel{display:contents}
@@ -515,3 +515,38 @@ html:not(#ka) #kafix-mimik .kafix-region[data-cat=context] .kafix-row.open{box-s
 #kafix-mimik .kafix-region[data-cat=review],#kafix-mimik select.kafix-catsel[data-cat=review]{--dot:#d98a97}
 #kafix-mimik .kafix-region[data-cat=context],#kafix-mimik select.kafix-catsel[data-cat=context]{--dot:#8fc7a2}
 #kafix-mimik .kafix-mobile-picker select.kafix-catsel{padding-left:38px!important}
+
+/* v265 Etwas Platz neben dem Gesicht (zwischen Handy-hochkant und drei Spalten): wie am Computer Textkasten und Rad, rechts untereinander */
+@container ka (min-width:571px) and (max-width:679px){
+  #kafix-mimik .kafix-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px;align-items:start}
+  #kafix-mimik .atlas-head{grid-column:1/-1;grid-row:1}
+  #kafix-mimik .kafix-figure{grid-column:1;grid-row:2;min-width:0}
+  #kafix-mimik .kafix-panel{grid-column:2;grid-row:2;display:flex;flex-direction:column;min-width:0;position:relative}
+  #kafix-mimik .kafix-panel-title,#kafix-mimik .kafix-mobile-detail{display:none!important}
+  #kafix-mimik .kafix-paper .kafix-bar{left:0;right:0;width:auto;gap:4px;padding:0;justify-content:center;flex-wrap:wrap}
+  #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow{margin:0}
+  #kafix-mimik .kafix-paper .kafix-bar .kafix-seg button{padding:3px 3px;min-width:0}
+  #kafix-mimik .kafix-display{display:block;box-sizing:border-box;height:290px;min-height:0;overflow-y:auto;margin:0;padding:12px 14px;border:0;border-radius:14px;background:light-dark(#eef0f4,rgba(255,255,255,.09))}
+  #kafix-mimik .kafix-display-title{margin:0 0 4px;font:600 1.1rem/1.25 var(--serif);color:var(--navy)}
+  #kafix-mimik .kafix-display-hint{margin:0;color:var(--quiet);font-size:.9rem;line-height:1.5}
+  #kafix-mimik .kafix-display .kafix-info{display:block;padding:0;font-size:12.5px;line-height:1.45}
+  #kafix-mimik .kafix-listtoggle{display:grid;position:static!important;align-self:center;place-items:center;width:32px;height:32px;margin:8px 0 0;padding:0;border:1px solid light-dark(rgba(1,34,101,.18),rgba(255,255,255,.25));border-radius:50%;background:light-dark(#fff,#0d2f86);color:var(--navy);cursor:pointer}
+  #kafix-mimik .kafix-listtoggle::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin-top:-4px}
+  #kafix-mimik[data-list=off] .kafix-listtoggle::before{transform:rotate(-135deg);margin-top:4px}
+  #kafix-mimik .kafix-list{display:block;box-sizing:border-box;height:210px;overflow-y:auto;overscroll-behavior:auto;padding:84px 4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 32%,#000 68%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 32%,#000 68%,transparent 100%)}
+  #kafix-mimik .kafix-list::-webkit-scrollbar{display:none}
+  #kafix-mimik[data-list=off] .kafix-list{display:none}
+  #kafix-mimik .kafix-list .kafix-info{display:none!important}
+  #kafix-mimik .kafix-region h3{display:none}
+  #kafix-mimik .kafix-region .kafix-row{display:block}
+  #kafix-mimik .kafix-region .kafix-trigger{border-left:3px solid transparent;padding-left:10px;font-size:.84rem}
+  #kafix-mimik .kafix-region[data-cat=ok] .kafix-trigger{border-left-color:light-dark(#1a45a6,#8aaeea)}
+  #kafix-mimik .kafix-region[data-cat=review] .kafix-trigger{border-left-color:light-dark(#b0446f,#e7a9c2)}
+  #kafix-mimik .kafix-region[data-cat=context] .kafix-trigger{border-left-color:light-dark(#0f7a55,#7fe0b4)}
+  #kafix-mimik .kafix-chevron{display:none}
+}
+@container ka (min-width:680px) and (max-width:899px){
+  #kafix-mimik .kafix-paper .kafix-bar{left:0;right:0;width:auto;gap:4px;padding:0;justify-content:center;flex-wrap:wrap}
+  #kafix-mimik .kafix-paper .kafix-bar .kafix-vrow{margin:0}
+  #kafix-mimik .kafix-paper .kafix-bar .kafix-seg button{padding:3px 3px;min-width:0}
+}
