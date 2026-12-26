@@ -7280,3 +7280,17 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more { l
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) ul.ka-trust li { justify-content: flex-start !important; text-align: left !important; }
 }
 @media (max-width:700px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) ul.ka-trust+.h6-after { padding-top: calc(var(--h6ap,16px) + max(0px,.17*(100vw - 430px))) !important; } }
+/* v271 Schilder mit Haken: Umriss, füllt sich beim Scrollen deckend, Haken dann weiß. Dunkelgrün auf hellem Grund und Sockel, gold auf Blau (dunkel, breit) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) ul.ka-trust li svg, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) ul.ka-trust li svg path:not(.fl):not(.chkw) { color: #004d17 !important; stroke: #004d17 !important; opacity: 1 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) ul.ka-trust li svg path.fl { fill: #004d17 !important; fill-opacity: 1 !important; stroke: #004d17 !important; opacity: 1 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) ul.ka-trust li svg path.chkw { stroke: #fff !important; stroke-opacity: 1 !important; opacity: 1 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul.ka-trust li svg, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul.ka-trust li svg path:not(.fl):not(.chkw) { color: #e2b64c !important; stroke: #e2b64c !important; opacity: 1 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul.ka-trust li svg path.fl { fill: #e2b64c !important; fill-opacity: 1 !important; stroke: #e2b64c !important; opacity: 1 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul.ka-trust li svg path.chkw { stroke: #fff !important; stroke-opacity: 1 !important; opacity: 1 !important; }
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul.ka-trust li svg,   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul.ka-trust li svg path:not(.fl):not(.chkw) { color: #004d17 !important; stroke: #004d17 !important; opacity: 1 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul.ka-trust li svg path.fl { fill: #004d17 !important; fill-opacity: 1 !important; stroke: #004d17 !important; opacity: 1 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul.ka-trust li svg path.chkw { stroke: #fff !important; stroke-opacity: 1 !important; opacity: 1 !important; }
+}
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(.calm) ul.ka-trust li svg :is(path.fl,path.chkw) { clip-path: inset(0 0 calc(100% - var(--p,0)*1%) 0) !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k).calm ul.ka-trust li svg :is(path.fl,path.chkw) { clip-path: none !important; }
