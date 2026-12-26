@@ -7102,3 +7102,28 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .lon-box.lon-services.open .l
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) button.ka-mehr { display: inline; margin: 0; padding: 0; min-height: 0; border: 0; background: none; font: inherit; line-height: inherit; letter-spacing: inherit; font-style: normal; font-weight: 600; color: #004d17 !important; -webkit-text-fill-color: #004d17 !important; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] button.ka-mehr { color: #e2b64c !important; -webkit-text-fill-color: #e2b64c !important; }
 }
+/* v266 Zeitleiste Startseite dunkel: wartend gedämpft gold, erreicht kräftig gold (wie auf „Über mich“) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card>.node { background: #0a1a46 !important; border-color: #e2b64c !important; transition: border-color .5s ease !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card>.node .nf { background: none !important; border: 0 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card:not(.hit)>.node { border-color: rgba(226,182,76,.4) !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card:not(.hit)>.node svg * { color: #8a7a4e !important; stroke: #8a7a4e !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card:not(.hit)>.node .wmk * { color: #8a7a4e !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li:not(:last-child)::after { transition: opacity .4s ease; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li:not(.hit):not(:last-child)::after { opacity: .3 !important; }
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl::before { background: linear-gradient(180deg,#e2b64c var(--tlp,0%),rgba(226,182,76,.3) var(--tlp,0%)) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl::before { width: 2px !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) body #tl::before { background: linear-gradient(180deg,#004d17 var(--tlp,0%),rgba(0,77,23,.28) var(--tlp,0%)) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card>.node { border-width: 1.5px !important; }
+}
+@media (min-width:1100px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl>li.ka-card:last-child>.node { translate: 0 -6px !important; }
+}
+/* v266 Kleine Handys im Querformat: Symbole auf der Linie, Karten nicht bildschirmhoch */
+@media (max-width:700px) and (orientation:landscape) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl>li.ka-card>.node { right: auto !important; top: 0 !important; margin: 18px 0 0 12px !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl>li.ka-card:last-child>.node { margin-left: 8px !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl>li.ka-card,
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl>li.ka-card>.tl-front { height: 210px !important; aspect-ratio: auto !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl>li.ka-card>.tl-front { place-content: center !important; padding-top: 16px !important; padding-bottom: 16px !important; }
+}

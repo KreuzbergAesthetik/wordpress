@@ -309,3 +309,7 @@ Nach dem Start von `ionos-deploy.yml` den Lauf mit `actions_list` (list_workflow
 - Wasserzeichen nur, wo kein Fließtext darüber liegt: weg in Checkliste, Werten (Stethoskop), Behandlungskarte der Startseite, geöffneten Preiskarten, geöffneter Longevity-Karte und am Handy in „Dein Weg".
 - Leuchten unter der Maus (`--ga`) nur auf großen Karten, .05 statt .18. Schein um die Karten auf ein Viertel. Punkte auf der Büste pulsieren weiter endlos (Manuel).
 - Lange Texte bis 700px: `kaMehr()` in script.js zeigt zwei Sätze und „Mehr lesen" (ab 190 Zeichen): Stationen, Werte, Longevity, Muskelatlas-Pop-up.
+
+## Zeitleiste Startseite (ab 266)
+- Dunkel: wartend Ring rgba(226,182,76,.4) und Symbol #8a7a4e, erreicht Gold #e2b64c. Linie am Handy senkrecht gefüllt (vorher waagerechter Verlauf).
+- script.js: Die Linie läuft dem Scrollen in höchstens 1,4 s nach, dadurch erscheinen die Schilder immer der Reihe nach. Bei „Animationen aus" sofort.
