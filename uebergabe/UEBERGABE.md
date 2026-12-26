@@ -334,3 +334,7 @@ Zeile „Name |" ohne Preis ist die Kopfzeile, darunter „+ 1 ml | ab 219,-" al
 - Info-Knöpfe heißen „Infos zu <Behandlung>"; Zeitleiste und Untermenüs haben ebenfalls eindeutige Namen.
 - Kopfleiste „Termin anfragen"; Menü am Computer: Seiten oben und offen, Einstellungen darunter.
 - Muskelatlas und „Info" bleiben auf Wunsch von Manuel unverändert.
+
+## Ab 271
+- Werte am Computer dunkel wie am Handy: andere Reiter #0f3186, gewählter Reiter und Textfeld #0a1a46, Rahmen #435ea1.
+- Zeitleiste Startseite: Stationsnamen in Lora.

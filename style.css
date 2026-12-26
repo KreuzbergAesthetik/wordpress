@@ -7228,3 +7228,13 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) :is(.zt-more,.ka-mehr
 }
 /* v270 Kontrast: kleine Hinweise hell mindestens 4,5:1 */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .check .ck-hint { color: #4a5a7a !important; opacity: 1 !important; }
+/* v271 Werte am Computer dunkel: wie am Handy, andere Reiter Seitenblau, gewählter Reiter und Text dunkelblau mit durchgehendem Rahmen */
+@media (min-width:701px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow>summary { background: #0f3186 !important; border: 1px solid #435ea1 !important; border-bottom-color: #435ea1 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow>summary .vrow-t { color: #e5ebf6 !important; -webkit-text-fill-color: #e5ebf6 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary { background: #0a1a46 !important; background-color: #0a1a46 !important; border-bottom-color: #0a1a46 !important; position: relative; z-index: 3; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary .vrow-t { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box .vpanel { background-color: #0a1a46 !important; border: 1px solid #435ea1 !important; border-radius: 0 0 14px 14px !important; margin-top: -1px !important; }
+}
+/* v271 Zeitleiste Startseite: Stationsnamen in Lora wie bei „Über mich" */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl .tl-front>b, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl .tl-front>b .pl { font-family: Lora,Georgia,serif !important; font-weight: 600 !important; }
