@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 266
+Version: 267
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -7167,3 +7167,5 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #tl .tl-front>.tl-wm { bottom
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #tl .tl-front>.tl-turn { top: 11px !important; right: 11px !important; bottom: auto !important; left: auto !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #tl>li.hit .tl-front>.tl-turn { opacity: .4 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] #tl .tl-front>.tl-turn, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] #tl .tl-front>.tl-turn * { color: rgb(200,210,230) !important; }
+/* v267 Inklusivität: auch hell immer in Regenbogenfarben */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .phil-box #wert-2 .vrow-ico svg path.fl { opacity: 1 !important; clip-path: none !important; }
