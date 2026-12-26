@@ -325,4 +325,4 @@ Zeile „Name |" ohne Preis ist die Kopfzeile, darunter „+ 1 ml | ab 219,-" al
 
 ## Wasserzeichen und Werte am Handy (ab 269)
 - Aufgeklappte Behandlungskarten und Longevity: Wasserzeichen bleibt oben rechts hinter dem Pfeil und läuft vor dem Text aus.
-- Werte bis 700 px: Rahmen liegt allein auf der Liste (.vlist). Geschlossene Zeilen #21376a bzw. #dfe8f7, offene Zeile samt Text #0a1a46 bzw. weiß, offene Überschrift gold bzw. grün.
+- Werte bis 700 px: Rahmen liegt allein auf der Liste (.vlist). Linie unter der offenen Überschrift. Geschlossene Zeilen #0f3186 (nicht #21376a, gefiel Manuel nicht) bzw. #dfe8f7, offene Zeile samt Text #0a1a46 bzw. weiß, offene Überschrift gold bzw. grün.
