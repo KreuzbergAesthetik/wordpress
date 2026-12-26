@@ -1081,3 +1081,22 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
     var o=!g.classList.contains('open');g.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');
   });
 })();
+
+/* Lange Texte am Handy: zwei Sätze zeigen, den Rest auf Tippen. Ohne Skript und ab 701px steht der ganze Text da. */
+window.kaMehr=function(root,sel,cb){
+  var l=(document.documentElement.lang||'de').slice(0,2),L={de:['Mehr lesen','Weniger'],en:['Read more','Show less'],es:['Leer más','Leer menos']}[l]||['Mehr lesen','Weniger'];
+  [].forEach.call(root.querySelectorAll(sel),function(p){
+    if(p.querySelector('.ka-rest'))return;
+    var t=p.textContent;if(t.length<190)return;
+    var re=/[.!?]["“”)]*\s+(?=["„¿¡]?[A-ZÄÖÜÁÉÍÓÚÑ])/g,m,n=0,cut=0;
+    while((m=re.exec(t))){if(/(^|[\s(])([A-Za-z]|Dr|ca|bzw|Mm|Nr)\.\s*$/.test(t.slice(0,m.index+m[0].length)))continue;if(++n===2){cut=m.index+m[0].length;break}}
+    if(!cut||t.length-cut<50)return;
+    var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),x,pos=0,r=document.createRange(),ok=false;
+    while((x=w.nextNode())){if(pos+x.length>cut){r.setStart(x,cut-pos);ok=true;break}pos+=x.length}
+    if(!ok)return;r.setEnd(p,p.childNodes.length);
+    var s=document.createElement('span');s.className='ka-rest';s.setAttribute('data-zu','');s.appendChild(r.extractContents());p.appendChild(s);
+    var b=document.createElement('button');b.type='button';b.className='ka-mehr';b.textContent=L[0];b.setAttribute('aria-expanded','false');p.appendChild(document.createTextNode(' '));p.appendChild(b);
+    b.addEventListener('click',function(e){e.stopPropagation();var zu=!s.hasAttribute('data-zu');if(zu)s.setAttribute('data-zu','');else s.removeAttribute('data-zu');b.textContent=L[zu?0:1];b.setAttribute('aria-expanded',zu?'false':'true');if(cb)cb();window.dispatchEvent(new Event('resize'))});
+  });
+};
+kaMehr(document,'.st-block>p,.phil-box .vrow p,.phil-box .vpanel p,.lon-box>p:not(.lon-cta)');

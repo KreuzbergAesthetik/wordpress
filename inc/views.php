@@ -305,7 +305,6 @@ function ka_view_home() {
     </div>
     <div class="lei-sum glow">
       <?php ka_zone_plate(); ?>
-      <span class="lei-ico lei-ico-a"><?php echo ka_icon( 'document' ); ?></span>
       <span class="lei-ico lei-ico-b"><?php echo ka_icon( 'bubble' ); ?></span>
       <p><?php echo ka( 'home_lei_intro' ); ?> <?php echo esc_html( ka_t( 'Bist Du unsicher, was zu Dir passt? Im interaktiven Chat tippst Du ein paar Antworten an und siehst, was für Dich in Frage kommt.' ) ); ?></p>
       <div class="lei-btns">
@@ -494,8 +493,7 @@ function ka_view_about() {
         <?php foreach ( $vals as $i => $v ) : ?>
         <details class="vrow" id="wert-<?php echo (int) $i; ?>"<?php echo 0 === $i ? ' open' : ''; ?>>
           <summary><span class="vrow-ico"><?php echo ka_icon( ka_icon_for( $v['name'] ) ); ?></span><span class="vrow-t"><?php echo esc_html( $v['name'] ); ?></span><i aria-hidden="true"></i></summary>
-          <p<?php echo ( 2 === $i || 0 === $i ) ? ' style="position:relative;isolation:isolate"' : ''; ?>><?php if ( 0 === $i ) : ?><svg class="vrow-wm vrow-wm-steth" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6h6M38 6h6M17 6v16a12 12 0 0 0 24 0V6M29 34v8a11 11 0 0 0 22 0v-6"/><circle cx="51" cy="31" r="5"/></svg>
-          <?php endif; ?><?php if ( 2 === $i ) : ?><svg class="vrow-wm vrow-wm-flag" style="position:absolute;z-index:-1;left:0;top:0;width:100%;height:100%;opacity:.13;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%);mask-image:linear-gradient(to bottom,transparent,#000 30%)" viewBox="0 0 36 24" preserveAspectRatio="none" aria-hidden="true"><path fill="#e40303" d="M0 0h36v4H0z"/><path fill="#ff8c00" d="M0 4h36v4H0z"/><path fill="#ffed00" d="M0 8h36v4H0z"/><path fill="#008026" d="M0 12h36v4H0z"/><path fill="#004dff" d="M0 16h36v4H0z"/><path fill="#750787" d="M0 20h36v4H0z"/></svg><?php endif; ?><?php echo ka_mark( esc_html( $v['text'] ) ); ?></p>
+          <p<?php echo 2 === $i ? ' style="position:relative;isolation:isolate"' : ''; ?>><?php if ( 2 === $i ) : ?><svg class="vrow-wm vrow-wm-flag" style="position:absolute;z-index:-1;left:0;top:0;width:100%;height:100%;opacity:.13;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%);mask-image:linear-gradient(to bottom,transparent,#000 30%)" viewBox="0 0 36 24" preserveAspectRatio="none" aria-hidden="true"><path fill="#e40303" d="M0 0h36v4H0z"/><path fill="#ff8c00" d="M0 4h36v4H0z"/><path fill="#ffed00" d="M0 8h36v4H0z"/><path fill="#008026" d="M0 12h36v4H0z"/><path fill="#004dff" d="M0 16h36v4H0z"/><path fill="#750787" d="M0 20h36v4H0z"/></svg><?php endif; ?><?php echo ka_mark( esc_html( $v['text'] ) ); ?></p>
           
         </details>
         <?php endforeach; ?>
@@ -611,7 +609,7 @@ function ka_view_process() {
     <div class="div step-check-div" aria-hidden="true"><span class="hgi"></span></div>
     <?php $cl_items = ka_lines( 'check_items' ); ?>
     <div class="check" id="checkliste">
-      <svg class="ka-clip" viewBox="0 0 200 260" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="26" width="156" height="222" rx="14"/><rect x="38" y="46" width="124" height="188" rx="4"/><path d="M74 26v-6a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8v6"/><rect x="66" y="22" width="68" height="26" rx="7"/><circle cx="100" cy="17" r="3.4"/><path d="M54 80l7 7 12-14M84 80h60M54 114l7 7 12-14M84 114h52M54 148l7 7 12-14M84 148h58M58 182h11M84 182h40"/><path d="M148 214l38-62 10 6-38 62-13 7z"/><path d="M182 158l10 6M145 226l3-12"/></svg>
+      
       <h3><?php echo ka( 'check_h3' ); ?></h3>
       <p><?php echo ka( 'check_intro' ); ?></p>
       <ul>

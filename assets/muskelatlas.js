@@ -290,6 +290,7 @@ function choose(id){
  if(t){
   html('h3','',t.title,mobileDetail);
   const info=makeDetail(t);mobileDetail.append(info);
+  if(window.kaMehr)kaMehr(mobileDetail,'dd',()=>placePop(t));
  }
  placePop(t);renderDisplay(t);
  requestAnimationFrame(()=>{if(getComputedStyle(list).display==='none')return;const d=t&&detailsById.get(t.id);if(!d){list.scrollTo({top:0,behavior:'smooth'});return}const lr=list.getBoundingClientRect(),rr=d.row.getBoundingClientRect();const target=list.scrollTop+(rr.top-lr.top)-(list.clientHeight/2-rr.height/2);list.scrollTo({top:Math.max(0,target),behavior:'smooth'})});

@@ -304,3 +304,8 @@ Nach dem Start von `ionos-deploy.yml` den Lauf mit `actions_list` (list_workflow
 - style.css von 1,8 MB auf rund 0,6 MB: wirkungslose und nie passende Regeln entfernt, eingebettete Sanduhr-Bilder als assets/sanduhr-*.png ausgelagert. Aussehen in 96 Zuständen verglichen.
 - Verstärker heißen jetzt `:not(#k#k…)`: jedes `#k` ist eine Gewichtsstufe (höchstens 19). Die alten Ketten `:not(#ka):not(#kb)…` nicht mehr verwenden.
 - Neue Regeln möglichst an der vorhandenen Stelle ändern statt unten anhängen.
+
+## Ruhiger (ab 266)
+- Wasserzeichen nur, wo kein Fließtext darüber liegt: weg in Checkliste, Werten (Stethoskop), Behandlungskarte der Startseite, geöffneten Preiskarten, geöffneter Longevity-Karte und am Handy in „Dein Weg".
+- Leuchten unter der Maus (`--ga`) nur auf großen Karten, .09 statt .18. Schein um die Karten halbiert. Punkte auf der Büste pulsieren dreimal statt endlos.
+- Lange Texte bis 700px: `kaMehr()` in script.js zeigt zwei Sätze und „Mehr lesen" (ab 190 Zeichen): Stationen, Werte, Longevity, Muskelatlas-Pop-up.

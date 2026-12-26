@@ -818,7 +818,7 @@ details.all > summary { text-align: center; }
   100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
 }
-.hero { box-shadow: 0 26px 54px rgba(1,34,101,.34),0 8px 16px rgba(1,34,101,.2); animation: ka-float 7s ease-in-out infinite; will-change: transform; }
+.hero { box-shadow: 0 26px 54px rgba(1,34,101,.34),0 8px 16px rgba(1,34,101,.2); animation: none; will-change: transform; }
 @media (prefers-reduced-motion:reduce) {
   .hero { animation: none; }
 }
@@ -2456,13 +2456,13 @@ html:not(.calm) .wa:focus-visible { transform: scale(1.08) !important; box-shado
 /* Ablauf & FAQ: Karten ohne Aktion bleiben ruhig, Schatten rundherum und kräftiger; „Anfrage“ ist ein Link zu Kontakt und poppt */
 .kview[data-view=ablauf] .steps li,
 .kview[data-view=ablauf] .check,
-.kview[data-view=ablauf] .faq details { box-shadow: 0 0 24px 2px rgba(1,34,101,.22),0 4px 16px rgba(1,34,101,.14) !important; }
+.kview[data-view=ablauf] .faq details { box-shadow: 0 0 24px 2px rgba(1,34,101,.11),0 4px 16px rgba(1,34,101,.14) !important; }
 .steps li.step-card { position: relative; cursor: pointer; }
 .step-cta { display: inline-flex; align-items: center; gap: .3em; margin-top: .5rem; font: 700 15px/1.3 Quicksand,"Segoe UI",system-ui,sans-serif; color: #012265; text-decoration: none; }
 .step-cta::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .step-cta .cta-arrow { display: inline-block; transition: transform .3s cubic-bezier(.25,.8,.35,1); }
 .kview[data-view=ablauf] .steps li.step-card { transition: transform .3s cubic-bezier(.25,.8,.35,1),box-shadow .3s ease !important; }
-html:not(.calm) .kview[data-view=ablauf] .steps li.step-card:hover { box-shadow: 0 0 32px 4px rgba(1,34,101,.34),0 12px 24px rgba(1,34,101,.2) !important; }
+html:not(.calm) .kview[data-view=ablauf] .steps li.step-card:hover { box-shadow: 0 0 32px 4px rgba(1,34,101,.17),0 12px 24px rgba(1,34,101,.2) !important; }
 .check li label input { transition: transform .25s cubic-bezier(.25,.8,.35,1); }
 html:not(.calm) .check li label:hover input { transform: scale(1.3); }
 .faq summary::after { transition: transform .2s,color .2s !important; }
@@ -2604,7 +2604,7 @@ html:not(.calm) .vrow>summary:hover i { scale: 1.3; }
 html:not(.never) .phil-box { box-shadow: var(--sh-ar) !important; transition: box-shadow .3s ease !important; }
 html:not(.never) .phil-box:hover { box-shadow: var(--sh-ar-h) !important; }
 html:not(.never) .vlist { transition: box-shadow .3s ease !important; }
-html:not(.never) .vlist:hover { box-shadow: 0 0 30px 6px rgba(1,34,101,.32) !important; }
+html:not(.never) .vlist:hover { box-shadow: 0 0 30px 6px rgba(1,34,101,.16) !important; }
 /* Ablaufseite: Sanduhr-Trenner zwischen Schritten und Checkliste */
 .step-check-div { margin: 2.2rem auto 0; }
 /* Ablaufseite, Anfrage-Karte: der Link „Kontakt →“ poppt selbst beim Überfahren */
@@ -2899,7 +2899,6 @@ html:not(.never) .home-page .hero-v5 .hero-act { height: calc(2.9 * var(--u)) !i
 html:not(.never) .kon-page-btns .btn.hero-main { height: 2.5rem !important; min-height: 0 !important; }
 html:not(.never) .kon-page-btns .btn.btn-wa-ico { width: 2.5rem !important; height: 2.5rem !important; }
 .lei-sum .lei-ico { width: 150px; height: 150px; bottom: -14px; }
-.lei-sum .lei-ico-a { left: 6px; }
 .lei-sum .lei-ico-b { right: 6px; }
 /* v161: Logo sitzt oben mittig, daher weniger Luft über dem Startbereich */
 @media (min-width:701px) {
@@ -3169,11 +3168,9 @@ html:not(.never) .chat-window .chat-book .ico { color: #004d17 !important; }
 html:not(.never) .hero-act svg.fillable.fill-on { color: #004d17 !important; transition: color .6s ease; }
 /* v164: Wasserzeichen in der Behandlungsübersicht größer */
 html:not(.never) .lei-sum .lei-ico { width: 200px !important; height: 200px !important; bottom: -34px !important; }
-html:not(.never) .lei-sum .lei-ico-a { left: -6px !important; }
 html:not(.never) .lei-sum .lei-ico-b { right: -6px !important; }
 @media (max-width:700px) {
   html:not(.never) .lei-sum .lei-ico { width: 130px !important; height: 130px !important; bottom: -20px !important; }
-  html:not(.never) .lei-sum .lei-ico-a { left: -14px !important; }
   html:not(.never) .lei-sum .lei-ico-b { right: -14px !important; }
 }
 /* v165: Dunkelmodus – Kopfleiste mit Verlauf (helleres Blau nach Nachtblau) und Schatten als sanftes Leuchten */
@@ -3186,11 +3183,11 @@ html:not(.never) .lei-sum .lei-ico-b { right: -6px !important; }
 :root[data-theme="dark"] .faq details,
 :root[data-theme="dark"] .steps li,
 :root[data-theme="dark"] ul.quals,
-:root[data-theme="dark"] .vlist { box-shadow: 0 0 22px 1px rgba(120,160,240,.18),0 0 6px rgba(160,190,245,.10) !important; }
+:root[data-theme="dark"] .vlist { box-shadow: 0 0 22px 1px rgba(120,160,240,.09),0 0 6px rgba(160,190,245,.10) !important; }
 :root[data-theme="dark"] .btn,
 :root[data-theme="dark"] .hero-act,
 :root[data-theme="dark"] .lei-btn,
-:root[data-theme="dark"] .chat-book { box-shadow: 0 0 14px rgba(140,175,240,.22) !important; }
+:root[data-theme="dark"] .chat-book { box-shadow: 0 0 14px rgba(140,175,240,.11) !important; }
 /* v165: Kontakt-Symbol füllt sich von oben nach unten */
 html:not(.never) .hero-act svg.fillable path.fl { opacity: 1 !important; clip-path: inset(0 0 100% 0) !important; transition: clip-path .7s ease !important; }
 html:not(.never) .hero-act svg.fillable.fill-on path.fl { clip-path: inset(0 0 0 0) !important; }
@@ -3202,13 +3199,13 @@ html:not(.never) .hero-act svg.fillable.fill-on path.fl { clip-path: inset(0 0 0
 /* v165: Dunkelmodus – alle hellen Knöpfe mit sanftem Leuchten */
 :root[data-theme="dark"] .lei-btn-main,
 :root[data-theme="dark"] .kon-page-btns .btn.hero-main:first-child,
-:root[data-theme="dark"] #wa-float { box-shadow: 0 0 18px 3px rgba(170,198,245,.38),0 0 5px rgba(220,232,250,.3) !important; }
+:root[data-theme="dark"] #wa-float { box-shadow: 0 0 18px 3px rgba(170,198,245,.19),0 0 5px rgba(220,232,250,.3) !important; }
 :root[data-theme="dark"] .lei-btn-line,
 :root[data-theme="dark"] .kon-page-btns .btn.hero-main:not(:first-child) { box-shadow: none !important; }
 /* v165: Dunkelmodus – Leiste am Anfang unsichtbar, schwebt mit dem Flug von Logo und Schriftzug ein */
 /* v165: Dunkelmodus – die Leiste schwebt von oben ein (statt nur einzublenden) */
 :root[data-theme="dark"] .mast .mastnav { background: transparent !important; border-color: transparent !important; box-shadow: none !important; isolation: isolate; }
-:root[data-theme="dark"] .mast .mastnav::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; background: linear-gradient(180deg,rgb(70,108,190) 0%,rgb(22,58,138) 55%,rgb(1,24,74) 100%); border: 1px solid rgba(229,235,246,.25); box-shadow: 0 0 22px 2px rgba(120,160,240,.28),0 0 6px rgba(160,190,245,.18); opacity: calc(.97 * var(--na,1)); transform-origin: 50% 50% !important; opacity: min(.97,calc(var(--na,1) * 3)) !important; transform: scale(calc(2.1 - 1.1 * var(--na,1)),calc(2.6 - 1.6 * var(--na,1))) !important; filter: blur(calc((1 - var(--na,1)) * 4px)) !important; }
+:root[data-theme="dark"] .mast .mastnav::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; background: linear-gradient(180deg,rgb(70,108,190) 0%,rgb(22,58,138) 55%,rgb(1,24,74) 100%); border: 1px solid rgba(229,235,246,.25); box-shadow: 0 0 22px 2px rgba(120,160,240,.14),0 0 6px rgba(160,190,245,.18); opacity: calc(.97 * var(--na,1)); transform-origin: 50% 50% !important; opacity: min(.97,calc(var(--na,1) * 3)) !important; transform: scale(calc(2.1 - 1.1 * var(--na,1)),calc(2.6 - 1.6 * var(--na,1))) !important; filter: blur(calc((1 - var(--na,1)) * 4px)) !important; }
 /* v165: Leiste zoomt aus der Nähe heran und verdichtet sich zur Mitte */
 /* v165: Zoom deutlicher – Leiste ist früh sichtbar, startet sehr groß und schrumpft auf ihre Endposition */
 :root[data-theme="dark"] .mast .mastnav { overflow: visible !important; }
@@ -3383,7 +3380,7 @@ body.home-page.wmfly .mast .wm,
 body.home-page.wmfly .mast .wmk { transition-property: opacity,background,border-color,box-shadow,color !important; }
 /* v173: Chat im neuen Design – Verlauf-Kopf mit Name (Link zu Über mich), Hinweis „Automatische Antworten“, graue Antwort-Blasen, Antwortleiste mit rundem Termin-Knopf */
 :root[data-theme]:not(.never) .chat-window { overflow: visible !important; max-width: 680px !important; box-shadow: 0 8px 26px rgba(1,34,101,.18) !important; background: #fff !important; }
-:root[data-theme="dark"]:not(.never) .chat-window { box-shadow: 0 0 22px 1px rgba(120,160,240,.2) !important; }
+:root[data-theme="dark"]:not(.never) .chat-window { box-shadow: 0 0 22px 1px rgba(120,160,240,.1) !important; }
 :root[data-theme]:not(.never) .chat-top { display: flex !important; align-items: center; gap: 1rem; padding: 1rem 1.2rem !important; border: 0 !important; position: relative; }
 :root[data-theme]:not(.never) .chat-top .cav { width: 76px !important; height: 76px !important; flex: none; box-shadow: 0 0 0 3px #fff !important; }
 :root[data-theme]:not(.never) .chat-who { display: flex !important; flex-direction: column; align-items: flex-start; gap: .15rem; min-width: 0; flex: 1; }
@@ -3473,7 +3470,7 @@ html:not(.calm) .chat-window .chat-book:hover { transform: scale(1.06); }
 :root[data-theme="dark"]:not(.never) #wa-float:hover,
 :root[data-theme="dark"]:not(.never) #wa-float:focus-visible,
 :root[data-theme="dark"]:not(.never) .btn.deep:hover,
-:root[data-theme="dark"]:not(.never) .side-contact .btn:hover { box-shadow: 0 0 20px 4px rgba(170,198,245,.45),0 0 6px rgba(220,232,250,.35) !important; }
+:root[data-theme="dark"]:not(.never) .side-contact .btn:hover { box-shadow: 0 0 20px 4px rgba(170,198,245,.225),0 0 6px rgba(220,232,250,.35) !important; }
 html:not(.calm) :root[data-theme="dark"] #wa-float:hover { transform: scale(1.06); }
 :root[data-theme="dark"]:not(.calm):not(.never) #wa-float:hover,
 :root[data-theme="dark"]:not(.calm):not(.never) .chat-window .chat-chips .cchip:hover { transform: scale(1.06); }
@@ -3566,7 +3563,7 @@ html:not(#k) .home-page .hero-v5 .hero-act { min-height: 36px !important; }
 :root[data-theme="dark"]:not(.never) .chat-top .chat-name,
 :root[data-theme="dark"]:not(.never) .chat-top small { text-shadow: 0 1px 6px rgba(1,20,70,.45); }
 /* v174 (Versuch): Behandlungskarten im Dunkelmodus heller und klarer vom Hintergrund abgesetzt – hellere Blaufläche, deutlicherer Rand, sanfter Halo */
-:root[data-theme="dark"] article.grp { background: linear-gradient(180deg,#1a45a6 0%,#123a98 100%) !important; box-shadow: 0 0 28px 2px rgba(110,150,235,.22) !important; }
+:root[data-theme="dark"] article.grp { background: linear-gradient(180deg,#1a45a6 0%,#123a98 100%) !important; box-shadow: 0 0 28px 2px rgba(110,150,235,.11) !important; }
 :root[data-theme="dark"] .grp .subgrp small.ex,
 :root[data-theme="dark"] .grp .subgrp s,
 :root[data-theme="dark"] .grp .pk-note,
@@ -3623,7 +3620,7 @@ html:not(#k) .contact-div { padding-top: 25px !important; padding-bottom: 12px !
   .home-page :is(section,div):has(.hero-vals)+.divwrap { margin-top: calc(-20px + 1.8 * var(--u)); }
 }
 /* Dunkelmodus: Behandlungsübersicht (Startseite) sowie Impressum und Datenschutz im selben helleren Blau wie die Behandlungskarten */
-html:not(#k)[data-theme="dark"] :is(.lei-sum,article.legal-card) { background: linear-gradient(180deg,#1a45a6 0%,#123a98 100%) !important; border: 1px solid rgba(170,198,245,.4) !important; box-shadow: 0 0 28px 2px rgba(110,150,235,.22) !important; }
+html:not(#k)[data-theme="dark"] :is(.lei-sum,article.legal-card) { background: linear-gradient(180deg,#1a45a6 0%,#123a98 100%) !important; border: 1px solid rgba(170,198,245,.4) !important; box-shadow: 0 0 28px 2px rgba(110,150,235,.11) !important; }
 /* v176: Ablauf (Startseite und Ablauf-Seite) – die anklickbare erste Karte („Anfrage") bekommt beim Überfahren einen deutlich dunkleren Schatten (dunkel: stärkeren Halo) und poppt leicht; alle Karten poppen einmal, wenn sich ihr Punkt füllt (wie die Zeitleiste auf der Startseite) */
 @keyframes ka-cardpop {
   0% { scale: 1; }
@@ -3632,8 +3629,8 @@ html:not(#k)[data-theme="dark"] :is(.lei-sum,article.legal-card) { background: l
 }
 html:not(.calm):not(#k) :is(#ablauf,.sum-abl) .steps li { transition: transform .3s cubic-bezier(.25,.8,.35,1),box-shadow .3s ease,scale .3s cubic-bezier(.25,.8,.35,1) !important; }
 html:not(.calm):not(#k) :is(#ablauf,.sum-abl) .steps li.st-hit { animation: ka-cardpop .5s cubic-bezier(.25,.8,.35,1) 1; }
-html:not(#k):not([data-theme="dark"]) :is(#ablauf,.sum-abl) .steps li.step-card:hover { box-shadow: 0 0 30px 4px rgba(1,34,101,.34),0 8px 22px rgba(1,34,101,.26) !important; }
-html:not(#k)[data-theme="dark"] :is(#ablauf,.sum-abl) .steps li.step-card:hover { box-shadow: 0 0 34px 5px rgba(130,170,245,.5),0 0 10px rgba(170,198,250,.35) !important; }
+html:not(#k):not([data-theme="dark"]) :is(#ablauf,.sum-abl) .steps li.step-card:hover { box-shadow: 0 0 30px 4px rgba(1,34,101,.17),0 8px 22px rgba(1,34,101,.26) !important; }
+html:not(#k)[data-theme="dark"] :is(#ablauf,.sum-abl) .steps li.step-card:hover { box-shadow: 0 0 34px 5px rgba(130,170,245,.25),0 0 10px rgba(170,198,250,.35) !important; }
 /* v177: Kontaktband – der runde WhatsApp-Knopf genau umgekehrt: nicht weiß hinterlegt, sondern nur ein Ring (hell dunkelblau, dunkel hellgrau-blau) mit weißem Symbol */
 html:not(#k) section.sum-kon p.sum-contact .btn.btn-wa-ico { border: 2px solid #c5d1e3 !important; box-shadow: none !important; }
 html:not(#k) section.sum-kon p.sum-contact .btn.btn-wa-ico :is(svg,.ico) { color: #fff !important; }
@@ -3658,7 +3655,7 @@ html.calm:not(#k) :is(#ablauf,.sum-abl) .steps li::before { background-size: 100
 /* v177: Startseite – „Hier geht's weiter zu: Behandlungen" gehört zum Ablauf darüber (nur noch ca. 44 px unter den Karten statt ca. 100 px) und hat unten Luft zum Trenner */
 .view-home .next-link { margin-top: calc(2.6rem - 55px) !important; padding-bottom: 24px !important; }
 /* v177: Über mich im Dunkelmodus – Qualifikationen und „Philosophie und Werte" im selben helleren Blau wie die übrigen Karten; die Haken der Qualifikationen in Mintgrün (vorher dunkelgrün und kaum zu sehen) */
-html:not(#k)[data-theme="dark"] :is(ul.quals,.phil-box) { background: linear-gradient(180deg,#1a45a6 0%,#123a98 100%) !important; border: 1px solid rgba(170,198,245,.4) !important; box-shadow: 0 0 28px 2px rgba(110,150,235,.22) !important; }
+html:not(#k)[data-theme="dark"] :is(ul.quals,.phil-box) { background: linear-gradient(180deg,#1a45a6 0%,#123a98 100%) !important; border: 1px solid rgba(170,198,245,.4) !important; box-shadow: 0 0 28px 2px rgba(110,150,235,.11) !important; }
 html:not(#k)[data-theme="dark"] ul.quals svg path { stroke: currentColor; }
 /* v178: Kontaktband – E-Mail und Formular genau umgekehrt: durchsichtig mit weißem Rand, weiße Schrift und weiße Symbole; der runde WhatsApp-Knopf ebenfalls mit weißem Rand und weißem Symbol. Beim Überfahren poppen sie nur, ohne sich zu füllen. */
 html:not(#k) section.sum-kon p.sum-contact .btn { background: transparent !important; border: 1.5px solid #fff !important; color: #fff !important; box-shadow: none !important; }
@@ -3802,7 +3799,7 @@ html:not(#k)[data-theme="dark"] .vrow-ico svg { padding: .28em !important; }
 /* v181: Dunkelmodus – die kleinen Überschriften über den Behandlungskategorien (z. B. „Falten, Schwitzen, Kontur") als dunkelgrüne Pillen wie im Chat */
 html:not(#k)[data-theme="dark"] .grp .tag { display: inline-block !important; width: auto !important; padding: .22rem .7rem !important; border-radius: 999px !important; background: rgba(14,66,48,.92) !important; color: #cfe9da !important; border: 1px solid rgba(127,181,140,.45) !important; line-height: 1.3 !important; margin-bottom: .45rem !important; }
 /* v181: Dunkelmodus – Ablauf-Karten (Startseite und Ablauf-Seite) im helleren Blau der übrigen Karten, damit sie sich vom Hintergrund lösen */
-html:not(#k)[data-theme="dark"] :is(#ablauf,.sum-abl) .steps li { background: linear-gradient(180deg,#1a45a6 0%,#123a98 100%) !important; border: 1px solid rgba(170,198,245,.4) !important; box-shadow: 0 0 24px 1px rgba(110,150,235,.2) !important; }
+html:not(#k)[data-theme="dark"] :is(#ablauf,.sum-abl) .steps li { background: linear-gradient(180deg,#1a45a6 0%,#123a98 100%) !important; border: 1px solid rgba(170,198,245,.4) !important; box-shadow: 0 0 24px 1px rgba(110,150,235,.1) !important; }
 /* v181: Über mich Handy – Originalfoto, Kopf mittig auf dem Bildschirm (Foto leicht nach rechts geschoben, damit der Kopf in der Mitte sitzt), keine ausgeblendete rechte Kante */
 @media (max-width:700px) {
   #ueber-mich img.portrait { transform: translateX(4.4%) !important; width: 92% !important; }
@@ -3823,7 +3820,7 @@ html:not(#k):not([data-theme="dark"]) .kview[data-view=ueber-mich] section .phil
   html:not(#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box .vrow { box-shadow: none !important; }
 }
 /* Dunkelmodus: Checkliste und Fragen auf der Ablauf-Seite im helleren Blau wie die übrigen Karten */
-html:not(#k)[data-theme="dark"] :is(.check,.faq details) { background: linear-gradient(180deg,#1a45a6 0%,#123a98 100%) !important; border: 1px solid rgba(170,198,245,.4) !important; box-shadow: 0 0 24px 1px rgba(110,150,235,.2) !important; }
+html:not(#k)[data-theme="dark"] :is(.check,.faq details) { background: linear-gradient(180deg,#1a45a6 0%,#123a98 100%) !important; border: 1px solid rgba(170,198,245,.4) !important; box-shadow: 0 0 24px 1px rgba(110,150,235,.1) !important; }
 /* v183: Über mich – letzte Station der Zeitleiste ist das Praxis-Logo mit Sanduhr, die sich gegen den Uhrzeigersinn dreht, sobald die Station erreicht ist */
 .about-tl-node .wmk.wmk-node { position: relative; left: auto; top: auto; width: 25px; height: 25px; transform: none !important; will-change: auto; flex: none; color: inherit; transition: color .5s ease; }
 .about-tl-node .wmk.wmk-node .lg-f { transition: transform .9s cubic-bezier(.65,0,.3,1); }
@@ -4031,7 +4028,7 @@ html:not(#k):not(.calm)[data-theme="dark"] :is(article.grp,article.legal-card,ul
 /* v186: Wasserzeichen der Behandlungskarten: größer, rechts angeschnitten und hinter der Tabelle (scheint durch die Tabellenflächen) */
 /* v186: Wasserzeichen der Behandlungskarten – je Karte ein eigenes Linien-Motiv (Tropfen, Welle, Blatt, Schichten) statt Praxislogo, angeschnitten an wechselnden Positionen */
 /* v186: Leuchteffekt der Maus auf den dunkelblauen Karten deutlich zurückgenommen */
-html[data-theme="dark"] :is(article.grp,article.legal-card,ul.quals,.phil-box,#ablauf .steps li,.sum-abl .steps li,.check,.faq details):hover { --ga: .16; }
+html[data-theme="dark"] :is(article.grp,article.legal-card,.phil-box):hover { --ga: .09; }
 html:not(#k)[data-theme="dark"] .glow:hover::after,
 html:not(#k)[data-theme="dark"] .glow:active::after { opacity: .4; }
 /* v186: Wasserzeichen als gefüllte, auslaufende Pinselstriche (Gesicht mit Funken, Auge, Körperlinie, Paket mit Blatt) */
@@ -4373,8 +4370,6 @@ article.grp.deep .grp-sym { color: #fff; }
 :root[data-theme="dark"] .faq summary .faq-ico { background: rgba(255,255,255,.12); color: #dfe9fb; }
 .check { isolation: isolate; }
 .check>* { position: relative; z-index: 1; }
-.check::after { content: ""; position: absolute; right: -24px; bottom: -30px; width: 230px; height: 230px; z-index: 0; pointer-events: none; opacity: .14; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23012265' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'><path d='M9 4h6v3H9zM7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1M9 14l2 2 4-4'/></svg>") center/contain no-repeat; }
-:root[data-theme="dark"] .check::after { filter: invert(1); opacity: .12; }
 article.grp td.pr,
 article.grp td:last-child:not(.pr-note),
 .cprices td:last-child { font-family: Lora,Georgia,serif !important; font-size: 1rem !important; font-variant-numeric: lining-nums tabular-nums; }
@@ -4388,15 +4383,12 @@ article.grp tr.row-sub td.pr { font-size: .9rem !important; }
 .vlist .vrow>* { position: relative; z-index: 1; }
 .vlist .vrow>.vrow-wm { position: absolute; z-index: 0; right: -14px; bottom: -14px; width: 150px; height: auto; pointer-events: none; display: none; }
 .vlist .vrow[open]>.vrow-wm { display: block; }
-.vlist .vrow-wm-steth { height: 150px; color: #012265; opacity: .1; }
-.vlist .vrow[open]>.vrow-wm-steth { animation: ka-wm .35s cubic-bezier(.25,.8,.35,1); }
 @keyframes ka-wm {
   from { opacity: 0; }
 }
 /* Regenbogenflagge als Hintergrund der Texterklärung */
 .vlist .vrow p { position: relative; }
 .vlist .vrow p>.vrow-wm-flag { position: absolute; z-index: -1; left: 0; top: 0; width: 100%; height: 100%; right: auto; bottom: auto; display: block; opacity: .13; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom,transparent,#000 30%); mask-image: linear-gradient(to bottom,transparent,#000 30%); }
-:root[data-theme="dark"] .vlist .vrow-wm-steth { color: #fff; opacity: .12; }
 :root[data-theme="dark"] .vlist .vrow p>.vrow-wm-flag { opacity: .34 !important; }
 /* Notizen: Wasserzeichen in den Behandlungskarten sichtbar (Unterboxen durchscheinend), Tabellen kräftiger */
 html:not(#k) article.grp table td { color: #012265 !important; opacity: 1; }
@@ -4619,7 +4611,7 @@ html:not(#k) ul.ka-gal { list-style: none; grid-template-columns: repeat(5,1fr);
 html:not(#k) ul.ka-gal>li { margin: 0; padding: 0; overflow: hidden; }
 html:not(#k) .ka-gal-img { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; }
 html:not(#k) .ka-gal-t { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem .8rem .6rem; color: #fff; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; background: linear-gradient(180deg,transparent,rgba(1,24,78,.72)); }
-:root[data-theme="dark"] ul.ka-gal>li { box-shadow: 0 0 22px 1px rgba(110,150,235,.2); }
+:root[data-theme="dark"] ul.ka-gal>li { box-shadow: 0 0 22px 1px rgba(110,150,235,.1); }
 @media (max-width:700px) {
   html:not(#k) ul.ka-gal { scroll-snap-type: x mandatory; scroll-padding-left: 20px; gap: 10px; scrollbar-width: none; }
   html:not(#k) ul.ka-gal::-webkit-scrollbar { display: none; }
@@ -4874,10 +4866,6 @@ body.intro-seq .h6-hello { animation: h6-in .9s .1s backwards; }
 /* ===== Erstgespräch-Liste: blasses Klemmbrett, PDF und Online-Formular ===== */
 html:not(#k) .check { position: relative; overflow: hidden; }
 html:not(#k) .check>*:not(.ka-clip) { position: relative; z-index: 1; }
-html:not(#k) svg.ka-clip { position: absolute; right: -18px; top: 18px; width: 230px; height: auto; color: #012265; opacity: .07; z-index: 0; transform: rotate(6deg); pointer-events: none; }
-@media (max-width:700px) {
-  html:not(#k) svg.ka-clip { width: 170px; right: -30px; top: 8px; }
-}
 html:not(#k) .ck-acts { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
 html:not(#k) .ck-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.2rem; border-radius: 999px; font-size: .92rem; border: 1px solid #012265; background: transparent; color: #012265; cursor: pointer; text-decoration: none; width: auto; height: auto; min-height: 0; }
 html:not(#k) .ck-btn.ck-dl { background: #012265; color: #fff; }
@@ -5163,7 +5151,7 @@ html:not(#k)[data-theme="dark"] .zt-fig { filter: drop-shadow(0 18px 24px rgba(0
 html:not(#k) .zt-img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(180deg,#000 82%,transparent 99%); mask-image: linear-gradient(180deg,#000 82%,transparent 99%); }
 html:not(#k) .zt-dot { position: absolute; left: var(--x); top: var(--y); z-index: 2; width: 34px; height: 34px; margin: -17px 0 0 -17px; padding: 0; border: 0; background: none; cursor: pointer; }
 html:not(#k) .zt-dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; border: 2.5px solid #012265; box-shadow: 0 0 0 0 rgba(255,255,255,.7); }
-html:not(.calm) .zt-dot::before { animation: zt-pulse 2.6s ease-out infinite; }
+html:not(.calm) .zt-dot::before { animation: zt-pulse 2.6s ease-out 3; }
 @keyframes zt-pulse {
   0% { box-shadow: 0 0 0 0 rgba(255,255,255,.75); }
   70%,
@@ -5270,19 +5258,7 @@ html:not(#k) .zt-pop { min-width: min-content; }
   html:not(#k)[data-theme="dark"] .hero6 .h6-tag { font-size: .6rem; }
 }
 /* v220 Stethoskop-Wasserzeichen: ganz sichtbar, innerhalb der Textfläche */
-.vlist .vrow p>.vrow-wm-steth { position: absolute; z-index: -1; right: 18px; top: 50%; bottom: auto; left: auto; width: 92px; height: 92px; transform: translateY(-50%); display: block; opacity: .1; }
-:root[data-theme="dark"] .vlist .vrow p>.vrow-wm-steth { opacity: .14; }
-@media (max-width:700px) {
-  .vlist .vrow p>.vrow-wm-steth { width: 72px; height: 72px; right: 10px; }
-}
-.vlist .vrow p>svg.vrow-wm-steth { width: 92px !important; height: 92px !important; max-width: 92px !important; max-height: 92px !important; position: absolute !important; right: 18px !important; top: 50% !important; left: auto !important; transform: translateY(-50%) !important; margin: 0 !important; }
-@media (max-width:700px) {
-  .vlist .vrow p>svg.vrow-wm-steth { width: 72px !important; height: 72px !important; max-width: 72px !important; max-height: 72px !important; right: 10px !important; }
-}
 .vpanel p { position: relative; isolation: isolate; }
-.vpanel p>svg.vrow-wm-steth { position: absolute !important; z-index: -1; top: 50% !important; left: auto !important; bottom: auto !important; transform: translateY(-50%) !important; opacity: .1; color: #012265; pointer-events: none; display: block; }
-:root[data-theme="dark"] .vpanel p>svg.vrow-wm-steth { color: #fff; opacity: .14; }
-.vpanel p>svg.vrow-wm-steth { width: 60px !important; height: 60px !important; right: 26px !important; }
 /* v220 Stationsüberschriften: hell dunkelgrün, dunkel als Pille */
 .st-h,
 .st-block.on .st-h { color: #004d17 !important; }
@@ -5395,7 +5371,7 @@ html:not(#k) body.intro-seq .hero6 .h6-brand { transition: none !important; }
 }
 html:not(#k):not(.calm) .zt-item:not(.on) .zt-dot::before { animation: none; }
 html:not(#k) .zt-dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,255,255,.5) 38%,rgba(255,255,255,0) 72%); z-index: -1; pointer-events: none; opacity: 0; }
-html:not(.calm) .zt-item:not(.on) .zt-dot::after { animation: zt-halo 2.2s ease-out infinite; }
+html:not(.calm) .zt-item:not(.on) .zt-dot::after { animation: zt-halo 2.2s ease-out 3; }
 /* v220 Logo-Ring und Büste exakt auf einer Mittellinie: Ringmitte fest auf 50 % der Büstenfläche (die Bildachse liegt dort), statt per Skript gemessen */
 html:not(#k#k) .hero6 .h6-bust::before,
 html:not(#k#k) .hero6 .h6-bust::after { left: 50%; }
@@ -6003,7 +5979,6 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-vals svg.
 /* Kontakt-Icon im Dunkelmodus sichtbar (Grün auf Dunkelblau) */
 /* Philosophie als Reiter (breit): nicht gewählte Reiter abgesetzt wie im Hellmodus */
 /* Checkliste: Klemmbrett-Wasserzeichen auch im Dunkelmodus sichtbar */
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .check svg.ka-clip { color: #fff !important; opacity: .09 !important; }
 /* Gleicher-Tag-Rahmen im Dunkelmodus sichtbar grün */
 /* Rubriken über den Behandlungskarten: auch im Dunkelmodus grüne Schrift ohne Pille, wie im Hellmodus */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] article.grp .tag svg,
@@ -6121,8 +6096,8 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] section.sum-kon p.sum-co
 /* Muskelatlas: Schild über der Karte, Karte im Stil der Behandlungskarten, Pfeil-Knopf */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k) .atlas-sec .atlas-card { padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k) .atlas-sec .atlas-pillwrap { position: static !important; transform: none !important; left: auto; top: auto; width: auto !important; display: flex; justify-content: center; margin: 0 0 16px; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k) .atlas-sec .atlas-body { border: 1px solid rgba(1,34,101,.32); background: linear-gradient(#e3ebf9 0%,#eef3fc 30%,#f8fafe 65%,#fff 100%); box-shadow: 0 0 16px 1px rgba(1,34,101,.12),0 4px 12px rgba(1,34,101,.08); padding: 20px 14px 10px; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .atlas-sec .atlas-body { box-shadow: 0 0 28px 2px rgba(110,150,235,.22); }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k) .atlas-sec .atlas-body { border: 1px solid rgba(1,34,101,.32); background: linear-gradient(#e3ebf9 0%,#eef3fc 30%,#f8fafe 65%,#fff 100%); box-shadow: 0 0 16px 1px rgba(1,34,101,.06),0 4px 12px rgba(1,34,101,.08); padding: 20px 14px 10px; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .atlas-sec .atlas-body { box-shadow: 0 0 28px 2px rgba(110,150,235,.11); }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-layout { background: none !important; box-shadow: none !important; padding-top: 0 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-footer { border-top: 0 !important; padding-top: 0 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-legend:not(:has(.kafix-reset:not([hidden]))) { display: none; }
@@ -6241,7 +6216,7 @@ html:not(#k#k#k#k#k#k#k#k#k) .sum-hello .h7-vals { margin-top: 14px; gap: 10px; 
 html:not(#k#k#k#k#k#k#k#k#k#k) .sum-hello .h7-vals li { display: flex; border-radius: 16px !important; }
 html:not(#k#k#k#k#k#k#k#k#k) .sum-hello .h7-vals li .hv-link { flex-direction: column; align-items: center; width: 100%; text-align: center; }
 html:not(#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .sum-hello .h7-vals li { background: linear-gradient(180deg,#e3ebf9,#fff) !important; border: 1px solid rgba(1,34,101,.32) !important; box-shadow: 0 8px 20px rgba(1,34,101,.1) !important; }
-html:not(#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-vals li { background: #0a1a46 !important; border: 1px solid rgba(223,231,248,.45) !important; box-shadow: 0 0 14px rgba(120,160,240,.18) !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-vals li { background: #0a1a46 !important; border: 1px solid rgba(223,231,248,.45) !important; box-shadow: 0 0 14px rgba(120,160,240,.09) !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .sum-hello .phil-pill { color: #004d17 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-phil { background: none !important; background-color: transparent !important; background-image: none !important; border: 0 !important; box-shadow: none !important; }
 /* v257 Alle Behandlungen: Lupe links, Info rechts, kein Ein-/Ausklappen der Überschrift */
@@ -7038,28 +7013,16 @@ html:not(.calm):not(#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .sum-le
 html:not(.calm):not(#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-card::after { transition: --ga .25s ease,box-shadow .3s ease,transform .3s ease; }
 @media (hover:hover) {
   html:not(#k#k)[data-theme="dark"] article.grp:hover,
-  html:not(#k#k)[data-theme="dark"] article.grp .subgrp:hover,
   html:not(#k#k)[data-theme="dark"] .lon-box:hover,
   html:not(#k#k)[data-theme="dark"] .legal-card:hover,
   html:not(#k#k)[data-theme="dark"] .phil-box:hover,
-  html:not(#k#k)[data-theme="dark"] .phil-box .vpanel:hover,
-  html:not(#k#k)[data-theme="dark"] .check:hover,
-  html:not(#k#k)[data-theme="dark"] ul.quals:hover,
-  html:not(#k#k)[data-theme="dark"] form#contact-form:hover,
-  html:not(#k#k)[data-theme="dark"] .steps>li:hover,
   html:not(#k#k)[data-theme="dark"] .atlas-body:hover,
-  html:not(#k#k)[data-theme="dark"] .kafix-display:hover,
-  html:not(#k#k)[data-theme="dark"] .faq details:hover,
-  html:not(#k#k)[data-theme="dark"] .chat-window:hover,
-  html:not(#k#k)[data-theme="dark"] .tl-front:hover,
-  html:not(#k#k)[data-theme="dark"] .tl-back:hover,
   html:not(#k#k)[data-theme="dark"] .hero6 .h6-card:hover,
   html:not(#k#k)[data-theme="dark"] .sum-lei .lei-sum:hover,
   html:not([data-theme="dark"]) .sum-lei .lei-sum:hover,
-  html:not([data-theme="dark"]) .hero6 .h6-card:hover::after { --ga: .18; }
+  html:not([data-theme="dark"]) .hero6 .h6-card:hover::after { --ga: .09; }
 }
 /* v264 Behandlungskarte Startseite: Wasserzeichen mittig hinter der Büste, kräftigerer Schein, Knöpfe immer nebeneinander */
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum .lei-ico-a { grid-column: auto !important; grid-row: auto !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum>.lei-btns { flex-wrap: nowrap !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum>.lei-btns .lei-btn { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; max-width: 11.5rem !important; padding-left: .6em !important; padding-right: .6em !important; white-space: nowrap !important; }
 @media (min-width:701px) {
@@ -7116,16 +7079,10 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .lon-box p.l
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .lon-box p.lon-cta { color: #152b50 !important; -webkit-text-fill-color: #152b50 !important; opacity: 1 !important; }
 /* v264 Behandlungskarte: ein Wasserzeichen (Liste) unten rechts hinter dem Text, nichts mehr hinter der Büste.
    Am Handy dient .lei-ico-b als Farbfläche der Textseite, damit das Zeichen zwischen Fläche und Text liegt. */
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum .lei-ico-a { left: auto !important; top: auto !important; right: -14px !important; bottom: -24px !important; width: 210px !important; height: 210px !important; transform: none !important; z-index: 1 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum .lei-ico-b { display: none !important; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-lei .lei-sum .lei-ico-a { opacity: .14 !important; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-lei .lei-sum .lei-ico-a svg { color: #6f7682 !important; stroke: #6f7682 !important; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .sum-lei .lei-sum .lei-ico-a { opacity: .14 !important; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .sum-lei .lei-sum .lei-ico-a svg { color: #b4bac4 !important; stroke: #b4bac4 !important; }
 @media (max-width:700px) {
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum>p,
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum>.lei-btns { background: transparent !important; }
-  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum .lei-ico-a { width: 180px !important; height: 180px !important; right: -12px !important; bottom: -18px !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum .lei-ico-b { display: block !important; left: 0 !important; right: 0 !important; top: 384px !important; bottom: 0 !important; width: auto !important; height: auto !important; transform: none !important; opacity: 1 !important; z-index: 0 !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum .lei-ico-b svg { display: none !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-lei .lei-sum .lei-ico-b { background: #fff !important; opacity: 1 !important; }
@@ -7134,3 +7091,14 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .sum-l
 /* v266 Grüne Karten gedämpft (#18322b); Preistabellen als Ausschnitt, durch den der Seitenhintergrund scheint */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] #leistungen .grp .subgrp { background-color: #21376a !important; border: 0 !important; box-shadow: inset 0 3px 9px rgba(0,0,0,.38),inset 0 -1px 0 rgba(255,255,255,.07) !important; }
 html:not(#k#k#k#k#k)[data-theme="dark"] #leistungen .grp .subgrp::before { display: none !important; }
+/* v266 Wasserzeichen nur, wo kein Fließtext darüber liegt */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) article.grp.open>.grp-sym,
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .lon-box.lon-services.open .lon-wm { display: none !important; }
+/* v266 Lange Texte am Handy: zwei Sätze, Rest auf Tippen (ka-mehr in script.js) */
+.ka-mehr { display: none; }
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .steps.steps li .sico { display: none !important; }
+  .ka-rest[data-zu] { display: none; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) button.ka-mehr { display: inline; margin: 0; padding: 0; min-height: 0; border: 0; background: none; font: inherit; line-height: inherit; letter-spacing: inherit; font-style: normal; font-weight: 600; color: #004d17 !important; -webkit-text-fill-color: #004d17 !important; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] button.ka-mehr { color: #e2b64c !important; -webkit-text-fill-color: #e2b64c !important; }
+}
