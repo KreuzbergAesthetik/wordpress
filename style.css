@@ -7249,3 +7249,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl .tl-front>b,
 @media (min-width:701px) {
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum>p, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum>:is(.sum-btns,.lei-btns,.btns,.sum-more) { margin-left: 19px !important; margin-right: 6px !important; }
 }
+/* v271 Behandlungskarte 560–700px: Text ohne Höchstbreite links, sondern über die ganze Textseite mittig */
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum>p { max-width: none !important; width: auto !important; justify-self: stretch !important; padding-left: max(19.2px,calc(50% - 15.5rem)) !important; padding-right: max(19.2px,calc(50% - 15.5rem)) !important; }
+}
