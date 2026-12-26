@@ -313,3 +313,6 @@ Nach dem Start von `ionos-deploy.yml` den Lauf mit `actions_list` (list_workflow
 ## Zeitleiste Startseite (ab 266)
 - Dunkel: wartend Ring rgba(226,182,76,.4) und Symbol #8a7a4e, erreicht Gold #e2b64c. Linie am Handy senkrecht gefüllt (vorher waagerechter Verlauf).
 - script.js: Die Linie läuft dem Scrollen in höchstens 1,4 s nach, dadurch erscheinen die Schilder immer der Reihe nach. Bei „Animationen aus" sofort.
+
+## Wasserzeichen (ab 266)
+Alle Karten-Wasserzeichen haben dieselbe Farbe und Stärke: dunkel rgb(200,210,230) 20 %, hell #012265 7 % (Behandlungskarten, Longevity, Zeitleiste, Ablauf). Kein Gold. Ausnahme: Regenbogen hinter „Inklusivität", Logo im Chat und im Menü.
