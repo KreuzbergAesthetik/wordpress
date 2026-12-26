@@ -282,3 +282,9 @@ Logo (Sanduhr mit „MF“ und Schriftring) in Praxisblau. Dateien in `assets/`:
 
 ## Nach dem Veröffentlichen: Lauf selbst prüfen (Anweisung von Manuel)
 Nach dem Start von `ionos-deploy.yml` den Lauf mit `actions_list` (list_workflow_runs) selbst abfragen, bis er fertig ist. Ist er grün (success), nichts melden außer „veröffentlicht“, und kein Angebot „soll ich den Lauf prüfen?“. Nur bei Rot oder Handlungsbedarf (Fehler, Abbruch, etwas muss Manuel tun, etwa Permalinks speichern) sofort melden, mit Ursache aus dem Protokoll.
+
+## Farbregel für Schrift (Manuel, 26.12.)
+- Schrift auf Weiß: nur grün oder blau.
+- Schrift auf Blau: nur Gold oder Weiß.
+- Schrift auf Grün: nur Gold oder Weiß.
+- Gold auf Weiß gibt es nicht.
