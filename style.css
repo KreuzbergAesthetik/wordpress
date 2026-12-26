@@ -6818,7 +6818,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6
 /* v263 Behandlungskarte: Text in der weißen Hälfte mittig */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-lei .lei-sum>p { text-align: center !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-lei .lei-sum .lei-btns { justify-content: center !important; }
-/* v264 Behandlungskarten dunkler: Grün #18322b, innere Karten Dunkelblau #05164a */
+/* Karten dunkel: Dunkelblau #0a1a46, innere Karten Dunkelblau #05164a */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] article.grp .subgrp { background: rgba(5,22,74,.72) !important; }
 /* v264 VEREINHEITLICHUNG: ein Seitenhintergrund, ein Kartengrün, eine Innenfläche, zwei Rundungen (22 groß, 16 klein), ein Akzent je Modus */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .tint { background: #0f3186 !important; }
@@ -6831,7 +6831,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul.quals,
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] form#contact-form,
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .steps>li,
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .atlas-body,
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .faq details { background: #18322b !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .faq details { background: #0a1a46 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) article.grp,
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .lon-box,
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .legal-card,
@@ -6899,7 +6899,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .sum-lei
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #tl>li.ka-card:not(:last-child)>.tl-front { padding-left: 80px !important; padding-right: 80px !important; }
 }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .atlas-kick * { color: #e2b64c !important; -webkit-text-fill-color: #e2b64c !important; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .cbub:not(.me):not(.user) { background: #18322b !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .cbub:not(.me):not(.user) { background: #0a1a46 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .hero6 .h6-copy .h6-tag { padding-left: 0 !important; padding-right: 0 !important; text-indent: 0 !important; white-space: nowrap !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .search-toggle,
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .search-toggle svg { color: #012265 !important; stroke: #012265 !important; opacity: 1 !important; }
@@ -7088,7 +7088,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum .lei-ico-b { disp
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-lei .lei-sum .lei-ico-b { background: #fff !important; opacity: 1 !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .sum-lei .lei-sum .lei-ico-b { background: #0a1a46 !important; opacity: 1 !important; }
 }
-/* v266 Grüne Karten gedämpft (#18322b); Preistabellen als Ausschnitt, durch den der Seitenhintergrund scheint */
+/* v266 Preistabellen als Ausschnitt, durch den der Seitenhintergrund scheint */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] #leistungen .grp .subgrp { background-color: #21376a !important; border: 0 !important; box-shadow: inset 0 3px 9px rgba(0,0,0,.38),inset 0 -1px 0 rgba(255,255,255,.07) !important; }
 html:not(#k#k#k#k#k)[data-theme="dark"] #leistungen .grp .subgrp::before { display: none !important; }
 /* v266 Wasserzeichen nur, wo kein Fließtext darüber liegt */
@@ -7127,3 +7127,13 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>l
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl>li.ka-card>.tl-front { height: 210px !important; aspect-ratio: auto !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl>li.ka-card>.tl-front { place-content: center !important; padding-top: 16px !important; padding-bottom: 16px !important; }
 }
+/* v266 Flächen auf dunkelblauen Karten: gleiches Blau wie die Preistabellen, damit nichts mit der Karte verschmilzt */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vpanel,
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box details.vrow[open]>summary,
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .chat .crow:not(.me) .cbub,
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] form#contact-form :is(input:not([type=checkbox]),textarea) { background-color: #21376a !important; }
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vlist { background: #21376a !important; }
+}
+/* v266 Antwort des Besuchers im Chat dunkel: weiße statt dunkelblaue Schrift */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .chat .crow.me .cbub, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .chat .crow.me .cbub * { color: #fff !important; -webkit-text-fill-color: #fff !important; }
