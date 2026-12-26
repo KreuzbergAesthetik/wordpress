@@ -7236,8 +7236,6 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary .vrow-t { color: #fff !important; -webkit-text-fill-color: #fff !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box .vpanel { background-color: #0a1a46 !important; border: 1px solid #435ea1 !important; border-radius: 0 0 14px 14px !important; margin-top: -1px !important; }
 }
-/* v271 Zeitleiste Startseite: Stationsnamen in Lora wie bei „Über mich" */
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl .tl-front>b, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl .tl-front>b .pl { font-family: Lora,Georgia,serif !important; font-weight: 600 !important; }
 @media (min-width:701px) {
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary::after { content: "" !important; display: block !important; position: absolute !important; inset: auto 0 -3px 0 !important; width: auto !important; height: 4px !important; margin: 0 !important; border: 0 !important; transform: none !important; background: #0a1a46 !important; opacity: 1 !important; }
 }
@@ -7266,3 +7264,13 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-btn-main svg path.fl { fill: #012265 !important; fill-opacity: .4 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-btn-line svg path.fl { fill: #e2b64c !important; fill-opacity: .45 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-btn:is(:hover,:focus-visible) svg path:not(.fl) { animation: none !important; }
+/* v271 „… und vieles mehr" steht zweizeilig rechts neben der Schulter der Büste statt darüber */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more { left: calc(50% + 94px) !important; right: auto !important; width: 5.35em !important; white-space: normal !important; text-align: left !important; line-height: 1.25 !important; }
+@media (min-width:701px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more { left: calc(50% + 110px) !important; } }
+/* zu schmal für den Platz neben der Schulter: etwas höher neben dem Hals */
+@media (max-width:375px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more { left: calc(50% + 72px) !important; font-size: 12.5px !important; bottom: calc(-6% + 74px) !important; } }
+@media (min-width:701px) and (max-width:859px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more { left: calc(50% + 62px) !important; bottom: calc(-6% + 104px) !important; } }
+@media (min-width:701px) and (max-width:859px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more { transition: opacity .25s ease !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt:has(.zt-r .zt-dot[aria-expanded="true"]) .zt-more { opacity: 0 !important; pointer-events: none !important; }
+}
