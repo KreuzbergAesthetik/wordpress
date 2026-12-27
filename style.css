@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 271
+Version: 272
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -7294,3 +7294,31 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul
 }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(.calm) ul.ka-trust li svg :is(path.fl,path.chkw) { clip-path: inset(0 0 calc(100% - var(--p,0)*1%) 0) !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k).calm ul.ka-trust li svg :is(path.fl,path.chkw) { clip-path: none !important; }
+/* v272 Werte-Karten Startseite: Symbole wieder im grünen Kreis und selbst grün (hell dunkelgrün, auf Blau hellgrün) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-hello .h7-vals svg.ico, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-hello .h7-vals li .hv-link svg.ico { box-sizing: border-box !important; width: 56px !important; height: 56px !important; min-width: 56px !important; min-height: 56px !important; padding: 13px !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-hello .h7-vals li .hv-link { gap: 8px !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .sum-hello .h7-vals svg.ico { background: rgba(0,77,23,.10) !important; border-radius: 50% !important; color: #004d17 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .sum-hello .h7-vals li svg.ico, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .sum-hello .h7-vals li svg.ico path:not(.fl):not(.chkw) { color: #004d17 !important; stroke: #004d17 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .sum-hello .h7-vals li svg.ico:not(:has(defs)) path.fl { fill: #004d17 !important; stroke: none !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .sum-hello .h7-vals li svg.ico path.chkw { stroke: #fff !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-vals svg.ico { background: rgba(127,211,154,.14) !important; border-radius: 50% !important; color: #7fd39a !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-vals li svg.ico, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-vals li svg.ico path:not(.fl):not(.chkw) { color: #7fd39a !important; stroke: #7fd39a !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-vals li svg.ico:not(:has(defs)) path.fl { fill: #7fd39a !important; stroke: none !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-vals li svg.ico path.chkw { stroke: #0a1a46 !important; }
+.mn-dd { display: none; }
+/* v272 Kopfleiste am Computer: Unterpunkte klappen unter dem Seitennamen auf */
+@media (min-width:960px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .mast .mn-links .mn-grp { position: relative; display: inline-flex; align-items: center; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .mast .mn-links .mn-grp>a::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 6px; vertical-align: middle; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); opacity: .6; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .mast .mn-links .mn-dd { display: block; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); padding-top: 14px; z-index: 30; visibility: hidden; opacity: 0; transition: opacity .18s, visibility .18s; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .mast .mn-links .mn-dd-box { display: flex; flex-direction: column; min-width: 190px; padding: 6px; border-radius: 14px; background: #fff; border: 1px solid rgba(1,34,101,.22); box-shadow: 0 12px 28px rgba(1,34,101,.2); }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .mast .mn-links .mn-dd a { display: block; padding: 10px 14px !important; border-radius: 9px; color: #012265 !important; -webkit-text-fill-color: #012265 !important; text-decoration: none !important; line-height: 1.2 !important; text-align: left; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .mast .mn-links .mn-dd a:is(:hover,:focus-visible) { background: #e3ebf9 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .mast .mn-links .mn-dd-box { background: #0a1a46; border-color: #435ea1; box-shadow: 0 12px 28px rgba(0,6,30,.5); }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .mast .mn-links .mn-dd a { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .mast .mn-links .mn-dd a:is(:hover,:focus-visible) { background: #21376a !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .mast:not(.collapsed) .mn-links .mn-grp:is(:hover,:focus-within,.open):not(.shut) .mn-dd { visibility: visible; opacity: 1; }
+}
+@media (min-width:960px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .mast:not(.collapsed) .mastnav { overflow: visible !important; }
+}

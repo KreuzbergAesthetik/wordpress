@@ -15,6 +15,15 @@ function ka_legal_url( $slugs ) {
 	return ka_url( reset( $slugs ) );
 }
 
+/** Unterpunkte der Seiten – für die Aufklapplisten der Kopfleiste und das Seitenmenü. */
+function ka_subpages() {
+	return array(
+	  'services' => array( array( ka_t( 'Liste' ), ka_url( 'leistungen' ) . '#preisliste' ), array( ka_t( 'Chat' ), ka_url( 'leistungen' ) . '#chat-hilfe' ) ),
+	  'about'    => array( array( ka_t( 'Lebenslauf' ), ka_url( 'ueber-mich' ) ), array( ka_t( 'Philosophie & Werte' ), ka_url( 'ueber-mich' ) . '#philosophie' ) ),
+	  'process'  => array( array( ka_t( 'Ablauf' ), ka_url( 'ablauf' ) . '#ablauf' ), array( ka_t( 'Checkliste' ), ka_url( 'ablauf' ) . '#checkliste' ), array( ka_t( 'FAQ' ), ka_url( 'ablauf' ) . '#fragen' ) ),
+	);
+}
+
 /** Seitenanfang: Hinweis, Grafiken, Kopfleiste. */
 function ka_chrome() {
 	?>
@@ -41,7 +50,13 @@ function ka_chrome() {
         array( 'process', ka_url( 'ablauf' ), ka( 'abl_eyebrow' ) ),
         array( 'info', ka_url( 'info' ), esc_html( ka_t( 'Info' ) ) ),
         array( 'contact', ka_url( 'kontakt' ), ka( 'kon_eyebrow' ) ),
-      ) as $it ) : ?><a href="<?php echo esc_url( $it[1] ); ?>"<?php echo ( $ka_cur === $it[0] ) ? ' aria-current="page"' : ''; ?>><?php echo $it[2]; ?></a><?php endforeach; ?>
+      ) as $it ) :
+        $ka_dd = ka_subpages();
+        $ka_has_dd = isset( $ka_dd[ $it[0] ] );
+        if ( $ka_has_dd ) : ?><span class="mn-grp"><?php endif;
+        ?><a href="<?php echo esc_url( $it[1] ); ?>"<?php echo ( $ka_cur === $it[0] ) ? ' aria-current="page"' : ''; ?>><?php echo $it[2]; ?></a><?php
+        if ( $ka_has_dd ) : ?><span class="mn-dd"><span class="mn-dd-box"><?php foreach ( $ka_dd[ $it[0] ] as $sb ) : ?><a href="<?php echo esc_url( $sb[1] ); ?>"><?php echo esc_html( $sb[0] ); ?></a><?php endforeach; ?></span></span></span><?php endif;
+      endforeach; ?>
     </div>
     <a class="mn-cta" href="<?php echo esc_url( ka_sms_href() ); ?>" target="_blank" rel="noopener"><?php echo ka_icon( 'calendar' ); ?><span><?php echo esc_html( ka_t( 'Termin anfragen' ) ); ?></span></a>
     <button class="hb" id="hbbtn" type="button" aria-label="<?php echo esc_attr( ka_t( 'Menü öffnen' ) ); ?>" aria-expanded="false" aria-controls="navmenu"><span></span><svg class="hb-sl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h10M17 7h4M3 17h4M11 17h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
@@ -82,11 +97,7 @@ function ka_footer() {
       array( 'info', ka_url( 'info' ), esc_html( ka_t( 'Info' ) ) ),
       array( 'contact', ka_url( 'kontakt' ), ka( 'kon_eyebrow' ) ),
     );
-    $ka_sub = array(
-      'services' => array( array( ka_t( 'Liste' ), ka_url( 'leistungen' ) . '#preisliste' ), array( ka_t( 'Chat' ), ka_url( 'leistungen' ) . '#chat-hilfe' ) ),
-      'about'    => array( array( ka_t( 'Lebenslauf' ), ka_url( 'ueber-mich' ) ), array( ka_t( 'Philosophie & Werte' ), ka_url( 'ueber-mich' ) . '#philosophie' ) ),
-      'process'  => array( array( ka_t( 'Ablauf' ), ka_url( 'ablauf' ) . '#ablauf' ), array( ka_t( 'Checkliste' ), ka_url( 'ablauf' ) . '#checkliste' ), array( ka_t( 'FAQ' ), ka_url( 'ablauf' ) . '#fragen' ) ),
-    );
+    $ka_sub = ka_subpages();
     foreach ( $ka_items as $it ) :
       $ka_has_sub = isset( $ka_sub[ $it[0] ] );
       if ( $ka_has_sub ) : $ka_open = ( $ka_cur === $it[0] ); ?><div class="side-grp<?php echo $ka_open ? ' open' : ''; ?>"><?php endif; ?>
