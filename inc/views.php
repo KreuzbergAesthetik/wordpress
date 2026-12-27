@@ -17,10 +17,21 @@ function ka_legal_url( $slugs ) {
 
 /** Unterpunkte der Seiten – für die Aufklapplisten der Kopfleiste und das Seitenmenü. */
 function ka_subpages() {
+	/* Name, Adresse (beides auch im Seitenmenü), Symbol und Erklärzeile der Kopfleiste */
 	return array(
-	  'services' => array( array( ka_t( 'Liste' ), ka_url( 'leistungen' ) . '#preisliste' ), array( ka_t( 'Chat' ), ka_url( 'leistungen' ) . '#chat-hilfe' ) ),
-	  'about'    => array( array( ka_t( 'Lebenslauf' ), ka_url( 'ueber-mich' ) ), array( ka_t( 'Philosophie & Werte' ), ka_url( 'ueber-mich' ) . '#philosophie' ) ),
-	  'process'  => array( array( ka_t( 'Ablauf' ), ka_url( 'ablauf' ) . '#ablauf' ), array( ka_t( 'Checkliste' ), ka_url( 'ablauf' ) . '#checkliste' ), array( ka_t( 'FAQ' ), ka_url( 'ablauf' ) . '#fragen' ) ),
+	  'services' => array(
+	    array( ka_t( 'Liste' ), ka_url( 'leistungen' ) . '#preisliste', 'list', ka_t( 'Alle Behandlungen mit Preisen' ) ),
+	    array( ka_t( 'Chat' ), ka_url( 'leistungen' ) . '#chat-hilfe', 'bubble', ka_t( 'Finde, was zu Dir passt' ) ),
+	  ),
+	  'about' => array(
+	    array( ka_t( 'Lebenslauf' ), ka_url( 'ueber-mich' ), 'cap', ka_t( 'Mein Weg nach Kreuzberg' ) ),
+	    array( ka_t( 'Philosophie & Werte' ), ka_url( 'ueber-mich' ) . '#philosophie', 'heart', ka_t( 'Wofür ich stehe' ) ),
+	  ),
+	  'process' => array(
+	    array( ka_t( 'Ablauf' ), ka_url( 'ablauf' ) . '#ablauf', 'hourglass', ka_t( 'Schritt für Schritt zur Behandlung' ) ),
+	    array( ka_t( 'Checkliste' ), ka_url( 'ablauf' ) . '#checkliste', 'clipboard', ka_t( 'Gut vorbereitet zum Termin' ) ),
+	    array( ka_t( 'FAQ' ), ka_url( 'ablauf' ) . '#fragen', 'question', ka_t( 'Häufige Fragen' ) ),
+	  ),
 	);
 }
 
@@ -55,7 +66,7 @@ function ka_chrome() {
         $ka_has_dd = isset( $ka_dd[ $it[0] ] );
         if ( $ka_has_dd ) : ?><span class="mn-grp"><?php endif;
         ?><a href="<?php echo esc_url( $it[1] ); ?>"<?php echo ( $ka_cur === $it[0] ) ? ' aria-current="page"' : ''; ?>><?php echo $it[2]; ?></a><?php
-        if ( $ka_has_dd ) : ?><span class="mn-dd"><span class="mn-dd-box"><?php foreach ( $ka_dd[ $it[0] ] as $sb ) : ?><a href="<?php echo esc_url( $sb[1] ); ?>"><?php echo esc_html( $sb[0] ); ?></a><?php endforeach; ?></span></span></span><?php endif;
+        if ( $ka_has_dd ) : ?><span class="mn-dd"><span class="mn-dd-box"><?php foreach ( $ka_dd[ $it[0] ] as $sb ) : ?><a href="<?php echo esc_url( $sb[1] ); ?>"><span class="mn-dd-ico"><?php echo ka_icon( $sb[2] ); ?></span><span class="mn-dd-txt"><b><?php echo esc_html( $sb[0] ); ?></b><small><?php echo esc_html( $sb[3] ); ?></small></span></a><?php endforeach; ?></span></span></span><?php endif;
       endforeach; ?>
     </div>
     <a class="mn-cta" href="<?php echo esc_url( ka_sms_href() ); ?>" target="_blank" rel="noopener"><?php echo ka_icon( 'calendar' ); ?><span><?php echo esc_html( ka_t( 'Termin anfragen' ) ); ?></span></a>
