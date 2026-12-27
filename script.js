@@ -1110,3 +1110,17 @@ window.kaMehr=function(root,sel,cb){
   });
 };
 kaMehr(document,'.st-block>p,.phil-box .vrow p,.phil-box .vpanel p,.lon-box>p:not(.lon-cta)');
+
+/* Kopfleiste: Aufklapplisten. Maus und Tastatur öffnen per CSS; ohne Maus öffnet das erste Tippen die Liste, das zweite die Seite */
+(function(){
+  var g=[].slice.call(document.querySelectorAll('.mn-grp'));if(!g.length)return;
+  function close(){g.forEach(function(x){x.classList.remove('open')})}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('.mn-grp>a');
+    if(t&&window.matchMedia('(hover:none)').matches&&!t.parentNode.classList.contains('open')){e.preventDefault();close();t.parentNode.classList.add('open');return}
+    close();
+    var a=e.target.closest&&e.target.closest('.mn-grp a');
+    if(a&&e.detail){a.blur();var p=a.closest('.mn-grp');p.classList.add('shut');p.addEventListener('mouseleave',function(){p.classList.remove('shut')},{once:true})}
+  },true);
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;close();var a=document.activeElement,p=a&&a.closest&&a.closest('.mn-grp');if(p){p.classList.add('shut');p.addEventListener('focusout',function(f){if(!p.contains(f.relatedTarget))p.classList.remove('shut')})}});
+})();
