@@ -7376,3 +7376,24 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon img { positio
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-abl { right: 0; width: 110px; height: 170px; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon { right: -14px; width: 130px; }
 }
+/* v274 Startseite: der Zeitstrahl beim Ablauf ist der rieselnde Sand */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl { --sc: #16459c; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-abl { --sc: #e2b64c; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sand-neck, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sand-hill { display: block; margin: 0 auto; overflow: visible; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sand-neck { margin-bottom: -1px; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sand-hill { margin-top: -2px; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl svg .sand { fill: var(--sc); }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sand-neck .glas { fill: none; stroke: rgba(1,34,101,.42); stroke-width: 1.6; stroke-linecap: round; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-abl .sand-neck .glas { stroke: rgba(225,234,250,.6); }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sand-hill .sand { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(calc(.25 + .75 * var(--sand,1))); transition: transform .25s linear; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .intro { margin-bottom: 14px !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .steps.steps { margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 10px !important; padding-bottom: 14px !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .steps.steps::before { top: 0 !important; bottom: 0 !important; height: auto !important; width: 4px !important; margin-left: -2px !important; border-radius: 0 !important; opacity: 1 !important; background-color: var(--sc) !important; background-image: radial-gradient(circle at 30% 20%,rgba(255,255,255,.75) 0 .7px,transparent 1.2px),radial-gradient(circle at 70% 70%,rgba(255,255,255,.45) 0 .6px,transparent 1.1px) !important; background-size: 4px 11px, 4px 17px !important; background-repeat: repeat !important; -webkit-clip-path: inset(0 0 calc((1 - var(--sand,1)) * 100%) 0); clip-path: inset(0 0 calc((1 - var(--sand,1)) * 100%) 0); transition: clip-path .25s linear; animation: ka-riesel .7s linear infinite; }
+@keyframes ka-riesel { from { background-position: 0 0, 0 0; } to { background-position: 0 22px, 0 34px; } }
+@media (prefers-reduced-motion:reduce) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .steps.steps::before { animation: none; } }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .steps.steps li::before { border-color: var(--sc) !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .steps.steps li.st-hit::before { background-color: var(--sc) !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k).calm .sum-abl.sum-abl .steps.steps li::before { background-color: var(--sc) !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .steps.steps li::after { background: var(--sc) !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sand-neck .sand, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sand-hill .sand { fill: var(--sc) !important; fill-opacity: 1 !important; opacity: 1 !important; stroke: none !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sand-neck, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sand-hill { opacity: 1 !important; }

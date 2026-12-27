@@ -526,7 +526,9 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
       /* Punkte füllen sich nacheinander von oben nach unten, sobald die Liste in den Bildschirm hineinscrollt */
       var q=(vh*.75-r.top)/(vh*.55),th=n>1?.08+.92*idx/(n-1):.5,end=sy>=maxS-2;
       var lr=li.getBoundingClientRect();if(!lr.width)return;var cy=lr.top+lr.height/2;
-      li.classList.toggle('st-hit',(home?cy+idx*70:cy)<vh*(home?.6:.38)||(end&&q>0))
+      li.classList.toggle('st-hit',(home?cy+idx*70:cy)<vh*(home?.6:.38)||(end&&q>0));
+      /* Startseite: der Sandstrahl fließt mit dem Scrollen nach unten, der Hügel wächst mit */
+      if(home&&!idx)ol.parentNode.style.setProperty('--sand',(end&&q>0)?1:Math.max(0,Math.min(1,(vh*.72-r.top)/(r.height+vh*.08))).toFixed(3))
     });
   }
   function req(){if(!tick){tick=true;requestAnimationFrame(check)}}
