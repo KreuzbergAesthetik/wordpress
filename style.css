@@ -7322,3 +7322,8 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .s
 @media (min-width:960px) {
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .mast:not(.collapsed) .mastnav { overflow: visible !important; }
 }
+/* v273 Werte-Karten dunkel: Symbole dunkelgrün wie im hellen Modus, dafür auf hellgrünem Kreis */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-vals li .hv-link svg.ico { background: #dcebe2 !important; color: #004d17 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-vals li .hv-link svg.ico, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-vals li .hv-link svg.ico path:not(.fl):not(.chkw) { color: #004d17 !important; stroke: #004d17 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-vals li .hv-link svg.ico:not(:has(defs)) path.fl { fill: #004d17 !important; stroke: none !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-vals li .hv-link svg.ico path.chkw { stroke: #fff !important; }
