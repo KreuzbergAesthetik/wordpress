@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 270
+Version: 271
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -7228,3 +7228,69 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) :is(.zt-more,.ka-mehr
 }
 /* v270 Kontrast: kleine Hinweise hell mindestens 4,5:1 */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .check .ck-hint { color: #4a5a7a !important; opacity: 1 !important; }
+/* v271 Werte am Computer dunkel: wie am Handy, andere Reiter Seitenblau, gewählter Reiter und Text dunkelblau mit durchgehendem Rahmen */
+@media (min-width:701px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow>summary { background: #0f3186 !important; border: 1px solid #435ea1 !important; border-bottom-color: #435ea1 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow>summary .vrow-t { color: #e5ebf6 !important; -webkit-text-fill-color: #e5ebf6 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary { background: #0a1a46 !important; background-color: #0a1a46 !important; border-bottom-color: #0a1a46 !important; position: relative; z-index: 3; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary .vrow-t { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box .vpanel { background-color: #0a1a46 !important; border: 1px solid #435ea1 !important; border-radius: 0 0 14px 14px !important; margin-top: -1px !important; }
+}
+@media (min-width:701px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary::after { content: "" !important; display: block !important; position: absolute !important; inset: auto 0 -3px 0 !important; width: auto !important; height: 4px !important; margin: 0 !important; border: 0 !important; transform: none !important; background: #0a1a46 !important; opacity: 1 !important; }
+}
+@media (min-width:701px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow[open] { position: relative !important; z-index: 3 !important; overflow: visible !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary { overflow: visible !important; }
+}
+/* v271 Behandlungskarte Startseite: Text und Knöpfe genau in der Mitte der Textseite */
+@media (min-width:701px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum>p, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum>:is(.sum-btns,.lei-btns,.btns,.sum-more) { margin-left: 19px !important; margin-right: 6px !important; }
+}
+/* v271 Behandlungskarte 560–700px: Text ohne Höchstbreite links, sondern über die ganze Textseite mittig */
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-sum>p { max-width: none !important; width: auto !important; justify-self: stretch !important; padding-left: max(19.2px,calc(50% - 15.5rem)) !important; padding-right: max(19.2px,calc(50% - 15.5rem)) !important; }
+}
+/* v271 Startkarte: Zeile unter dem Titel ohne Striche (script.js passt den Buchstabenabstand an die Titelbreite an) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .hero6 .h6-copy .h6-tag::before, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .hero6 .h6-copy .h6-tag::after { content: none !important; display: none !important; }
+/* v271 Startkarte hochkant: Luft über dem Titel, vor den Knöpfen und darunter gleich groß; Kartenhöhe und Büste bleiben */
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .hero6 .h6-brand { margin-top: calc(var(--cw)*.076 + 6px - 3.47vw) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .hero6 .h6-actions { margin-top: calc(var(--cw)*.053 + 17.1px - 3.97vw) !important; margin-bottom: calc(7.44vw - 23.1px) !important; }
+}
+/* v271 Startkarte hell: Symbole nur Blau und Gold, kein Grün */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-btn-main svg, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-btn-main svg path:not(.fl) { color: #012265 !important; stroke: #012265 !important; --ie: #012265; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-btn-line svg, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-btn-line svg path:not(.fl) { color: #e2b64c !important; stroke: #e2b64c !important; --ie: #e2b64c; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-btn-main svg path.fl { fill: #012265 !important; fill-opacity: .4 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-btn-line svg path.fl { fill: #e2b64c !important; fill-opacity: .45 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-btn:is(:hover,:focus-visible) svg path:not(.fl) { animation: none !important; }
+/* v271 „… und vieles mehr" steht zweizeilig rechts neben der Schulter der Büste statt darüber */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more { left: calc(50% + 94px) !important; right: auto !important; width: 5.35em !important; white-space: normal !important; text-align: left !important; line-height: 1.25 !important; }
+@media (min-width:701px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more { left: calc(50% + 110px) !important; } }
+/* zu schmal für den Platz neben der Schulter: etwas höher neben dem Hals */
+@media (max-width:375px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more { left: calc(50% + 72px) !important; font-size: 12.5px !important; bottom: calc(-6% + 74px) !important; } }
+@media (min-width:701px) and (max-width:859px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more { left: calc(50% + 62px) !important; bottom: calc(-6% + 104px) !important; } }
+@media (min-width:701px) and (max-width:859px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more { transition: opacity .25s ease !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt:has(.zt-r .zt-dot[aria-expanded="true"]) .zt-more { opacity: 0 !important; pointer-events: none !important; }
+}
+/* v271 Sockel hochkant: die drei Zeilen linksbündig untereinander, als Block mittig auf der Vorderseite; Trenner immer unter dem Sockel */
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) ul.ka-trust { display: grid !important; grid-template-columns: max-content !important; justify-content: center !important; justify-items: start !important; margin-top: calc(-.2*(100vw - 36px) + max(3px,.21*(100vw - 400px))) !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) ul.ka-trust li { justify-content: flex-start !important; text-align: left !important; }
+}
+@media (max-width:700px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) ul.ka-trust+.h6-after { padding-top: calc(var(--h6ap,16px) + max(0px,.17*(100vw - 430px))) !important; } }
+/* v271 Schilder mit Haken: Umriss, füllt sich beim Scrollen deckend, Haken dann weiß. Dunkelgrün auf hellem Grund und Sockel, gold auf Blau (dunkel, breit) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) ul.ka-trust li svg, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) ul.ka-trust li svg path:not(.fl):not(.chkw) { color: #004d17 !important; stroke: #004d17 !important; opacity: 1 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) ul.ka-trust li svg path.fl { fill: #004d17 !important; fill-opacity: 1 !important; stroke: #004d17 !important; opacity: 1 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) ul.ka-trust li svg path.chkw { stroke: #fff !important; stroke-opacity: 1 !important; opacity: 1 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul.ka-trust li svg, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul.ka-trust li svg path:not(.fl):not(.chkw) { color: #e2b64c !important; stroke: #e2b64c !important; opacity: 1 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul.ka-trust li svg path.fl { fill: #e2b64c !important; fill-opacity: 1 !important; stroke: #e2b64c !important; opacity: 1 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul.ka-trust li svg path.chkw { stroke: #fff !important; stroke-opacity: 1 !important; opacity: 1 !important; }
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul.ka-trust li svg,   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul.ka-trust li svg path:not(.fl):not(.chkw) { color: #004d17 !important; stroke: #004d17 !important; opacity: 1 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul.ka-trust li svg path.fl { fill: #004d17 !important; fill-opacity: 1 !important; stroke: #004d17 !important; opacity: 1 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] ul.ka-trust li svg path.chkw { stroke: #fff !important; stroke-opacity: 1 !important; opacity: 1 !important; }
+}
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(.calm) ul.ka-trust li svg :is(path.fl,path.chkw) { clip-path: inset(0 0 calc(100% - var(--p,0)*1%) 0) !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k).calm ul.ka-trust li svg :is(path.fl,path.chkw) { clip-path: none !important; }
