@@ -400,13 +400,13 @@ function ka_view_home() {
       <p class="eyebrow"><a class="eyebrow-link" href="<?php echo esc_url( ka_url( 'ablauf' ) ); ?>"><?php echo ka( 'abl_eyebrow' ); ?></a></p>
       <h2 id="sum-abl-h"><?php echo ka( 'abl_h2' ); ?></h2>
     </div>
-    <svg class="sand-neck" viewBox="0 0 80 52" width="80" height="52" aria-hidden="true" focusable="false"><path class="sand" d="M17 8 Q40 14 63 8 C58 24 46 32 41.5 42 L40 46 L38.5 42 C34 32 22 24 17 8Z"/><path class="glas" d="M9 0 C11 22 33 32 37.5 45 L38 52 M71 0 C69 22 47 32 42.5 45 L42 52"/></svg>
+    <img class="sand-neck" src="<?php echo esc_url( get_theme_file_uri( 'assets/sand-hals.webp' ) ); ?>" width="360" height="291" alt="" aria-hidden="true">
     <ol class="steps">
       <?php $si = array( 'bubble', 'talk', 'clipboard', 'document' ); foreach ( $steps as $i => $s ) : ?>
       <li<?php echo 0 === $i ? ' class="step-card"' : ''; ?>><span class="sico"><?php echo ka_icon( $si[ $i % count( $si ) ] ); ?></span><h3><?php $t = trim( preg_replace( '/^.*(?:&|\s[yY]\s)\s*/u', '', str_replace( "\xC2\xAD", '', $s[0] ) ) ); $t = esc_html( mb_strtoupper( mb_substr( $t, 0, 1 ) ) . mb_substr( $t, 1 ) ); echo ( 0 === $i ) ? '<a class="step-link" href="' . esc_url( ka_url( 'kontakt' ) ) . '"><span class="sl-t"><span class="sl-a">' . $t . '</span><span class="sl-k" aria-hidden="true">' . esc_html( ka_t( 'Kontakt' ) ) . '</span></span> <span class="cta-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a>' : $t; ?></h3><p><?php echo esc_html( $s[1] ); ?></p></li>
       <?php endforeach; ?>
     </ol>
-    <svg class="sand-hill" viewBox="0 0 120 34" width="120" height="34" aria-hidden="true" focusable="false"><path class="sand" d="M6 30 C30 28 46 12 56 3 Q60 0 64 3 C74 12 90 28 114 30 Q60 36 6 30Z"/></svg>
+    <img class="sand-hill" src="<?php echo esc_url( get_theme_file_uri( 'assets/sand-huegel.webp' ) ); ?>" width="360" height="116" alt="" aria-hidden="true">
   </div>
 </section>
 
