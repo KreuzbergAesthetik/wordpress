@@ -48,7 +48,7 @@ function ka_atlas() {
     <button type="button" class="kafix-ibtn kafix-footbtn tinfo-btn" aria-expanded="false" aria-controls="kafix-footer-txt" aria-label="Hinweise"><i aria-hidden="true">i</i></button>
     <div id="kafix-footer-txt" class="tinfo-pop kafix-infopop" hidden>
     <button type="button" class="tinfo-x kafix-infox" aria-label="Schließen">×</button>
-    <p class="tinfo-what"><span>Reine Information zur Anatomie. Das ist keine Behandlungsempfehlung und kein Angebot.</span> <span>Dieser Atlas dient der allgemeinen Information über Anatomie und Funktion der Gesichtsmuskeln und zeigt sie vereinfacht. Er ist keine Werbung für eine Behandlung und ersetzt keine ärztliche Beratung.</span></p>
+    <p class="tinfo-what"><span>Schematische Darstellung der Gesichtsmuskeln, ohne Anspruch auf Vollständigkeit.</span> <span>Reine Information zur Anatomie: keine Behandlungsempfehlung, keine Werbung und kein Angebot. Der Atlas ersetzt keine ärztliche Beratung.</span></p>
     </div>
   </div>
     </div>
@@ -110,7 +110,8 @@ function ka_atlas() {
         </figcaption>
       </div>
       <div class="kafix-legend"><span class="kafix-skull-key"><i class="kafix-bone-dot"></i>Knochen</span><button type="button" class="kafix-reset cursor-interaction" hidden>Zur Übersicht</button></div>
-    <div id="kafix-inspect" aria-live="polite" hidden><strong id="kafix-inspect-name"></strong><span id="kafix-inspect-note"></span></div></figure>
+    <div id="kafix-inspect" aria-live="polite" hidden><strong id="kafix-inspect-name"></strong><span id="kafix-inspect-note"></span></div>  <figcaption class="kafix-hinweis">Schematische Darstellung, kein Anspruch auf Vollständigkeit.</figcaption>
+    </figure>
     <div class="kafix-panel" role="region" aria-label="Muskeln des Gesichts und Halses und ihre Funktion">
       <div class="kafix-list"></div>      <div class="kafix-mobile-detail"></div>
     </div>
