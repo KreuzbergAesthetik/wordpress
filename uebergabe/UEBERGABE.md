@@ -351,4 +351,4 @@ Zeile „Name |" ohne Preis ist die Kopfzeile, darunter „+ 1 ml | ab 219,-" al
 - Muskelatlas (auf Wunsch): Hinweistext neu (schematisch, kein Anspruch auf Vollständigkeit) auch unter dem Bild; Oberlidheber auf der rechten Bildseite; am Handy scrollbares Rad statt drei Auswahlfeldern.
 - Eigene Fotos von Manuel: assets/sanduhr-foto-sand.webp (weich auslaufender Hintergrund der Ablauf-Überschrift), sanduhr-wz.webp (freigestellte Nahaufnahme als Wasserzeichen in der Philosophie-Karte; Manuel hat diese Variante gewählt).
 - Sanduhr-Schimmer rechts neben Dein Weg zur Behandlung (sanduhr-wz.webp) und im blauen Kontaktbereich (sanduhr-wz-gestell.webp); Vorlage von Manuel (Entwurf aus ChatGPT). sanduhr-foto-sand.webp entfällt.
-- Ab 274: Ablauf auf der Startseite: ganze Sanduhr (sanduhr-wz-gestell.webp) hinter Überschrift und Zeitleiste, nach oben verblassend; Zeitstrahl als rieselnder Sandfaden. Wunsch von Manuel.
+- Ab 274: Ablauf auf der Startseite: ganze Sanduhr (sanduhr-glas.webp: Glas und Sand kräftig, Gestell sehr blass, Säulen im Glas retuschiert) hinter Überschrift und Zeitleiste, nach oben verblassend; Zeitstrahl als rieselnder Sandfaden. Wunsch von Manuel.

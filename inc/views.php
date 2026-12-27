@@ -394,7 +394,7 @@ function ka_view_home() {
 
 <?php echo $div; ?>
 <section class="sum sum-abl" aria-labelledby="sum-abl-h">
-  <span class="sd-hinten" aria-hidden="true"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/sanduhr-wz-gestell.webp' ) ); ?>" width="460" height="754" alt="" loading="lazy"></span>
+  <span class="sd-hinten" aria-hidden="true"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/sanduhr-glas.webp' ) ); ?>" width="460" height="754" alt="" loading="lazy"></span>
   <div class="wrap">
     <div class="intro">
       <p class="eyebrow"><a class="eyebrow-link" href="<?php echo esc_url( ka_url( 'ablauf' ) ); ?>"><?php echo ka( 'abl_eyebrow' ); ?></a></p>
