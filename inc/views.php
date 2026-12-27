@@ -499,8 +499,8 @@ function ka_view_about() {
       </div>
   </div>
   <div class="wrap about-values has-foto">
-      <figure class="sdfoto sdfoto-gestell"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/sanduhr-foto-gestell.webp' ) ); ?>" width="720" height="1018" alt="<?php echo esc_attr( ka_t( 'Sanduhr mit blauem Sand im schwarzen Holzgestell' ) ); ?>" loading="lazy"></figure>
       <div class="phil-box" id="philosophie">
+      <figure class="sdfoto sdfoto-gestell"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/sanduhr-foto-gestell.webp' ) ); ?>" width="640" height="1050" alt="<?php echo esc_attr( ka_t( 'Sanduhr mit blauem Sand im schwarzen Holzgestell' ) ); ?>" loading="lazy"></figure>
       <h3 class="about-h" aria-level="2"><?php echo ka( 'about_values_h' ); ?></h3>
       <p><?php echo ka( 'about_values_intro' ); ?></p>
       <?php
@@ -619,12 +619,12 @@ function ka_view_process() {
 <section id="ablauf" class="sub-sec">
   <div class="wrap">
     <div class="intro abl-intro">
+      <figure class="sdfoto sdfoto-sand"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/sanduhr-foto-sand.webp' ) ); ?>" width="840" height="1120" alt="<?php echo esc_attr( ka_t( 'Sanduhr mit rieselndem blauem Sand' ) ); ?>" loading="lazy"></figure>
       <div class="abl-txt">
         <p class="eyebrow"><?php echo ka( 'abl_eyebrow' ); ?></p>
         <h1 class="vh"><?php echo ka( 'abl_h2' ); ?></h1>
       </div>
     </div>
-    <figure class="sdfoto sdfoto-sand"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/sanduhr-foto-sand.webp' ) ); ?>" width="840" height="1120" alt="<?php echo esc_attr( ka_t( 'Sanduhr mit rieselndem blauem Sand' ) ); ?>" loading="lazy"></figure>
     <ol class="steps">
       <?php $si = array( 'bubble', 'talk', 'clipboard', 'document' ); foreach ( ka_steps() as $i => $s ) : ?>
       <li class="<?php echo ( 1 === $i || 2 === $i ) ? 'same-day-step' : ( 0 === $i ? 'step-card' : '' ); ?>"><span class="sico"><?php echo ka_icon( $si[ $i % count( $si ) ] ); ?></span><h3 aria-level="2"><?php echo esc_html( $s[0] ); ?></h3><?php if ( 0 === $i ) : ?><a class="step-cta" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><span class="cta-t"><?php echo esc_html( ka_t( 'Kontakt' ) ); ?></span> <span class="cta-arrow" aria-hidden="true">&rarr;</span></a><?php endif; ?><p><?php echo esc_html( $s[1] ); ?></p><?php if ( 1 === $i ) : ?><button type="button" class="tinfo-btn sd-i" aria-expanded="false" aria-label="<?php echo esc_attr( ka_t( 'Hinweis zu Erstgespräch und Behandlung' ) ); ?>">i</button><template class="tinfo-tpl"><div class="tinfo-in"><p class="tinfo-what"><?php echo ka( 'abl_same_day' ); ?></p></div></template><?php endif; ?></li>
