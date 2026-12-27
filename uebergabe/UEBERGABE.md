@@ -342,3 +342,6 @@ Zeile „Name |" ohne Preis ist die Kopfzeile, darunter „+ 1 ml | ab 219,-" al
 - „… und vieles mehr" zweizeilig rechts neben der Büste (schmale Geräte und kleine Tablets: neben dem Hals), auch auf Englisch und Spanisch übersetzt.
 - Sockel hochkant: drei Zeilen linksbündig, als Block mittig auf der Vorderseite; Sanduhr-Trenner steht immer unter dem Sockel.
 - Schilder mit Haken: oben auf der Seite Umriss, füllen sich beim Scrollen; dunkelgrün mit weißem Haken, nur im dunklen Modus am Computer gold (steht dort auf Blau).
+
+## Ab 272
+- Werte-Karten Startseite: Symbole in grünem Kreis (hell #004d17, dunkel #7fd39a).
