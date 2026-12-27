@@ -350,3 +350,4 @@ Zeile „Name |" ohne Preis ist die Kopfzeile, darunter „+ 1 ml | ab 219,-" al
 - Aufklappliste der Kopfleiste neu: Karte mit Lora-Namen, Erklärzeile, grünem Symbolkreis und Sanduhr-Wasserzeichen.
 - Muskelatlas (auf Wunsch): Hinweistext neu (schematisch, kein Anspruch auf Vollständigkeit) auch unter dem Bild; Oberlidheber auf der rechten Bildseite; am Handy scrollbares Rad statt drei Auswahlfeldern.
 - Eigene Fotos von Manuel: assets/sanduhr-foto-sand.webp (weich auslaufender Hintergrund der Ablauf-Überschrift), sanduhr-wz.webp (freigestellte Nahaufnahme als Wasserzeichen in der Philosophie-Karte; Manuel hat diese Variante gewählt).
+- Sanduhr-Schimmer rechts neben Dein Weg zur Behandlung (sanduhr-wz.webp) und im blauen Kontaktbereich (sanduhr-wz-gestell.webp); Vorlage von Manuel (Entwurf aus ChatGPT). sanduhr-foto-sand.webp entfällt.

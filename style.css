@@ -7362,8 +7362,17 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .phil-box { position:
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .phil-box .sd-wz { position: absolute; z-index: -1; right: -26px; bottom: -16px; width: min(330px,62%); opacity: .16; pointer-events: none; -webkit-mask-image: linear-gradient(to left,#000 40%,transparent); mask-image: linear-gradient(to left,#000 40%,transparent); }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .phil-box .sd-wz img { display: block; width: 100%; height: auto; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .sd-wz { opacity: .22; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .abl-intro { position: relative; isolation: isolate; min-height: 250px; display: flex; flex-direction: column; justify-content: center; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .abl-intro .sdfoto-sand { position: absolute; z-index: -1; inset: 0; margin: 0 auto; width: 100%; max-width: 420px; pointer-events: none; -webkit-mask-image: radial-gradient(closest-side,#000 35%,transparent 100%); mask-image: radial-gradient(closest-side,#000 35%,transparent 100%); }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .abl-intro .sdfoto-sand img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; opacity: .34; mix-blend-mode: multiply; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .abl-intro .sdfoto-sand img { opacity: .3; mix-blend-mode: luminosity; }
 @media (max-width:700px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .phil-box .sd-wz { top: 10px; bottom: auto; right: -34px; width: 190px; -webkit-mask-image: linear-gradient(to bottom,#000 55%,transparent); mask-image: linear-gradient(to bottom,#000 55%,transparent); } }
+/* v273 Sanduhr rechts als Schimmer: neben "Dein Weg zur Behandlung" und im blauen Kontaktbereich */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .abl-intro, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-kon { position: relative; isolation: isolate; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-abl, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon { position: absolute; z-index: -1; pointer-events: none; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-abl img, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon img { display: block; width: 100%; height: auto; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-abl { top: 0; right: max(10px, calc(50% - 470px)); width: 170px; height: 250px; overflow: hidden; opacity: .3; -webkit-mask-image: radial-gradient(closest-side,#000 45%,transparent); mask-image: radial-gradient(closest-side,#000 45%,transparent); }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sd-abl { opacity: .34; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon { top: 24px; right: max(0px, calc(50% - 560px)); width: 260px; opacity: .34; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon::before { content: ""; position: absolute; inset: -12% -30%; background: radial-gradient(closest-side,rgba(150,180,240,.4),transparent); }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon img { position: relative; mix-blend-mode: luminosity; -webkit-mask-image: linear-gradient(to bottom,#000 70%,transparent); mask-image: linear-gradient(to bottom,#000 70%,transparent); }
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-abl { right: 0; width: 110px; height: 170px; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon { right: -14px; width: 130px; }
+}

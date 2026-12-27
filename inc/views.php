@@ -190,6 +190,7 @@ function ka_contact_band( $with_next = true ) {
 	if ( $with_next ) { ka_next_link(); }
 	?>
 <section class="sum sum-kon" aria-labelledby="sum-kon-h">
+  <span class="sd-kon" aria-hidden="true"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/sanduhr-wz-gestell.webp' ) ); ?>" width="460" height="754" alt="" loading="lazy"></span>
   <span class="kon-hg" aria-hidden="true"><span class="hgi hg-top"></span><span class="hgi hg-bot"></span></span>
   <div class="wrap">
     <div class="intro">
@@ -393,6 +394,7 @@ function ka_view_home() {
 
 <?php echo $div; ?>
 <section class="sum sum-abl" aria-labelledby="sum-abl-h">
+  <span class="sd-abl" aria-hidden="true"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/sanduhr-wz.webp' ) ); ?>" width="500" height="886" alt="" loading="lazy"></span>
   <div class="wrap">
     <div class="intro">
       <p class="eyebrow"><a class="eyebrow-link" href="<?php echo esc_url( ka_url( 'ablauf' ) ); ?>"><?php echo ka( 'abl_eyebrow' ); ?></a></p>
@@ -619,7 +621,7 @@ function ka_view_process() {
 <section id="ablauf" class="sub-sec">
   <div class="wrap">
     <div class="intro abl-intro">
-      <figure class="sdfoto sdfoto-sand"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/sanduhr-foto-sand.webp' ) ); ?>" width="840" height="1120" alt="<?php echo esc_attr( ka_t( 'Sanduhr mit rieselndem blauem Sand' ) ); ?>" loading="lazy"></figure>
+      <span class="sd-abl" aria-hidden="true"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/sanduhr-wz.webp' ) ); ?>" width="500" height="886" alt="" loading="lazy"></span>
       <div class="abl-txt">
         <p class="eyebrow"><?php echo ka( 'abl_eyebrow' ); ?></p>
         <h1 class="vh"><?php echo ka( 'abl_h2' ); ?></h1>
