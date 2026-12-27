@@ -7391,3 +7391,5 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .ste
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k).calm .sum-abl.sum-abl .steps.steps li::before { background-color: var(--sc) !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .steps.steps li::after { background: var(--sc) !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-abl .sd-hinten { filter: drop-shadow(0 0 10px rgba(160,195,250,.6)); }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sd-hinten img { opacity: .68; -webkit-mask-image: radial-gradient(ellipse 52% 52% at 44% 56%,#000 22%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.18) 80%,transparent 100%); mask-image: radial-gradient(ellipse 52% 52% at 44% 56%,#000 22%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.18) 80%,transparent 100%); }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-abl .sd-hinten img { opacity: .92; }
