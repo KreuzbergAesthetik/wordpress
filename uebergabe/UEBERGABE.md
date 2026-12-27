@@ -348,3 +348,4 @@ Zeile „Name |" ohne Preis ist die Kopfzeile, darunter „+ 1 ml | ab 219,-" al
 - Kopfleiste am Computer: Unterpunkte als Aufklappliste (Daten: ka_subpages() in inc/views.php, gemeinsam mit dem Seitenmenü).
 - Ab 273: Werte-Karten auch dunkel mit dunkelgrünem Symbol, Kreis wie im hellen Modus (#d3e0e2).
 - Aufklappliste der Kopfleiste neu: Karte mit Lora-Namen, Erklärzeile, grünem Symbolkreis und Sanduhr-Wasserzeichen.
+- Muskelatlas (auf Wunsch): Hinweistext neu (schematisch, kein Anspruch auf Vollständigkeit) auch unter dem Bild; Oberlidheber auf der rechten Bildseite; am Handy scrollbares Rad statt drei Auswahlfeldern.

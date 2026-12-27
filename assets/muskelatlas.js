@@ -337,7 +337,7 @@ function persist(){try{localStorage.setItem(symmetricKey,JSON.stringify({changes
 function appearance(){app.dataset.look=styleChoice.value;report.hidden=true;persist()}
 const overviewRight=new Set([
  'temp','corrugator','outerEye','browEye','llsan','masseter','mentalis',
- 'zyMinor','levAng','risorius','depLab'
+ 'zyMinor','levAng','risorius','depLab','levPalp'
 ]);
 const entries=[...svg.querySelectorAll('.kafix-muscle')].map(m=>{
  const aligned=m.parentNode, parent=aligned.parentNode;
@@ -500,3 +500,6 @@ const barEl=$('.kafix-bar');const seat=()=>{const mob=app.clientWidth<=570;if(mo
 ;(()=>{const fb=document.querySelector('.kafix-footbtn'),ft=document.querySelector('#kafix-footer-txt');if(!fb||!ft)return;const close=()=>{if(!ft.hidden){ft.hidden=true;fb.setAttribute('aria-expanded','false')}};const x=ft.querySelector('.kafix-infox');x&&x.addEventListener('click',close);document.addEventListener('click',e=>{if(!ft.hidden&&!ft.contains(e.target)&&!fb.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();
 
 ;(()=>{const t=document.querySelector('.kafix-listtoggle'),ls=document.querySelector('.kafix-list'),d=document.querySelector('.kafix-display'),l=document.querySelector('.kafix-layout');if(!t||!ls||!d||!l)return;const pos=()=>{if(getComputedStyle(t).display==='none')return;const lr=l.getBoundingClientRect(),sr=ls.getBoundingClientRect(),dr=d.getBoundingClientRect();const on=sr.width>0;const x=on?sr.left:dr.right+14,y=on?sr.top+sr.height/2:dr.top+dr.height/2;if(!dr.width)return;t.style.left=Math.round(x-lr.left-t.offsetWidth/2)+'px';t.style.right='auto';t.style.top=Math.round(y-lr.top-t.offsetHeight/2)+'px'};pos();addEventListener('resize',pos);addEventListener('load',pos);setTimeout(pos,400);t.addEventListener('click',()=>setTimeout(pos,60));if(window.ResizeObserver)new ResizeObserver(pos).observe(l)})();
+
+/* Handy: das Rad sitzt oben, wo vorher die Auswahlfelder waren */
+;(()=>{const l=document.querySelector('.kafix-list'),pk=document.querySelector('.kafix-mobile-picker');if(!l||!pk)return;const home=l.parentNode,next=l.nextSibling,m=matchMedia('(max-width:700px)');const put=()=>{if(m.matches)pk.append(l);else home.insertBefore(l,next&&next.parentNode===home?next:null)};put();m.addEventListener('change',put)})();

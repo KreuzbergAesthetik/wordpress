@@ -7339,3 +7339,21 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .s
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-vals li .hv-link svg.ico, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-vals li .hv-link svg.ico path:not(.fl):not(.chkw) { color: #004d17 !important; stroke: #004d17 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-vals li .hv-link svg.ico:not(:has(defs)) path.fl { fill: #004d17 !important; stroke: none !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-hello .h7-vals li .hv-link svg.ico path.chkw { stroke: #fff !important; }
+/* v273 Muskelatlas: Hinweis unter dem Bild; am Handy ein Rad statt drei Auswahlfeldern */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-hinweis { margin: 8px 12px 0; text-align: center; font: 500 13px/1.45 Quicksand,"Segoe UI",system-ui,sans-serif; color: #012265; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] #kafix-mimik .kafix-hinweis { color: #c5d1e3; }
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik select.kafix-catsel, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-mobile-picker select { display: none !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-mobile-picker .kafix-list { display: block !important; position: relative; height: 170px !important; margin: 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y proximity; padding: 62px 4px !important; scrollbar-width: none; -webkit-mask-image: linear-gradient(to bottom,transparent 0,#000 34%,#000 66%,transparent 100%); mask-image: linear-gradient(to bottom,transparent 0,#000 34%,#000 66%,transparent 100%); }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-list::-webkit-scrollbar { display: none; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-list .kafix-info, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-list h3, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-list .kafix-chevron { display: none !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-list .kafix-row { display: block !important; scroll-snap-align: center; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-list .kafix-trigger { width: 100%; min-height: 44px; justify-content: center; text-align: center; }
+}
+@media (max-width:700px) {
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-mobile-picker { display: block !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-list .kafix-trigger { display: flex; align-items: center; gap: 10px; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-list .kafix-trigger::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #5b78b5; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-list [data-cat=review] .kafix-trigger::before { background: #b9718f; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-list [data-cat=context] .kafix-trigger::before { background: #3f9a86; }
+}
