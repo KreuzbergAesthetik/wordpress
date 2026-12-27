@@ -498,9 +498,9 @@ function ka_view_about() {
       <?php endif; ?>
       </div>
   </div>
-  <div class="wrap about-values has-foto">
+  <div class="wrap about-values">
       <div class="phil-box" id="philosophie">
-      <figure class="sdfoto sdfoto-gestell"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/sanduhr-foto-gestell.webp' ) ); ?>" width="640" height="1050" alt="<?php echo esc_attr( ka_t( 'Sanduhr mit blauem Sand im schwarzen Holzgestell' ) ); ?>" loading="lazy"></figure>
+      <span class="sd-wz" aria-hidden="true"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/sanduhr-wz.webp' ) ); ?>" width="500" height="886" alt="" loading="lazy"></span>
       <h3 class="about-h" aria-level="2"><?php echo ka( 'about_values_h' ); ?></h3>
       <p><?php echo ka( 'about_values_intro' ); ?></p>
       <?php

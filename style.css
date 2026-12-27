@@ -7357,22 +7357,13 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] #k
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-list [data-cat=review] .kafix-trigger::before { background: #b9718f; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) #kafix-mimik .kafix-list [data-cat=context] .kafix-trigger::before { background: #3f9a86; }
 }
-/* v273 Eigene Sanduhr-Fotos: freigestellt in der Philosophie-Karte, Nahaufnahme als weicher Hintergrund beim Ablauf */
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .phil-box .sdfoto-gestell { position: relative; margin: 0 auto 18px; width: 150px; padding: 0; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .phil-box .sdfoto-gestell::after { content: ""; position: absolute; z-index: 0; left: -8%; right: -8%; bottom: -6px; height: 26px; border-radius: 50%; background: radial-gradient(closest-side,rgba(1,34,101,.34),transparent); }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .phil-box .sdfoto-gestell img { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .sdfoto-gestell::before { content: ""; position: absolute; inset: -6% -38%; background: radial-gradient(closest-side,rgba(120,156,235,.42),transparent); }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .sdfoto-gestell::after { background: radial-gradient(closest-side,rgba(0,0,0,.55),transparent); }
-@media (min-width:960px) {
-  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .about-values.has-foto .phil-box { position: relative; padding-left: 300px !important; min-height: 400px; }
-  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .phil-box .sdfoto-gestell { position: absolute; left: 56px; top: 50%; transform: translateY(-50%); width: 200px; margin: 0; }
-}
+/* v273 Eigene Sanduhr-Fotos, nur als Wasserzeichen: Philosophie-Karte und Ablauf-Überschrift */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .phil-box { position: relative; isolation: isolate; overflow: hidden; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .phil-box .sd-wz { position: absolute; z-index: -1; right: -26px; bottom: -16px; width: min(330px,62%); opacity: .16; pointer-events: none; -webkit-mask-image: linear-gradient(to left,#000 40%,transparent); mask-image: linear-gradient(to left,#000 40%,transparent); }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .phil-box .sd-wz img { display: block; width: 100%; height: auto; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .sd-wz { opacity: .22; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .abl-intro { position: relative; isolation: isolate; min-height: 250px; display: flex; flex-direction: column; justify-content: center; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .abl-intro .sdfoto-sand { position: absolute; z-index: -1; inset: 0; margin: 0 auto; width: 100%; max-width: 420px; pointer-events: none; -webkit-mask-image: radial-gradient(closest-side,#000 35%,transparent 100%); mask-image: radial-gradient(closest-side,#000 35%,transparent 100%); }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .abl-intro .sdfoto-sand img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; opacity: .34; mix-blend-mode: multiply; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .abl-intro .sdfoto-sand img { opacity: .3; mix-blend-mode: luminosity; }
-@media (min-width:960px) {
-  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .about-values.has-foto, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .about-values.has-foto .phil-box { max-width: 960px !important; margin-left: auto !important; margin-right: auto !important; }
-  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .about-values.has-foto .phil-box { padding-left: 270px !important; box-sizing: border-box; }
-  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .about-values.has-foto .phil-box .sdfoto-gestell { left: 44px; width: 185px; }
-}
+@media (max-width:700px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .phil-box .sd-wz { top: 10px; bottom: auto; right: -34px; width: 190px; -webkit-mask-image: linear-gradient(to bottom,#000 55%,transparent); mask-image: linear-gradient(to bottom,#000 55%,transparent); } }

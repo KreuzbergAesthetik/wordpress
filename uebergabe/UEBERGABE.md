@@ -349,4 +349,4 @@ Zeile „Name |" ohne Preis ist die Kopfzeile, darunter „+ 1 ml | ab 219,-" al
 - Ab 273: Werte-Karten auch dunkel mit dunkelgrünem Symbol, Kreis wie im hellen Modus (#d3e0e2).
 - Aufklappliste der Kopfleiste neu: Karte mit Lora-Namen, Erklärzeile, grünem Symbolkreis und Sanduhr-Wasserzeichen.
 - Muskelatlas (auf Wunsch): Hinweistext neu (schematisch, kein Anspruch auf Vollständigkeit) auch unter dem Bild; Oberlidheber auf der rechten Bildseite; am Handy scrollbares Rad statt drei Auswahlfeldern.
-- Eigene Fotos von Manuel: assets/sanduhr-foto-sand.webp (weich auslaufender Hintergrund der Ablauf-Überschrift), sanduhr-foto-gestell.webp (freigestellt, in der Philosophie-Karte).
+- Eigene Fotos von Manuel: assets/sanduhr-foto-sand.webp (weich auslaufender Hintergrund der Ablauf-Überschrift), sanduhr-wz.webp (freigestellte Nahaufnahme als Wasserzeichen in der Philosophie-Karte; Manuel hat diese Variante gewählt).
