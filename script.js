@@ -530,7 +530,7 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
         /* Startseite: Linie und Punkte hängen am selben Wert, ein Punkt füllt sich genau dann, wenn die Linie ihn erreicht */
         var s=(end&&q>0)?1:Math.max(0,Math.min(1,(vh*.72-r.top)/(r.height+vh*.08)));
         if(!idx)ol.parentNode.style.setProperty('--sand',s.toFixed(4));
-        li.classList.toggle('st-hit',cy<=r.top+s*r.height+.5);
+        li.classList.toggle('st-hit',cy<=r.top-22+s*(r.height+26)+.5); /* die Linie ragt 22px über und 4px unter die Liste */
       }else li.classList.toggle('st-hit',cy<vh*.38||(end&&q>0));
     });
   }
