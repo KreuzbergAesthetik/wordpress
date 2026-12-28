@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 273
+Version: 274
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -7205,7 +7205,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .a
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary .vrow-t { font-weight: 700 !important; }
 }
 /* v269 Überschriften einheitlich in Lora: Werte (Reiter und Handy) und „Alle Behandlungen" */
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow>summary .vrow-t { font-family: Lora,Georgia,serif !important; letter-spacing: 0 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow>summary .vrow-t { font-family: Quicksand,"Segoe UI",system-ui,sans-serif !important; font-weight: 700 !important; letter-spacing: 0 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=leistungen] details.all>summary { font-family: Lora,Georgia,serif !important; font-weight: 600 !important; }
 @media (max-width:700px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow>summary .vrow-t { font-size: clamp(14px,4.35vw,17px) !important; font-weight: 400 !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary .vrow-t { font-weight: 700 !important; } }
@@ -7365,14 +7365,50 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .p
 @media (max-width:700px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .phil-box .sd-wz { top: 10px; bottom: auto; right: -34px; width: 190px; -webkit-mask-image: linear-gradient(to bottom,#000 55%,transparent); mask-image: linear-gradient(to bottom,#000 55%,transparent); } }
 /* v273 Sanduhr rechts als Schimmer: neben "Dein Weg zur Behandlung" und im blauen Kontaktbereich */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .abl-intro, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-kon { position: relative; isolation: isolate; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-abl, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon { position: absolute; z-index: -1; pointer-events: none; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-abl img, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon img { display: block; width: 100%; height: auto; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-abl { position: absolute; z-index: -1; pointer-events: none; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-abl img { display: block; width: 100%; height: auto; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-abl { top: 0; right: max(10px, calc(50% - 470px)); width: 170px; height: 250px; overflow: hidden; opacity: .3; -webkit-mask-image: radial-gradient(closest-side,#000 45%,transparent); mask-image: radial-gradient(closest-side,#000 45%,transparent); }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sd-abl { opacity: .34; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon { top: 24px; right: max(0px, calc(50% - 560px)); width: 260px; opacity: .34; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon::before { content: ""; position: absolute; inset: -12% -30%; background: radial-gradient(closest-side,rgba(150,180,240,.4),transparent); }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon img { position: relative; mix-blend-mode: luminosity; -webkit-mask-image: linear-gradient(to bottom,#000 70%,transparent); mask-image: linear-gradient(to bottom,#000 70%,transparent); }
 @media (max-width:700px) {
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-abl { right: 0; width: 110px; height: 170px; }
-  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon { right: -14px; width: 130px; }
 }
+/* v274 Startseite: Sanduhr-Nahaufnahme hinter dem Ablauf, der Zeitstrahl ist der Sandfaden vom Hals zum Hügel (Vorlage von Manuel) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl { --sc: #04459c; position: relative; isolation: isolate; padding-top: 36px !important; padding-bottom: 46px !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-abl { --sc: #8fb4f5; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sand-weg { position: relative; margin-top: 18px; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sd-hinten { position: absolute; z-index: -1; top: -97%; height: 224%; left: 50%; aspect-ratio: 898/1592; transform: translateX(-54.65%); pointer-events: none; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sd-hinten img { display: block; width: 100%; height: 100%; max-width: none; opacity: .5; -webkit-mask-image: radial-gradient(ellipse 56% 52% at 52% 46%,#000 45%,rgba(0,0,0,.6) 75%,transparent 100%); mask-image: radial-gradient(ellipse 56% 52% at 52% 46%,#000 45%,rgba(0,0,0,.6) 75%,transparent 100%); }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-abl .sd-hinten img { opacity: .5; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .steps.steps { margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 40px !important; padding-bottom: 30px !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .steps.steps::before { top: -22px !important; bottom: -4px !important; height: auto !important; width: 3px !important; margin-left: -1.5px !important; border-radius: 3px !important; opacity: 1 !important; background: var(--sc) !important; -webkit-mask-image: linear-gradient(to bottom,transparent 0,#000 50px,#000 calc(100% - 46px),transparent 100%) !important; mask-image: linear-gradient(to bottom,transparent 0,#000 50px,#000 calc(100% - 46px),transparent 100%) !important; -webkit-clip-path: inset(0 0 calc((1 - var(--sand,1)) * 100%) 0); clip-path: inset(0 0 calc((1 - var(--sand,1)) * 100%) 0); transition: clip-path .15s linear !important; animation: none !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .steps.steps li::before { border-color: var(--sc) !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .steps.steps li.st-hit::before { background-color: var(--sc) !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .steps.steps li::after { background: var(--sc) !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sand-weg { margin-top: 112px; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sd-hinten { -webkit-mask-image: linear-gradient(to bottom,rgba(0,0,0,.55) 0,rgba(0,0,0,.65) 30%,#000 50%); mask-image: linear-gradient(to bottom,rgba(0,0,0,.55) 0,rgba(0,0,0,.65) 30%,#000 50%); }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl h2 { margin-top: 30px !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .steps.steps li::before { transition: background-color .15s linear !important; }
+/* v274 Startkarte: „… und vieles mehr“ in einer Zeile, unten rechts neben der Figur */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more.zt-more { left: calc(50% + 54px) !important; right: auto !important; width: auto !important; white-space: nowrap !important; bottom: calc(-6% - 2px) !important; }
+@media (min-width:701px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more.zt-more { left: calc(50% + 66px) !important; } }
+@media (max-width:375px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more.zt-more { left: calc(50% + 36px) !important; bottom: calc(-6% + 50px) !important; } }
+@media (min-width:701px) and (max-width:859px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more.zt-more { left: calc(50% + 44px) !important; bottom: calc(-6% + 78px) !important; } }
+@media (max-width:340px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more.zt-more { left: calc(50% + 24px) !important; } }
+/* v274 Zeitleiste dunkel: nur die Linie gold; Symbolkreise erst dunkelgrün umrandet auf Blau, beim Erreichen dunkelgrün gefüllt mit weißem Symbol (Wunsch von Manuel) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card>.node { background: #0a1a46 !important; border-color: #004d17 !important; transition: background-color .4s ease,border-color .4s ease !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card>.node :is(svg,svg *) { color: #004d17 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card>.node svg.ico :is(path,circle,rect,line,polyline,ellipse) { stroke: #004d17 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card.hit>.node { background: #004d17 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card.hit>.node :is(svg,svg *) { color: #fff !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card.hit>.node svg.ico :is(path,circle,rect,line,polyline,ellipse) { stroke: #fff !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card>.node .nf { background: none !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card>.node .wmk :is(.lg-s,.lg-f) { background-color: #004d17 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card.hit>.node .wmk :is(.lg-s,.lg-f) { background-color: #fff !important; }
+/* v274 Startkarte: Untertitel als dunkelgrüne Pille, Knopf-Symbole grün (Wunsch von Manuel) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .hero6 .h6-copy .h6-tag.h6-tag { display: table !important; width: auto !important; margin: 10px auto 4px !important; padding: .55em 1.15em .5em !important; border-radius: 999px !important; background: #004d17 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; font-size: .66rem !important; letter-spacing: .12em !important; line-height: 1.2 !important; text-transform: uppercase !important; }
+@media (min-width:701px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .hero6 .h6-copy .h6-tag.h6-tag { font-size: .8rem !important; } }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-actions a:first-child svg, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-actions a:first-child svg * { color: #004d17 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-actions a:not(:first-child) svg, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-actions a:not(:first-child) svg * { color: #7fd39a !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-actions a.h6-btn-line svg.ico :is(path,rect,circle,polyline,line) { stroke: #7fd39a !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-actions a.h6-btn-main svg.ico :is(path,rect,circle,polyline,line) { stroke: #004d17 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .hero6 .h6-copy .h6-tag.h6-tag { height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; }
