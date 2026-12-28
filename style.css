@@ -7365,16 +7365,12 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .p
 @media (max-width:700px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .phil-box .sd-wz { top: 10px; bottom: auto; right: -34px; width: 190px; -webkit-mask-image: linear-gradient(to bottom,#000 55%,transparent); mask-image: linear-gradient(to bottom,#000 55%,transparent); } }
 /* v273 Sanduhr rechts als Schimmer: neben "Dein Weg zur Behandlung" und im blauen Kontaktbereich */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .abl-intro, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-kon { position: relative; isolation: isolate; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-abl, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon { position: absolute; z-index: -1; pointer-events: none; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-abl img, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon img { display: block; width: 100%; height: auto; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-abl { position: absolute; z-index: -1; pointer-events: none; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-abl img { display: block; width: 100%; height: auto; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-abl { top: 0; right: max(10px, calc(50% - 470px)); width: 170px; height: 250px; overflow: hidden; opacity: .3; -webkit-mask-image: radial-gradient(closest-side,#000 45%,transparent); mask-image: radial-gradient(closest-side,#000 45%,transparent); }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sd-abl { opacity: .34; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon { top: 24px; right: max(0px, calc(50% - 560px)); width: 260px; opacity: .34; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon::before { content: ""; position: absolute; inset: -12% -30%; background: radial-gradient(closest-side,rgba(150,180,240,.4),transparent); }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon img { position: relative; mix-blend-mode: luminosity; -webkit-mask-image: linear-gradient(to bottom,#000 70%,transparent); mask-image: linear-gradient(to bottom,#000 70%,transparent); }
 @media (max-width:700px) {
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-abl { right: 0; width: 110px; height: 170px; }
-  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sd-kon { right: -14px; width: 130px; }
 }
 /* v274 Startseite: Sanduhr-Nahaufnahme hinter dem Ablauf, der Zeitstrahl ist der Sandfaden vom Hals zum Hügel (Vorlage von Manuel) */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl { --sc: #04459c; position: relative; isolation: isolate; padding-top: 36px !important; padding-bottom: 46px !important; }

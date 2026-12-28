@@ -190,7 +190,6 @@ function ka_contact_band( $with_next = true ) {
 	if ( $with_next ) { ka_next_link(); }
 	?>
 <section class="sum sum-kon" aria-labelledby="sum-kon-h">
-  <span class="sd-kon" aria-hidden="true"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/sanduhr-wz-gestell.webp' ) ); ?>" width="460" height="754" alt="" loading="lazy"></span>
   <span class="kon-hg" aria-hidden="true"><span class="hgi hg-top"></span><span class="hgi hg-bot"></span></span>
   <div class="wrap">
     <div class="intro">
