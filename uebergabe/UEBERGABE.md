@@ -354,3 +354,4 @@ Zeile „Name |" ohne Preis ist die Kopfzeile, darunter „+ 1 ml | ab 219,-" al
 - Ab 274: Ablauf auf der Startseite nach Manuels Canva-Vorlage: Nahaufnahme (assets/sanduhr-weg.webp) sehr zart dahinter, Hals über der Zeitleiste, Zeitstrahl als durchgehende blaue Linie bis zum Hügel, Punkte füllen sich genau beim Erreichen (.sand-weg).
 - Ab 274: Werte-Überschriften bei Über mich in Quicksand (Wunsch von Manuel). Handy: Punkte unter der letzten Zeitleisten-Karte sind fest ans Scrollen gekoppelt (Manuels Vorgabe, nie alle auf einmal, nie per Zeit).
 - Ab 274: „… und vieles mehr“ in der Startkarte in einer Zeile, unten rechts.
+- Ab 274: Zeitleiste dunkel: nur Linie gold; Symbolkreise dunkelgrün auf Blau, erreicht dunkelgrün gefüllt mit weißem Symbol.

@@ -7394,3 +7394,13 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more.zt-
 @media (max-width:375px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more.zt-more { left: calc(50% + 36px) !important; bottom: calc(-6% + 50px) !important; } }
 @media (min-width:701px) and (max-width:859px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more.zt-more { left: calc(50% + 44px) !important; bottom: calc(-6% + 78px) !important; } }
 @media (max-width:340px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more.zt-more { left: calc(50% + 24px) !important; } }
+/* v274 Zeitleiste dunkel: nur die Linie gold; Symbolkreise erst dunkelgrün umrandet auf Blau, beim Erreichen dunkelgrün gefüllt mit weißem Symbol (Wunsch von Manuel) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card>.node { background: #0a1a46 !important; border-color: #004d17 !important; transition: background-color .4s ease,border-color .4s ease !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card>.node :is(svg,svg *) { color: #004d17 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card>.node svg.ico :is(path,circle,rect,line,polyline,ellipse) { stroke: #004d17 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card.hit>.node { background: #004d17 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card.hit>.node :is(svg,svg *) { color: #fff !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card.hit>.node svg.ico :is(path,circle,rect,line,polyline,ellipse) { stroke: #fff !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card>.node .nf { background: none !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card>.node .wmk :is(.lg-s,.lg-f) { background-color: #004d17 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card.hit>.node .wmk :is(.lg-s,.lg-f) { background-color: #fff !important; }
