@@ -1034,7 +1034,8 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
     var vh=window.innerHeight,y=window.pageYOffset||0;
     if(!last.classList.contains('hit')){hy=null;last.style.setProperty('--dn',0);tl.style.setProperty('--dn',0);return}
     if(hy===null)hy=y;
-    var p=Math.max(0,Math.min(1,(y-hy)/(vh*.3)));
+    /* Handy: Die Punkte hängen an der Lage der letzten Karte und sind da, sobald sie zu sehen ist, ohne weiter scrollen zu müssen */
+    var p=mw.matches?Math.max(0,Math.min(1,(y-hy)/(vh*.3))):Math.max(0,Math.min(1,(vh*.72-last.getBoundingClientRect().top)/(vh*.3)));
     last.style.setProperty('--dn',Math.round(p*(mw.matches?6:N)));tl.style.setProperty('--dn',last.style.getPropertyValue('--dn'));
   }
   function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
