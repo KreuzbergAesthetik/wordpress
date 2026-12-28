@@ -1032,11 +1032,15 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
     tick=false;
     if(!mq.matches){last.style.removeProperty('--dn');tl.style.removeProperty('--dn');return}
     var vh=window.innerHeight,y=window.pageYOffset||0;
+    if(!mw.matches){
+      /* Handy: ein Punkt je Scrollschritt, fest an die Lage der letzten Karte gekoppelt, vorwärts und rückwärts (nie per Zeit) */
+      var m=Math.max(0,Math.min(N,Math.round((vh*.62-last.getBoundingClientRect().top)/(vh*.04))));
+      last.style.setProperty('--dn',m);tl.style.setProperty('--dn',m);return
+    }
     if(!last.classList.contains('hit')){hy=null;last.style.setProperty('--dn',0);tl.style.setProperty('--dn',0);return}
     if(hy===null)hy=y;
-    /* Handy: Die Punkte hängen an der Lage der letzten Karte und sind da, sobald sie zu sehen ist, ohne weiter scrollen zu müssen */
-    var p=mw.matches?Math.max(0,Math.min(1,(y-hy)/(vh*.3))):Math.max(0,Math.min(1,(vh*.72-last.getBoundingClientRect().top)/(vh*.3)));
-    last.style.setProperty('--dn',Math.round(p*(mw.matches?6:N)));tl.style.setProperty('--dn',last.style.getPropertyValue('--dn'));
+    var p=Math.max(0,Math.min(1,(y-hy)/(vh*.3)));
+    last.style.setProperty('--dn',Math.round(p*6));tl.style.setProperty('--dn',last.style.getPropertyValue('--dn'));
   }
   function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
   window.addEventListener('scroll',req,{passive:true});window.addEventListener('ka-tl-last',req);window.addEventListener('resize',req);upd();

@@ -352,4 +352,4 @@ Zeile „Name |" ohne Preis ist die Kopfzeile, darunter „+ 1 ml | ab 219,-" al
 - Eigene Fotos von Manuel: assets/sanduhr-foto-sand.webp (weich auslaufender Hintergrund der Ablauf-Überschrift), sanduhr-wz.webp (freigestellte Nahaufnahme als Wasserzeichen in der Philosophie-Karte; Manuel hat diese Variante gewählt).
 - Sanduhr-Schimmer rechts neben Dein Weg zur Behandlung (sanduhr-wz.webp; im Kontaktbereich ab 274 entfernt); Vorlage von Manuel (Entwurf aus ChatGPT). sanduhr-foto-sand.webp entfällt.
 - Ab 274: Ablauf auf der Startseite nach Manuels Canva-Vorlage: Nahaufnahme (assets/sanduhr-weg.webp) sehr zart dahinter, Hals über der Zeitleiste, Zeitstrahl als durchgehende blaue Linie bis zum Hügel, Punkte füllen sich genau beim Erreichen (.sand-weg).
-- Ab 274: Werte-Überschriften bei Über mich in Quicksand (Wunsch von Manuel). Handy: Punkte unter der letzten Zeitleisten-Karte erscheinen, sobald die Karte zu sehen ist.
+- Ab 274: Werte-Überschriften bei Über mich in Quicksand (Wunsch von Manuel). Handy: Punkte unter der letzten Zeitleisten-Karte sind fest ans Scrollen gekoppelt (Manuels Vorgabe, nie alle auf einmal, nie per Zeit).
