@@ -7388,3 +7388,9 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sand-weg { 
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sd-hinten { -webkit-mask-image: linear-gradient(to bottom,rgba(0,0,0,.55) 0,rgba(0,0,0,.65) 30%,#000 50%); mask-image: linear-gradient(to bottom,rgba(0,0,0,.55) 0,rgba(0,0,0,.65) 30%,#000 50%); }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl h2 { margin-top: 30px !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .steps.steps li::before { transition: background-color .15s linear !important; }
+/* v274 Startkarte: „… und vieles mehr“ in einer Zeile, unten rechts neben der Figur */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more.zt-more { left: calc(50% + 54px) !important; right: auto !important; width: auto !important; white-space: nowrap !important; bottom: calc(-6% - 2px) !important; }
+@media (min-width:701px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more.zt-more { left: calc(50% + 66px) !important; } }
+@media (max-width:375px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more.zt-more { left: calc(50% + 36px) !important; bottom: calc(-6% + 50px) !important; } }
+@media (min-width:701px) and (max-width:859px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more.zt-more { left: calc(50% + 44px) !important; bottom: calc(-6% + 78px) !important; } }
+@media (max-width:340px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .zt-more.zt-more { left: calc(50% + 24px) !important; } }
