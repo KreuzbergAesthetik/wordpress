@@ -7391,3 +7391,5 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .ste
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .steps.steps li.st-hit::before { background-color: var(--sc) !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k).calm .sum-abl.sum-abl .steps.steps li::before { background-color: var(--sc) !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl.sum-abl .steps.steps li::after { background: var(--sc) !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sand-weg { margin-top: 112px; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sd-hinten { -webkit-mask-image: linear-gradient(to bottom,rgba(0,0,0,.55) 0,rgba(0,0,0,.65) 30%,#000 50%); mask-image: linear-gradient(to bottom,rgba(0,0,0,.55) 0,rgba(0,0,0,.65) 30%,#000 50%); }
