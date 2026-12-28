@@ -883,7 +883,7 @@ t.addEventListener("click",function(e){var cm=e.target.closest(".tl-cmp");if(cm&
         var db=getComputedStyle(b),dav=b.clientWidth-(parseFloat(db.paddingLeft)||0)-(parseFloat(db.paddingRight)||0),dw=tw(b,db.fontSize,db.letterSpacing);
         if(dw&&dav){var nf=Math.max(18,Math.min(72,parseFloat(db.fontSize)*dav*.9/dw));sp(b,'font-size',nf.toFixed(2)+'px');
           /* v274: Untertitel-Pille, ihr Text ist genau so breit wie der Titel (über die Schriftgröße) */
-          var nw=tw(b,nf+'px',db.letterSpacing),ls=.1,f0=parseFloat(getComputedStyle(t).fontSize),sw=tw(t,f0+'px',(f0*ls)+'px')-f0*ls;
+          var nw=tw(b,nf+'px',db.letterSpacing),ls=.24,f0=parseFloat(getComputedStyle(t).fontSize),sw=tw(t,f0+'px',(f0*ls)+'px')-f0*ls;
           if(sw>0&&nw){var fs=f0*nw/sw,pad=Math.max(6,Math.min(14,(dav-nw)/2));
             sp(t,'font-size',fs.toFixed(2)+'px');sp(t,'letter-spacing',(fs*ls).toFixed(2)+'px');sp(t,'box-sizing','border-box');sp(t,'width',(nw+2*pad).toFixed(1)+'px');
             sp(t,'padding-left',pad.toFixed(1)+'px');sp(t,'padding-right',Math.max(0,pad-fs*ls).toFixed(1)+'px');sp(t,'display','block');sp(t,'margin-left','auto');sp(t,'margin-right','auto')}
