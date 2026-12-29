@@ -213,7 +213,8 @@ R = [
  ('.chat-h', 'margin-bottom:16px'),
  ('.chat-window', 'background:var(--rb); background-image:none; border:1px solid var(--rl); border-radius:12px; box-shadow:none; max-width:none; width:100%'),
  ('.chat-top', 'background:transparent; background-image:none; border-bottom:1px solid var(--rl); border-radius:0; padding:12px 16px'),
- ('.chat-top::before | .chat-top::after | .chat-input::before | .chat-input::after | .chat::before | .chat::after | .chat-home', 'display:none'),
+ ('.chat-top::before | .chat-top::after | .chat-input::before | .chat-input::after | .chat-home', 'display:none'),
+ ('.chat::before | .chat::after', 'display:none'),
  ('.chat-top .chat-who | .chat-top .chat-who *', 'color:var(--rf); -webkit-text-fill-color:var(--rf); text-align:left'),
  ('.chat-top .chat-who small', 'color:var(--rm); -webkit-text-fill-color:var(--rm); padding:0; margin:0'),
  ('.chat-top .chat-line', 'margin:0; padding:0'),
@@ -334,6 +335,7 @@ NUR_REDUZIERT = (
  '.sum-abl .sd-hinten', '.sum-abl .sand-weg', '.sum-abl.sum-abl',
  '.sum-kon .kon-hg',
  '.h7-portrait img', '.h7-portrait',
+ '.chat-top', '.chat-input', '.chat-chips', '.chip-arr', '.chip-arr.r.on', '.chip-arr.l.on', '.cchips', '.chat-book',
 )
 
 HYBRID = [
@@ -429,14 +431,28 @@ HYBRID = [
  ('.r-tabs button', 'border:0; border-radius:999px; padding:9px 13px; background:transparent'),
  ('.r-tabs button[aria-selected="true"]', 'border:0; box-shadow:none; background:var(--rf); color:var(--kb); -webkit-text-fill-color:var(--kb)'),
  ('#leistungen .groups:not(.searching) | #leistungen .lon-services', 'margin-top:0; padding-top:18px'),
+ # Über mich: Stationen wie auf der Startseite, Karte mit umrandetem Kreis und Linie
+ ('#ueber-mich .st-block', KARTE),
+ # letzter Kreis: großes Logo in Blau (dunkel: Gold) wie auf der Startseite
+ ('#ueber-mich .about-tl-node .wmk | #ueber-mich .st-block .st-ico .wmk', 'width:38px; height:38px'),
+ ('#ueber-mich .about-tl-node .wmk .lg-s | #ueber-mich .about-tl-node .wmk .lg-f | #ueber-mich .st-ico .wmk .lg-s | #ueber-mich .st-ico .wmk .lg-f', 'width:100%; height:100%; background-color:#012265'),
+ ('@dark #ueber-mich .about-tl-node .wmk .lg-s | @dark #ueber-mich .about-tl-node .wmk .lg-f | @dark #ueber-mich .st-ico .wmk .lg-s | @dark #ueber-mich .st-ico .wmk .lg-f', 'background-color:#e2b64c'),
 ]
 HYBRID_KARTE_HOCH = [
+ ('#ueber-mich .st-block', 'padding:16px 14px; margin:0 0 20px; grid-template-columns:48px minmax(0,1fr); column-gap:12px'),
+ ('#ueber-mich .st-block .st-ico', 'width:48px; height:48px; border-radius:50%; background:var(--kb); border:1px solid var(--ra); position:relative; z-index:3'),
+ ('#ueber-mich .st-block.st-last .st-ico', 'border-color:var(--kl); width:56px; height:56px; margin:-4px 0 0 -4px'),
+ ('#ueber-mich .st-block::before', 'left:38px; top:64px; bottom:-38px; z-index:2'),
+ ('#ueber-mich .st-block .st-h', 'padding-top:12px'),
  # Porträt: mehr Luft zur Karte darüber und zur Begrüßung darunter
  ('.sum-hello .h7-portrait', 'margin-top:40px; margin-bottom:24px'),
  ('.hero6 .h6-card::before', 'background:linear-gradient(180deg,#fff 0,#fff calc(37px + 32.9vw),#0a1a46 calc(37px + 32.9vw))'),
  ('.hero6 .h6-card::after', 'background:none'),
 ]
 HYBRID_KARTE_QUER = [
+ ('#ueber-mich .st-block', 'padding:16px 18px 18px; margin-left:14px'),
+ ('#ueber-mich .about-tl-node', 'width:48px; height:48px; margin:-24px 0 0 -24px; background:var(--kb); border:1px solid var(--ra)'),
+ ('#ueber-mich .about-tl-node:has(.wmk)', 'border-color:var(--kl); width:56px; height:56px; margin:-28px 0 0 -28px'),
  ('.hero6 .h6-card::before', 'background:linear-gradient(90deg,#0a1a46 0,#0a1a46 50%,#fff 50%)'),
  ('.hero6 .h6-card::after', 'background:#fff'),
  ('.hero6 .h6-copy .h6-tag', 'margin-top:4px'),
