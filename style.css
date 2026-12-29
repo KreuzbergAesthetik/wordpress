@@ -7374,7 +7374,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .s
 }
 /* v274 Startseite: Sanduhr-Nahaufnahme hinter dem Ablauf, der Zeitstrahl ist der Sandfaden vom Hals zum Hügel (Vorlage von Manuel) */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl { --sc: #04459c; position: relative; isolation: isolate; padding-top: 36px !important; padding-bottom: 46px !important; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-abl { --sc: #8fb4f5; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-abl { --sc: #4f86e8; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sand-weg { position: relative; margin-top: 18px; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sd-hinten { position: absolute; z-index: -1; top: -97%; height: 224%; left: 50%; aspect-ratio: 898/1592; transform: translateX(-54.65%); pointer-events: none; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sd-hinten img { display: block; width: 100%; height: 100%; max-width: none; opacity: .5; -webkit-mask-image: radial-gradient(ellipse 56% 52% at 52% 46%,#000 45%,rgba(0,0,0,.6) 75%,transparent 100%); mask-image: radial-gradient(ellipse 56% 52% at 52% 46%,#000 45%,rgba(0,0,0,.6) 75%,transparent 100%); }
