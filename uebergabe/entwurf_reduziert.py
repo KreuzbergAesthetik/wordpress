@@ -452,6 +452,8 @@ HYBRID = [
  ('#ablauf ol.steps::before', 'background:linear-gradient(180deg,var(--ra) 0,var(--ra) calc(100% - 110px),transparent 100%)'),
  # Zeitstrahl: Linie blendet weich ein und aus (die Lücken an den noch leeren Kreisen bleiben)
  ('.tl::before', '-webkit-mask-image:var(--nm, linear-gradient(#000,#000)), var(--aus); mask-image:var(--nm, linear-gradient(#000,#000)), var(--aus); -webkit-mask-composite:source-in; mask-composite:intersect'),
+ # Startseite: Begrüßung mittig
+ ('.sum-hello .h7-name | .sum-hello .h7-sub | .sum-hello .h7-text', 'text-align:center; text-wrap:balance; margin-left:auto; margin-right:auto'),
 ]
 HYBRID_KARTE_HOCH = [
  ('#ueber-mich .st-block', 'padding:16px 14px; margin:0 0 20px; grid-template-columns:48px minmax(0,1fr); column-gap:12px'),
