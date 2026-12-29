@@ -478,6 +478,14 @@ HYBRID = [
  ('.sum-abl .r-faq h3', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:22px; line-height:1.3; margin:0 0 16px; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
  ('.sum-abl .r-faq-mehr', 'margin:20px 0 0; text-align:center'),
  ('.sum-abl .r-faq-mehr a', Q + '; display:inline-block; font-size:15px; line-height:1.4; padding:10px 24px; border:1px solid var(--kl); border-radius:999px; color:var(--rf); -webkit-text-fill-color:var(--rf); text-decoration:none'),
+ # Startseite: nach „Meine Werte“ und nach „Mein Weg“ kein Trenner, dafür Luft
+ ('.view-home .sum-hello + .divwrap | .view-home .sum-about + .divwrap', 'display:none'),
+ ('.sum.sum-lei', 'padding-top:72px'),
+ # Ablauf auf der Startseite: dünne Striche zu den Karten; hell ist der ganze Strahl dunkelblau
+ ('.sum-abl .steps.steps li::after', 'height:1px'),
+ ('html:not([data-theme="dark"]) .sum-abl .steps.steps::before | html:not([data-theme="dark"]) .sum-abl .steps.steps li::after', 'background-color:#012265'),
+ ('html:not([data-theme="dark"]) .sum-abl .steps.steps li::before', 'border-color:#012265'),
+ ('html:not([data-theme="dark"]) .sum-abl .steps.steps li.st-hit::before', 'background-color:#012265'),
 ]
 HYBRID_KARTE_HOCH = [
  ('#ueber-mich .st-block', 'padding:16px 14px; margin:0 0 20px; grid-template-columns:48px minmax(0,1fr); column-gap:12px'),
@@ -491,6 +499,7 @@ HYBRID_KARTE_HOCH = [
  ('.hero6 .h6-card::after', 'background:none'),
 ]
 HYBRID_KARTE_QUER = [
+ ('.sum.sum-lei', 'padding-top:104px'),
  ('.sum.sum-about | .sum.sum-abl', 'padding-top:104px'),
  ('.sum-about .intro', 'margin-bottom:48px'),
  ('.sum.sum-abl', 'padding-bottom:80px'),
@@ -501,6 +510,14 @@ HYBRID_KARTE_QUER = [
  ('.hero6 .h6-card::before', 'background:#fff'),
  ('.hero6 .h6-card::after', 'background:none'),
  ('.hero6 .h6-copy .h6-tag', 'margin-top:4px'),
+]
+# Querformat (auch Tablet und Computer): Begrüßung und „Meine Werte“ linksbündig
+HYBRID_LINKS = [
+ ('.sum-hello .h7-name | .sum-hello .h7-sub | .sum-hello .h7-text', 'text-align:left; margin-left:0; margin-right:0'),
+ ('.sum-hello .h7-vals', 'justify-content:flex-start; column-gap:40px; text-align:left'),
+ ('.sum-hello .h7-vals li', 'container-type:normal; flex:0 0 auto; width:max-content; max-width:none; align-items:flex-start; text-align:left'),
+ ('.sum-hello .h7-vals li a', 'align-items:flex-start; text-align:left'),
+ ('.sum-hello .h7-vals li span | .sum-hello .h7-phil-h', 'text-align:left'),
 ]
 # ab 820px: Ablauf links, Fragen rechts
 HYBRID_ZWEI = [
@@ -621,7 +638,7 @@ if __name__ == '__main__':
     h = open(sys.argv[1], encoding='utf8').read()
     hyb = len(sys.argv) > 3 and sys.argv[3] == 'hybrid'
     f = ohne if hyb else list
-    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)')] if hyb else [])])
+    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)')] if hyb else [])])
     if hyb:
         # Kontaktformular: der letzte Satz steht hinter einem i neben dem Senden-Knopf
         m = re.search(r'<p class="full form-srv">(.*?)</p>', h, re.S)
