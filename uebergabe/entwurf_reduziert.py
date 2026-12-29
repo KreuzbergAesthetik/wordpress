@@ -3,7 +3,7 @@
 # hybrid = Porträt, Sanduhr, gefüllte Symbole und Kontaktblock wie bisher, Karten flach mit feinem Rand,
 #          Startkarte in beiden Modi gleich (Büste auf Dunkelblau, Titel auf Weiß), alles andere reduziert.
 # Hängt einen Stil- und einen Skriptblock an die fertige Vorschau an, das Theme bleibt unberührt.
-import sys
+import re, sys
 
 K = ':not(' + '#k' * 24 + ')'
 H = 'html' + K * 11 + ':not(' + '.k' * 30 + ')'
@@ -44,7 +44,8 @@ R = [
  ('section::before | section::after | .wrap::before | .h7::before | .h7::after | .hero-only::before | .pframe::before | .pframe::after', 'display:none'),
 
  # --- Abstände: Trenner weg, dafür überall derselbe Raum ---
- ('.divwrap | .h6-after | .div.about-div | .div.lon-div | .div.contact-div | .div.step-check-div', 'display:none'),
+ ('.divwrap | .h6-after | .div.about-div | .div.lon-div | .div.step-check-div', 'display:none'),
+ ('.div.contact-div', 'display:none'),
  ('.sum | .sum-hello', 'padding-top:44px; padding-bottom:0; margin-top:0; margin-bottom:0'),
  ('.sub-sec', 'padding-bottom:0'),
  ('.sub-sec + .sub-sec', 'padding-top:52px; margin-top:0'),
@@ -335,6 +336,7 @@ NUR_REDUZIERT = (
  '.sum-abl .sd-hinten', '.sum-abl .sand-weg', '.sum-abl.sum-abl',
  '.sum-kon .kon-hg',
  '.h7-portrait img', '.h7-portrait',
+ '.div.contact-div',
  '.chat-top', '.chat-input', '.chat-chips', '.chip-arr', '.chip-arr.r.on', '.chip-arr.l.on', '.cchips', '.chat-book',
 )
 
@@ -405,7 +407,10 @@ HYBRID = [
  # Info: nur eine Beschriftung über dem Muskelatlas
  ('.atlas-pillwrap', 'display:none'),
  # Kontaktseite: mehr Luft zwischen den Knöpfen und dem Formular
- ('#contact-form', 'margin-top:24px'),
+ # Kontakt: Sanduhr-Trenner zwischen Knöpfen und Formular, „i“ neben dem Senden-Knopf
+ ('.div.contact-div', 'margin:44px 0; padding:0; width:100%; max-width:none; justify-self:stretch'),
+ ('#contact-form', 'margin-top:0'),
+ ('#contact-form div.full', 'display:flex; align-items:center; gap:16px'),
  # Kopfleiste der Startseite: am Anfang nur das Menü, Leiste mit Logo und Name fährt beim Scrollen herunter
  ('body.home-page .mast .mastnav.mastnav.mastnav.mastnav.mastnav', 'background:transparent; border-color:transparent'),
  ('body.home-page .mast', 'background:transparent'),
@@ -493,6 +498,7 @@ HYBRID_PHONE = [
  ('.r-tabs', 'margin-left:0; margin-right:0; padding:10px 10px 0'),
 ]
 HYBRID_DESK = [
+ ('.div.contact-div', 'max-width:640px; justify-self:start'),
  ('.lei-sum.lei-sum', 'padding:26px 32px'),
  ('.vrow[open] summary', 'background:var(--kb); border-color:var(--kl); box-shadow:0 1px 0 0 var(--kb)'),
  ('.vlist', 'border-color:var(--kl)'),
@@ -570,6 +576,14 @@ if __name__ == '__main__':
     hyb = len(sys.argv) > 3 and sys.argv[3] == 'hybrid'
     f = ohne if hyb else list
     style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)')] if hyb else [])])
+    if hyb:
+        # Kontaktformular: der letzte Satz steht hinter einem i neben dem Senden-Knopf
+        m = re.search(r'<p class="full form-srv">(.*?)</p>', h, re.S)
+        if m:
+            h = h[:m.start()] + h[m.end():]
+            i = '<button type="button" class="tinfo-btn" aria-expanded="false" aria-label="Hinweis zur Übermittlung">i</button><template class="tinfo-tpl"><div class="tinfo-in"><p class="tinfo-what">' + m.group(1) + '</p></div></template>'
+            h, n = re.subn(r'(<button class="btn deep" type="submit">.*?</button>)', lambda k: k.group(1) + i, h, count=1, flags=re.S)
+            assert n == 1, 'Senden-Knopf nicht gefunden'
     # Stile gleich hinter die des Themes, also vor script.js: es misst die Kopfleiste schon beim Laden
     kopf, rest = h.split('</style>', 1)
     open(sys.argv[2], 'w', encoding='utf8').write(kopf + '</style>\n<style id="ka-reduziert">\n' + style + '\n</style>' + rest + '\n<script>' + JS + (HYBRID_JS if hyb else '') + '</script>\n')
