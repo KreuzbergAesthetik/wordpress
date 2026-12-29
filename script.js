@@ -558,7 +558,7 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
 
 /* Grüne Icons (Startbereich, Qualifikationen, Werte): jedes füllt sich ganz auf einmal, mit Scroll-Abstand nacheinander, und bleibt gefüllt */
 (function(){
-  var ic=[].slice.call(document.querySelectorAll('.hero-vals svg.fillable,.quals svg.fillable')),tick=false;
+  var ic=[].slice.call(document.querySelectorAll('.hero-vals svg.fillable,.quals svg.fillable,.lei-btn-main svg.fillable')),tick=false;
   if(!ic.length)return;
   [].slice.call(document.querySelectorAll('.hero-vals,.quals')).forEach(function(box){
     var k=0,hero=box.classList.contains('hero-vals');ic.forEach(function(el){if(box.contains(el)){if(hero)el._hi=k;else el._off=k*110;k++}});
@@ -883,7 +883,7 @@ t.addEventListener("click",function(e){var cm=e.target.closest(".tl-cmp");if(cm&
         var db=getComputedStyle(b),dav=b.clientWidth-(parseFloat(db.paddingLeft)||0)-(parseFloat(db.paddingRight)||0),dw=tw(b,db.fontSize,db.letterSpacing);
         if(dw&&dav){var nf=Math.max(18,Math.min(72,parseFloat(db.fontSize)*dav*.9/dw));sp(b,'font-size',nf.toFixed(2)+'px');
           /* v274: Untertitel-Pille, ihr Text ist genau so breit wie der Titel (über die Schriftgröße) */
-          var nw=tw(b,nf+'px',db.letterSpacing),ls=.24,f0=parseFloat(getComputedStyle(t).fontSize),sw=tw(t,f0+'px',(f0*ls)+'px')-f0*ls;
+          var nw=tw(b,nf+'px',db.letterSpacing),ls=.4,f0=parseFloat(getComputedStyle(t).fontSize),sw=tw(t,f0+'px',(f0*ls)+'px')-f0*ls;
           if(sw>0&&nw){var fs=f0*nw/sw,pad=Math.max(6,Math.min(14,(dav-nw)/2));
             sp(t,'font-size',fs.toFixed(2)+'px');sp(t,'letter-spacing',(fs*ls).toFixed(2)+'px');sp(t,'box-sizing','border-box');sp(t,'width',(nw+2*pad).toFixed(1)+'px');
             sp(t,'padding-left',pad.toFixed(1)+'px');sp(t,'padding-right',Math.max(0,pad-fs*ls).toFixed(1)+'px');sp(t,'display','block');sp(t,'margin-left','auto');sp(t,'margin-right','auto')}
@@ -1135,4 +1135,23 @@ kaMehr(document,'.st-block>p,.phil-box .vrow p,.phil-box .vpanel p,.lon-box>p:no
     if(a&&e.detail){a.blur();var p=a.closest('.mn-grp');p.classList.add('shut');p.addEventListener('mouseleave',function(){p.classList.remove('shut')},{once:true})}
   },true);
   document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;close();var a=document.activeElement,p=a&&a.closest&&a.closest('.mn-grp');if(p){p.classList.add('shut');p.addEventListener('focusout',function(f){if(!p.contains(f.relatedTarget))p.classList.remove('shut')})}});
+})();
+
+/* Zeitleiste: Linie dort aussparen, wo ein Kreis noch keinen Hintergrund hat */
+(function(){
+  var tl=document.getElementById('tl');if(!tl)return;var tick=false,last='';
+  function cut(){
+    tick=false;var p=getComputedStyle(tl,'::before'),m='none';
+    if(parseFloat(p.width)<8){
+      var top=tl.getBoundingClientRect().top+tl.clientTop+(parseFloat(p.top)||0),st=[];
+      [].forEach.call(tl.querySelectorAll('li.ka-card:not(.hit)>.node'),function(n){var r=n.getBoundingClientRect();if(!r.height)return;var a=(r.top-top).toFixed(1)+'px',b=(r.bottom-top).toFixed(1)+'px';st.push('#000 '+a,'transparent '+a,'transparent '+b,'#000 '+b)});
+      if(st.length)m='linear-gradient(to bottom,'+st.join(',')+')';
+    }
+    if(m!==last){last=m;tl.style.setProperty('--nm',m)}
+  }
+  function go(){if(!tick){tick=true;requestAnimationFrame(cut)}}
+  addEventListener('scroll',go,{passive:true});addEventListener('resize',go);addEventListener('click',function(){setTimeout(go,700)});
+  if(window.MutationObserver)new MutationObserver(go).observe(tl,{subtree:true,attributes:true,attributeFilter:['class']});
+  if(window.ResizeObserver)new ResizeObserver(go).observe(tl);
+  go();
 })();

@@ -2,7 +2,7 @@
 Theme Name: Kreuzberg Ästhetik
 Description: Website der Privatpraxis Kreuzberg Ästhetik
 Author: Kreuzberg Ästhetik
-Version: 275
+Version: 276
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: kreuzberg-aesthetik
@@ -5939,7 +5939,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vlist { backg
 /* Dunkelmodus: Seitenhintergrund einheitlich kräftiges Blau */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .ka-bands { display: none !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"],
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body { background: #0f3186 !important; background-image: none !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body { background: #0c276d !important; background-image: none !important; }
 /* Einheitlichkeit hell/dunkel (Runde 1) */
 /* Kontakt-Abschnitt unten: im Dunkelmodus derselbe dunkle Verlauf wie im Hellmodus */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-kon { background: linear-gradient(180deg,#223872 0%,#10296b 50%,#012265 100%) !important; border-top: 0 !important; padding-top: 38.4px !important; }
@@ -6821,7 +6821,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-lei .lei-sum .l
 /* Karten dunkel: Dunkelblau #0a1a46, innere Karten Dunkelblau #05164a */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] article.grp .subgrp { background: rgba(5,22,74,.72) !important; }
 /* v264 VEREINHEITLICHUNG: ein Seitenhintergrund, ein Kartengrün, eine Innenfläche, zwei Rundungen (22 groß, 16 klein), ein Akzent je Modus */
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .tint { background: #0f3186 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .tint { background: #0c276d !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] article.grp,
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .lon-box,
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .legal-card,
@@ -7189,7 +7189,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .lon-box.lon-services.js-fold
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open], html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary { background: var(--vo) !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow>p { border: 0 !important; border-radius: 0 !important; margin: 0 !important; box-shadow: none !important; background-color: var(--vo) !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary .vrow-t { color: var(--vt) !important; -webkit-text-fill-color: var(--vt) !important; }
-  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box .vlist { --vl: #435ea1; --vz: #0f3186; --vo: #0a1a46; --vt: #fff; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box .vlist { --vl: #435ea1; --vz: #0c276d; --vo: #0a1a46; --vt: #fff; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .kview[data-view=ueber-mich] .phil-box .vlist { --vl: #b3bdda; --vz: #dfe8f7; --vo: #fff; --vt: #012265; }
 }
 /* v269 Stationen „Über mich": noch nicht erreichte Kreise auch auf Tablets im Hochformat dunkelblau statt grün */
@@ -7230,7 +7230,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) :is(.zt-more,.ka-mehr
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .check .ck-hint { color: #4a5a7a !important; opacity: 1 !important; }
 /* v271 Werte am Computer dunkel: wie am Handy, andere Reiter Seitenblau, gewählter Reiter und Text dunkelblau mit durchgehendem Rahmen */
 @media (min-width:701px) {
-  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow>summary { background: #0f3186 !important; border: 1px solid #435ea1 !important; border-bottom-color: #435ea1 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow>summary { background: #0c276d !important; border: 1px solid #435ea1 !important; border-bottom-color: #435ea1 !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow>summary .vrow-t { color: #e5ebf6 !important; -webkit-text-fill-color: #e5ebf6 !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary { background: #0a1a46 !important; background-color: #0a1a46 !important; border-bottom-color: #0a1a46 !important; position: relative; z-index: 3; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary .vrow-t { color: #fff !important; -webkit-text-fill-color: #fff !important; }
@@ -7328,7 +7328,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .s
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .mast .mn-links .mn-dd-box::after { background: rgb(200,210,230); opacity: .2; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .mast .mn-links .mn-dd a { color: #fff !important; -webkit-text-fill-color: #fff !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .mast .mn-links .mn-dd-ico { background: #d3e0e2; }
-  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .mast .mn-links .mn-dd a:is(:hover,:focus-visible) { background: #0f3186 !important; border-color: #435ea1 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .mast .mn-links .mn-dd a:is(:hover,:focus-visible) { background: #0c276d !important; border-color: #435ea1 !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .mast:not(.collapsed) .mn-links .mn-grp:is(:hover,:focus-within,.open):not(.shut) .mn-dd { visibility: visible; opacity: 1; transform: translate(-50%,0); }
 }
 @media (min-width:960px) {
@@ -7374,7 +7374,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .s
 }
 /* v274 Startseite: Sanduhr-Nahaufnahme hinter dem Ablauf, der Zeitstrahl ist der Sandfaden vom Hals zum Hügel (Vorlage von Manuel) */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl { --sc: #04459c; position: relative; isolation: isolate; padding-top: 36px !important; padding-bottom: 46px !important; }
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-abl { --sc: #8fb4f5; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-abl { --sc: #0a1a46; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sand-weg { position: relative; margin-top: 18px; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sd-hinten { position: absolute; z-index: -1; top: -97%; height: 224%; left: 50%; aspect-ratio: 898/1592; transform: translateX(-54.65%); pointer-events: none; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-abl .sd-hinten img { display: block; width: 100%; height: 100%; max-width: none; opacity: .5; -webkit-mask-image: radial-gradient(ellipse 56% 52% at 52% 46%,#000 45%,rgba(0,0,0,.6) 75%,transparent 100%); mask-image: radial-gradient(ellipse 56% 52% at 52% 46%,#000 45%,rgba(0,0,0,.6) 75%,transparent 100%); }
@@ -7412,3 +7412,53 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-actions a.h6-btn-line svg.ico :is(path,rect,circle,polyline,line) { stroke: #7fd39a !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-actions a.h6-btn-main svg.ico :is(path,rect,circle,polyline,line) { stroke: #004d17 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .hero6 .h6-copy .h6-tag.h6-tag { height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; }
+/* v276 Startkarte: gedämpfteres Grün (Wunsch von Manuel) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .hero6 .h6-copy .h6-tag.h6-tag { background: #0c4724 !important; color: #f1f6f3 !important; -webkit-text-fill-color: #f1f6f3 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-actions a.h6-btn-line svg.ico, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-actions a.h6-btn-line svg.ico * { color: #7dbe93 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-actions a.h6-btn-line svg.ico :is(path,rect,circle,polyline,line) { stroke: #7dbe93 !important; }
+/* v276 Symbole: auch die Füllung im neuen Grün, passend zum Umriss */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-actions a.h6-btn-main svg.ico .fl { fill: #0c4724 !important; color: #0c4724 !important; stroke: #0c4724 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero6 .h6-actions a.h6-btn-line svg.ico .fl { fill: #7dbe93 !important; color: #7dbe93 !important; stroke: #7dbe93 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .hero6 .h6-actions a.h6-btn-main svg.ico .fl { fill: #7dbe93 !important; color: #7dbe93 !important; stroke: #7dbe93 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .hero6 .h6-actions a.h6-btn-line svg.ico .fl { fill: #0c4724 !important; color: #0c4724 !important; stroke: #0c4724 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card.hit>.node { background: #0c4724 !important; border-color: #0c4724 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .hero6 .h6-actions a.h6-btn-main svg.ico.fill-on .fl { fill-opacity: 1 !important; opacity: 1 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .hero6 .h6-actions a.h6-btn-line svg.ico .fl { fill-opacity: .45 !important; stroke: none !important; }
+/* v276 „Zur Liste“: Symbol auf hellem Knopf blau, auf dunkelblauem gold, mit passender Füllung (Wunsch von Manuel) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .sum-lei .lei-btn.lei-btn-main svg, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .sum-lei .lei-btn.lei-btn-main svg * { color: #012265 !important; stroke: #012265 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-lei .lei-btn.lei-btn-main svg, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-lei .lei-btn.lei-btn-main svg * { color: #e2b64c !important; stroke: #e2b64c !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-btn.lei-btn-main svg .fl { fill: currentColor !important; fill-opacity: 1 !important; stroke: none !important; clip-path: none !important; opacity: 0 !important; transition: opacity .6s ease !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-btn.lei-btn-main svg.fill-on .fl, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k).calm .sum-lei .lei-btn.lei-btn-main svg .fl { opacity: 1 !important; }
+/* v276 Werte-Kreise auf der Startseite etwas dunkler (Wunsch von Manuel) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero-vals a svg.ico.ico { background-color: rgba(0, 77, 23, .2) !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .hero-vals a svg.ico.ico { background-color: #b3c9c1 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body .hero-vals a svg.ico.fillable.fillable { background-color: #b3c9c1 !important; background: #b3c9c1 !important; }
+/* v276 „… und vieles mehr“: mehr Abstand zur Kante (Wunsch von Manuel) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body .sum-lei .zt-more.zt-more.zt-more { left: calc(50% + 42px) !important; bottom: calc(-6% + 12px) !important; }
+@media (min-width:701px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body .sum-lei .zt-more.zt-more.zt-more { left: calc(50% + 54px) !important; } }
+@media (max-width:375px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body .sum-lei .zt-more.zt-more.zt-more { left: calc(50% + 32px) !important; bottom: calc(-6% + 52px) !important; } }
+@media (min-width:701px) and (max-width:859px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body .sum-lei .zt-more.zt-more.zt-more { left: calc(50% + 34px) !important; bottom: calc(-6% + 80px) !important; } }
+@media (max-width:340px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body .sum-lei .zt-more.zt-more.zt-more { left: calc(50% + 22px) !important; } }
+/* v276 Zeitleiste: Symbol zunächst ohne Hintergrund; die Linie ist an diesen Kreisen ausgespart (--nm aus script.js) (Wunsch von Manuel) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl>li.ka-card:not(.hit)>.node { background: transparent !important; box-shadow: none !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body #tl::before { -webkit-mask-image: var(--nm, none) !important; mask-image: var(--nm, none) !important; }
+/* v276 Kontakt dunkel: Pille und Symbole gold, WhatsApp blau (Wunsch von Manuel) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body section.sum.sum-kon .eyebrow.eyebrow { background: #e2b64c !important; border-color: #e2b64c !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body section.sum.sum-kon .eyebrow.eyebrow, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body section.sum.sum-kon .eyebrow.eyebrow * { color: #0a1a46 !important; -webkit-text-fill-color: #0a1a46 !important; text-shadow: none !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body section.sum.sum-kon .sum-contact a.btn:not(.btn-wa-ico) svg.ico, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body section.sum.sum-kon .sum-contact a.btn:not(.btn-wa-ico) svg.ico *, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body section.sum.sum-kon .kon-addr svg, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body section.sum.sum-kon .kon-addr svg * { color: #e2b64c !important; stroke: #e2b64c !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body section.sum.sum-kon .sum-contact a.btn:not(.btn-wa-ico) svg.ico .fl { fill: #e2b64c !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body section.sum.sum-kon .sum-contact a.btn.btn-wa-ico svg, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body section.sum.sum-kon .sum-contact a.btn.btn-wa-ico svg * { color: #012265 !important; stroke: #012265 !important; }
+/* v276 Zeitleiste dunkel: Kreise und Symbole zunächst gold, beim Erreichen wie bisher grün (Wunsch von Manuel) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card:not(.hit)>.node { border-color: #e2b64c !important; color: #e2b64c !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card:not(.hit)>.node svg, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card:not(.hit)>.node svg * { color: #e2b64c !important; stroke: #e2b64c !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body #tl>li.ka-card:not(.hit)>.node .wmk :is(.lg-s,.lg-f) { background-color: #e2b64c !important; }
+/* v276 „Meine Werte“-Pille dunkel gold (Wunsch von Manuel) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body .sum-hello .eyebrow.phil-pill { background: #e2b64c !important; border-color: #e2b64c !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body .sum-hello .eyebrow.phil-pill, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body .sum-hello .eyebrow.phil-pill * { color: #0a1a46 !important; -webkit-text-fill-color: #0a1a46 !important; text-shadow: none !important; }
+/* v276 Werte dunkel: Kreise gold; Schild und Herz blauer Umriss, später blaue Füllung; Regenbogen-Symbol unverändert (Wunsch von Manuel) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body .hero-vals li a svg.ico.fillable.fillable { background: #ecd59c !important; border-color: #ecd59c !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body .hero-vals li:nth-child(-n+2) a svg.ico.fillable.fillable, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body .hero-vals li:nth-child(-n+2) a svg.ico.fillable.fillable path:not(.fl):not(.chk):not(.chkw) { color: #012265 !important; stroke: #012265 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body .hero-vals li:nth-child(-n+2) a svg.ico.fillable.fillable path.fl { fill: #012265 !important; color: #012265 !important; stroke: none !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body .hero-vals li:nth-child(-n+2) a svg.ico.fillable.fillable path.chk { stroke: #012265 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body .hero-vals li:nth-child(-n+2) a svg.ico.fillable.fillable path.chkw { stroke: #ecd59c !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body .hero-vals li:nth-child(3) a svg.ico.fillable.fillable, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body .hero-vals li:nth-child(3) a svg.ico.fillable.fillable path:not(.fl) { color: #012265 !important; stroke: #012265 !important; }
