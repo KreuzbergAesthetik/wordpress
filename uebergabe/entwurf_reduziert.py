@@ -69,7 +69,7 @@ R = [
  # --- Kopfleiste: flach, nur eine Linie ---
  ('nav#mastnav::before | nav#mastnav::after | .mast::before | .mast::after', 'display:none'),
  ('.mast | .mast .mastnav | .mastnav.mastnav.mastnav.mastnav', 'background:var(--rb); background-image:none; box-shadow:none; border-radius:0; border-color:var(--rl)'),
- ('nav.mastnav', 'border:0; border-bottom:1px solid var(--rl); left:0; right:0; top:0; width:100%; max-width:none; margin:0'),
+ ('nav.mastnav', 'border:0; border-bottom:1px solid var(--rl); left:0; right:0; top:.02px; width:100%; max-width:none; margin:0'),  # nicht genau 0: sonst rechnet script.js mit 12 px und Logo und Name sitzen zu tief
  ('.mn-dd-box', 'background:var(--rb); background-image:none; border:1px solid var(--rl); border-radius:14px; box-shadow:0 10px 30px rgba(20,38,79,.08)'),
  ('.mn-dd-box::after', 'display:none'),
  ('.mn-dd-ico', FLAT),
@@ -332,7 +332,7 @@ DESK = [
 NUR_REDUZIERT = (
  '.h6-card', '.h6-card > *', '.h6-copy', '.hero6 .h6-tag', '@dark .hero6 .h6-tag',
  '.sum-abl .sd-hinten', '.sum-abl .sand-weg', '.sum-abl.sum-abl',
- '.hero-vals li:not(:last-child) svg', '.hero-vals li:last-child svg', '.hero-vals svg .chkw',
+ '.sum-kon .kon-hg',
  '.tl .node .nf', '.tl .ka-card:last-child .node', '@dark .tl .ka-card:last-child .node', '.h7-portrait img', '.h7-portrait',
 )
 
@@ -354,21 +354,23 @@ HYBRID = [
  ('.hero6 .h6-copy a.btn:last-of-type svg | .hero6 .h6-copy a.btn:last-of-type svg *', 'color:#004d17; stroke:#004d17'),
 
  # Karten: flach, feiner Rand, kein Schatten und kein Verlauf
- ('.h7-vals.h7-vals li | .lei-sum.lei-sum | .sum-abl.sum-abl .steps.steps li | .tl .tl-front | #leistungen .groups | #leistungen .lon-services | .chat-window | ul.quals | .view-process ol.steps li | .check | .faq details | #contact-form', KARTE),
+ ('.lei-sum.lei-sum | .sum-abl.sum-abl .steps.steps li | .tl .tl-front | #leistungen .groups | #leistungen .lon-services | .chat-window | ul.quals | .view-process ol.steps li | .check | .faq | #contact-form', KARTE),
  ('.chat-window', '--rb:var(--kb)'),
  ('.view-process .sub-sec:has(.faq)', 'padding-top:56px'),
- ('.hero-vals.h7-vals', 'gap:10px'),
- ('.h7-vals.h7-vals li', 'padding:16px 4px 14px'),
  ('#leistungen .groups | #leistungen .lon-services', 'border-top:0; border-radius:0 0 16px 16px; padding:22px 20px 6px'),
  ('.r-tabs button[aria-selected="true"]', 'background:var(--kb); border-color:var(--kl); box-shadow:0 1px 0 0 var(--kb)'),
  ('.r-tabs', 'border-color:var(--kl); margin-bottom:0'),
  ('#leistungen .groups.searching', 'border-top:1px solid var(--kl); border-radius:16px'),
  ('ul.quals', 'padding:18px 20px'),
- ('.view-process ol.steps li', 'padding:16px 18px; margin-bottom:12px'),
+ ('.view-process ol.steps li', 'padding:16px 18px; margin-bottom:22px'),
+ # Erstgespräch und Aufklärung & Behandlung gehören zusammen (gleicher Tag möglich): gemeinsamer Rahmen
+ ('.view-process .sd-frame', 'display:block; border:1px dashed var(--ra); opacity:.65; border-radius:22px'),
+ ('.view-process ol.steps li h3', 'font-family:Lora,Georgia,serif; font-size:17px; font-weight:400'),
+ ('.view-process ol.steps li p', Q + '; font-size:15px; line-height:1.6; letter-spacing:0'),
  ('.check', 'padding:24px 20px'),
- ('.faq', 'border-top:0; display:grid; gap:10px'),
- ('.faq summary', 'padding:15px 16px'),
- ('.faq details > p', 'padding:0 18px 18px 54px'),
+ # Fragen und Antworten: eine Karte, darin Zeilen
+ ('.faq', 'display:block; gap:0; padding:0 16px; overflow:hidden'),
+ ('.faq details:last-child', 'border-bottom:0'),
  ('#contact-form', 'padding:22px 20px'),
  ('.sum-abl .sand-weg', 'margin-top:216px'),
  # Zeitleiste: dieselben Kreise wie auf „Über mich“, erreicht und noch nicht erreicht gleich
@@ -380,7 +382,39 @@ HYBRID = [
  ('.tl .ka-card .node .lg-s | .tl .ka-card .node .lg-f', 'background-color:var(--ra)'),
  ('.h7-portrait | .h7-portrait img', 'filter:none'),
  ('.sum-abl .sand-weg | .sum-abl ol.steps', 'background:transparent; background-image:none'),
- ('.hero-vals li a svg.ico.fillable.fillable', 'width:42px; height:42px'),
+ # Ablauf auf der Startseite: „Anfrage“ wie die anderen drei, Text mittig, Pfeil am Rand
+ ('.sum-abl ol.steps li h3 a.step-link | .sum-abl ol.steps li h3 a.step-link .sl-t | .sum-abl ol.steps li h3 a.step-link .sl-t *', 'font-weight:500'),
+ ('.sum-abl ol.steps li h3 a.step-link .cta-link', 'margin-right:-22.4px'),
+ # Behandlungen: Reiter und Gruppen in Lora, Beschreibungen in Quicksand, keine Linie unter dem offenen Reiter
+ ('.r-tabs', 'border-bottom:0; background-image:linear-gradient(var(--kl),var(--kl)); background-size:100% 1px; background-position:0 100%; background-repeat:no-repeat'),
+ ('.r-tabs button', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:15.5px'),
+ ('.r-tabs button[aria-selected="true"]', 'box-shadow:none'),
+ ('#leistungen .subgrp-h', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:13.5px; letter-spacing:.09em; text-transform:uppercase'),
+ ('#leistungen .about-g | #leistungen .lon-services p | #lei-note', Q + '; font-size:15px; line-height:1.6; letter-spacing:0'),
+ ('#lei-note', 'text-align:left; margin:0 0 22px; padding:0; max-width:640px; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
+ ('.intro p:not(.eyebrow) | .contact .txt > p:not(.eyebrow):not(.sum-contact)', 'font-size:16.5px; line-height:1.7'),
+ # „Alle Behandlungen“ nur noch für Vorleseprogramme
+ ('#preisliste > summary', 'font-size:0; padding-bottom:0; min-height:44px'),
+ ('#preisliste > summary .all-info', 'font-size:14px'),
+ ('#preisliste:has(#suche.open) > summary .all-info[aria-expanded="true"]', 'color:var(--rb); -webkit-text-fill-color:var(--rb)'),
+ # Über mich: Stationen in Lora, Beschreibung in Quicksand
+ ('.st-block .st-h', 'font-family:Lora,Georgia,serif; font-size:17px; font-weight:400; letter-spacing:0'),
+ ('.st-block p | .st-block p *', Q + '; font-size:15px; line-height:1.65; letter-spacing:0'),
+ # Werte-Liste: Pfeile ganz sichtbar und feiner, Regenbogen kräftig
+ ('.vrow > summary i', 'width:8px; height:8px; border-right-width:1.5px; border-bottom-width:1.5px; margin-right:5px'),
+ ('.vrow:last-child summary svg .fl', 'fill-opacity:1'),
+ # Info: nur eine Beschriftung über dem Muskelatlas
+ ('.atlas-pillwrap', 'display:none'),
+ # Kontaktseite: mehr Luft zwischen den Knöpfen und dem Formular
+ ('#contact-form', 'margin-top:24px'),
+ # Kopfleiste der Startseite: am Anfang nur das Menü, Leiste mit Logo und Name fährt beim Scrollen herunter
+ ('body.home-page .mast .mastnav.mastnav.mastnav.mastnav.mastnav', 'background:transparent; border-color:transparent'),
+ ('body.home-page .mast', 'background:transparent'),
+ ('body.home-page nav#mastnav::before', 'content:""; display:block; position:absolute; inset:0; box-sizing:border-box; z-index:-1; opacity:1; filter:none; transform:none; border-radius:0; box-shadow:none; background:var(--rb); border:0; border-bottom:1px solid var(--rl); translate:0 0; transition:translate .45s cubic-bezier(.25,.8,.35,1)'),
+ ('body.home-page #wm | body.home-page #wmk | body.home-page .mastnav .pl', 'translate:0 0; transition:translate .45s cubic-bezier(.25,.8,.35,1),visibility 0s'),
+ ('body.home-page.leiste-weg nav#mastnav::before', 'translate:0 -110%'),
+ ('body.home-page.name-weg #wm | body.home-page.name-weg #wmk | body.home-page.name-weg .mastnav .pl', 'translate:0 -90px; visibility:hidden; transition:translate .3s ease,visibility 0s .3s'),
+ ('html.calm body.home-page nav#mastnav::before | html.calm body.home-page #wm | html.calm body.home-page #wmk', 'transition:none'),
  # Kontakt und Fuß: ein ruhiger blauer Abschluss ohne Verlauf
  ('.sum.sum-kon', 'background:#0a1a46; margin-top:64px; padding-top:48px'),
  ('.sum-kon h2 | .sum-kon p:not(.eyebrow) | .sum-kon .kon-addr *', 'color:#fff; -webkit-text-fill-color:#fff'),
@@ -423,7 +457,11 @@ HYBRID_TL_QUER = [
 ]
 HYBRID_PHONE = [
  ('.lei-sum.lei-sum', 'padding:18px 18px 22px'),
- ('.vlist', KARTE + '; padding:0 16px'),
+ ('.vlist', KARTE + '; padding:0 16px; overflow:hidden'),
+ # Regenbogen füllt die Karte bis an den Rand
+ ('.vrow:last-child', 'margin:0 -16px'),
+ ('.vrow:last-child summary', 'padding-left:16px; padding-right:16px'),
+ ('.vrow:last-child > p', 'margin:0; padding:4px 16px 20px'),
  ('.vrow:last-child', 'border-bottom:0'),
  # Reiter: Leiste endet mit der Karte
  ('.r-tabs', 'margin-left:0; margin-right:0; padding:0'),
@@ -478,8 +516,26 @@ JS = r"""
   window.addEventListener('resize',function(){setTimeout(function(){if(!wrap.classList.contains('searching'))show(cur)},60)});
   function hash(){var m=/(grp-[a-z]+)$/.exec(location.hash);if(!m)return;items.forEach(function(g,i){if(g.id===m[1])show(i)})}
   window.addEventListener('hashchange',hash);hash();
+  /* Sprung vom Preisschild: die Reiter bleiben unter der Kopfleiste sichtbar (nach dem Scrollen aus script.js) */
+  function unter(){if(!wrap.classList.contains('searching'))window.scrollTo(0,bar.getBoundingClientRect().top+(window.pageYOffset||0)-72)}
+  if(/grp-[a-z]+$/.test(location.hash))window.addEventListener('load',function(){setTimeout(unter,560)});
+  var sprung=false;window.addEventListener('hashchange',function(){if(sprung){sprung=false;setTimeout(unter,320)}});
   /* Preisschild auf der Startseite angetippt: gleich den passenden Reiter zeigen */
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="grp-"]'),m=a&&/(grp-[a-z]+)$/.exec(a.getAttribute('href'));if(m)items.forEach(function(g,i){if(g.id===m[1])show(i)})},true);
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="grp-"]'),m=a&&/(grp-[a-z]+)$/.exec(a.getAttribute('href'));if(m){items.forEach(function(g,i){if(g.id===m[1])show(i)});sprung=true}},true);
+})();
+"""
+
+HYBRID_JS = r"""
+(function(){
+  /* Info: Beschriftung „Muskelatlas“ steht oben, der Hinweissatz steht nur noch hinter dem i im Atlas */
+  var inf=document.querySelector('.info-intro .intro');
+  if(inf){var ey=inf.querySelector('.eyebrow'),tx=inf.querySelector('p:not(.eyebrow)');if(ey)ey.textContent='Muskelatlas';if(tx)tx.textContent=tx.textContent.replace(/\s*Das ist reine Information und keine Behandlungsempfehlung\./,'')}
+  /* Startseite: Name und Logo erscheinen in der Leiste erst, wenn der Name in der Karte oben hinausgescrollt ist */
+  var b=document.body,t=document.getElementById('wmslot'),tick=false;
+  function kopf(){tick=false;var home=b.classList.contains('home-page')&&t&&t.offsetParent!==null,y=window.pageYOffset||0,da=home&&t.getBoundingClientRect().bottom>52;
+    b.classList.toggle('name-weg',da);b.classList.toggle('leiste-weg',home&&(window.innerWidth>700?y<8:da))}
+  function req(){if(!tick){tick=true;requestAnimationFrame(kopf)}}
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);window.addEventListener('hashchange',function(){setTimeout(kopf,0);setTimeout(kopf,80)});kopf();
 })();
 """
 
@@ -488,4 +544,6 @@ if __name__ == '__main__':
     hyb = len(sys.argv) > 3 and sys.argv[3] == 'hybrid'
     f = ohne if hyb else list
     style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)')] if hyb else [])])
-    open(sys.argv[2], 'w', encoding='utf8').write(h + '\n<style id="ka-reduziert">\n' + style + '\n</style>\n<script>' + JS + '</script>\n')
+    # Stile gleich hinter die des Themes, also vor script.js: es misst die Kopfleiste schon beim Laden
+    kopf, rest = h.split('</style>', 1)
+    open(sys.argv[2], 'w', encoding='utf8').write(kopf + '</style>\n<style id="ka-reduziert">\n' + style + '\n</style>' + rest + '\n<script>' + JS + (HYBRID_JS if hyb else '') + '</script>\n')
