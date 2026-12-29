@@ -448,6 +448,8 @@ HYBRID = [
  ('#kafix-mimik .kafix-trigger', 'font-weight:400'),
  ('#kafix-mimik figcaption.kafix-hinweis', 'display:none'),
  ('#ablauf ol.steps::before', 'background:linear-gradient(180deg,var(--ra) 0,var(--ra) calc(100% - 110px),transparent 100%)'),
+ # Zeitstrahl: Linie blendet weich ein und aus (die Lücken an den noch leeren Kreisen bleiben)
+ ('.tl::before', '-webkit-mask-image:var(--nm, linear-gradient(#000,#000)), var(--aus); mask-image:var(--nm, linear-gradient(#000,#000)), var(--aus); -webkit-mask-composite:source-in; mask-composite:intersect'),
 ]
 HYBRID_KARTE_HOCH = [
  ('#ueber-mich .st-block', 'padding:16px 14px; margin:0 0 20px; grid-template-columns:48px minmax(0,1fr); column-gap:12px'),
@@ -472,6 +474,7 @@ HYBRID_TABLET = [
  ('.sum-lei .zt-more.zt-more.zt-more', 'left:calc(50% + 40px); bottom:calc(-6% + 6px)'),
 ]
 HYBRID_TL_HOCH = [
+ ('.tl::before', '--aus:linear-gradient(180deg,transparent 0,#000 64px,#000 calc(100% - 96px),rgba(0,0,0,.12) 100%)'),
  # drei Punkte in der Karte, je Scrollschritt einer (--dn kommt aus dem Skript, nie per Zeit)
  ('.tl > li:last-child::after', 'left:34px; top:116px; bottom:30px; background-size:6px 8px; background-position:50% 0; clip-path:inset(0 0 calc(100% - max(0, var(--dn,0) - 1)*8px) 0)'),
  ('.tl > li:last-child:not(.hit)::after', 'clip-path:inset(0 0 100% 0)'),
@@ -485,6 +488,7 @@ HYBRID_TL_HOCH = [
  ('.tl-turn', 'right:14px'),
 ]
 HYBRID_TL_QUER = [
+ ('.tl::before', 'left:16px; --aus:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 96px),rgba(0,0,0,.12) 100%)'),
  ('.tl .tl-front', 'border-radius:16px'),
 ]
 HYBRID_PHONE = [
