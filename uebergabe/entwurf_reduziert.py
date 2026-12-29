@@ -341,12 +341,12 @@ NUR_REDUZIERT = (
 )
 
 HYBRID = [
- # Startkarte in beiden Modi gleich: Büste auf Dunkelblau, Titel auf Weiß
+ # Startkarte in beiden Modi gleich: ganz weiß mit Rahmen, das Logo hinter der Büste dunkelblau
  ('.hero6 .h6-card', 'box-shadow:none; filter:none; background:transparent; background-image:none'),
  ('.hero6 .h6-card::before', 'border:1px solid #c3cfe4; box-shadow:none'),
  ('@dark .hero6 .h6-card::before', 'border-color:rgba(223,231,248,.45)'),
- ('.hero6 .h6-bust::before | .hero6 .h6-bust::after', 'background-color:#dbe6f8'),
- ('html:not([data-theme="dark"]) .hero6 .h6-bust', 'filter:none'),
+ ('.hero6 .h6-bust::before | .hero6 .h6-bust::after', 'background-color:#012265'),
+ ('.hero6 .h6-bust | @dark .hero6 .h6-bust', 'filter:none'),
  ('.hero6 .h6-copy h1', 'color:#012265; -webkit-text-fill-color:#012265'),
  ('.hero6 .h6-copy .h6-tag | .hero6 .h6-copy .h6-tag *', 'background:transparent; border-color:transparent; color:#004d17; -webkit-text-fill-color:#004d17'),
  ('.hero6 .h6-copy .h6-tag', 'margin-top:-4px; justify-self:center'),
@@ -458,6 +458,26 @@ HYBRID = [
  ('.sum-hello .h7-text', 'margin-top:28px'), ('.sum-hello .h7-phil', 'margin-top:56px'),
  # Startseite: Begrüßung mittig
  ('.sum-hello .h7-name | .sum-hello .h7-sub | .sum-hello .h7-text', 'text-align:center; text-wrap:balance; margin-left:auto; margin-right:auto'),
+ # „… und vieles mehr“ mittig unter der Büste
+ ('.sum-lei .zt-more.zt-more.zt-more', 'left:50%; right:auto; top:calc(100% + 10px); bottom:auto; translate:-50% 0; transform:none; margin:0; white-space:nowrap'),
+ ('.sum-lei #zonen', 'margin-bottom:44px'),
+ # Zeitstrahl Startseite: die Symbole füllen sich blassgrün, das letzte steht im Negativ (dunkel: gold)
+ ('.tl .node .nf svg .r-fuell', 'fill:#cdebd7; stroke:none'),
+ ('@dark .tl .node .nf svg .r-fuell', 'fill:rgba(226,182,76,.32)'),
+ ('.tl .ka-card:last-child .node', 'transition:background-color .5s ease,border-color .5s ease'),
+ ('.tl .ka-card:last-child.hit .node', 'background:#004d17; border-color:#004d17'),
+ ('.tl .ka-card:last-child.hit .node .lg-s | .tl .ka-card:last-child.hit .node .lg-f', 'background-color:#fff'),
+ ('@dark .tl .ka-card:last-child.hit .node', 'background:#e2b64c; border-color:#e2b64c'),
+ ('@dark .tl .ka-card:last-child.hit .node .lg-s | @dark .tl .ka-card:last-child.hit .node .lg-f', 'background-color:#0a1a46'),
+ # Mehr Platz um „Mein Weg“ und den Ablauf
+ ('.sum.sum-about | .sum.sum-abl', 'padding-top:68px'),
+ ('.sum-about .intro', 'margin-bottom:36px'),
+ ('.sum.sum-abl', 'padding-bottom:56px'),
+ # Ablauf-Spalte und daneben (am Handy darunter) ein paar Fragen
+ ('.sum-abl .r-faq', 'margin-top:64px; min-width:0'),
+ ('.sum-abl .r-faq h3', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:22px; line-height:1.3; margin:0 0 16px; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.sum-abl .r-faq-mehr', 'margin:20px 0 0; text-align:center'),
+ ('.sum-abl .r-faq-mehr a', Q + '; display:inline-block; font-size:15px; line-height:1.4; padding:10px 24px; border:1px solid var(--kl); border-radius:999px; color:var(--rf); -webkit-text-fill-color:var(--rf); text-decoration:none'),
 ]
 HYBRID_KARTE_HOCH = [
  ('#ueber-mich .st-block', 'padding:16px 14px; margin:0 0 20px; grid-template-columns:48px minmax(0,1fr); column-gap:12px'),
@@ -467,20 +487,30 @@ HYBRID_KARTE_HOCH = [
  ('#ueber-mich .st-block .st-h', 'padding-top:12px'),
  # Porträt: mehr Luft zur Karte darüber und zur Begrüßung darunter
  ('.sum-hello .h7-portrait', 'margin-top:8px; margin-bottom:48px'),
- ('.hero6 .h6-card::before', 'background:linear-gradient(180deg,#fff 0,#fff calc(37px + 32.9vw),#0a1a46 calc(37px + 32.9vw))'),
+ ('.hero6 .h6-card::before', 'background:#fff'),
  ('.hero6 .h6-card::after', 'background:none'),
 ]
 HYBRID_KARTE_QUER = [
+ ('.sum.sum-about | .sum.sum-abl', 'padding-top:104px'),
+ ('.sum-about .intro', 'margin-bottom:48px'),
+ ('.sum.sum-abl', 'padding-bottom:80px'),
  ('.view-home .divwrap', 'margin-top:52px'),
  ('#ueber-mich .st-block', 'padding:16px 18px 18px; margin-left:14px'),
  ('#ueber-mich .about-tl-node', 'width:48px; height:48px; margin:-24px 0 0 -24px; background:var(--kb); border:1px solid var(--ra)'),
  ('#ueber-mich .about-tl-node:has(.wmk)', 'border-color:var(--kl); width:56px; height:56px; margin:-28px 0 0 -28px'),
- ('.hero6 .h6-card::before', 'background:linear-gradient(90deg,#0a1a46 0,#0a1a46 50%,#fff 50%)'),
- ('.hero6 .h6-card::after', 'background:#fff'),
+ ('.hero6 .h6-card::before', 'background:#fff'),
+ ('.hero6 .h6-card::after', 'background:none'),
  ('.hero6 .h6-copy .h6-tag', 'margin-top:4px'),
 ]
+# ab 820px: Ablauf links, Fragen rechts
+HYBRID_ZWEI = [
+ ('.sum-abl > .wrap', 'display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:56px; align-items:start'),
+ ('.sum-abl > .wrap > .intro', 'grid-column:1 / -1'),
+ ('.sum-abl .sand-weg', 'grid-column:1; margin-left:0; margin-right:0; width:auto'),
+ ('.sum-abl .r-faq', 'grid-column:2; margin-top:0'),
+ ('.sum-abl .r-faq-mehr', 'text-align:left'),
+]
 HYBRID_TABLET = [
- ('.sum-lei .zt-more.zt-more.zt-more', 'left:calc(50% + 40px); bottom:calc(-6% + 6px)'),
 ]
 HYBRID_TL_HOCH = [
  ('.tl::before', '--aus:linear-gradient(180deg,transparent 0,#000 64px,#000 calc(100% - 96px),rgba(0,0,0,.12) 100%)'),
@@ -575,6 +605,9 @@ HYBRID_JS = r"""
   /* Info: Beschriftung „Muskelatlas“ steht oben, der Hinweissatz steht nur noch hinter dem i im Atlas */
   var inf=document.querySelector('.info-intro .intro');
   if(inf){var ey=inf.querySelector('.eyebrow'),tx=inf.querySelector('p:not(.eyebrow)');if(ey)ey.textContent='Muskelatlas';if(tx)tx.textContent=tx.textContent.replace(/\s*Das ist reine Information und keine Behandlungsempfehlung\./,'')}
+  /* Zeitstrahl: je Symbol eine Füllfläche, sichtbar, sobald die Linie das Symbol erreicht */
+  var fl=['M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5v-4.500L12 14z','M3 12l18-8-7 17-3-7z','M8 3h4l1 6H7zM16 9a4 4 0 0 1 0 8z','M11 4c-3.200.4-5 3.200-5 6.700 0 4.500 2.600 8.300 6 9.800 3.400-1.500 6-5.300 6-7.200V9z'];
+  [].forEach.call(document.querySelectorAll('#tl .node .nf svg'),function(v,i){if(!fl[i])return;var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',fl[i]);p.setAttribute('class','r-fuell');v.insertBefore(p,v.firstChild)});
   /* Startseite: Name und Logo erscheinen in der Leiste erst, wenn der Name in der Karte oben hinausgescrollt ist */
   var b=document.body,t=document.getElementById('wmslot'),tick=false;
   function kopf(){tick=false;var home=b.classList.contains('home-page')&&t&&t.offsetParent!==null,y=window.pageYOffset||0,da=home&&t.getBoundingClientRect().bottom>52;
@@ -588,7 +621,7 @@ if __name__ == '__main__':
     h = open(sys.argv[1], encoding='utf8').read()
     hyb = len(sys.argv) > 3 and sys.argv[3] == 'hybrid'
     f = ohne if hyb else list
-    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)')] if hyb else [])])
+    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)')] if hyb else [])])
     if hyb:
         # Kontaktformular: der letzte Satz steht hinter einem i neben dem Senden-Knopf
         m = re.search(r'<p class="full form-srv">(.*?)</p>', h, re.S)
@@ -597,6 +630,16 @@ if __name__ == '__main__':
             i = '<button type="button" class="tinfo-btn" aria-expanded="false" aria-label="Hinweis zur Übermittlung">i</button><template class="tinfo-tpl"><div class="tinfo-in"><p class="tinfo-what">' + m.group(1) + '</p></div></template>'
             h, n = re.subn(r'(<button class="btn deep" type="submit">.*?</button>)', lambda k: k.group(1) + i, h, count=1, flags=re.S)
             assert n == 1, 'Senden-Knopf nicht gefunden'
+    if hyb:
+        # Startseite: neben dem Ablauf ein paar Fragen aus der Ablaufseite, mit dem Verweis auf alle
+        wahl = ('Wie bekomme ich einen Termin?', 'Was passiert im Erstgespräch?', 'Wird direkt behandelt?', 'Übernimmt die Krankenkasse die Kosten?')
+        fragen = [d for d in re.findall(r'<details name="ka-faq"[^>]*>.*?</details>', h, re.S) if any('class="faq-q">' + q + '<' in d for q in wahl)]
+        assert len(fragen) == len(wahl), 'Fragen nicht gefunden'
+        kurz = ''.join(re.sub(r'<details name="ka-faq"[^>]*>', '<details name="ka-faq-start">', d) for d in fragen)
+        block = '\n    <div class="r-faq"><h3>Gut zu wissen</h3><div class="faq">' + kurz + '</div><p class="r-faq-mehr"><a href="#ablauf#fragen">Alle Fragen ansehen</a></p></div>'
+        m = re.search(r'<section class="sum sum-abl".*?</ol>\s*</div>', h, re.S)
+        assert m, 'Ablauf auf der Startseite nicht gefunden'
+        h = h[:m.end()] + block + h[m.end():]
     # Stile gleich hinter die des Themes, also vor script.js: es misst die Kopfleiste schon beim Laden
     kopf, rest = h.split('</style>', 1)
     open(sys.argv[2], 'w', encoding='utf8').write(kopf + '</style>\n<style id="ka-reduziert">\n' + style + '\n</style>' + rest + '\n<script>' + JS + (HYBRID_JS if hyb else '') + '</script>\n')
