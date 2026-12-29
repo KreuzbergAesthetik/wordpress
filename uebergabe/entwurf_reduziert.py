@@ -1,6 +1,7 @@
 # Entwurf „reduziert“ (nur für eine eigene Vorschau, nicht Teil des Themes).
 # Aufruf: python3 entwurf_reduziert.py <Vorschau.html> <Ziel.html> [hybrid]
-# hybrid = Startbild, Porträt, Sanduhr, gefüllte Symbole und Kontaktblock wie bisher, alles andere reduziert.
+# hybrid = Porträt, Sanduhr, gefüllte Symbole und Kontaktblock wie bisher, Karten flach mit feinem Rand,
+#          Startkarte in beiden Modi gleich (Büste auf Dunkelblau, Titel auf Weiß), alles andere reduziert.
 # Hängt einen Stil- und einen Skriptblock an die fertige Vorschau an, das Theme bleibt unberührt.
 import sys
 
@@ -29,6 +30,7 @@ ROOT = """
 """ % (H, H)
 
 FLAT = 'background:transparent; background-image:none; box-shadow:none; border:0; border-radius:0'
+KARTE = 'background:var(--kb); background-image:none; border:1px solid var(--kl); border-radius:16px; box-shadow:none'
 Q = 'font-family:Quicksand,sans-serif'
 
 R = [
@@ -276,17 +278,24 @@ R = [
  ('.legal-card', FLAT + '; padding:0; max-width:760px; margin-left:0'),
 ]
 
-PHONE = [
- ('.h7-portrait', 'width:270px; margin:0'),
- ('.h7-portrait img', 'width:270px; height:300px; max-width:none; margin:0; object-fit:cover; object-position:50% 92%'),
- ('.pframe img.portrait', 'width:270px; height:300px; max-width:none; margin:0; object-fit:cover; object-position:50% 92%'),
- ('.pframe', 'width:270px; margin:0 0 18px; height:300px; min-height:0'),
+# Die Zeitleiste steht bis 700 Pixel Breite senkrecht, darüber waagerecht
+TL_HOCH = [
  ('.tl .ka-card | .tl .tl-front | .tl .tl-back', 'height:128px; min-height:0'),
  ('.tl .node', 'margin-top:40px'),
  ('.tl-front', 'padding:16px 44px 16px 76px; align-items:flex-start; justify-content:center; text-align:left; border-bottom:1px solid var(--rl)'),
  ('.tl .ka-card:last-child .tl-front', 'border-bottom:0'),
  ('.tl-front > b', 'text-align:left; margin:0; max-width:none; width:auto; left:0; transform:none'),
  ('.tl-turn', 'top:50%; right:4px; transform:translateY(-50%)'),
+]
+TL_QUER = [
+ ('.tl-front', 'border:1px solid var(--rl); border-radius:12px'),
+]
+
+PHONE = [
+ ('.h7-portrait', 'width:270px; margin:0'),
+ ('.h7-portrait img', 'width:270px; height:300px; max-width:none; margin:0; object-fit:cover; object-position:50% 92%'),
+ ('.pframe img.portrait', 'width:270px; height:300px; max-width:none; margin:0; object-fit:cover; object-position:50% 92%'),
+ ('.pframe', 'width:270px; margin:0 0 18px; height:300px; min-height:0'),
  ('main.view:not(.view-home)', 'padding-top:96px'),
  ('.sub-sec', 'padding-top:0'),
  ('.r-tabs', 'margin-left:-18px; margin-right:-18px; padding:0 18px'),
@@ -303,7 +312,6 @@ DESK = [
  ('.sub-sec + .sub-sec', 'padding-top:72px'),
  ('.sum-kon', 'padding-top:80px; padding-bottom:56px'),
  ('.lei-sum', 'max-width:none; width:100%; margin:0'),
- ('.tl-front', 'border:1px solid var(--rl); border-radius:12px'),
  ('#leistungen .grp.r-on', 'columns:2; column-gap:56px'),
  ('#leistungen .about-g', 'column-span:all'),
  ('.r-tabs button', 'padding:12px 22px 13px'),
@@ -327,13 +335,44 @@ NUR_REDUZIERT = (
 )
 
 HYBRID = [
- ('.h6-card', 'box-shadow:none; filter:none'),
+ # Startkarte in beiden Modi gleich: Büste auf Dunkelblau, Titel auf Weiß
+ ('.hero6 .h6-card', 'box-shadow:none; filter:none; background:transparent; background-image:none'),
+ ('.hero6 .h6-card::before', 'border:1px solid #c3cfe4; box-shadow:none'),
+ ('@dark .hero6 .h6-card::before', 'border-color:rgba(223,231,248,.45)'),
+ ('.hero6 .h6-bust::before | .hero6 .h6-bust::after', 'background-color:#dbe6f8'),
+ ('html:not([data-theme="dark"]) .hero6 .h6-bust', 'filter:none'),
+ ('.hero6 .h6-copy h1', 'color:#012265; -webkit-text-fill-color:#012265'),
+ ('.hero6 .h6-copy .h6-tag | .hero6 .h6-copy .h6-tag *', 'background:transparent; border-color:transparent; color:#004d17; -webkit-text-fill-color:#004d17'),
+ ('.hero6 .h6-copy .h6-tag', 'margin-top:-4px; justify-self:center'),
+ ('.hero6 .h6-copy a.btn:first-of-type', 'background:#012265; border-color:#012265; color:#fff; -webkit-text-fill-color:#fff'),
+ ('.hero6 .h6-copy a.btn:first-of-type *', 'background:transparent; color:#fff; -webkit-text-fill-color:#fff'),
+ ('.hero6 .h6-copy a.btn:first-of-type svg | .hero6 .h6-copy a.btn:first-of-type svg *', 'color:#7fd39a; stroke:#7fd39a'),
+ ('.hero6 .h6-copy a.btn:last-of-type', 'background:transparent; border-color:#012265; color:#012265; -webkit-text-fill-color:#012265'),
+ ('.hero6 .h6-copy a.btn:last-of-type *', 'background:transparent; color:#012265; -webkit-text-fill-color:#012265'),
+ ('.hero6 .h6-copy a.btn:last-of-type svg | .hero6 .h6-copy a.btn:last-of-type svg *', 'color:#004d17; stroke:#004d17'),
+
+ # Karten: flach, feiner Rand, kein Schatten und kein Verlauf
+ ('.h7-vals.h7-vals li | .lei-sum.lei-sum | .sum-abl.sum-abl .steps.steps li | .tl .tl-front | #leistungen .groups | #leistungen .lon-services | .chat-window | ul.quals | .view-process ol.steps li | .check | .faq details | #contact-form', KARTE),
+ ('.chat-window', '--rb:var(--kb)'),
+ ('.view-process .sub-sec:has(.faq)', 'padding-top:56px'),
+ ('.hero-vals.h7-vals', 'gap:10px'),
+ ('.h7-vals.h7-vals li', 'padding:16px 4px 14px'),
+ ('#leistungen .groups | #leistungen .lon-services', 'border-top:0; border-radius:0 0 16px 16px; padding:22px 20px 6px'),
+ ('.r-tabs button[aria-selected="true"]', 'background:var(--kb); border-color:var(--kl); box-shadow:0 1px 0 0 var(--kb)'),
+ ('.r-tabs', 'border-color:var(--kl); margin-bottom:0'),
+ ('#leistungen .groups.searching', 'border-top:1px solid var(--kl); border-radius:16px'),
+ ('ul.quals', 'padding:18px 20px'),
+ ('.view-process ol.steps li', 'padding:16px 18px; margin-bottom:12px'),
+ ('.check', 'padding:24px 20px'),
+ ('.faq', 'border-top:0; display:grid; gap:10px'),
+ ('.faq summary', 'padding:15px 16px'),
+ ('.faq details > p', 'padding:0 18px 18px 54px'),
+ ('#contact-form', 'padding:22px 20px'),
  ('.sum-abl .sand-weg', 'margin-top:216px'),
  ('@dark .tl .node .nf', 'background:#0c4724; border:1px solid rgba(226,182,76,.8); box-shadow:none; color:#e2b64c'),
  ('.tl .node svg', 'width:20px; height:20px'),
  ('.h7-portrait | .h7-portrait img', 'filter:none'),
  ('.sum-abl .sand-weg | .sum-abl ol.steps', 'background:transparent; background-image:none'),
- ('.sum-abl.sum-abl .steps.steps li', 'background:var(--rb); background-image:none; border:1px solid var(--rl); border-radius:12px; box-shadow:none'),
  ('.hero-vals li a svg.ico.fillable.fillable', 'width:42px; height:42px'),
  # Kontakt und Fuß: ein ruhiger blauer Abschluss ohne Verlauf
  ('.sum.sum-kon', 'background:#0a1a46; margin-top:64px; padding-top:48px'),
@@ -348,9 +387,45 @@ HYBRID = [
  ('.sum-kon + footer | main ~ footer | footer', 'background:#0a1a46; border-top:1px solid rgba(255,255,255,.16)'),
  ('footer a', 'color:#dfe7f8; -webkit-text-fill-color:#dfe7f8'),
 ]
+HYBRID_KARTE_HOCH = [
+ ('.hero6 .h6-card::before', 'background:linear-gradient(180deg,#fff 0,#fff calc(37px + 32.9vw),#0a1a46 calc(37px + 32.9vw))'),
+ ('.hero6 .h6-card::after', 'background:none'),
+]
+HYBRID_KARTE_QUER = [
+ ('.hero6 .h6-card::before', 'background:linear-gradient(90deg,#0a1a46 0,#0a1a46 50%,#fff 50%)'),
+ ('.hero6 .h6-card::after', 'background:#fff'),
+ ('.hero6 .h6-copy .h6-tag', 'margin-top:4px'),
+]
+HYBRID_TABLET = [
+ ('.sum-lei .zt-more.zt-more.zt-more', 'left:calc(50% + 40px); bottom:calc(-6% + 6px)'),
+]
+HYBRID_TL_HOCH = [
+ ('.tl .tl-front', 'height:116px'),
+ ('.tl .tl-back', 'height:116px; border-radius:16px'),
+ ('.tl .ka-card:last-child .tl-front', KARTE),
+ ('.tl .node', 'margin-top:34px'),
+ ('.tl-turn', 'right:14px'),
+]
+HYBRID_TL_QUER = [
+ ('.tl .tl-front', 'border-radius:16px'),
+]
+HYBRID_PHONE = [
+ ('.lei-sum.lei-sum', 'padding:18px 18px 22px'),
+ ('.vlist', KARTE + '; padding:0 16px'),
+ ('.vrow:last-child', 'border-bottom:0'),
+ # Reiter: Leiste endet mit der Karte
+ ('.r-tabs', 'margin-left:0; margin-right:0; padding:0'),
+]
+HYBRID_DESK = [
+ ('.lei-sum.lei-sum', 'padding:26px 32px'),
+ ('.vrow[open] summary', 'background:var(--kb); border-color:var(--kl); box-shadow:0 1px 0 0 var(--kb)'),
+ ('.vlist', 'border-color:var(--kl)'),
+ ('.vpanel', KARTE + '; border-top:0; border-radius:0 0 16px 16px; padding:22px 24px; max-width:none; width:100%'),
+ ('#contact-form', 'padding:28px 30px'),
+]
 HYBRID_ROOT = """
-%s { --rb:#f5f8fd; --rl:#d9e0ec; --rk:#012265; --rs:#ffffff; }
-%s[data-theme="dark"] { --rb:#0c276d; --rk:#e9eefa; --rs:rgba(10,26,70,.45); --rl:rgba(223,231,248,.22); --rm:#c0cae2; }
+%s { --rb:#f5f8fd; --rl:#d9e0ec; --rk:#012265; --rs:#ffffff; --kb:#ffffff; --kl:#c9d5e8; }
+%s[data-theme="dark"] { --rb:#0c276d; --rk:#e9eefa; --rs:rgba(10,26,70,.45); --rl:rgba(223,231,248,.22); --rm:#c0cae2; --kb:#0a1a46; --kl:rgba(223,231,248,.26); }
 """ % (H, H)
 
 
@@ -400,5 +475,5 @@ if __name__ == '__main__':
     h = open(sys.argv[1], encoding='utf8').read()
     hyb = len(sys.argv) > 3 and sys.argv[3] == 'hybrid'
     f = ohne if hyb else list
-    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), css(HYBRID) if hyb else ''])
+    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)')] if hyb else [])])
     open(sys.argv[2], 'w', encoding='utf8').write(h + '\n<style id="ka-reduziert">\n' + style + '\n</style>\n<script>' + JS + '</script>\n')
