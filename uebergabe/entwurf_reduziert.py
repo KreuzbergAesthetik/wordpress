@@ -437,6 +437,12 @@ HYBRID = [
  ('#ueber-mich .about-tl-node .wmk | #ueber-mich .st-block .st-ico .wmk', 'width:38px; height:38px'),
  ('#ueber-mich .about-tl-node .wmk .lg-s | #ueber-mich .about-tl-node .wmk .lg-f | #ueber-mich .st-ico .wmk .lg-s | #ueber-mich .st-ico .wmk .lg-f', 'width:100%; height:100%; background-color:#012265'),
  ('@dark #ueber-mich .about-tl-node .wmk .lg-s | @dark #ueber-mich .about-tl-node .wmk .lg-f | @dark #ueber-mich .st-ico .wmk .lg-s | @dark #ueber-mich .st-ico .wmk .lg-f', 'background-color:#e2b64c'),
+ # Feinere Schrift, Werte in Lora, Atlas-Hinweis nur noch hinter dem i, Ablauf-Linie läuft aus
+ ('ul.quals li | ul.quals li span', Q + '; font-size:14px; font-weight:400; letter-spacing:.015em; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
+ ('.vrow-t', 'font-family:Lora,Georgia,serif; font-weight:400; letter-spacing:0'),
+ ('#kafix-mimik .kafix-trigger', 'font-weight:400'),
+ ('#kafix-mimik figcaption.kafix-hinweis', 'display:none'),
+ ('#ablauf ol.steps::before', 'background:linear-gradient(180deg,var(--ra) 0,var(--ra) calc(100% - 110px),transparent 100%)'),
 ]
 HYBRID_KARTE_HOCH = [
  ('#ueber-mich .st-block', 'padding:16px 14px; margin:0 0 20px; grid-template-columns:48px minmax(0,1fr); column-gap:12px'),
