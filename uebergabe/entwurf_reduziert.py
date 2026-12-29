@@ -333,7 +333,7 @@ NUR_REDUZIERT = (
  '.h6-card', '.h6-card > *', '.h6-copy', '.hero6 .h6-tag', '@dark .hero6 .h6-tag',
  '.sum-abl .sd-hinten', '.sum-abl .sand-weg', '.sum-abl.sum-abl',
  '.sum-kon .kon-hg',
- '.tl .node .nf', '.tl .ka-card:last-child .node', '@dark .tl .ka-card:last-child .node', '.h7-portrait img', '.h7-portrait',
+ '.h7-portrait img', '.h7-portrait',
 )
 
 HYBRID = [
@@ -373,13 +373,9 @@ HYBRID = [
  ('.faq details:last-child', 'border-bottom:0'),
  ('#contact-form', 'padding:22px 20px'),
  ('.sum-abl .sand-weg', 'margin-top:216px'),
- # Zeitleiste: dieselben Kreise wie auf „Über mich“, erreicht und noch nicht erreicht gleich
- ('.tl .ka-card .node.node', 'width:36px; height:36px; min-width:0; min-height:0; box-sizing:border-box; padding:0; background:var(--rb); background-image:none; border:1px solid var(--rl); box-shadow:none; color:var(--ra)'),
- ('.tl .ka-card .node .nf', 'background:var(--rb); background-image:none; border:1px solid var(--rl); box-shadow:none; color:var(--ra)'),
- ('.tl .ka-card .node svg', 'width:19px; height:19px; stroke:var(--ra); color:var(--ra)'),
- ('.tl .ka-card .node svg *', 'stroke:var(--ra); stroke-width:1.15px'),
- ('.tl .ka-card .node .wmk', 'width:25px; height:25px; color:var(--ra)'),
- ('.tl .ka-card .node .lg-s | .tl .ka-card .node .lg-f', 'background-color:var(--ra)'),
+ # Zeitleiste: Kreise mit Umrandung wie im reduzierten Entwurf, die Karten bleiben
+ ('.tl .ka-card:not(:last-child) .node | .tl .node .nf', 'background:var(--kb)'),
+ ('.tl .ka-card:last-child .node', 'background:var(--kb)'),
  ('.h7-portrait | .h7-portrait img', 'filter:none'),
  ('.sum-abl .sand-weg | .sum-abl ol.steps', 'background:transparent; background-image:none'),
  # Ablauf auf der Startseite: „Anfrage“ wie die anderen drei, Text mittig, Pfeil am Rand
@@ -441,18 +437,16 @@ HYBRID_TABLET = [
  ('.sum-lei .zt-more.zt-more.zt-more', 'left:calc(50% + 40px); bottom:calc(-6% + 6px)'),
 ]
 HYBRID_TL_HOCH = [
- ('.tl::before', 'bottom:70px'),
  # drei Punkte in der Karte, je Scrollschritt einer (--dn kommt aus dem Skript, nie per Zeit)
- ('.tl > li:last-child::after', 'left:34px; top:81px; bottom:20px; background-size:6px 9px; background-position:50% 0; clip-path:inset(0 0 calc(100% - var(--dn,0)*9px) 0)'),
+ ('.tl > li:last-child::after', 'left:34px; top:90px; bottom:12px; background-size:6px 8px; background-position:50% 0; clip-path:inset(0 0 calc(100% - var(--dn,0)*8px) 0)'),
  ('.tl .tl-front', 'height:116px'),
  ('.tl .tl-back', 'height:116px; border-radius:16px'),
  ('.tl .ka-card:last-child .tl-front', KARTE),
- ('.tl .ka-card .node.node', 'margin:40px 0 0 19px; top:0; translate:none'),
+ ('.tl .node', 'margin-top:34px; margin-left:13px'),
+ ('.tl .ka-card:last-child .node', 'margin-top:30px; top:0'),
  ('.tl-turn', 'right:14px'),
 ]
 HYBRID_TL_QUER = [
- ('.tl::before', 'left:10.5%'),
- ('.tl .ka-card .node.node', 'margin:-17px 0 0 -18px; translate:none'),
  ('.tl .tl-front', 'border-radius:16px'),
 ]
 HYBRID_PHONE = [
