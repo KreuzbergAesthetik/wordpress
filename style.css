@@ -7429,3 +7429,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-lei .lei-btn.lei-btn-main svg, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-lei .lei-btn.lei-btn-main svg * { color: #e2b64c !important; stroke: #e2b64c !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-btn.lei-btn-main svg .fl { fill: currentColor !important; fill-opacity: 1 !important; stroke: none !important; clip-path: none !important; opacity: 0 !important; transition: opacity .6s ease !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-btn.lei-btn-main svg.fill-on .fl, html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k).calm .sum-lei .lei-btn.lei-btn-main svg .fl { opacity: 1 !important; }
+/* v276 Werte-Kreise auf der Startseite etwas dunkler (Wunsch von Manuel) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero-vals a svg.ico.ico { background-color: rgba(0, 77, 23, .2) !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .hero-vals a svg.ico.ico { background-color: #b3c9c1 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body .hero-vals a svg.ico.fillable.fillable { background-color: #b3c9c1 !important; background: #b3c9c1 !important; }
