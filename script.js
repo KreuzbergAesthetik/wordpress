@@ -1136,3 +1136,22 @@ kaMehr(document,'.st-block>p,.phil-box .vrow p,.phil-box .vpanel p,.lon-box>p:no
   },true);
   document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;close();var a=document.activeElement,p=a&&a.closest&&a.closest('.mn-grp');if(p){p.classList.add('shut');p.addEventListener('focusout',function(f){if(!p.contains(f.relatedTarget))p.classList.remove('shut')})}});
 })();
+
+/* Zeitleiste: Linie dort aussparen, wo ein Kreis noch keinen Hintergrund hat */
+(function(){
+  var tl=document.getElementById('tl');if(!tl)return;var tick=false,last='';
+  function cut(){
+    tick=false;var p=getComputedStyle(tl,'::before'),m='none';
+    if(parseFloat(p.width)<8){
+      var top=tl.getBoundingClientRect().top+tl.clientTop+(parseFloat(p.top)||0),st=[];
+      [].forEach.call(tl.querySelectorAll('li.ka-card:not(.hit)>.node'),function(n){var r=n.getBoundingClientRect();if(!r.height)return;var a=(r.top-top).toFixed(1)+'px',b=(r.bottom-top).toFixed(1)+'px';st.push('#000 '+a,'transparent '+a,'transparent '+b,'#000 '+b)});
+      if(st.length)m='linear-gradient(to bottom,'+st.join(',')+')';
+    }
+    if(m!==last){last=m;tl.style.setProperty('--nm',m)}
+  }
+  function go(){if(!tick){tick=true;requestAnimationFrame(cut)}}
+  addEventListener('scroll',go,{passive:true});addEventListener('resize',go);addEventListener('click',function(){setTimeout(go,700)});
+  if(window.MutationObserver)new MutationObserver(go).observe(tl,{subtree:true,attributes:true,attributeFilter:['class']});
+  if(window.ResizeObserver)new ResizeObserver(go).observe(tl);
+  go();
+})();
