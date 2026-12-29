@@ -5939,7 +5939,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .phil-box .vlist { backg
 /* Dunkelmodus: Seitenhintergrund einheitlich kräftiges Blau */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .ka-bands { display: none !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"],
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body { background: #0f3186 !important; background-image: none !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body { background: #0c276d !important; background-image: none !important; }
 /* Einheitlichkeit hell/dunkel (Runde 1) */
 /* Kontakt-Abschnitt unten: im Dunkelmodus derselbe dunkle Verlauf wie im Hellmodus */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-kon { background: linear-gradient(180deg,#223872 0%,#10296b 50%,#012265 100%) !important; border-top: 0 !important; padding-top: 38.4px !important; }
@@ -6821,7 +6821,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .sum-lei .lei-sum .l
 /* Karten dunkel: Dunkelblau #0a1a46, innere Karten Dunkelblau #05164a */
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] article.grp .subgrp { background: rgba(5,22,74,.72) !important; }
 /* v264 VEREINHEITLICHUNG: ein Seitenhintergrund, ein Kartengrün, eine Innenfläche, zwei Rundungen (22 groß, 16 klein), ein Akzent je Modus */
-html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .tint { background: #0f3186 !important; }
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .tint { background: #0c276d !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] article.grp,
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .lon-box,
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .legal-card,
@@ -7189,7 +7189,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .lon-box.lon-services.js-fold
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open], html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary { background: var(--vo) !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow>p { border: 0 !important; border-radius: 0 !important; margin: 0 !important; box-shadow: none !important; background-color: var(--vo) !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary .vrow-t { color: var(--vt) !important; -webkit-text-fill-color: var(--vt) !important; }
-  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box .vlist { --vl: #435ea1; --vz: #0f3186; --vo: #0a1a46; --vt: #fff; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box .vlist { --vl: #435ea1; --vz: #0c276d; --vo: #0a1a46; --vt: #fff; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .kview[data-view=ueber-mich] .phil-box .vlist { --vl: #b3bdda; --vz: #dfe8f7; --vo: #fff; --vt: #012265; }
 }
 /* v269 Stationen „Über mich": noch nicht erreichte Kreise auch auf Tablets im Hochformat dunkelblau statt grün */
@@ -7230,7 +7230,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) :is(.zt-more,.ka-mehr
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .check .ck-hint { color: #4a5a7a !important; opacity: 1 !important; }
 /* v271 Werte am Computer dunkel: wie am Handy, andere Reiter Seitenblau, gewählter Reiter und Text dunkelblau mit durchgehendem Rahmen */
 @media (min-width:701px) {
-  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow>summary { background: #0f3186 !important; border: 1px solid #435ea1 !important; border-bottom-color: #435ea1 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow>summary { background: #0c276d !important; border: 1px solid #435ea1 !important; border-bottom-color: #435ea1 !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow>summary .vrow-t { color: #e5ebf6 !important; -webkit-text-fill-color: #e5ebf6 !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary { background: #0a1a46 !important; background-color: #0a1a46 !important; border-bottom-color: #0a1a46 !important; position: relative; z-index: 3; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .kview[data-view=ueber-mich] .phil-box details.vrow[open]>summary .vrow-t { color: #fff !important; -webkit-text-fill-color: #fff !important; }
@@ -7328,7 +7328,7 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .s
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .mast .mn-links .mn-dd-box::after { background: rgb(200,210,230); opacity: .2; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .mast .mn-links .mn-dd a { color: #fff !important; -webkit-text-fill-color: #fff !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .mast .mn-links .mn-dd-ico { background: #d3e0e2; }
-  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .mast .mn-links .mn-dd a:is(:hover,:focus-visible) { background: #0f3186 !important; border-color: #435ea1 !important; }
+  html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .mast .mn-links .mn-dd a:is(:hover,:focus-visible) { background: #0c276d !important; border-color: #435ea1 !important; }
   html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .mast:not(.collapsed) .mn-links .mn-grp:is(:hover,:focus-within,.open):not(.shut) .mn-dd { visibility: visible; opacity: 1; transform: translate(-50%,0); }
 }
 @media (min-width:960px) {
