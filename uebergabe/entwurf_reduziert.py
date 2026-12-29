@@ -336,7 +336,7 @@ NUR_REDUZIERT = (
  '.sum-abl .sd-hinten', '.sum-abl .sand-weg', '.sum-abl.sum-abl',
  '.sum-kon .kon-hg',
  '.h7-portrait img', '.h7-portrait',
- '.div.contact-div',
+ '.div.contact-div', '.divwrap',
  '.chat-top', '.chat-input', '.chat-chips', '.chip-arr', '.chip-arr.r.on', '.chip-arr.l.on', '.cchips', '.chat-book',
 )
 
@@ -452,6 +452,10 @@ HYBRID = [
  ('#ablauf ol.steps::before', 'background:linear-gradient(180deg,var(--ra) 0,var(--ra) calc(100% - 110px),transparent 100%)'),
  # Zeitstrahl: Linie blendet weich ein und aus (die Lücken an den noch leeren Kreisen bleiben)
  ('.tl::before', '-webkit-mask-image:var(--nm, linear-gradient(#000,#000)), var(--aus); mask-image:var(--nm, linear-gradient(#000,#000)), var(--aus); -webkit-mask-composite:source-in; mask-composite:intersect'),
+ # Sanduhr-Trenner wie im Theme; auf der Startseite mit Luft nach oben. Der in der Longevity-Liste entfällt (dort stehen jetzt Reiter)
+ ('.view-home .divwrap', 'margin-top:40px; margin-bottom:8px'), ('.div.lon-div', 'display:none'),
+ # Startseite: mehr Luft um die Begrüßung
+ ('.sum-hello .h7-text', 'margin-top:28px'), ('.sum-hello .h7-phil', 'margin-top:56px'),
  # Startseite: Begrüßung mittig
  ('.sum-hello .h7-name | .sum-hello .h7-sub | .sum-hello .h7-text', 'text-align:center; text-wrap:balance; margin-left:auto; margin-right:auto'),
 ]
@@ -462,11 +466,12 @@ HYBRID_KARTE_HOCH = [
  ('#ueber-mich .st-block::before', 'left:38px; top:64px; bottom:-38px; z-index:2'),
  ('#ueber-mich .st-block .st-h', 'padding-top:12px'),
  # Porträt: mehr Luft zur Karte darüber und zur Begrüßung darunter
- ('.sum-hello .h7-portrait', 'margin-top:40px; margin-bottom:24px'),
+ ('.sum-hello .h7-portrait', 'margin-top:8px; margin-bottom:48px'),
  ('.hero6 .h6-card::before', 'background:linear-gradient(180deg,#fff 0,#fff calc(37px + 32.9vw),#0a1a46 calc(37px + 32.9vw))'),
  ('.hero6 .h6-card::after', 'background:none'),
 ]
 HYBRID_KARTE_QUER = [
+ ('.view-home .divwrap', 'margin-top:52px'),
  ('#ueber-mich .st-block', 'padding:16px 18px 18px; margin-left:14px'),
  ('#ueber-mich .about-tl-node', 'width:48px; height:48px; margin:-24px 0 0 -24px; background:var(--kb); border:1px solid var(--ra)'),
  ('#ueber-mich .about-tl-node:has(.wmk)', 'border-color:var(--kl); width:56px; height:56px; margin:-28px 0 0 -28px'),
