@@ -487,6 +487,17 @@ HYBRID = [
  ('html:not([data-theme="dark"]) .sum-abl .steps.steps::before | html:not([data-theme="dark"]) .sum-abl .steps.steps li::after', 'background-color:#012265'),
  ('html:not([data-theme="dark"]) .sum-abl .steps.steps li::before', 'border-color:#012265'),
  ('html:not([data-theme="dark"]) .sum-abl .steps.steps li.st-hit::before', 'background-color:#012265'),
+ # Hochformat: Pakete als Zeile mit + und − unten in der Preiskarte
+ ('#preisliste .r-tabs button.r-weg', 'display:none'),
+ ('#leistungen .r-zk', 'display:none'),
+ ('#leistungen .groups.r-hoch:not(.searching):not(.r-aus)', 'display:flex; flex-direction:column'),
+ ('#leistungen .groups:not(.searching) > .grp.r-zeile.r-zeile:not([hidden])', 'display:block; order:9'),
+ ('#leistungen .groups:not(.searching) > .grp.r-zeile.r-zeile > .r-zk', 'display:flex; align-items:center; justify-content:space-between; width:100%; margin:0; padding:15px 0 11px; min-height:48px; background:none; border:0; border-top:1px solid var(--kl); border-radius:0; box-shadow:none; font-family:Lora,Georgia,serif; font-weight:400; font-size:19px; letter-spacing:0; text-transform:none; text-align:left; color:var(--rf); -webkit-text-fill-color:var(--rf); -webkit-tap-highlight-color:transparent; cursor:pointer'),
+ ('#leistungen .r-zeile > .r-zk::after', 'content:"+"; font-family:Quicksand,sans-serif; font-weight:400; font-size:26px; line-height:1'),
+ ('#leistungen .r-zeile > .r-zk[aria-expanded="true"]::after', 'content:"\\2212"'),
+ ('#leistungen .r-zeile.r-auf > .r-zk', 'margin-bottom:14px'),
+ ('#leistungen .groups.r-hoch:not(.searching) > .grp.r-on:not(.r-zeile) .subgrp:last-child', 'margin-bottom:8px'),
+ ('#leistungen .groups:not(.searching) > .grp.r-zeile.r-zeile:not(.r-auf) > :not(.r-zk)', 'display:none'),
  # Longevity: eigene Karte unter den Preisen
  ('#leistungen .lon-services.r-karte.r-karte', 'display:block; margin:24px 0 0; border:1px solid var(--kl); border-radius:16px; padding:20px 20px 22px'),
  ('#leistungen .lon-services.r-karte.r-karte > h3', 'display:block; margin:0 0 12px; padding:0; font-family:Lora,Georgia,serif; font-weight:400; font-size:22px; line-height:1.3; text-align:left; color:var(--rf); -webkit-text-fill-color:var(--rf); cursor:default; pointer-events:none'),
@@ -592,14 +603,26 @@ JS = r"""
   /* Behandlungen: Reiter mit Linie statt Aufklapp-Karten */
   var wrap=document.querySelector('#leistungen .groups'),lon=document.querySelector('#leistungen .lon-services');if(!wrap)return;
   var items=[].slice.call(wrap.querySelectorAll('.grp'));
-  /* Hybrid: Longevity ist kein Reiter, sondern eine eigene Karte darunter, immer offen */
-  if(lon&&lon.classList.contains('r-karte')){lon.classList.add('open');var lh=lon.querySelector('h3');['role','tabindex','aria-expanded','aria-level'].forEach(function(a){lh.removeAttribute(a)})}
-  else if(lon)items.push(lon);
+if(lon)items.push(lon);
   /* feste Reihenfolge, unabhängig davon, wie die Karten am Computer umsortiert werden */
   var ORD=['grp-wave','grp-face','grp-leaf','grp-pakete'];
   items.sort(function(a,b){function n(x){var i=ORD.indexOf(x.id);return i<0?9:i}return n(a)-n(b)});
   var bar=document.createElement('div'),btns=[],cur=0;bar.className='r-tabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Behandlungen');
+  /* Hybrid im Hochformat: die letzten zwei sind keine Reiter. Pakete ist eine Zeile zum Aufklappen
+     unten in der Karte, Longevity eine eigene Karte darunter */
+  var hyb=!!(lon&&lon.classList.contains('r-hyb')),mq=window.matchMedia('(min-width:701px), (orientation:landscape)'),pak=hyb?document.getElementById('grp-pakete'):null,zk=null;
+  function hoch(){return hyb&&!mq.matches}
+  function zahl(){return hoch()&&pak?items.length-2:items.length}
+  function auf(o){pak.classList.toggle('r-auf',o);zk.setAttribute('aria-expanded',o?'true':'false')}
+  if(pak){
+    zk=document.createElement('button');zk.type='button';zk.className='r-zk';zk.textContent=(pak.querySelector('h3').textContent||'').trim();zk.setAttribute('aria-expanded','false');
+    zk.addEventListener('click',function(){auf(!pak.classList.contains('r-auf'))});pak.insertBefore(zk,pak.firstChild);
+    var lh=lon.querySelector('h3');['role','tabindex','aria-expanded','aria-level'].forEach(function(a){lh.removeAttribute(a)});
+  }
   function show(i,focus){
+    var n=zahl();if(i>=n){if(items[i]===pak)auf(true);i=cur<n?cur:0}
+    if(pak){var h=hoch();wrap.classList.toggle('r-hoch',h);pak.classList.toggle('r-zeile',h);lon.classList.toggle('r-karte',h);if(h){pak.classList.add('open');lon.classList.add('open')}}
+    btns.forEach(function(x,k){x.classList.toggle('r-weg',k>=n)});
     cur=i;items.forEach(function(g,k){var on=k===i;g.classList.toggle('r-on',on);if(on)g.classList.add('open');btns[k].setAttribute('aria-selected',on?'true':'false');btns[k].tabIndex=on?0:-1});
     wrap.classList.toggle('r-aus',items[i]===lon);
     var b=btns[i];bar.scrollTo({left:b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2,behavior:'smooth'});if(focus)b.focus({preventScroll:true});
@@ -608,7 +631,7 @@ JS = r"""
     var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=(g.querySelector('h3').textContent||'').trim();
     if(!g.id)g.id='r-p'+i;b.setAttribute('aria-controls',g.id);g.setAttribute('role','tabpanel');g.setAttribute('aria-label',b.textContent);
     b.addEventListener('click',function(){show(i)});
-    b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();show((i+d+items.length)%items.length,true)});
+    b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();show((i+d+zahl())%zahl(),true)});
     btns.push(b);bar.appendChild(b);
   });
   wrap.parentNode.insertBefore(bar,wrap);show(0);
@@ -657,8 +680,8 @@ if __name__ == '__main__':
             h, n = re.subn(r'(<button class="btn deep" type="submit">.*?</button>)', lambda k: k.group(1) + i, h, count=1, flags=re.S)
             assert n == 1, 'Senden-Knopf nicht gefunden'
     if hyb:
-        # Behandlungen: Longevity bekommt eine eigene Karte statt eines Reiters
-        h, n = re.subn(r'class="(lon-box lon-services[^"]*)"', r'class="\1 r-karte"', h, count=1)
+        # Behandlungen: im Hochformat bekommt Longevity eine eigene Karte, Pakete eine Zeile (siehe JS)
+        h, n = re.subn(r'class="(lon-box lon-services[^"]*)"', r'class="\1 r-hyb"', h, count=1)
         assert n == 1, 'Longevity nicht gefunden'
     if hyb:
         # Startseite: neben dem Ablauf ein paar Fragen aus der Ablaufseite, mit dem Verweis auf alle
