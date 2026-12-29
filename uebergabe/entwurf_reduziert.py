@@ -1,102 +1,345 @@
 # Entwurf „reduziert“ (nur für eine eigene Vorschau, nicht Teil des Themes).
 # Aufruf: python3 entwurf_reduziert.py <Vorschau.html> <Ziel.html>
+# Hängt einen Stil- und einen Skriptblock an die fertige Vorschau an, das Theme bleibt unberührt.
 import sys
-K = ':not(' + '#k' * 24 + ')'
-H = 'html' + K * 10
 
-def css(rules, dark=False, media=None):
-    pre = H + ('[data-theme="dark"]' if dark else '') + ' body'
+K = ':not(' + '#k' * 24 + ')'
+H = 'html' + K * 11 + ':not(' + '.k' * 30 + ')'
+
+
+def css(rules, media=None):
+    """Regeln (Auswahl mit | getrennt, Angaben) mit Vorrang vor allen älteren Regeln ausgeben."""
     out = []
     for sel, decl in rules:
         parts = []
-        for s in sel.split('|'):
-            s = s.strip()
-            parts.append(pre if s == 'body' else pre + ' ' + s)
-        out.append(', '.join(parts) + ' { ' + ''.join(d.strip() + ' !important; ' for d in decl.split(';') if d.strip()) + '}')
+        for s in (x.strip() for x in sel.split('|')):
+            dark = s.startswith('@dark ')
+            pre = H + ('[data-theme="dark"]' if dark else '')
+            s = s[6:] if dark else s
+            parts.append(pre + s[4:] if s.startswith('html') else pre + ' body' + s[4:] if s.startswith('body') else pre + ' body ' + s)
+        out.append(', '.join(parts) + ' { ' + ' '.join(d.strip() + ' !important;' for d in decl.split(';') if d.strip()) + ' }')
     t = '\n'.join(out)
     return '@media %s {\n%s\n}' % (media, t) if media else t
 
+
 ROOT = """
-%s { --rb:#ffffff; --rf:#14264f; --rm:#5d6780; --rl:#e4e7ee; --ra:#004d17; --rk:#27324a; --rkf:#ffffff; }
-%s[data-theme="dark"] { --rb:#0a1a46; --rf:#e9eefa; --rm:#aab4ce; --rl:rgba(223,231,248,.16); --ra:#e2b64c; --rk:#e9eefa; --rkf:#0a1a46; }
+%s { --rb:#ffffff; --rf:#14264f; --rm:#56617b; --rl:#e2e6ee; --ra:#004d17; --rk:#1b2d57; --rkf:#ffffff; --rs:#f6f8fb; }
+%s[data-theme="dark"] { --rb:#0a1a46; --rf:#e9eefa; --rm:#b3bdd6; --rl:rgba(223,231,248,.17); --ra:#e2b64c; --rk:#e9eefa; --rkf:#0a1a46; --rs:rgba(223,231,248,.05); }
 """ % (H, H)
 
+FLAT = 'background:transparent; background-image:none; box-shadow:none; border:0; border-radius:0'
+Q = 'font-family:Quicksand,sans-serif'
+
 R = [
- # Grund: eine ruhige Fläche, keine Verläufe
- ('body', 'background:var(--rb); background-image:none'),
+ # --- Grund: eine einzige ruhige Fläche ---
+ ('html | body', 'background:var(--rb); background-image:none'),
+ ('html::before', 'background:var(--rb); background-image:none'),
+ ('.tint | #tint', 'background:var(--rb); background-image:none; opacity:1'),
  ('.ka-bands', 'display:none'),
- ('main | section | .pinned | .pin | .hero-only | footer | .sum | .sub-sec', 'background:transparent; background-image:none; box-shadow:none'),
- ('section::before | section::after | .wrap::before | .h7::before | .h7::after | .h7-portrait::before | .h7-portrait::after', 'display:none'),
- # Kopf: flache Leiste mit einer Linie
- ('.mastnav | .mast | .ka-head | .site-head | .nav-pill', 'box-shadow:none'),
- # Trenner: nur eine feine Linie
- ('.divwrap .hgi | .h6-after .hgi', 'display:none'),
- ('.divwrap .div', 'height:1px; min-height:0; background:var(--rl); margin-top:8px; margin-bottom:8px'),
- ('.divwrap .div::before | .divwrap .div::after', 'display:none'),
- # Abschnittsnamen: schlichte Beschriftung mit Linie (wie „HEUTE ———“)
- ('.eyebrow | a.eyebrow | p.eyebrow', 'display:flex; align-items:center; gap:14px; width:100%; max-width:640px; margin-left:auto; margin-right:auto; background:none; border:0; border-radius:0; box-shadow:none; padding:0; color:var(--ra); -webkit-text-fill-color:var(--ra); font-family:Quicksand,sans-serif; font-size:14px; font-weight:500; letter-spacing:.04em; text-transform:none; justify-content:flex-start'),
- ('.eyebrow::after', 'content:""; display:block; flex:1; height:1px; background:var(--ra); opacity:.35'),
- ('.eyebrow::before', 'display:none'),
- ('.eyebrow svg | .eyebrow .ico', 'display:none'),
- ('.sum .intro | .h7-copy', 'text-align:left'),
- ('.sum .intro h2 | h2.h7-name', 'text-align:left; font-size:26px; line-height:1.25; max-width:640px; margin-left:auto; margin-right:auto'),
- # Karten: dünner Rand, wenig Rundung, kein Schatten, kein Verlauf
- ('.lei-sum | .h6-card | .phil-box | .vrow | .lon-box | .step-card | .tl-front | .quals | .legal-card | .hero-vals li | .st-block | .atlas-box | .check | .kpanel | .price-card', 'background:var(--rb); background-image:none; border:1px solid var(--rl); border-radius:12px; box-shadow:none'),
- ('.lei-sum::before | .lei-sum::after | .h6-card::before | .h6-card::after', 'display:none'),
- # Startkarte ohne Kartenoptik
- ('.h6-card', 'border:0; border-radius:0; overflow:visible'),
+ ('main | section | .pinned | .pin | .hero-only | footer | .sum | .sub-sec | .wrap', 'background:transparent; background-image:none; box-shadow:none'),
+ ('section::before | section::after | .wrap::before | .h7::before | .h7::after | .h7-portrait::before | .h7-portrait::after | .hero-only::before | .ka-trust::before | .pframe::before | .pframe::after', 'display:none'),
+
+ # --- Abstände: Trenner weg, dafür überall derselbe Raum ---
+ ('.divwrap | .h6-after | .div.about-div | .div.lon-div | .div.contact-div | .div.step-check-div', 'display:none'),
+ ('.sum | .sum-hello', 'padding-top:44px; padding-bottom:0; margin-top:0; margin-bottom:0'),
+ ('.sub-sec', 'padding-bottom:0'),
+ ('.sub-sec + .sub-sec', 'padding-top:52px; margin-top:0'),
+ ('.sum-kon', 'padding-top:52px; padding-bottom:44px; border:0'),
+
+ # --- Beschriftung mit Linie (wie „HEUTE ———“) ---
+ ('.eyebrow | a.eyebrow | p.eyebrow', 'display:flex; align-items:center; gap:14px; width:100%; max-width:none; margin:0 0 12px; background:none; border:0; border-radius:0; box-shadow:none; padding:0; color:var(--ra); -webkit-text-fill-color:var(--ra); ' + Q + '; font-size:14px; line-height:1.5; font-weight:500; letter-spacing:.04em; text-transform:none; text-align:left; justify-content:flex-start'),
+ ('.eyebrow a.eyebrow-link', 'background:none; padding:0; border:0; color:var(--ra); -webkit-text-fill-color:var(--ra); font-weight:500; letter-spacing:.04em; text-transform:none'),
+ ('.eyebrow::after', 'content:""; display:block; position:static; flex:1; width:auto; height:1px; background:var(--ra); opacity:.3; transform:none; margin:0'),
+ ('.eyebrow::before | .eyebrow svg', 'display:none'),
+ ('.atlas-pillwrap | .atlas-toggle', 'width:100%; max-width:none; text-align:left'),
+ ('.atlas-pill-t', 'background:none; padding:0'),
+
+ # --- Überschriften und Text: alles an einer linken Kante ---
+ ('.intro | .h7-copy | .contact .txt | .about-head | .chat-help | .abl-txt', 'text-align:left; max-width:none; margin-left:0; margin-right:0'),
+ ('.intro h1 | .intro h2 | h1.vh | h2.h7-name | .chat-h | .contact h1.vh | .about-h2 span', 'text-align:left; font-size:26px; line-height:1.28; letter-spacing:0; max-width:none; margin-left:0; margin-right:0; padding:0; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.about-h2 | .about-sub', 'text-align:left; margin-left:0; margin-right:0'),
+ ('.about-sub span | .h7-sub', 'font-size:14px; text-align:left'),
+ ('.intro p:not(.eyebrow) | .contact .txt > p:not(.eyebrow):not(.sum-contact) | .h7-text | .lei-sum p | .phil-box > p | .about-g | .st-block p | .check > p', 'text-align:left; color:var(--rm); -webkit-text-fill-color:var(--rm); max-width:640px; margin-left:0; margin-right:0'),
+ ('.intro', 'margin-bottom:22px'),
+
+ # --- Kopfleiste: flach, nur eine Linie ---
+ ('nav#mastnav::before | nav#mastnav::after | .mast::before | .mast::after', 'display:none'),
+ ('.mast | .mast .mastnav | .mastnav.mastnav.mastnav.mastnav', 'background:var(--rb); background-image:none; box-shadow:none; border-radius:0; border-color:var(--rl)'),
+ ('nav.mastnav', 'border:0; border-bottom:1px solid var(--rl); left:0; right:0; top:0; width:100%; max-width:none; margin:0'),
+ ('.mn-dd-box', 'background:var(--rb); background-image:none; border:1px solid var(--rl); border-radius:14px; box-shadow:0 10px 30px rgba(20,38,79,.08)'),
+ ('.mn-dd-box::after', 'display:none'),
+ ('.mn-dd-ico', FLAT),
+ ('.mn-dd-ico svg | .mn-dd-ico svg path:not([class])', 'color:var(--ra); stroke:var(--ra)'),
+ ('.mn-dd-ico svg .fl', 'fill:none'),
+ ('.mn-dd-txt b', Q + '; font-size:15px; font-weight:500'),
+ ('.mn-cta', 'box-shadow:none; background:transparent; background-image:none; border:1px solid var(--rl); color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.mn-cta svg | .mn-cta svg path:not([class])', 'color:var(--ra); stroke:var(--ra)'),
+
+ # --- Menü: schlichte Liste mit Symbol und Wort ---
+ ('.side', 'background:var(--rb); background-image:none; backdrop-filter:none; -webkit-backdrop-filter:none; padding:74px 24px 28px'),
+ ('.side::before | .side::after | .side .side-wm | .side .wmk-side | .side .side-div | .side .side-pages-t', 'display:none'),
+ ('.side-links', 'padding:0; display:block; max-width:none; margin:0; width:100%'),
+ ('.side-links > a | .side-grp > a', FLAT + '; display:flex; align-items:center; gap:16px; text-align:left; justify-content:flex-start; ' + Q + '; font-size:17px; font-weight:500; padding:15px 0; margin:0; width:100%; color:var(--rf); -webkit-text-fill-color:var(--rf); letter-spacing:.01em'),
+ ('.side-links a::before | .side-links a::after | .side-grp::before | .side-grp::after', 'display:none'),
+ ('.side-links > a | .side-grp', 'border-bottom:1px solid var(--rl); margin:0'),
+ ('.side-links a[aria-current="page"]', 'color:var(--ra); -webkit-text-fill-color:var(--ra)'),
+ ('.side-links .r-ic', 'width:20px; height:20px; flex:none; color:currentColor; stroke:currentColor; opacity:.85'),
+ ('.side-subs', 'background:transparent; padding-left:36px; text-align:left'),
+ ('.side-subs a', FLAT + '; display:block; text-align:left; ' + Q + '; font-size:15px; padding:9px 0; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
+ ('.side .seg', 'background:transparent; border:1px solid var(--rl); box-shadow:none'),
+ ('.side .seg button.on | .side .seg a.on | .side .seg [aria-current="true"]', 'background:var(--rk); color:var(--rkf); -webkit-text-fill-color:var(--rkf); box-shadow:none'),
+
+ # --- Startbild ---
+ ('.h6-card', FLAT + '; overflow:visible'),
+ ('.h6-card::before | .h6-card::after | .lei-sum::before | .lei-sum::after', 'display:none'),
  ('.h6-card > * | .h6-copy | .h6-bust', 'background:transparent; background-image:none; box-shadow:none'),
- ('.h6-copy', 'color:var(--rf)'),
  ('.h6-copy h1 | .hero-brand', 'color:var(--rf); -webkit-text-fill-color:var(--rf)'),
  ('.hero6 .h6-tag', 'background:none; color:var(--ra); -webkit-text-fill-color:var(--ra); padding:0'),
- ('.h6-bust img | .h7-portrait img', 'filter:none'),
- # Behandlungen: alles auf einer Fläche
- ('.lei-sum p | .lei-sum .zt-ex | .lei-sum .zt-ex *', 'color:var(--rf); -webkit-text-fill-color:var(--rf)'),
- ('.lei-sum .zt | .lei-sum .zt-ex', 'background:transparent'),
- ('.lei-sum .zt::before | .lei-sum .zt::after', 'display:none'),
- # Knöpfe: einer gefüllt, der andere nur Text
- ('a.btn | .lei-btn | .hero6 .btn | .cbtn', 'border-radius:999px; box-shadow:none; background-image:none'),
- ('.lei-btn-main | .hero6 .btn:first-child | .h6-copy a.btn:first-of-type', 'background:var(--rk); border:1px solid var(--rk); color:var(--rkf); -webkit-text-fill-color:var(--rkf)'),
- ('.lei-btn-main * | .h6-copy a.btn:first-of-type *', 'color:var(--rkf); -webkit-text-fill-color:var(--rkf); stroke:var(--rkf)'),
- ('.lei-btn-line | .h6-copy a.btn:last-of-type', 'background:transparent; border:1px solid var(--rl); color:var(--rf); -webkit-text-fill-color:var(--rf)'),
- ('.lei-btn-line * | .h6-copy a.btn:last-of-type *', 'background:transparent; color:var(--rf); -webkit-text-fill-color:var(--rf); stroke:var(--rf)'),
- # Werte: schlichte Reihe
- ('.hero-vals li', 'border:0; border-radius:0'),
- ('.hero-vals li a', 'background:transparent'),
- ('.hero-vals li a svg.ico.fillable.fillable', 'width:34px; height:34px; padding:0; background:transparent'),
- # Zeitleiste und Ablauf: ohne Fotos im Hintergrund
- ('.ka-gal | .sum-abl img | .sum-abl picture | .tl-wm', 'display:none'),
- ('.sum-abl .sd-hinten | .sum-abl .sand-weg img', 'display:none'),
- ('.sum-abl .sand-weg | .sum-abl ol.steps', 'background:transparent; background-image:none'),
- # Kontakt: hell und ruhig statt blauer Block
- ('.sum-kon', 'background:var(--rb); background-image:none; border-top:1px solid var(--rl)'),
- ('.sum-kon .kon-hg', 'display:none'),
- ('.sum-kon h2 | .sum-kon p | .sum-kon p * | .sum-kon address | .sum-kon address *', 'color:var(--rf); -webkit-text-fill-color:var(--rf)'),
- ('.sum-kon p.eyebrow | .sum-kon p.eyebrow a', 'color:var(--ra); -webkit-text-fill-color:var(--ra); background:none'),
- ('.sum-kon a.btn | .sum-kon a.btn.btn-wa-ico', 'background:transparent; border:1px solid var(--rl); color:var(--rf); -webkit-text-fill-color:var(--rf)'),
- ('.sum-kon a.btn * ', 'background:transparent; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
- ('.sum-kon svg | .sum-kon svg * ', 'color:var(--ra); stroke:var(--ra)'),
- ('footer', 'border-top:1px solid var(--rl)'),
- ('footer a', 'color:var(--rf); -webkit-text-fill-color:var(--rf)'),
- # Behandlungskarte: keine blaue Hälfte
- ('.lei-ico-b | .lei-ico | .lei-sum > *', 'background-color:transparent; background-image:none'),
+
+ # --- Knöpfe: einer gefüllt, der andere nur umrandet ---
+ ('a.btn | button.btn | .lei-btn | .cbtn', 'border-radius:999px; box-shadow:none; background-image:none'),
+ ('.lei-btn-main | .h6-copy a.btn:first-of-type | .kon-page-btns a.btn:first-of-type | #contact-form button.btn | .ck-acts a.btn', 'background:var(--rk); border:1px solid var(--rk); color:var(--rkf); -webkit-text-fill-color:var(--rkf)'),
+ ('.lei-btn-main * | .h6-copy a.btn:first-of-type * | .kon-page-btns a.btn:first-of-type * | #contact-form button.btn * | .ck-acts a.btn *', 'background:transparent; color:var(--rkf); -webkit-text-fill-color:var(--rkf); stroke:var(--rkf)'),
+ ('.lei-btn-line | .h6-copy a.btn:last-of-type | .kon-page-btns a.btn:last-of-type | .sum-kon a.btn', 'background:transparent; border:1px solid var(--rl); color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.lei-btn-line * | .h6-copy a.btn:last-of-type * | .kon-page-btns a.btn:last-of-type * | .sum-kon a.btn *', 'background:transparent; color:var(--rf); -webkit-text-fill-color:var(--rf); stroke:var(--rf)'),
+ ('a.btn svg .fl | button.btn svg .fl', 'fill:none; stroke:none'),
+
+ # --- Symbole: Strich statt Fläche, beim Scrollen nur ein Hauch Farbe ---
+ ('.h7-portrait | .h7-portrait img', 'filter:none'),
+ ('.hero-vals', 'display:flex; gap:0; justify-content:space-between; margin:0; padding:10px 0 0'),
+ ('.hero-vals li | .hero-vals li a', FLAT + '; flex:1 1 0; width:auto; padding:0; display:flex; flex-direction:column; align-items:center; gap:8px'),
+ ('.hero-vals li a span', Q + '; display:block; width:auto; font-size:13px; line-height:1.4; font-weight:500; color:var(--rm); -webkit-text-fill-color:var(--rm); white-space:nowrap'),
+ ('.hero-vals li a svg.ico.fillable.fillable', 'width:34px; height:34px; min-height:0; min-width:0; max-width:none; flex:none; padding:0; background:transparent; border:0'),
+ ('.hero-vals svg path:not([class]) | .quals svg path:not([class])', 'stroke-width:1.1px'),
+ ('.hero-vals li:not(:last-child) svg .fl | .quals svg .fl', 'fill-opacity:.12'),
+ ('.hero-vals svg .chkw | .quals svg .chkw', 'stroke:var(--ra); stroke-width:1.2px'),
+ ('.hero-vals li:last-child svg .fl', 'fill-opacity:.75'),
+
+ # --- Startseite: Behandlungen ohne Kasten ---
+ ('.lei-sum', FLAT + '; padding:0'),
+ ('.lei-ico | .lei-sum > *', 'background-color:transparent; background-image:none'),
  ('.lei-ico-b', 'display:none'),
- # Kopfleiste: flach, nur eine Linie
- ('nav.mastnav', 'background:var(--rb); background-image:none; box-shadow:none; border:0; border-bottom:1px solid var(--rl); border-radius:0; left:0; right:0; top:0; width:100%; max-width:none; margin:0'),
- ('.hero-only::before | .ka-trust::before', 'display:none'),
- ('.sum-abl ol.steps li | .sum-abl ol.steps li h3', 'box-shadow:none; background-image:none'),
- ('.sum-abl ol.steps li', 'background-color:var(--rb); border:1px solid var(--rl)'),
- ('.h7-copy p | .h7-copy h2 | .h7-sub | .lei-sum p', 'text-align:left'),
- ('nav#mastnav.mastnav.mastnav', 'background:var(--rb); background-image:none; box-shadow:none'),
- ('.lei-btn-main span | .lei-btn-main .bt-in', 'background:transparent; color:var(--rkf); -webkit-text-fill-color:var(--rkf)'),
+ ('.lei-sum .zt | .lei-sum .zt-ex', 'background:transparent'),
+ ('.lei-sum p', 'padding-left:0; padding-right:0'),
+ ('.zt-fig | .h6-bust img.h6-img', 'filter:none'),
+ ('.lei-sum', 'overflow:visible'),
+ ('.sand-weg li .sico', 'display:none'),
+ ('.lei-sum .zt::before | .lei-sum .zt::after', 'display:none'),
+ ('.lei-sum .zt-ex | .lei-sum .zt-ex *', 'color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+
+ # --- Zeitleiste: Symbol, Linie, Zeile ---
+ ('.ka-gal | .tl-wm | .tl-wic', 'display:none'),
+ ('.tl .node', 'background:var(--rb); border:1px solid var(--rl); box-shadow:none; color:var(--rm)'),
+ ('.tl .node .nf', 'background:var(--rb); border:1px solid var(--ra); box-shadow:none; color:var(--ra)'),
+ ('.tl .node svg | .tl .node .nf svg', 'width:19px; height:19px'),
+ ('.tl .node > svg', 'stroke:var(--rm); color:var(--rm)'),
+ ('.tl .node .nf svg', 'stroke:var(--ra); color:var(--ra)'),
+ ('.tl .node .nf svg *', 'stroke:var(--ra)'),
+ ('.tl-front', FLAT + '; background:var(--rb)'),
+ ('.tl-back', 'border-radius:12px; box-shadow:none; border:0'),
+ ('.tl-front > b', 'color:var(--rf); -webkit-text-fill-color:var(--rf); font-weight:500; line-height:1.4'),
+
+ # --- Ablauf auf der Startseite ---
+ ('.sum-abl .sd-hinten | .sum-abl .sand-weg img | .abl-intro .sd-abl | .phil-box .sd-wz', 'display:none'),
+ ('.sum-abl .sand-weg | .sum-abl ol.steps', 'background:transparent; background-image:none'),
+ ('.sum-abl .sand-weg', 'margin-top:32px'),
  ('.sum-abl.sum-abl', '--sc:var(--ra)'),
- ('.lei-btn-main svg | .lei-btn-main svg *', 'background:transparent'),
- ('nav#mastnav::before | nav#mastnav::after | .mast::before | .mast::after', 'display:none'),
- ('header.mast | .mast | .mast .mastnav | .mastnav.mastnav.mastnav.mastnav', 'background:var(--rb); background-image:none; box-shadow:none; border-radius:0; border-color:var(--rl)'),
+ ('.sum-abl.sum-abl .steps.steps li', 'background:var(--rb); background-image:none; border:1px solid var(--rl); border-radius:12px; box-shadow:none'),
+ ('.sum-abl ol.steps li h3', 'box-shadow:none; background-image:none; font-weight:500'),
  ('.sum-abl.sum-abl .steps.steps li::before | .sum-abl.sum-abl .steps.steps li::after', 'border-color:var(--ra)'),
  ('.sum-abl.sum-abl .steps.steps li::after | .sum-abl.sum-abl .steps.steps li.st-hit::before', 'background:var(--ra)'),
+
+ # --- Kontakt und Fuß ---
+ ('.sum-kon | .sum-kon .wrap', 'background:transparent; background-image:none'),
+ ('.sum-kon .kon-hg', 'display:none'),
+ ('.sum-kon h2 | .sum-kon p:not(.eyebrow) | .sum-kon .kon-addr *', 'color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.sum-kon svg | .sum-kon svg * | .sum-kon a.btn svg | .sum-kon a.btn svg *', 'color:var(--ra); stroke:var(--ra)'),
+ ('.sum-kon .sum-contact | .kon-page-btns', 'justify-content:flex-start; margin-left:0; margin-right:0'),
+ ('.sum-kon .kon-addr', 'text-align:left; justify-content:flex-start; margin-left:0; margin-right:0'),
+ ('footer', 'border-top:1px solid var(--rl); margin-top:0'),
+ ('footer a', 'color:var(--rm); -webkit-text-fill-color:var(--rm)'),
+ ('#wa-float.wa', 'box-shadow:none; background:var(--rk); background-image:none; color:var(--rkf)'),
+ ('#wa-float.wa svg', 'color:var(--rkf); stroke:var(--rkf)'),
+
+ # --- Behandlungen: Reiter mit Linie ---
+ ('.r-tabs', 'display:flex; gap:0; border-bottom:1px solid var(--rl); margin:0 0 22px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; position:relative'),
+ ('.r-tabs button', 'flex:none; appearance:none; background:transparent; border:1px solid transparent; border-bottom:0; border-radius:8px 8px 0 0; padding:11px 15px 12px; margin:0; ' + Q + '; font-size:15px; font-weight:500; letter-spacing:.01em; color:var(--rm); -webkit-text-fill-color:var(--rm); cursor:pointer; box-shadow:none; white-space:nowrap; transition:color .25s ease'),
+ ('.r-tabs button[aria-selected="true"]', 'border-color:var(--rl); background:var(--rb); color:var(--rf); -webkit-text-fill-color:var(--rf); box-shadow:0 1px 0 0 var(--rb)'),
+ ('.r-tabs button:focus-visible', 'outline:2px solid var(--ra); outline-offset:-3px'),
+ ('#leistungen .groups', 'display:block; columns:auto'),
+ ('#leistungen .groups > .grp', FLAT + '; padding:0; margin:0; width:100%; display:block'),
+ ('#leistungen .groups:not(.searching) > .grp:not(.r-on) | #leistungen .lon-services:not(.r-on) | #leistungen .groups.r-aus', 'display:none'),
+ ('#leistungen .groups > .grp[hidden]', 'display:none'),
+ ('#leistungen .lon-cta', 'border-color:var(--rl)'),
+ ('#leistungen .grp-sym | #leistungen .lon-wm | #leistungen .grp .tag | #leistungen .lon-tag', 'display:none'),
+ ('#leistungen .groups:not(.searching) > .grp > h3 | #leistungen .lon-services > h3', 'display:none'),
+ ('#leistungen .groups.searching > .grp > h3', 'font-size:20px; margin:18px 0 4px; pointer-events:none'),
+ ('#leistungen .grp h3::after | #leistungen .lon-h::after | #leistungen .grp::before | #leistungen .grp::after', 'display:none'),
+ ('#leistungen .subgrp', FLAT + '; padding:0; margin:0 0 26px; break-inside:avoid'),
+ ('#leistungen .subgrp::before | #leistungen .subgrp::after', 'display:none'),
+ ('#leistungen .subgrp-h', Q + '; font-size:14px; font-weight:500; letter-spacing:.04em; text-transform:none; color:var(--ra); -webkit-text-fill-color:var(--ra); border:0; padding:0 0 4px; margin:0'),
+ ('#leistungen .grp td', 'border-top:1px solid var(--rl); padding-top:11px; padding-bottom:11px'),
+ ('#leistungen .about-g', 'margin:0 0 22px; padding:0; font-size:15px'),
+ ('#leistungen .lon-services', FLAT + '; padding:0; margin:0; max-width:none; width:100%; text-align:left'),
+ ('#leistungen .lon-services p', 'text-align:left; max-width:640px; margin-left:0; padding-left:0; padding-right:0; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
+ ('#preisliste > summary', 'display:block; text-align:left; padding:0 90px 14px 0; font-size:20px; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('#preisliste:has(#suche.open) > summary', 'color:transparent; -webkit-text-fill-color:transparent'),
+ ('#preisliste:has(#suche.open) > summary .all-info', 'color:var(--ra); -webkit-text-fill-color:var(--ra)'),
+ ('#preisliste #suche', 'left:auto; right:26px; flex-direction:row-reverse'),
+ ('#preisliste #suche.open #preissuche', 'height:36px; min-height:0; padding-top:0; padding-bottom:0; background:var(--rb); color:var(--rf); -webkit-text-fill-color:var(--rf); border:1px solid var(--rl); border-radius:10px; box-shadow:none; outline:none'),
+ ('#preisliste #suche.open #preissuche:focus', 'border-color:var(--ra)'),
+ ('#preisliste .all-info', 'left:auto; right:2px; top:16px'),
+
+ # --- Chat: hell und flach ---
+ ('.chat-help', 'margin-top:52px'),
+ ('.chat-h', 'margin-bottom:16px'),
+ ('.chat-window', 'background:var(--rb); background-image:none; border:1px solid var(--rl); border-radius:12px; box-shadow:none; max-width:none; width:100%'),
+ ('.chat-top', 'background:transparent; background-image:none; border-bottom:1px solid var(--rl); border-radius:0; padding:12px 16px'),
+ ('.chat-top::before | .chat-top::after | .chat-input::before | .chat-input::after | .chat::before | .chat::after | .chat-home', 'display:none'),
+ ('.chat-top .chat-who | .chat-top .chat-who *', 'color:var(--rf); -webkit-text-fill-color:var(--rf); text-align:left'),
+ ('.chat-top .chat-who small', 'color:var(--rm); -webkit-text-fill-color:var(--rm); padding:0; margin:0'),
+ ('.chat-top .chat-line', 'margin:0; padding:0'),
+ ('.chat-top .chat-who b', 'font-size:17px; line-height:1.4; font-weight:600'),
+ ('.chat-top .cav', 'width:44px; height:44px; border:1px solid var(--rl); box-shadow:none'),
+ ('.chat | .chat-auto', 'background:transparent; background-image:none'),
+ ('.chat', 'min-height:200px; height:auto; max-height:none'),
+ ('.cbub button | .cbub a', 'box-shadow:none'),
+ ('.cbub', 'background:var(--rs); background-image:none; border:1px solid var(--rl); box-shadow:none; color:var(--rf)'),
+ ('.chat-input', 'background:transparent; background-image:none; border-top:1px solid var(--rl); box-shadow:none'),
+ ('.chat-chips', 'background:transparent; border:0; box-shadow:none; padding-left:0'),
+ ('.chat-chips::before | .chat-chips::after', 'display:none'),
+ ('.chip-arr', 'background-image:none; background:transparent; color:var(--rm)'),
+ ('.chip-arr.r.on', 'background:linear-gradient(90deg,transparent,var(--rb) 45%)'),
+ ('.chip-arr.l.on', 'background:linear-gradient(270deg,transparent,var(--rb) 45%)'),
+ ('.cchips button | .cchips .cchip', 'background:transparent; background-image:none; border:1px solid var(--rl); box-shadow:none; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.cchips svg | .cchips svg *', 'color:var(--ra); stroke:var(--ra)'),
+ ('.cchips svg .fl', 'fill:none; stroke:none'),
+ ('.chat-book', 'box-shadow:none; background:transparent; background-image:none; border:1px solid var(--ra); color:var(--ra); -webkit-text-fill-color:var(--ra)'),
+ ('.chat-book svg | .chat-book-t', 'color:var(--ra); stroke:var(--ra); -webkit-text-fill-color:var(--ra)'),
+
+ # --- Über mich ---
+ ('.pframe | .pframe img', 'filter:none; box-shadow:none; background:transparent'),
+ ('.st-block', FLAT),
+ ('.about-tl-node', 'background:var(--rb); background-image:none; border:1px solid var(--rl); box-shadow:none; color:var(--ra)'),
+ ('.about-tl-node svg | .about-tl-node svg path:not([class])', 'color:var(--ra); stroke:var(--ra)'),
+ ('.about-tl-node svg .fl', 'fill:var(--ra); fill-opacity:.12'),
+ ('.vrow svg .fl | .faq svg .fl | .st-ico svg .fl', 'fill-opacity:.12'),
+ ('.vrow svg .chkw | .faq svg .chkw', 'stroke:var(--ra)'),
+ ('.st-ico', 'background:var(--rb); background-image:none; border:1px solid var(--rl); box-shadow:none; color:var(--ra)'),
+ ('.st-block .st-h', Q + '; font-size:16px; font-weight:500; letter-spacing:.01em; text-transform:none; color:var(--rf); -webkit-text-fill-color:var(--rf); margin-bottom:2px'),
+ ('ul.quals', FLAT + '; border-top:1px solid var(--rl); padding:18px 0 0; margin-left:0; margin-right:0; max-width:none'),
+ ('.about-values', 'padding-top:46px'),
+ ('.phil-box', FLAT + '; padding:0; max-width:none; margin:0; width:100%; text-align:left'),
+ ('.about-h', 'text-align:left; font-size:26px; margin:0 0 10px; padding:0'),
+ ('.vlist', FLAT + '; border-top:1px solid var(--rl); overflow:visible'),
+ ('.vrow', FLAT + '; border-bottom:1px solid var(--rl); margin:0'),
+ ('.vrow summary', FLAT + '; padding:15px 0; font-weight:500; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.vrow summary svg', 'background:transparent; padding:0; border:0; box-shadow:none; border-radius:0'),
+ ('.vrow summary::before', 'background:transparent; box-shadow:none'),
+ ('.vrow > p', 'background:transparent; padding:0 0 18px; color:var(--rm); -webkit-text-fill-color:var(--rm); border:0'),
+
+ # --- Ablauf und FAQ: Zeilen statt Kästen ---
+ ('.view-process ol.steps li', FLAT + '; padding-top:16px; padding-bottom:12px; margin-bottom:0'),
+ ('.view-process ol.steps li h3', Q + '; font-size:16px; font-weight:500'),
+ ('.view-process .sd-frame | .view-process ol.steps .sico', 'display:none'),
+ ('.view-process ol.steps li p', 'color:var(--rm); -webkit-text-fill-color:var(--rm)'),
+ ('.check', 'background:var(--rs); background-image:none; border:1px solid var(--rl); border-radius:12px; box-shadow:none; margin-top:36px'),
+ ('.faq', 'border-top:1px solid var(--rl); margin:0; max-width:none; gap:0; display:block'),
+ ('.faq details', FLAT + '; border-bottom:1px solid var(--rl); margin:0; padding:0'),
+ ('.faq summary', 'padding:15px 0; min-height:0; background:transparent'),
+ ('.faq .faq-ico', FLAT + '; width:22px; height:22px; color:var(--ra)'),
+ ('.faq .faq-ico svg', 'width:20px; height:20px; color:var(--ra)'),
+ ('.faq .faq-q', 'font-size:15px; font-weight:500; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.faq details > p', 'padding:0 0 18px 38px; margin:0; font-size:15px; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
+
+ # --- Kontaktseite und Rechtliches ---
+ ('#contact-form', FLAT + '; padding:8px 0 0; margin-left:0; margin-right:0; max-width:none'),
+ ('#contact-form::before | #contact-form::after', 'display:none'),
+ ('#contact-form input:not([type="checkbox"]) | #contact-form textarea', 'background:var(--rb); border:1px solid var(--rl); border-radius:10px; box-shadow:none; color:var(--rf)'),
+ ('#contact-form div.full | #contact-form .form-srv', 'text-align:left; justify-content:flex-start'),
+ ('.legal-card', FLAT + '; padding:0; max-width:760px; margin-left:0'),
 ]
+
+PHONE = [
+ ('.h7-portrait', 'width:270px; margin:0'),
+ ('.h7-portrait img | .pframe img.portrait', 'width:270px; height:300px; max-width:none; margin:0; object-fit:cover; object-position:50% 92%'),
+ ('.pframe', 'width:270px; margin:0 0 18px; height:300px; min-height:0'),
+ ('.tl .ka-card | .tl .tl-front | .tl .tl-back', 'height:128px; min-height:0'),
+ ('.tl .node', 'margin-top:40px'),
+ ('.tl-front', 'padding:16px 44px 16px 76px; align-items:flex-start; justify-content:center; text-align:left; border-bottom:1px solid var(--rl)'),
+ ('.tl .ka-card:last-child .tl-front', 'border-bottom:0'),
+ ('.tl-front > b', 'text-align:left; margin:0; max-width:none; width:auto; left:0; transform:none'),
+ ('.tl-turn', 'top:50%; right:4px; transform:translateY(-50%)'),
+ ('main.view:not(.view-home)', 'padding-top:96px'),
+ ('.sub-sec', 'padding-top:0'),
+ ('.r-tabs', 'margin-left:-18px; margin-right:-18px; padding:0 18px'),
+]
+
+DESK = [
+ ('main .h7', 'max-width:1000px; margin-left:auto; margin-right:auto; padding-left:24px; padding-right:24px'),
+ ('.h7-copy', 'width:auto; margin-left:0; justify-self:start'),
+ ('main .wrap | footer .wrap', 'max-width:1000px; margin-left:auto; margin-right:auto; padding-left:24px; padding-right:24px'),
+ ('.intro h1 | .intro h2 | h1.vh | h2.h7-name | .chat-h | .contact h1.vh | .about-h2 span | .about-h', 'font-size:32px'),
+ ('.sum | .sum-hello', 'padding-top:72px'),
+ ('main.view:not(.view-home)', 'padding-top:120px'),
+ ('.sub-sec', 'padding-top:0'),
+ ('.sub-sec + .sub-sec', 'padding-top:72px'),
+ ('.sum-kon', 'padding-top:80px; padding-bottom:56px'),
+ ('.lei-sum', 'max-width:none; width:100%; margin:0'),
+ ('.tl-front', 'border:1px solid var(--rl); border-radius:12px'),
+ ('#leistungen .grp.r-on', 'columns:2; column-gap:56px'),
+ ('#leistungen .about-g', 'column-span:all'),
+ ('.r-tabs button', 'padding:12px 22px 13px'),
+ ('.vlist', 'border-top:0; border-bottom:1px solid var(--rl); display:flex; gap:0'),
+ ('.vrow', 'border:0; flex:none; width:auto'),
+ ('.vrow summary', 'border:1px solid transparent; border-bottom:0; border-radius:8px 8px 0 0; padding:12px 22px 13px 48px; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
+ ('.vrow[open] summary', 'border-color:var(--rl); background:var(--rb); box-shadow:0 1px 0 0 var(--rb); color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.vpanel', FLAT + '; padding:20px 0 0; max-width:640px; margin:0'),
+ ('.vpanel p', 'color:var(--rm); -webkit-text-fill-color:var(--rm); text-align:left'),
+ ('.view-process ol.steps | .check', 'max-width:720px; margin-left:0; margin-right:0'),
+ ('#contact-form', 'max-width:640px'),
+ ('.sum-abl .sand-weg', 'margin-left:0; margin-right:0'),
+]
+
+JS = r"""
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function ic(d){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','r-ic');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');var p=document.createElementNS(NS,'path');p.setAttribute('d',d);s.appendChild(p);return s}
+  /* Menü: ein schlichtes Symbol vor jedem Punkt */
+  var I=['M4 11l8-7 8 7v9h-5v-6H9v6H4z','M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8zM19 16v4M17 18h4','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0','M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01','M4 6h16v12H4zM4 7l8 6 8-6'];
+  [].forEach.call(document.querySelectorAll('#sidelinks > a, #sidelinks > .side-grp > a'),function(a,i){if(I[i])a.insertBefore(ic(I[i]),a.firstChild)});
+
+  /* Behandlungen: Reiter mit Linie statt Aufklapp-Karten */
+  var wrap=document.querySelector('#leistungen .groups'),lon=document.querySelector('#leistungen .lon-services');if(!wrap)return;
+  var items=[].slice.call(wrap.querySelectorAll('.grp'));if(lon)items.push(lon);
+  /* feste Reihenfolge, unabhängig davon, wie die Karten am Computer umsortiert werden */
+  var ORD=['grp-wave','grp-face','grp-leaf','grp-pakete'];
+  items.sort(function(a,b){function n(x){var i=ORD.indexOf(x.id);return i<0?9:i}return n(a)-n(b)});
+  var bar=document.createElement('div'),btns=[],cur=0;bar.className='r-tabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Behandlungen');
+  function show(i,focus){
+    cur=i;items.forEach(function(g,k){var on=k===i;g.classList.toggle('r-on',on);if(on)g.classList.add('open');btns[k].setAttribute('aria-selected',on?'true':'false');btns[k].tabIndex=on?0:-1});
+    wrap.classList.toggle('r-aus',items[i]===lon);
+    var b=btns[i];bar.scrollTo({left:b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2,behavior:'smooth'});if(focus)b.focus({preventScroll:true});
+  }
+  items.forEach(function(g,i){
+    var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=(g.querySelector('h3').textContent||'').trim();
+    if(!g.id)g.id='r-p'+i;b.setAttribute('aria-controls',g.id);g.setAttribute('role','tabpanel');g.setAttribute('aria-label',b.textContent);
+    b.addEventListener('click',function(){show(i)});
+    b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();show((i+d+items.length)%items.length,true)});
+    btns.push(b);bar.appendChild(b);
+  });
+  wrap.parentNode.insertBefore(bar,wrap);show(0);
+  var q=document.getElementById('preissuche');
+  if(q)q.addEventListener('input',function(){var s=!!q.value.trim();bar.style.setProperty('display',s?'none':'flex','important');if(s){wrap.classList.remove('r-aus');items.forEach(function(g){if(g!==lon)g.classList.add('open')});if(lon)lon.classList.remove('r-on')}else show(cur)});
+  window.addEventListener('resize',function(){setTimeout(function(){if(!wrap.classList.contains('searching'))show(cur)},60)});
+  function hash(){var m=/(grp-[a-z]+)$/.exec(location.hash);if(!m)return;items.forEach(function(g,i){if(g.id===m[1])show(i)})}
+  window.addEventListener('hashchange',hash);hash();
+  /* Preisschild auf der Startseite angetippt: gleich den passenden Reiter zeigen */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="grp-"]'),m=a&&/(grp-[a-z]+)$/.exec(a.getAttribute('href'));if(m)items.forEach(function(g,i){if(g.id===m[1])show(i)})},true);
+})();
+"""
 
 if __name__ == '__main__':
     h = open(sys.argv[1], encoding='utf8').read()
-    open(sys.argv[2], 'w', encoding='utf8').write(h + '\n<style id="ka-reduziert">\n' + ROOT + css(R) + '\n</style>\n')
+    style = '\n'.join([ROOT, css(R), css(PHONE, '(max-width:899px)'), css(DESK, '(min-width:900px)')])
+    open(sys.argv[2], 'w', encoding='utf8').write(h + '\n<style id="ka-reduziert">\n' + style + '\n</style>\n<script>' + JS + '</script>\n')
