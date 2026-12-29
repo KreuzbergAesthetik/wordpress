@@ -376,7 +376,9 @@ HYBRID = [
  ('.faq', 'display:block; gap:0; padding:0 16px; overflow:hidden'),
  ('.faq details:last-child', 'border-bottom:0'),
  ('#contact-form', 'padding:22px 20px'),
- ('.sum-abl .sand-weg', 'margin-top:216px'),
+ # Ablauf auf der Startseite: die Überschrift liegt auf der Sanduhr, die nach oben rasch ausblendet
+ ('.sum-abl .sand-weg', 'margin-top:120px'),
+ ('.sum-abl .sd-hinten', '-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.3) 14%,rgba(0,0,0,.85) 28%,#000 38%); mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.3) 14%,rgba(0,0,0,.85) 28%,#000 38%)'),
  # Zeitleiste: Kreise mit Umrandung wie im reduzierten Entwurf, die Karten bleiben
  ('.tl .ka-card:not(:last-child) .node | .tl .node .nf', 'background:var(--kb)'),
  ('.tl .ka-card:last-child .node', 'background:var(--kb)'),
@@ -426,7 +428,7 @@ HYBRID = [
  ('.sum-kon .eyebrow::after', 'background:#fff; opacity:.28'),
  ('.sum-kon a.btn', 'border-color:rgba(255,255,255,.42); color:#fff; -webkit-text-fill-color:#fff'),
  ('.sum-kon a.btn *', 'color:#fff; -webkit-text-fill-color:#fff'),
- ('.sum-kon svg | .sum-kon svg * | .sum-kon a.btn svg | .sum-kon a.btn svg *', 'color:#7fd39a; stroke:#7fd39a'),
+ ('.sum-kon svg | .sum-kon svg * | .sum-kon a.btn svg | .sum-kon a.btn svg *', 'color:#fff; stroke:#fff'),
  ('@dark .sum-kon svg | @dark .sum-kon svg * | @dark .sum-kon a.btn svg | @dark .sum-kon a.btn svg * | @dark .sum-kon .eyebrow | @dark .sum-kon .eyebrow a.eyebrow-link', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c; stroke:#e2b64c'),
  ('@dark .sum-kon .eyebrow::after', 'background:#e2b64c'),
  ('.sum-kon + footer | main ~ footer | footer', 'background:#0a1a46; border-top:1px solid rgba(255,255,255,.16)'),
