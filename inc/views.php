@@ -304,7 +304,7 @@ function ka_view_home() {
       </div>
     </div>
     <figure class="h7-portrait">
-      <img class="h7-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/portrait-hero.webp' ) ); ?>" width="1136" height="1551" alt="<?php echo esc_attr( ka_raw( 'portrait_alt' ) ); ?>" loading="lazy">
+      <img class="h7-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/portrait-hero-2026.webp' ) ); ?>" width="2652" height="3750" alt="<?php echo esc_attr( ka_raw( 'portrait_alt' ) ); ?>" loading="lazy">
     </figure>
   </div>
 </section>
@@ -470,7 +470,7 @@ function ka_station_icon( $i, $n ) {
 
 function ka_view_about() {
 	// Über mich: dasselbe Porträt mit Hemd wie im Startbereich
-	$portrait = get_theme_file_uri( 'assets/portrait-hero.webp' );
+	$portrait = get_theme_file_uri( 'assets/portrait-hero-2026.webp' );
 	?>
 <section id="ueber-mich" class="sub-sec">
   <div class="wrap about">
@@ -482,7 +482,7 @@ function ka_view_about() {
       <?php endforeach; ?>
     </div>
     <?php endif; ?>
-    <div class="pframe"><img class="portrait" src="<?php echo esc_url( $portrait ); ?>" width="900" height="1229" alt="<?php echo esc_attr( ka_raw( 'portrait_alt' ) ); ?>"></div>
+    <div class="pframe"><img class="portrait" src="<?php echo esc_url( $portrait ); ?>" width="2652" height="3750" alt="<?php echo esc_attr( ka_raw( 'portrait_alt' ) ); ?>"></div>
     <div>
       <div class="about-head">
         <p class="eyebrow"><?php echo ka( 'about_eyebrow' ); ?></p>
