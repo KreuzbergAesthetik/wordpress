@@ -1,5 +1,6 @@
 # Entwurf „reduziert“ (nur für eine eigene Vorschau, nicht Teil des Themes).
-# Aufruf: python3 entwurf_reduziert.py <Vorschau.html> <Ziel.html>
+# Aufruf: python3 entwurf_reduziert.py <Vorschau.html> <Ziel.html> [hybrid]
+# hybrid = Startbild, Porträt, Sanduhr, gefüllte Symbole und Kontaktblock wie bisher, alles andere reduziert.
 # Hängt einen Stil- und einen Skriptblock an die fertige Vorschau an, das Theme bleibt unberührt.
 import sys
 
@@ -37,7 +38,8 @@ R = [
  ('.tint | #tint', 'background:var(--rb); background-image:none; opacity:1'),
  ('.ka-bands', 'display:none'),
  ('main | section | .pinned | .pin | .hero-only | footer | .sum | .sub-sec | .wrap', 'background:transparent; background-image:none; box-shadow:none'),
- ('section::before | section::after | .wrap::before | .h7::before | .h7::after | .h7-portrait::before | .h7-portrait::after | .hero-only::before | .ka-trust::before | .pframe::before | .pframe::after', 'display:none'),
+ ('.h7-portrait::before | .h7-portrait::after', 'display:none'),
+ ('section::before | section::after | .wrap::before | .h7::before | .h7::after | .hero-only::before | .pframe::before | .pframe::after', 'display:none'),
 
  # --- Abstände: Trenner weg, dafür überall derselbe Raum ---
  ('.divwrap | .h6-after | .div.about-div | .div.lon-div | .div.contact-div | .div.step-check-div', 'display:none'),
@@ -91,28 +93,38 @@ R = [
 
  # --- Startbild ---
  ('.h6-card', FLAT + '; overflow:visible'),
- ('.h6-card::before | .h6-card::after | .lei-sum::before | .lei-sum::after', 'display:none'),
+ ('.h6-card::before | .h6-card::after', 'display:none'),
+ ('.lei-sum::before | .lei-sum::after', 'display:none'),
  ('.h6-card > * | .h6-copy | .h6-bust', 'background:transparent; background-image:none; box-shadow:none'),
  ('.h6-copy h1 | .hero-brand', 'color:var(--rf); -webkit-text-fill-color:var(--rf)'),
  ('.hero6 .h6-tag', 'background:none; color:var(--ra); -webkit-text-fill-color:var(--ra); padding:0'),
 
+ ('@dark .hero6 .h6-tag', 'position:relative; top:9px'),
+
  # --- Knöpfe: einer gefüllt, der andere nur umrandet ---
  ('a.btn | button.btn | .lei-btn | .cbtn', 'border-radius:999px; box-shadow:none; background-image:none'),
- ('.lei-btn-main | .h6-copy a.btn:first-of-type | .kon-page-btns a.btn:first-of-type | #contact-form button.btn | .ck-acts a.btn', 'background:var(--rk); border:1px solid var(--rk); color:var(--rkf); -webkit-text-fill-color:var(--rkf)'),
- ('.lei-btn-main * | .h6-copy a.btn:first-of-type * | .kon-page-btns a.btn:first-of-type * | #contact-form button.btn * | .ck-acts a.btn *', 'background:transparent; color:var(--rkf); -webkit-text-fill-color:var(--rkf); stroke:var(--rkf)'),
- ('.lei-btn-line | .h6-copy a.btn:last-of-type | .kon-page-btns a.btn:last-of-type | .sum-kon a.btn', 'background:transparent; border:1px solid var(--rl); color:var(--rf); -webkit-text-fill-color:var(--rf)'),
- ('.lei-btn-line * | .h6-copy a.btn:last-of-type * | .kon-page-btns a.btn:last-of-type * | .sum-kon a.btn *', 'background:transparent; color:var(--rf); -webkit-text-fill-color:var(--rf); stroke:var(--rf)'),
+ ('.lei-btn-main | .kon-page-btns a.btn:first-of-type | #contact-form button.btn | .ck-acts a.btn', 'background:var(--rk); border:1px solid var(--rk); color:var(--rkf); -webkit-text-fill-color:var(--rkf)'),
+ ('.lei-btn-main * | .kon-page-btns a.btn:first-of-type * | #contact-form button.btn * | .ck-acts a.btn *', 'background:transparent; color:var(--rkf); -webkit-text-fill-color:var(--rkf); stroke:var(--rkf)'),
+ ('.lei-btn-line | .kon-page-btns a.btn:last-of-type | .sum-kon a.btn', 'background:transparent; border:1px solid var(--rl); color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.lei-btn-line * | .kon-page-btns a.btn:last-of-type * | .sum-kon a.btn *', 'background:transparent; color:var(--rf); -webkit-text-fill-color:var(--rf); stroke:var(--rf)'),
+ ('.h6-copy a.btn:first-of-type', 'background:var(--rk); border:1px solid var(--rk); color:var(--rkf); -webkit-text-fill-color:var(--rkf)'),
+ ('.h6-copy a.btn:first-of-type *', 'background:transparent; color:var(--rkf); -webkit-text-fill-color:var(--rkf); stroke:var(--rkf)'),
+ ('.h6-copy a.btn:last-of-type', 'background:transparent; border:1px solid var(--rl); color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.h6-copy a.btn:last-of-type *', 'background:transparent; color:var(--rf); -webkit-text-fill-color:var(--rf); stroke:var(--rf)'),
  ('a.btn svg .fl | button.btn svg .fl', 'fill:none; stroke:none'),
 
  # --- Symbole: Strich statt Fläche, beim Scrollen nur ein Hauch Farbe ---
  ('.h7-portrait | .h7-portrait img', 'filter:none'),
- ('.hero-vals', 'display:flex; gap:0; justify-content:space-between; margin:0; padding:10px 0 0'),
- ('.hero-vals li | .hero-vals li a', FLAT + '; flex:1 1 0; width:auto; padding:0; display:flex; flex-direction:column; align-items:center; gap:8px'),
+ ('.hero-vals', 'display:flex; gap:0; justify-content:space-between; align-items:flex-start; margin:0; padding:14px 0 0'),
+ ('.hero-vals li | .hero-vals li a', FLAT + '; flex:1 1 0; width:auto; height:auto; min-height:0; aspect-ratio:auto; padding:0; justify-content:flex-start; display:flex; flex-direction:column; align-items:center; gap:8px'),
+ ('.hero-vals li a', 'flex:none; width:100%'),
  ('.hero-vals li a span', Q + '; display:block; width:auto; font-size:13px; line-height:1.4; font-weight:500; color:var(--rm); -webkit-text-fill-color:var(--rm); white-space:nowrap'),
  ('.hero-vals li a svg.ico.fillable.fillable', 'width:34px; height:34px; min-height:0; min-width:0; max-width:none; flex:none; padding:0; background:transparent; border:0'),
  ('.hero-vals svg path:not([class]) | .quals svg path:not([class])', 'stroke-width:1.1px'),
- ('.hero-vals li:not(:last-child) svg .fl | .quals svg .fl', 'fill-opacity:.12'),
- ('.hero-vals svg .chkw | .quals svg .chkw', 'stroke:var(--ra); stroke-width:1.2px'),
+ ('.quals svg .fl', 'fill-opacity:.12'),
+ ('.quals svg .chkw', 'stroke:var(--ra); stroke-width:1.2px'),
+ ('.hero-vals li:not(:last-child) svg .fl', 'fill-opacity:.12'),
+ ('.hero-vals svg .chkw', 'stroke:var(--ra); stroke-width:1.2px'),
  ('.hero-vals li:last-child svg .fl', 'fill-opacity:.75'),
 
  # --- Startseite: Behandlungen ohne Kasten ---
@@ -129,7 +141,10 @@ R = [
 
  # --- Zeitleiste: Symbol, Linie, Zeile ---
  ('.ka-gal | .tl-wm | .tl-wic', 'display:none'),
- ('.tl .node', 'background:var(--rb); border:1px solid var(--rl); box-shadow:none; color:var(--rm)'),
+ ('.tl .ka-card:not(:last-child) .node', 'background:var(--rb); border:1px solid var(--rl); box-shadow:none; color:var(--rm)'),
+ ('.tl .ka-card:last-child .node', 'background:var(--rb); border:1px solid var(--rl); box-shadow:none'),
+ ('.tl .ka-card:last-child .node .lg-s | .tl .ka-card:last-child .node .lg-f', 'background-color:#012265'),
+ ('@dark .tl .ka-card:last-child .node .lg-s | @dark .tl .ka-card:last-child .node .lg-f', 'background-color:#e2b64c'),
  ('.tl .node .nf', 'background:var(--rb); border:1px solid var(--ra); box-shadow:none; color:var(--ra)'),
  ('.tl .node svg | .tl .node .nf svg', 'width:19px; height:19px'),
  ('.tl .node > svg', 'stroke:var(--rm); color:var(--rm)'),
@@ -140,7 +155,8 @@ R = [
  ('.tl-front > b', 'color:var(--rf); -webkit-text-fill-color:var(--rf); font-weight:500; line-height:1.4'),
 
  # --- Ablauf auf der Startseite ---
- ('.sum-abl .sd-hinten | .sum-abl .sand-weg img | .abl-intro .sd-abl | .phil-box .sd-wz', 'display:none'),
+ ('.sum-abl .sd-hinten | .sum-abl .sand-weg img', 'display:none'),
+ ('.abl-intro .sd-abl | .phil-box .sd-wz', 'display:none'),
  ('.sum-abl .sand-weg | .sum-abl ol.steps', 'background:transparent; background-image:none'),
  ('.sum-abl .sand-weg', 'margin-top:32px'),
  ('.sum-abl.sum-abl', '--sc:var(--ra)'),
@@ -262,7 +278,8 @@ R = [
 
 PHONE = [
  ('.h7-portrait', 'width:270px; margin:0'),
- ('.h7-portrait img | .pframe img.portrait', 'width:270px; height:300px; max-width:none; margin:0; object-fit:cover; object-position:50% 92%'),
+ ('.h7-portrait img', 'width:270px; height:300px; max-width:none; margin:0; object-fit:cover; object-position:50% 92%'),
+ ('.pframe img.portrait', 'width:270px; height:300px; max-width:none; margin:0; object-fit:cover; object-position:50% 92%'),
  ('.pframe', 'width:270px; margin:0 0 18px; height:300px; min-height:0'),
  ('.tl .ka-card | .tl .tl-front | .tl .tl-back', 'height:128px; min-height:0'),
  ('.tl .node', 'margin-top:40px'),
@@ -300,6 +317,46 @@ DESK = [
  ('#contact-form', 'max-width:640px'),
  ('.sum-abl .sand-weg', 'margin-left:0; margin-right:0'),
 ]
+
+# Regeln, die der Hybrid weglässt: dort gilt wieder das bisherige Aussehen
+NUR_REDUZIERT = (
+ '.h6-card', '.h6-card > *', '.h6-copy', '.hero6 .h6-tag', '@dark .hero6 .h6-tag',
+ '.sum-abl .sd-hinten', '.sum-abl .sand-weg', '.sum-abl.sum-abl',
+ '.hero-vals li:not(:last-child) svg', '.hero-vals li:last-child svg', '.hero-vals svg .chkw',
+ '.tl .node .nf', '.tl .ka-card:last-child .node', '@dark .tl .ka-card:last-child .node', '.h7-portrait img', '.h7-portrait',
+)
+
+HYBRID = [
+ ('.h6-card', 'box-shadow:none; filter:none'),
+ ('.sum-abl .sand-weg', 'margin-top:216px'),
+ ('@dark .tl .node .nf', 'background:#0c4724; border:1px solid rgba(226,182,76,.8); box-shadow:none; color:#e2b64c'),
+ ('.tl .node svg', 'width:20px; height:20px'),
+ ('.h7-portrait | .h7-portrait img', 'filter:none'),
+ ('.sum-abl .sand-weg | .sum-abl ol.steps', 'background:transparent; background-image:none'),
+ ('.sum-abl.sum-abl .steps.steps li', 'background:var(--rb); background-image:none; border:1px solid var(--rl); border-radius:12px; box-shadow:none'),
+ ('.hero-vals li a svg.ico.fillable.fillable', 'width:42px; height:42px'),
+ # Kontakt und Fuß: ein ruhiger blauer Abschluss ohne Verlauf
+ ('.sum.sum-kon', 'background:#0a1a46; margin-top:64px; padding-top:48px'),
+ ('.sum-kon h2 | .sum-kon p:not(.eyebrow) | .sum-kon .kon-addr *', 'color:#fff; -webkit-text-fill-color:#fff'),
+ ('.sum-kon .eyebrow | .sum-kon .eyebrow a.eyebrow-link', 'color:#fff; -webkit-text-fill-color:#fff'),
+ ('.sum-kon .eyebrow::after', 'background:#fff; opacity:.28'),
+ ('.sum-kon a.btn', 'border-color:rgba(255,255,255,.42); color:#fff; -webkit-text-fill-color:#fff'),
+ ('.sum-kon a.btn *', 'color:#fff; -webkit-text-fill-color:#fff'),
+ ('.sum-kon svg | .sum-kon svg * | .sum-kon a.btn svg | .sum-kon a.btn svg *', 'color:#7fd39a; stroke:#7fd39a'),
+ ('@dark .sum-kon svg | @dark .sum-kon svg * | @dark .sum-kon a.btn svg | @dark .sum-kon a.btn svg * | @dark .sum-kon .eyebrow | @dark .sum-kon .eyebrow a.eyebrow-link', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c; stroke:#e2b64c'),
+ ('@dark .sum-kon .eyebrow::after', 'background:#e2b64c'),
+ ('.sum-kon + footer | main ~ footer | footer', 'background:#0a1a46; border-top:1px solid rgba(255,255,255,.16)'),
+ ('footer a', 'color:#dfe7f8; -webkit-text-fill-color:#dfe7f8'),
+]
+HYBRID_ROOT = """
+%s { --rb:#f5f8fd; --rl:#d9e0ec; --rk:#012265; --rs:#ffffff; }
+%s[data-theme="dark"] { --rb:#0c276d; --rk:#e9eefa; --rs:rgba(10,26,70,.45); --rl:rgba(223,231,248,.22); --rm:#c0cae2; }
+""" % (H, H)
+
+
+def ohne(rules):
+    return [x for x in rules if not any(t.strip() in NUR_REDUZIERT or any(t.strip().startswith(n + e) for n in NUR_REDUZIERT for e in (' ', '::')) for t in x[0].split('|'))]
+
 
 JS = r"""
 (function(){
@@ -341,5 +398,7 @@ JS = r"""
 
 if __name__ == '__main__':
     h = open(sys.argv[1], encoding='utf8').read()
-    style = '\n'.join([ROOT, css(R), css(PHONE, '(max-width:899px)'), css(DESK, '(min-width:900px)')])
+    hyb = len(sys.argv) > 3 and sys.argv[3] == 'hybrid'
+    f = ohne if hyb else list
+    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), css(HYBRID) if hyb else ''])
     open(sys.argv[2], 'w', encoding='utf8').write(h + '\n<style id="ka-reduziert">\n' + style + '\n</style>\n<script>' + JS + '</script>\n')
