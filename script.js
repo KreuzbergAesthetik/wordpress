@@ -558,7 +558,7 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
 
 /* Grüne Icons (Startbereich, Qualifikationen, Werte): jedes füllt sich ganz auf einmal, mit Scroll-Abstand nacheinander, und bleibt gefüllt */
 (function(){
-  var ic=[].slice.call(document.querySelectorAll('.hero-vals svg.fillable,.quals svg.fillable')),tick=false;
+  var ic=[].slice.call(document.querySelectorAll('.hero-vals svg.fillable,.quals svg.fillable,.lei-btn-main svg.fillable')),tick=false;
   if(!ic.length)return;
   [].slice.call(document.querySelectorAll('.hero-vals,.quals')).forEach(function(box){
     var k=0,hero=box.classList.contains('hero-vals');ic.forEach(function(el){if(box.contains(el)){if(hero)el._hi=k;else el._off=k*110;k++}});

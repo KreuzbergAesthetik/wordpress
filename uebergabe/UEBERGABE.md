@@ -355,4 +355,5 @@ Zeile „Name |" ohne Preis ist die Kopfzeile, darunter „+ 1 ml | ab 219,-" al
 - Ab 274: Werte-Überschriften bei Über mich in Quicksand (Wunsch von Manuel). Handy: Punkte unter der letzten Zeitleisten-Karte sind fest ans Scrollen gekoppelt (Manuels Vorgabe, nie alle auf einmal, nie per Zeit).
 - Ab 274: „… und vieles mehr“ in der Startkarte in einer Zeile, unten rechts.
 - Ab 274: Untertitel der Startkarte als dunkelgrüne Pille, Knopf-Symbole grün; Pillentext genau so breit wie der Titel (über die Schriftgröße).
+- Ab 276: gedämpfteres Grün auf der Startkarte; „Zur Liste“-Symbol blau (heller Knopf) bzw. gold (dunkelblauer Knopf), füllt sich beim Scrollen.
 - Ab 274: Zeitleiste dunkel: nur Linie gold; Symbolkreise dunkelgrün auf Blau, erreicht dunkelgrün gefüllt mit weißem Symbol.
