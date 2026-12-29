@@ -280,6 +280,8 @@ R = [
 
 # Die Zeitleiste steht bis 700 Pixel Breite senkrecht, darüber waagerecht
 TL_HOCH = [
+ # Linie bis ins letzte Symbol, sonst erscheint die letzte Karte nie
+ ('.tl::before', 'bottom:60px'),
  ('.tl .ka-card | .tl .tl-front | .tl .tl-back', 'height:128px; min-height:0'),
  ('.tl .node', 'margin-top:40px'),
  ('.tl-front', 'padding:16px 44px 16px 76px; align-items:flex-start; justify-content:center; text-align:left; border-bottom:1px solid var(--rl)'),
@@ -369,8 +371,13 @@ HYBRID = [
  ('.faq details > p', 'padding:0 18px 18px 54px'),
  ('#contact-form', 'padding:22px 20px'),
  ('.sum-abl .sand-weg', 'margin-top:216px'),
- ('@dark .tl .node .nf', 'background:#0c4724; border:1px solid rgba(226,182,76,.8); box-shadow:none; color:#e2b64c'),
- ('.tl .node svg', 'width:20px; height:20px'),
+ # Zeitleiste: dieselben Kreise wie auf „Über mich“, erreicht und noch nicht erreicht gleich
+ ('.tl .ka-card .node.node', 'width:36px; height:36px; min-width:0; min-height:0; box-sizing:border-box; padding:0; background:var(--rb); background-image:none; border:1px solid var(--rl); box-shadow:none; color:var(--ra)'),
+ ('.tl .ka-card .node .nf', 'background:var(--rb); background-image:none; border:1px solid var(--rl); box-shadow:none; color:var(--ra)'),
+ ('.tl .ka-card .node svg', 'width:19px; height:19px; stroke:var(--ra); color:var(--ra)'),
+ ('.tl .ka-card .node svg *', 'stroke:var(--ra); stroke-width:1.15px'),
+ ('.tl .ka-card .node .wmk', 'width:25px; height:25px; color:var(--ra)'),
+ ('.tl .ka-card .node .lg-s | .tl .ka-card .node .lg-f', 'background-color:var(--ra)'),
  ('.h7-portrait | .h7-portrait img', 'filter:none'),
  ('.sum-abl .sand-weg | .sum-abl ol.steps', 'background:transparent; background-image:none'),
  ('.hero-vals li a svg.ico.fillable.fillable', 'width:42px; height:42px'),
@@ -400,13 +407,18 @@ HYBRID_TABLET = [
  ('.sum-lei .zt-more.zt-more.zt-more', 'left:calc(50% + 40px); bottom:calc(-6% + 6px)'),
 ]
 HYBRID_TL_HOCH = [
+ ('.tl::before', 'bottom:70px'),
+ # drei Punkte in der Karte, je Scrollschritt einer (--dn kommt aus dem Skript, nie per Zeit)
+ ('.tl > li:last-child::after', 'left:34px; top:81px; bottom:20px; background-size:6px 9px; background-position:50% 0; clip-path:inset(0 0 calc(100% - var(--dn,0)*9px) 0)'),
  ('.tl .tl-front', 'height:116px'),
  ('.tl .tl-back', 'height:116px; border-radius:16px'),
  ('.tl .ka-card:last-child .tl-front', KARTE),
- ('.tl .node', 'margin-top:34px'),
+ ('.tl .ka-card .node.node', 'margin:40px 0 0 19px; top:0; translate:none'),
  ('.tl-turn', 'right:14px'),
 ]
 HYBRID_TL_QUER = [
+ ('.tl::before', 'left:10.5%'),
+ ('.tl .ka-card .node.node', 'margin:-17px 0 0 -18px; translate:none'),
  ('.tl .tl-front', 'border-radius:16px'),
 ]
 HYBRID_PHONE = [
