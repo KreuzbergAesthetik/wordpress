@@ -424,8 +424,15 @@ HYBRID = [
  ('@dark .sum-kon .eyebrow::after', 'background:#e2b64c'),
  ('.sum-kon + footer | main ~ footer | footer', 'background:#0a1a46; border-top:1px solid rgba(255,255,255,.16)'),
  ('footer a', 'color:#dfe7f8; -webkit-text-fill-color:#dfe7f8'),
+ # Reiter und Inhalt sind eine Karte; alle Reiter sichtbar, nichts zum Scrollen
+ ('.r-tabs', 'flex-wrap:wrap; overflow:visible; gap:4px; margin:0; padding:10px 10px 0; background:var(--kb); background-image:none; border:1px solid var(--kl); border-bottom:0; border-radius:16px 16px 0 0'),
+ ('.r-tabs button', 'border:0; border-radius:999px; padding:9px 13px; background:transparent'),
+ ('.r-tabs button[aria-selected="true"]', 'border:0; box-shadow:none; background:var(--rf); color:var(--kb); -webkit-text-fill-color:var(--kb)'),
+ ('#leistungen .groups:not(.searching) | #leistungen .lon-services', 'margin-top:0; padding-top:18px'),
 ]
 HYBRID_KARTE_HOCH = [
+ # Porträt: mehr Luft zur Karte darüber und zur Begrüßung darunter
+ ('.sum-hello .h7-portrait', 'margin-top:40px; margin-bottom:24px'),
  ('.hero6 .h6-card::before', 'background:linear-gradient(180deg,#fff 0,#fff calc(37px + 32.9vw),#0a1a46 calc(37px + 32.9vw))'),
  ('.hero6 .h6-card::after', 'background:none'),
 ]
@@ -461,8 +468,7 @@ HYBRID_PHONE = [
  ('.vrow:last-child summary', 'padding-left:16px; padding-right:16px'),
  ('.vrow:last-child > p', 'margin:0; padding:4px 16px 20px'),
  ('.vrow:last-child', 'border-bottom:0'),
- # Reiter: Leiste endet mit der Karte
- ('.r-tabs', 'margin-left:0; margin-right:0; padding:0'),
+ ('.r-tabs', 'margin-left:0; margin-right:0; padding:10px 10px 0'),
 ]
 HYBRID_DESK = [
  ('.lei-sum.lei-sum', 'padding:26px 32px'),
