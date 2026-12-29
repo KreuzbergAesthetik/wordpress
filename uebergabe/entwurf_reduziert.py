@@ -377,6 +377,7 @@ HYBRID = [
  ('.tl .ka-card:not(:last-child) .node | .tl .node .nf', 'background:var(--kb)'),
  ('.tl .ka-card:last-child .node', 'background:var(--kb)'),
  ('.h7-portrait | .h7-portrait img', 'filter:none'),
+ ('.lei-sum p', Q + '; font-size:15.5px; line-height:1.65; letter-spacing:0'),
  ('.sum-abl .sand-weg | .sum-abl ol.steps', 'background:transparent; background-image:none'),
  # Ablauf auf der Startseite: „Anfrage“ wie die anderen drei, Text mittig, Pfeil am Rand
  ('.sum-abl ol.steps li h3 a.step-link | .sum-abl ol.steps li h3 a.step-link .sl-t | .sum-abl ol.steps li h3 a.step-link .sl-t *', 'font-weight:500'),
@@ -438,12 +439,15 @@ HYBRID_TABLET = [
 ]
 HYBRID_TL_HOCH = [
  # drei Punkte in der Karte, je Scrollschritt einer (--dn kommt aus dem Skript, nie per Zeit)
- ('.tl > li:last-child::after', 'left:34px; top:90px; bottom:12px; background-size:6px 8px; background-position:50% 0; clip-path:inset(0 0 calc(100% - var(--dn,0)*8px) 0)'),
- ('.tl .tl-front', 'height:116px'),
- ('.tl .tl-back', 'height:116px; border-radius:16px'),
+ ('.tl > li:last-child::after', 'left:34px; top:116px; bottom:30px; background-size:6px 8px; background-position:50% 0; clip-path:inset(0 0 calc(100% - max(0, var(--dn,0) - 1)*8px) 0)'),
+ ('.tl > li:last-child:not(.hit)::after', 'clip-path:inset(0 0 100% 0)'),
+ ('.tl::before', 'bottom:92px'),
+ ('.tl .ka-card', 'height:172px'),
+ ('.tl .tl-front', 'height:160px'),
+ ('.tl .tl-back', 'height:160px; border-radius:16px'),
  ('.tl .ka-card:last-child .tl-front', KARTE),
- ('.tl .node', 'margin-top:34px; margin-left:13px'),
- ('.tl .ka-card:last-child .node', 'margin-top:30px; top:0'),
+ ('.tl .node', 'margin-top:56px; margin-left:13px'),
+ ('.tl .ka-card:last-child .node', 'margin-top:52px; top:0'),
  ('.tl-turn', 'right:14px'),
 ]
 HYBRID_TL_QUER = [
