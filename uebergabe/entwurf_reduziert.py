@@ -393,7 +393,7 @@ HYBRID = [
  ('.r-tabs button', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:15.5px'),
  ('.r-tabs button[aria-selected="true"]', 'box-shadow:none'),
  ('#leistungen .subgrp-h', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:13.5px; letter-spacing:.09em; text-transform:uppercase'),
- ('#leistungen .about-g | #leistungen .lon-services p | #lei-note', Q + '; font-size:15px; line-height:1.6; letter-spacing:0'),
+ ('#leistungen .about-g | #leistungen .lon-services p | #leistungen .lon-services p span | #lei-note', Q + '; font-size:15px; line-height:1.6; letter-spacing:0'),
  ('#lei-note', 'text-align:left; margin:0 0 22px; padding:0; max-width:640px; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
  ('.intro p:not(.eyebrow) | .contact .txt > p:not(.eyebrow):not(.sum-contact)', 'font-size:16.5px; line-height:1.7'),
  # „Alle Behandlungen“ nur noch für Vorleseprogramme
@@ -433,10 +433,11 @@ HYBRID = [
  ('@dark .sum-kon .eyebrow::after', 'background:#e2b64c'),
  ('.sum-kon + footer | main ~ footer | footer', 'background:#0a1a46; border-top:1px solid rgba(255,255,255,.16)'),
  ('footer a', 'color:#dfe7f8; -webkit-text-fill-color:#dfe7f8'),
- # Reiter und Inhalt sind eine Karte; alle Reiter sichtbar, nichts zum Scrollen
- ('.r-tabs', 'flex-wrap:wrap; overflow:visible; gap:4px; margin:0; padding:10px 10px 0; background:var(--kb); background-image:none; border:1px solid var(--kl); border-bottom:0; border-radius:16px 16px 0 0'),
- ('.r-tabs button', 'border:0; border-radius:999px; padding:9px 13px; background:transparent'),
- ('.r-tabs button[aria-selected="true"]', 'border:0; box-shadow:none; background:var(--rf); color:var(--kb); -webkit-text-fill-color:var(--kb)'),
+ # Behandlungen: Reiter wie Karteikarten. Die Linie läuft unter den geschlossenen Reitern,
+ # der offene geht ohne Linie in die Karte darunter über; alle sichtbar, nichts zum Scrollen
+ ('#preisliste .r-tabs', 'flex-wrap:nowrap; align-items:stretch; overflow:visible; gap:0; margin:0; padding:0; background:linear-gradient(var(--kl),var(--kl)) bottom / 100% 1px no-repeat; border:0; border-radius:0'),
+ ('#preisliste .r-tabs button', 'border:1px solid transparent; border-radius:10px 10px 0 0; background:transparent; padding:12px 18px 13px'),
+ ('#preisliste .r-tabs button[aria-selected="true"]', 'border-color:var(--kl); border-bottom-color:var(--kb); background:var(--kb); box-shadow:none; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
  ('#leistungen .groups:not(.searching) | #leistungen .lon-services', 'margin-top:0; padding-top:18px'),
  # Über mich: Stationen wie auf der Startseite, Karte mit umrandetem Kreis und Linie
  ('#ueber-mich .st-block', KARTE),
@@ -488,6 +489,8 @@ HYBRID = [
  ('html:not([data-theme="dark"]) .sum-abl .steps.steps li.st-hit::before', 'background-color:#012265'),
 ]
 HYBRID_KARTE_HOCH = [
+ # fünf Reiter in einer Zeile: lange Namen brechen um
+ ('#preisliste .r-tabs button', 'flex:1 1 auto; display:flex; align-items:center; justify-content:center; padding:9px 2px 10px; font-size:clamp(11px,3.2vw,13.5px); line-height:1.3; white-space:normal; text-align:center'),
  ('#ueber-mich .st-block', 'padding:16px 14px; margin:0 0 20px; grid-template-columns:48px minmax(0,1fr); column-gap:12px'),
  ('#ueber-mich .st-block .st-ico', 'width:48px; height:48px; border-radius:50%; background:var(--kb); border:1px solid var(--ra); position:relative; z-index:3'),
  ('#ueber-mich .st-block.st-last .st-ico', 'border-color:var(--kl); width:56px; height:56px; margin:-4px 0 0 -4px'),
@@ -555,7 +558,6 @@ HYBRID_PHONE = [
  ('.vrow:last-child summary', 'padding-left:16px; padding-right:16px'),
  ('.vrow:last-child > p', 'margin:0; padding:4px 16px 20px'),
  ('.vrow:last-child', 'border-bottom:0'),
- ('.r-tabs', 'margin-left:0; margin-right:0; padding:10px 10px 0'),
 ]
 HYBRID_DESK = [
  ('.div.contact-div', 'max-width:640px; justify-self:start'),
