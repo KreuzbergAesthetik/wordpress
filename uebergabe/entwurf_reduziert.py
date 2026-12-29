@@ -487,6 +487,10 @@ HYBRID = [
  ('html:not([data-theme="dark"]) .sum-abl .steps.steps::before | html:not([data-theme="dark"]) .sum-abl .steps.steps li::after', 'background-color:#012265'),
  ('html:not([data-theme="dark"]) .sum-abl .steps.steps li::before', 'border-color:#012265'),
  ('html:not([data-theme="dark"]) .sum-abl .steps.steps li.st-hit::before', 'background-color:#012265'),
+ # Longevity: eigene Karte unter den Preisen
+ ('#leistungen .lon-services.r-karte.r-karte', 'display:block; margin:24px 0 0; border:1px solid var(--kl); border-radius:16px; padding:20px 20px 22px'),
+ ('#leistungen .lon-services.r-karte.r-karte > h3', 'display:block; margin:0 0 12px; padding:0; font-family:Lora,Georgia,serif; font-weight:400; font-size:22px; line-height:1.3; text-align:left; color:var(--rf); -webkit-text-fill-color:var(--rf); cursor:default; pointer-events:none'),
+ ('#leistungen .groups.searching ~ .lon-services.r-karte.r-karte', 'display:none'),
 ]
 HYBRID_KARTE_HOCH = [
  # fünf Reiter in einer Zeile: lange Namen brechen um
@@ -587,7 +591,10 @@ JS = r"""
 
   /* Behandlungen: Reiter mit Linie statt Aufklapp-Karten */
   var wrap=document.querySelector('#leistungen .groups'),lon=document.querySelector('#leistungen .lon-services');if(!wrap)return;
-  var items=[].slice.call(wrap.querySelectorAll('.grp'));if(lon)items.push(lon);
+  var items=[].slice.call(wrap.querySelectorAll('.grp'));
+  /* Hybrid: Longevity ist kein Reiter, sondern eine eigene Karte darunter, immer offen */
+  if(lon&&lon.classList.contains('r-karte')){lon.classList.add('open');var lh=lon.querySelector('h3');['role','tabindex','aria-expanded','aria-level'].forEach(function(a){lh.removeAttribute(a)})}
+  else if(lon)items.push(lon);
   /* feste Reihenfolge, unabhängig davon, wie die Karten am Computer umsortiert werden */
   var ORD=['grp-wave','grp-face','grp-leaf','grp-pakete'];
   items.sort(function(a,b){function n(x){var i=ORD.indexOf(x.id);return i<0?9:i}return n(a)-n(b)});
@@ -649,6 +656,10 @@ if __name__ == '__main__':
             i = '<button type="button" class="tinfo-btn" aria-expanded="false" aria-label="Hinweis zur Übermittlung">i</button><template class="tinfo-tpl"><div class="tinfo-in"><p class="tinfo-what">' + m.group(1) + '</p></div></template>'
             h, n = re.subn(r'(<button class="btn deep" type="submit">.*?</button>)', lambda k: k.group(1) + i, h, count=1, flags=re.S)
             assert n == 1, 'Senden-Knopf nicht gefunden'
+    if hyb:
+        # Behandlungen: Longevity bekommt eine eigene Karte statt eines Reiters
+        h, n = re.subn(r'class="(lon-box lon-services[^"]*)"', r'class="\1 r-karte"', h, count=1)
+        assert n == 1, 'Longevity nicht gefunden'
     if hyb:
         # Startseite: neben dem Ablauf ein paar Fragen aus der Ablaufseite, mit dem Verweis auf alle
         wahl = ('Wie bekomme ich einen Termin?', 'Was passiert im Erstgespräch?', 'Wird direkt behandelt?', 'Übernimmt die Krankenkasse die Kosten?')
