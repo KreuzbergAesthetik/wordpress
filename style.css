@@ -7433,3 +7433,9 @@ html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) .sum-lei .lei-btn.lei
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not([data-theme="dark"]) .hero-vals a svg.ico.ico { background-color: rgba(0, 77, 23, .2) !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] .hero-vals a svg.ico.ico { background-color: #b3c9c1 !important; }
 html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k)[data-theme="dark"] body .hero-vals a svg.ico.fillable.fillable { background-color: #b3c9c1 !important; background: #b3c9c1 !important; }
+/* v276 „… und vieles mehr“: mehr Abstand zur Kante (Wunsch von Manuel) */
+html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body .sum-lei .zt-more.zt-more.zt-more { left: calc(50% + 42px) !important; bottom: calc(-6% + 12px) !important; }
+@media (min-width:701px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body .sum-lei .zt-more.zt-more.zt-more { left: calc(50% + 54px) !important; } }
+@media (max-width:375px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body .sum-lei .zt-more.zt-more.zt-more { left: calc(50% + 32px) !important; bottom: calc(-6% + 52px) !important; } }
+@media (min-width:701px) and (max-width:859px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body .sum-lei .zt-more.zt-more.zt-more { left: calc(50% + 34px) !important; bottom: calc(-6% + 80px) !important; } }
+@media (max-width:340px) { html:not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k):not(#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k#k) body .sum-lei .zt-more.zt-more.zt-more { left: calc(50% + 22px) !important; } }
