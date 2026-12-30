@@ -1,0 +1,1062 @@
+# Erzeugt hybrid.css und hybrid.js im Theme (ab Version 279): die reduzierte, flache Gestaltung über style.css.
+# Hier ändern, dann: python3 uebergabe/hybrid_bauen.py
+# (Die erste Fassung mit Vorschau-Umbauten steht im Git-Verlauf als uebergabe/entwurf_reduziert.py.)
+import os
+
+K = ':not(' + '#k' * 24 + ')'
+H = 'html' + K * 11 + ':not(' + '.k' * 30 + ')'
+
+
+def css(rules, media=None):
+    """Regeln (Auswahl mit | getrennt, Angaben) mit Vorrang vor allen älteren Regeln ausgeben."""
+    out = []
+    for sel, decl in rules:
+        parts = []
+        for s in (x.strip() for x in sel.split('|')):
+            dark = s.startswith('@dark ')
+            pre = H + ('[data-theme="dark"]' if dark else '')
+            s = s[6:] if dark else s
+            parts.append(pre + s[4:] if s.startswith('html') else pre + ' body' + s[4:] if s.startswith('body') else pre + ' body ' + s)
+        out.append(', '.join(parts) + ' { ' + ' '.join(d.strip() + ' !important;' for d in decl.split(';') if d.strip()) + ' }')
+    t = '\n'.join(out)
+    return '@media %s {\n%s\n}' % (media, t) if media else t
+
+
+ROOT = """
+%s { --rb:#ffffff; --rf:#14264f; --rm:#56617b; --rl:#e2e6ee; --ra:#004d17; --rk:#1b2d57; --rkf:#ffffff; --rs:#f6f8fb; }
+%s[data-theme="dark"] { --rb:#0a1a46; --rf:#e9eefa; --rm:#b3bdd6; --rl:rgba(223,231,248,.17); --ra:#e2b64c; --rk:#e9eefa; --rkf:#0a1a46; --rs:rgba(223,231,248,.05); }
+""" % (H, H)
+
+FLAT = 'background:transparent; background-image:none; box-shadow:none; border:0; border-radius:0'
+KARTE = 'background:var(--kb); background-image:none; border:1px solid var(--kl); border-radius:16px; box-shadow:none'
+Q = 'font-family:Quicksand,sans-serif'
+
+R = [
+ # --- Grund: eine einzige ruhige Fläche ---
+ ('html | body', 'background:var(--rb); background-image:none'),
+ ('html::before', 'background:var(--rb); background-image:none'),
+ ('.tint | #tint', 'background:var(--rb); background-image:none; opacity:1'),
+ ('.ka-bands', 'display:none'),
+ ('main | section | .pinned | .pin | .hero-only | footer | .sum | .sub-sec | .wrap', 'background:transparent; background-image:none; box-shadow:none'),
+ ('.h7-portrait::before | .h7-portrait::after', 'display:none'),
+ ('section::before | section::after | .wrap::before | .h7::before | .h7::after | .hero-only::before | .pframe::before | .pframe::after', 'display:none'),
+
+ # --- Abstände: Trenner weg, dafür überall derselbe Raum ---
+ ('.divwrap | .h6-after | .div.about-div | .div.lon-div | .div.step-check-div', 'display:none'),
+ ('.div.contact-div', 'display:none'),
+ ('.sum | .sum-hello', 'padding-top:44px; padding-bottom:0; margin-top:0; margin-bottom:0'),
+ ('.sub-sec', 'padding-bottom:0'),
+ ('.sub-sec + .sub-sec', 'padding-top:52px; margin-top:0'),
+ ('.sum-kon', 'padding-top:52px; padding-bottom:44px; border:0'),
+
+ # --- Beschriftung mit Linie (wie „HEUTE ———“) ---
+ ('.eyebrow | a.eyebrow | p.eyebrow', 'display:flex; align-items:center; gap:14px; width:100%; max-width:none; margin:0 0 12px; background:none; border:0; border-radius:0; box-shadow:none; padding:0; color:var(--ra); -webkit-text-fill-color:var(--ra); ' + Q + '; font-size:14px; line-height:1.5; font-weight:500; letter-spacing:.04em; text-transform:none; text-align:left; justify-content:flex-start'),
+ ('.eyebrow a.eyebrow-link', 'background:none; padding:0; border:0; color:var(--ra); -webkit-text-fill-color:var(--ra); font-weight:500; letter-spacing:.04em; text-transform:none'),
+ ('.eyebrow::after', 'content:""; display:block; position:static; flex:1; width:auto; height:1px; background:var(--ra); opacity:.3; transform:none; margin:0'),
+ ('.eyebrow::before | .eyebrow svg', 'display:none'),
+ ('.atlas-pillwrap | .atlas-toggle', 'width:100%; max-width:none; text-align:left'),
+ ('.atlas-pill-t', 'background:none; padding:0'),
+
+ # --- Überschriften und Text: alles an einer linken Kante ---
+ ('.intro | .h7-copy | .contact .txt | .about-head | .chat-help | .abl-txt', 'text-align:left; max-width:none; margin-left:0; margin-right:0'),
+ ('.intro h1 | .intro h2 | h1.vh | h2.h7-name | .chat-h | .contact h1.vh | .about-h2 span', 'text-align:left; font-size:26px; line-height:1.28; letter-spacing:0; max-width:none; margin-left:0; margin-right:0; padding:0; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.about-h2 | .about-sub', 'text-align:left; margin-left:0; margin-right:0'),
+ ('.about-sub span | .h7-sub', 'font-size:14px; text-align:left'),
+ ('.intro p:not(.eyebrow) | .contact .txt > p:not(.eyebrow):not(.sum-contact) | .h7-text | .lei-sum p | .phil-box > p | .about-g | .st-block p | .check > p', 'text-align:left; color:var(--rm); -webkit-text-fill-color:var(--rm); max-width:640px; margin-left:0; margin-right:0'),
+ ('.intro', 'margin-bottom:22px'),
+
+ # --- Kopfleiste: flach, nur eine Linie ---
+ ('nav#mastnav::before | nav#mastnav::after | .mast::before | .mast::after', 'display:none'),
+ ('.mast | .mast .mastnav | .mastnav.mastnav.mastnav.mastnav', 'background:var(--rb); background-image:none; box-shadow:none; border-radius:0; border-color:var(--rl)'),
+ ('nav.mastnav', 'border:0; border-bottom:1px solid var(--rl); left:0; right:0; top:.02px; width:100%; max-width:none; margin:0'),  # nicht genau 0: sonst rechnet script.js mit 12 px und Logo und Name sitzen zu tief
+ ('.mn-dd-box', 'background:var(--rb); background-image:none; border:1px solid var(--rl); border-radius:14px; box-shadow:0 10px 30px rgba(20,38,79,.08)'),
+ ('.mn-dd-box::after', 'display:none'),
+ ('.mn-dd-ico', FLAT),
+ ('.mn-dd-ico svg | .mn-dd-ico svg path:not([class])', 'color:var(--ra); stroke:var(--ra)'),
+ ('.mn-dd-ico svg .fl', 'fill:none'),
+ ('.mn-dd-txt b', Q + '; font-size:15px; font-weight:500'),
+ ('.mn-cta', 'box-shadow:none; background:transparent; background-image:none; border:1px solid var(--rl); color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.mn-cta svg | .mn-cta svg path:not([class])', 'color:var(--ra); stroke:var(--ra)'),
+
+ # --- Menü: schlichte Liste mit Symbol und Wort ---
+ ('.side', 'padding:76px 24px 28px'),
+ ('.side .side-div | .side .side-pages-t', 'display:none'),
+ ('.side-links', 'padding:0; display:block; max-width:none; margin:0; width:100%'),
+ ('.side-links > a | .side-grp > a', FLAT + '; display:flex; align-items:center; gap:16px; text-align:left; justify-content:flex-start; ' + Q + '; font-size:17px; font-weight:400; padding:15px 0; margin:0; width:100%; color:var(--rf); -webkit-text-fill-color:var(--rf); letter-spacing:.01em'),
+ ('.side-links a::before | .side-links a::after | .side-grp::before | .side-grp::after', 'display:none'),
+ ('.side-links > a | .side-grp', 'border-bottom:1px solid var(--rl); margin:0'),
+ ('.side-links a[aria-current="page"]', 'color:var(--ra); -webkit-text-fill-color:var(--ra)'),
+ ('.side-links .r-ic', 'width:20px; height:20px; flex:none; color:currentColor; stroke:currentColor; opacity:.85'),
+ ('.side-subs', 'background:transparent; padding-left:36px; text-align:left'),
+ ('.side-subs a', FLAT + '; display:block; text-align:left; ' + Q + '; font-size:15px; padding:9px 0; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
+ ('.side .seg', 'background:transparent; border:1px solid var(--rl); box-shadow:none'),
+ ('.side .seg button.on | .side .seg a.on | .side .seg [aria-current="true"]', 'background:var(--rk); color:var(--rkf); -webkit-text-fill-color:var(--rkf); box-shadow:none'),
+
+ # --- Startbild ---
+ ('.h6-card', FLAT + '; overflow:visible'),
+ ('.h6-card::before | .h6-card::after', 'display:none'),
+ ('.lei-sum::before | .lei-sum::after', 'display:none'),
+ ('.h6-card > * | .h6-copy | .h6-bust', 'background:transparent; background-image:none; box-shadow:none'),
+ ('.h6-copy h1 | .hero-brand', 'color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.hero6 .h6-tag', 'background:none; color:var(--ra); -webkit-text-fill-color:var(--ra); padding:0'),
+
+ ('@dark .hero6 .h6-tag', 'position:relative; top:9px'),
+
+ # --- Knöpfe: einer gefüllt, der andere nur umrandet ---
+ ('a.btn | button.btn | .lei-btn | .cbtn', 'border-radius:999px; box-shadow:none; background-image:none'),
+ ('.lei-btn-main | .kon-page-btns a.btn:first-of-type | #contact-form button.btn | .ck-acts a.btn', 'background:var(--rk); border:1px solid var(--rk); color:var(--rkf); -webkit-text-fill-color:var(--rkf)'),
+ ('.lei-btn-main * | .kon-page-btns a.btn:first-of-type * | #contact-form button.btn * | .ck-acts a.btn *', 'background:transparent; color:var(--rkf); -webkit-text-fill-color:var(--rkf); stroke:var(--rkf)'),
+ ('.lei-btn-line | .kon-page-btns a.btn:last-of-type | .sum-kon a.btn', 'background:transparent; border:1px solid var(--rl); color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.lei-btn-line * | .kon-page-btns a.btn:last-of-type * | .sum-kon a.btn *', 'background:transparent; color:var(--rf); -webkit-text-fill-color:var(--rf); stroke:var(--rf)'),
+ ('.h6-copy a.btn:first-of-type', 'background:var(--rk); border:1px solid var(--rk); color:var(--rkf); -webkit-text-fill-color:var(--rkf)'),
+ ('.h6-copy a.btn:first-of-type *', 'background:transparent; color:var(--rkf); -webkit-text-fill-color:var(--rkf); stroke:var(--rkf)'),
+ ('.h6-copy a.btn:last-of-type', 'background:transparent; border:1px solid var(--rl); color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.h6-copy a.btn:last-of-type *', 'background:transparent; color:var(--rf); -webkit-text-fill-color:var(--rf); stroke:var(--rf)'),
+ ('a.btn svg .fl | button.btn svg .fl', 'fill:none; stroke:none'),
+
+ # --- Symbole: Strich statt Fläche, beim Scrollen nur ein Hauch Farbe ---
+ ('.h7-portrait | .h7-portrait img', 'filter:none'),
+ ('.hero-vals', 'display:flex; gap:0; justify-content:space-between; align-items:flex-start; margin:0; padding:14px 0 0'),
+ ('.hero-vals li | .hero-vals li a', FLAT + '; flex:1 1 0; width:auto; height:auto; min-height:0; aspect-ratio:auto; padding:0; justify-content:flex-start; display:flex; flex-direction:column; align-items:center; gap:8px'),
+ ('.hero-vals li a', 'flex:none; width:100%'),
+ ('.hero-vals li a span', Q + '; display:block; width:auto; font-size:13px; line-height:1.4; font-weight:500; color:var(--rm); -webkit-text-fill-color:var(--rm); white-space:nowrap'),
+ ('.hero-vals li a svg.ico.fillable.fillable', 'width:34px; height:34px; min-height:0; min-width:0; max-width:none; flex:none; padding:0; background:transparent; border:0'),
+ ('.hero-vals svg path:not([class]) | .quals svg path:not([class])', 'stroke-width:1.1px'),
+ ('.quals svg .fl', 'fill-opacity:.12'),
+ ('.quals svg .chkw', 'stroke:var(--ra); stroke-width:1.2px'),
+ ('.hero-vals li:not(:last-child) svg .fl', 'fill-opacity:.12'),
+ ('.hero-vals svg .chkw', 'stroke:var(--ra); stroke-width:1.2px'),
+ ('.hero-vals li:last-child svg .fl', 'fill-opacity:.75'),
+
+ # --- Startseite: Behandlungen ohne Kasten ---
+ ('.lei-sum', FLAT + '; padding:0'),
+ ('.lei-ico | .lei-sum > *', 'background-color:transparent; background-image:none'),
+ ('.lei-ico-b', 'display:none'),
+ ('.lei-sum .zt | .lei-sum .zt-ex', 'background:transparent'),
+ ('.lei-sum p', 'padding-left:0; padding-right:0'),
+ ('.zt-fig | .h6-bust img.h6-img', 'filter:none'),
+ ('.lei-sum', 'overflow:visible'),
+ ('.sand-weg li .sico', 'display:none'),
+ ('.lei-sum .zt::before | .lei-sum .zt::after', 'display:none'),
+ ('.lei-sum .zt-ex | .lei-sum .zt-ex *', 'color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+
+ # --- Zeitleiste: Symbol, Linie, Zeile ---
+ ('.ka-gal | .tl-wm | .tl-wic', 'display:none'),
+ ('.tl .ka-card:not(:last-child) .node', 'background:var(--rb); border:1px solid var(--rl); box-shadow:none; color:var(--rm)'),
+ ('.tl .ka-card:last-child .node', 'background:var(--rb); border:1px solid var(--rl); box-shadow:none'),
+ ('.tl .ka-card:last-child .node .lg-s | .tl .ka-card:last-child .node .lg-f', 'background-color:#004d17; transition:background-color .5s ease'),
+ ('@dark .tl .ka-card:last-child .node .lg-s | @dark .tl .ka-card:last-child .node .lg-f', 'background-color:#e2b64c'),
+ ('.tl .node .nf', 'background:var(--rb); border:1px solid var(--ra); box-shadow:none; color:var(--ra)'),
+ ('.tl .node svg | .tl .node .nf svg', 'width:19px; height:19px'),
+ ('.tl .node > svg', 'stroke:var(--rm); color:var(--rm)'),
+ ('.tl .node .nf svg', 'stroke:var(--ra); color:var(--ra)'),
+ ('.tl .node .nf svg *', 'stroke:var(--ra)'),
+ ('.tl-front', FLAT + '; background:var(--rb)'),
+ ('.tl-back', 'border-radius:12px; box-shadow:none; border:0'),
+ ('.tl-front > b', 'color:var(--rf); -webkit-text-fill-color:var(--rf); font-weight:500; line-height:1.4'),
+
+ # --- Ablauf auf der Startseite ---
+ ('.sum-abl .sd-hinten | .sum-abl .sand-weg img', 'display:none'),
+ ('.abl-intro .sd-abl | .phil-box .sd-wz', 'display:none'),
+ ('.sum-abl .sand-weg | .sum-abl ol.steps', 'background:transparent; background-image:none'),
+ ('.sum-abl .sand-weg', 'margin-top:32px'),
+ ('.sum-abl.sum-abl', '--sc:var(--ra)'),
+ ('.sum-abl.sum-abl .steps.steps li', 'background:var(--rb); background-image:none; border:1px solid var(--rl); border-radius:12px; box-shadow:none'),
+ ('.sum-abl ol.steps li h3', 'box-shadow:none; background-image:none; font-weight:500'),
+ ('.sum-abl.sum-abl .steps.steps li::before | .sum-abl.sum-abl .steps.steps li::after', 'border-color:var(--ra)'),
+ ('.sum-abl.sum-abl .steps.steps li::after | .sum-abl.sum-abl .steps.steps li.st-hit::before', 'background:var(--ra)'),
+
+ # --- Kontakt und Fuß ---
+ ('.sum-kon | .sum-kon .wrap', 'background:transparent; background-image:none'),
+ ('.sum-kon .kon-hg', 'display:none'),
+ ('.sum-kon h2 | .sum-kon p:not(.eyebrow) | .sum-kon .kon-addr *', 'color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.sum-kon svg | .sum-kon svg * | .sum-kon a.btn svg | .sum-kon a.btn svg *', 'color:var(--ra); stroke:var(--ra)'),
+ ('.sum-kon .sum-contact | .kon-page-btns', 'justify-content:flex-start; margin-left:0; margin-right:0'),
+ ('.sum-kon .kon-addr', 'text-align:left; justify-content:flex-start; margin-left:0; margin-right:0'),
+ ('footer', 'border-top:1px solid var(--rl); margin-top:0'),
+ ('footer a', 'color:var(--rm); -webkit-text-fill-color:var(--rm)'),
+ ('#wa-float.wa', 'box-shadow:none; background:var(--rk); background-image:none; color:var(--rkf)'),
+ ('#wa-float.wa svg', 'color:var(--rkf); stroke:var(--rkf)'),
+
+ # --- Behandlungen: Reiter mit Linie ---
+ ('.r-tabs', 'display:flex; gap:0; border-bottom:1px solid var(--rl); margin:0 0 22px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; position:relative'),
+ ('.r-tabs button', 'flex:none; appearance:none; background:transparent; border:1px solid transparent; border-bottom:0; border-radius:8px 8px 0 0; padding:11px 15px 12px; margin:0; ' + Q + '; font-size:15px; font-weight:500; letter-spacing:.01em; color:var(--rm); -webkit-text-fill-color:var(--rm); cursor:pointer; box-shadow:none; white-space:nowrap; transition:color .25s ease'),
+ ('.r-tabs button[aria-selected="true"]', 'border-color:var(--rl); background:var(--rb); color:var(--rf); -webkit-text-fill-color:var(--rf); box-shadow:0 1px 0 0 var(--rb)'),
+ ('.r-tabs button:focus-visible', 'outline:2px solid var(--ra); outline-offset:-3px'),
+ ('#leistungen .groups', 'display:block; columns:auto'),
+ ('#leistungen .groups > .grp', FLAT + '; padding:0; margin:0; width:100%; display:block'),
+ ('#leistungen .groups:not(.searching) > .grp:not(.r-on) | #leistungen .lon-services:not(.r-on) | #leistungen .groups.r-aus', 'display:none'),
+ ('#leistungen .groups > .grp[hidden]', 'display:none'),
+ ('#leistungen .lon-cta', 'border-color:var(--rl)'),
+ ('#leistungen .grp-sym | #leistungen .lon-wm | #leistungen .grp .tag | #leistungen .lon-tag', 'display:none'),
+ ('#leistungen .groups:not(.searching) > .grp > h3 | #leistungen .lon-services > h3', 'display:none'),
+ ('#leistungen .groups.searching > .grp > h3', 'font-size:20px; margin:18px 0 4px; pointer-events:none'),
+ ('#leistungen .grp h3::after | #leistungen .lon-h::after | #leistungen .grp::before | #leistungen .grp::after', 'display:none'),
+ ('#leistungen .subgrp', FLAT + '; padding:0; margin:0 0 26px; break-inside:avoid'),
+ ('#leistungen .subgrp::before | #leistungen .subgrp::after', 'display:none'),
+ ('#leistungen .subgrp-h', Q + '; font-size:14px; font-weight:500; letter-spacing:.04em; text-transform:none; color:var(--ra); -webkit-text-fill-color:var(--ra); border:0; padding:0 0 4px; margin:0'),
+ ('#leistungen .grp td', 'border-top:1px solid var(--rl); padding-top:11px; padding-bottom:11px'),
+ ('#leistungen .about-g', 'margin:0 0 22px; padding:0; font-size:15px'),
+ ('#leistungen .lon-services', FLAT + '; padding:0; margin:0; max-width:none; width:100%; text-align:left'),
+ ('#leistungen .lon-services p', 'text-align:left; max-width:640px; margin-left:0; padding-left:0; padding-right:0; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
+ ('#preisliste > summary', 'display:block; text-align:left; padding:0 90px 14px 0; font-size:20px; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('#preisliste:has(#suche.open) > summary', 'color:transparent; -webkit-text-fill-color:transparent'),
+ ('#preisliste:has(#suche.open) > summary .all-info', 'color:var(--ra); -webkit-text-fill-color:var(--ra)'),
+ ('#preisliste #suche', 'left:auto; right:26px; flex-direction:row-reverse'),
+ ('#preisliste #suche.open #preissuche', 'height:36px; min-height:0; padding-top:0; padding-bottom:0; background:var(--rb); color:var(--rf); -webkit-text-fill-color:var(--rf); border:1px solid var(--rl); border-radius:10px; box-shadow:none; outline:none'),
+ ('#preisliste #suche.open #preissuche:focus', 'border-color:var(--ra)'),
+ ('#preisliste .all-info', 'left:auto; right:2px; top:16px'),
+
+ # --- Chat: hell und flach ---
+ ('.chat-help', 'margin-top:52px'),
+ ('.chat-h', 'margin-bottom:16px'),
+ ('.chat-window', 'background:var(--rb); background-image:none; border:1px solid var(--rl); border-radius:12px; box-shadow:none; max-width:none; width:100%'),
+ ('.chat-top', 'background:transparent; background-image:none; border-bottom:1px solid var(--rl); border-radius:0; padding:12px 16px'),
+ ('.chat-top::before | .chat-top::after | .chat-input::before | .chat-input::after | .chat-home', 'display:none'),
+ ('.chat::before | .chat::after', 'display:none'),
+ ('.chat-top .chat-who | .chat-top .chat-who *', 'color:var(--rf); -webkit-text-fill-color:var(--rf); text-align:left'),
+ ('.chat-top .chat-who small', 'color:var(--rm); -webkit-text-fill-color:var(--rm); padding:0; margin:0'),
+ ('.chat-top .chat-line', 'margin:0; padding:0'),
+ ('.chat-top .chat-who b', 'font-size:17px; line-height:1.4; font-weight:600'),
+ ('.chat-top .cav', 'width:44px; height:44px; border:1px solid var(--rl); box-shadow:none'),
+ ('.chat | .chat-auto', 'background:transparent; background-image:none'),
+ ('.chat', 'min-height:200px; height:auto; max-height:none'),
+ ('.cbub button | .cbub a', 'box-shadow:none'),
+ ('.cbub', 'background:var(--rs); background-image:none; border:1px solid var(--rl); box-shadow:none; color:var(--rf)'),
+ ('.chat-input', 'background:transparent; background-image:none; border-top:1px solid var(--rl); box-shadow:none'),
+ ('.chat-chips', 'background:transparent; border:0; box-shadow:none; padding-left:0'),
+ ('.chat-chips::before | .chat-chips::after', 'display:none'),
+ ('.chip-arr', 'background-image:none; background:transparent; color:var(--rm)'),
+ ('.chip-arr.r.on', 'background:linear-gradient(90deg,transparent,var(--rb) 45%)'),
+ ('.chip-arr.l.on', 'background:linear-gradient(270deg,transparent,var(--rb) 45%)'),
+ ('.cchips button | .cchips .cchip', 'background:transparent; background-image:none; border:1px solid var(--rl); box-shadow:none; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.cchips svg | .cchips svg *', 'color:var(--ra); stroke:var(--ra)'),
+ ('.cchips svg .fl', 'fill:none; stroke:none'),
+ ('.chat-book', 'box-shadow:none; background:transparent; background-image:none; border:1px solid var(--ra); color:var(--ra); -webkit-text-fill-color:var(--ra)'),
+ ('.chat-book svg | .chat-book-t', 'color:var(--ra); stroke:var(--ra); -webkit-text-fill-color:var(--ra)'),
+
+ # --- Über mich ---
+ ('.pframe | .pframe img', 'filter:none; box-shadow:none; background:transparent'),
+ ('.st-block', FLAT),
+ ('.about-tl-node', 'background:var(--rb); background-image:none; border:1px solid var(--rl); box-shadow:none; color:var(--ra)'),
+ ('.about-tl-node svg | .about-tl-node svg path:not([class])', 'color:var(--ra); stroke:var(--ra)'),
+ ('.about-tl-node svg .fl', 'fill:var(--ra); fill-opacity:.12'),
+ ('.vrow svg .fl | .faq svg .fl | .st-ico svg .fl', 'fill-opacity:.12'),
+ ('.vrow svg .chkw | .faq svg .chkw', 'stroke:var(--ra)'),
+ ('.st-ico', 'background:var(--rb); background-image:none; border:1px solid var(--rl); box-shadow:none; color:var(--ra)'),
+ ('.st-block .st-h', Q + '; font-size:16px; font-weight:500; letter-spacing:.01em; text-transform:none; color:var(--rf); -webkit-text-fill-color:var(--rf); margin-bottom:2px'),
+ ('ul.quals', FLAT + '; border-top:1px solid var(--rl); padding:18px 0 0; margin-left:0; margin-right:0; max-width:none'),
+ ('.about-values', 'padding-top:46px'),
+ ('.phil-box', FLAT + '; padding:0; max-width:none; margin:0; width:100%; text-align:left'),
+ ('.about-h', 'text-align:left; font-size:26px; margin:0 0 10px; padding:0'),
+ ('.vlist', FLAT + '; border-top:1px solid var(--rl); overflow:visible'),
+ ('.vrow', FLAT + '; border-bottom:1px solid var(--rl); margin:0'),
+ ('.vrow summary', FLAT + '; padding:15px 0; font-weight:500; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.vrow summary svg', 'background:transparent; padding:0; border:0; box-shadow:none; border-radius:0'),
+ ('.vrow summary::before', 'background:transparent; box-shadow:none'),
+ ('.vrow > p', 'background:transparent; padding:0 0 18px; color:var(--rm); -webkit-text-fill-color:var(--rm); border:0'),
+
+ # --- Ablauf und FAQ: Zeilen statt Kästen ---
+ ('.view-process ol.steps li', FLAT + '; padding-top:16px; padding-bottom:12px; margin-bottom:0'),
+ ('.view-process ol.steps li h3', Q + '; font-size:16px; font-weight:500'),
+ ('.view-process .sd-frame | .view-process ol.steps .sico', 'display:none'),
+ ('.view-process ol.steps li p', 'color:var(--rm); -webkit-text-fill-color:var(--rm)'),
+ ('.check', 'background:var(--rs); background-image:none; border:1px solid var(--rl); border-radius:12px; box-shadow:none; margin-top:36px'),
+ ('.faq', 'border-top:1px solid var(--rl); margin:0; max-width:none; gap:0; display:block'),
+ ('.faq details', FLAT + '; border-bottom:1px solid var(--rl); margin:0; padding:0'),
+ ('.faq summary', 'padding:15px 0; min-height:0; background:transparent'),
+ ('.faq .faq-ico', FLAT + '; width:22px; height:22px; color:var(--ra)'),
+ ('.faq .faq-ico svg', 'width:20px; height:20px; color:var(--ra)'),
+ ('.faq .faq-q', 'font-size:15px; font-weight:500; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.faq details > p', 'padding:0 0 18px 38px; margin:0; font-size:15px; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
+
+ # --- Kontaktseite und Rechtliches ---
+ ('#contact-form', FLAT + '; padding:8px 0 0; margin-left:0; margin-right:0; max-width:none'),
+ ('#contact-form::before | #contact-form::after', 'display:none'),
+ ('#contact-form input:not([type="checkbox"]) | #contact-form textarea', 'background:var(--rb); border:1px solid var(--rl); border-radius:10px; box-shadow:none; color:var(--rf)'),
+ ('#contact-form div.full | #contact-form .form-srv', 'text-align:left; justify-content:flex-start'),
+ ('.legal-card', FLAT + '; padding:0; max-width:760px; margin-left:0'),
+]
+
+# Die Zeitleiste steht bis 700 Pixel Breite senkrecht, darüber waagerecht
+TL_HOCH = [
+ # Linie bis ins letzte Symbol, sonst erscheint die letzte Karte nie
+ ('.tl::before', 'bottom:60px'),
+ ('.tl .ka-card | .tl .tl-front | .tl .tl-back', 'height:128px; min-height:0'),
+ ('.tl .node', 'margin-top:40px'),
+ ('.tl-front', 'padding:16px 44px 16px 76px; align-items:flex-start; justify-content:center; text-align:left; border-bottom:1px solid var(--rl)'),
+ ('.tl .ka-card:last-child .tl-front', 'border-bottom:0'),
+ ('.tl-front > b', 'text-align:left; margin:0; max-width:none; width:auto; left:0; transform:none'),
+ ('.tl-turn', 'top:50%; right:4px; transform:translateY(-50%)'),
+]
+TL_QUER = [
+ ('.tl-front', 'border:1px solid var(--rl); border-radius:12px'),
+]
+
+PHONE = [
+ ('.h7-portrait', 'width:270px; margin:0'),
+ ('.h7-portrait img', 'width:270px; height:300px; max-width:none; margin:0; object-fit:cover; object-position:50% 92%'),
+ ('.pframe img.portrait', 'width:270px; height:300px; max-width:none; margin:0; object-fit:cover; object-position:50% 92%'),
+ ('.pframe', 'width:270px; margin:0 0 18px; height:300px; min-height:0'),
+ ('main.view:not(.view-home)', 'padding-top:96px'),
+ ('.sub-sec', 'padding-top:0'),
+ ('.r-tabs', 'margin-left:-18px; margin-right:-18px; padding:0 18px'),
+]
+
+DESK = [
+ ('main .h7', 'max-width:1000px; margin-left:auto; margin-right:auto; padding-left:24px; padding-right:24px'),
+ ('.h7-copy', 'width:auto; margin-left:0; justify-self:start'),
+ ('main .wrap | footer .wrap', 'max-width:1000px; margin-left:auto; margin-right:auto; padding-left:24px; padding-right:24px'),
+ ('.intro h1 | .intro h2 | h1.vh | h2.h7-name | .chat-h | .contact h1.vh | .about-h2 span | .about-h', 'font-size:32px'),
+ ('.sum | .sum-hello', 'padding-top:72px'),
+ ('main.view:not(.view-home)', 'padding-top:120px'),
+ ('.sub-sec', 'padding-top:0'),
+ ('.sub-sec + .sub-sec', 'padding-top:72px'),
+ ('.sum-kon', 'padding-top:80px; padding-bottom:56px'),
+ ('.lei-sum', 'max-width:none; width:100%; margin:0'),
+ ('#leistungen .grp.r-on', 'columns:2; column-gap:56px'),
+ ('#leistungen .about-g', 'column-span:all'),
+ ('.r-tabs button', 'padding:12px 22px 13px'),
+ ('.vlist', 'border-top:0; border-bottom:1px solid var(--rl); display:flex; gap:0'),
+ ('.vrow', 'border:0; flex:none; width:auto'),
+ ('.vrow summary', 'border:1px solid transparent; border-bottom:0; border-radius:8px 8px 0 0; padding:12px 22px 13px 48px; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
+ ('.vrow[open] summary', 'border-color:var(--rl); background:var(--rb); box-shadow:0 1px 0 0 var(--rb); color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.vpanel', FLAT + '; padding:20px 0 0; max-width:640px; margin:0'),
+ ('.vpanel p', 'color:var(--rm); -webkit-text-fill-color:var(--rm); text-align:left'),
+ ('.view-process ol.steps | .check', 'max-width:720px; margin-left:0; margin-right:0'),
+ ('#contact-form', 'max-width:640px'),
+ ('.sum-abl .sand-weg', 'margin-left:0; margin-right:0'),
+]
+
+# Regeln, die der Hybrid weglässt: dort gilt wieder das bisherige Aussehen
+NUR_REDUZIERT = (
+ '.h6-card', '.h6-card > *', '.h6-copy', '.hero6 .h6-tag', '@dark .hero6 .h6-tag',
+ '.sum-abl .sd-hinten', '.sum-abl .sand-weg', '.sum-abl.sum-abl',
+ '.sum-kon .kon-hg',
+ '.h7-portrait img', '.h7-portrait',
+ '.div.contact-div', '.divwrap',
+ '.chat-top', '.chat-input', '.chat-chips', '.chip-arr', '.chip-arr.r.on', '.chip-arr.l.on', '.cchips', '.chat-book',
+)
+
+HYBRID = [
+ # Startkarte in beiden Modi gleich: ganz weiß mit Rahmen, das Logo hinter der Büste dunkelblau
+ ('.hero6 .h6-card', 'box-shadow:none; filter:none; background:transparent; background-image:none'),
+ ('.hero6 .h6-card::before', 'border:1px solid #c3cfe4; box-shadow:none'),
+ ('@dark .hero6 .h6-card::before', 'border-color:rgba(223,231,248,.45)'),
+ ('.hero6 .h6-bust::before | .hero6 .h6-bust::after', 'background-color:#012265'),
+ ('.hero6 .h6-bust | @dark .hero6 .h6-bust', 'filter:none'),
+ ('.hero6 .h6-copy h1', 'color:#012265; -webkit-text-fill-color:#012265'),
+ ('.hero6 .h6-copy .h6-tag | .hero6 .h6-copy .h6-tag *', 'background:transparent; border-color:transparent; color:#004d17; -webkit-text-fill-color:#004d17'),
+ ('.hero6 .h6-copy .h6-tag', 'margin-top:-4px; justify-self:center'),
+ ('.hero6 .h6-copy a.btn:first-of-type', 'background:#012265; border-color:#012265; color:#fff; -webkit-text-fill-color:#fff'),
+ ('.hero6 .h6-copy a.btn:first-of-type *', 'background:transparent; color:#fff; -webkit-text-fill-color:#fff'),
+ ('.hero6 .h6-copy a.btn:first-of-type svg | .hero6 .h6-copy a.btn:first-of-type svg *', 'color:#7fd39a; stroke:#7fd39a'),
+ ('.hero6 .h6-copy a.btn:last-of-type', 'background:transparent; border-color:#012265; color:#012265; -webkit-text-fill-color:#012265'),
+ ('.hero6 .h6-copy a.btn:last-of-type *', 'background:transparent; color:#012265; -webkit-text-fill-color:#012265'),
+ ('.hero6 .h6-copy a.btn:last-of-type svg | .hero6 .h6-copy a.btn:last-of-type svg *', 'color:#004d17; stroke:#004d17'),
+
+ # Karten: flach, feiner Rand, kein Schatten und kein Verlauf
+ ('.lei-sum.lei-sum | .sum-abl.sum-abl .steps.steps li | .tl .tl-front | #leistungen .groups | #leistungen .lon-services | .chat-window | ul.quals | .view-process ol.steps li | .check | .faq | #contact-form', KARTE),
+ ('.chat-window', '--rb:var(--kb)'),
+ ('.view-process .sub-sec:has(.faq)', 'padding-top:56px'),
+ ('#leistungen .groups | #leistungen .lon-services', 'border-top:0; border-radius:0 0 16px 16px; padding:22px 20px 6px'),
+ ('.r-tabs button[aria-selected="true"]', 'background:var(--kb); border-color:var(--kl); box-shadow:0 1px 0 0 var(--kb)'),
+ ('.r-tabs', 'border-color:var(--kl); margin-bottom:0'),
+ ('#leistungen .groups.searching', 'border-top:1px solid var(--kl); border-radius:16px'),
+ ('ul.quals', 'padding:18px 20px'),
+ ('.view-process ol.steps li', 'padding:16px 18px; margin-bottom:22px'),
+ # Erstgespräch und Aufklärung & Behandlung gehören zusammen (gleicher Tag möglich): gemeinsamer Rahmen
+ ('.view-process .sd-frame', 'display:block; border:1px dashed var(--ra); opacity:.65; border-radius:22px'),
+ ('.view-process ol.steps li h3', 'font-family:Lora,Georgia,serif; font-size:17px; font-weight:400'),
+ ('.view-process ol.steps li p', Q + '; font-size:15px; line-height:1.6; letter-spacing:0'),
+ ('.check', 'padding:24px 20px'),
+ # Fragen und Antworten: eine Karte, darin Zeilen
+ ('.faq', 'display:block; gap:0; padding:0 16px; overflow:hidden'),
+ ('.faq details:last-child', 'border-bottom:0'),
+ ('#contact-form', 'padding:22px 20px'),
+ # Ablauf auf der Startseite: die Überschrift liegt auf der Sanduhr, die nach oben rasch ausblendet
+ ('.sum-abl .sand-weg', 'margin-top:120px'),
+ ('.sum-abl .sd-hinten', '-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.3) 14%,rgba(0,0,0,.85) 28%,#000 38%); mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.3) 14%,rgba(0,0,0,.85) 28%,#000 38%)'),
+ # Zeitleiste: Kreise mit Umrandung wie im reduzierten Entwurf, die Karten bleiben
+ ('.tl .ka-card:not(:last-child) .node | .tl .node .nf', 'background:var(--kb)'),
+ ('.tl .ka-card:last-child .node', 'background:var(--kb)'),
+ ('.h7-portrait | .h7-portrait img', 'filter:none'),
+ ('.lei-sum p', Q + '; font-size:15.5px; line-height:1.65; letter-spacing:0'),
+ ('.sum-abl .sand-weg | .sum-abl ol.steps', 'background:transparent; background-image:none'),
+ # Ablauf auf der Startseite: „Anfrage“ wie die anderen drei, Text mittig, Pfeil am Rand
+ ('.sum-abl ol.steps li h3 a.step-link | .sum-abl ol.steps li h3 a.step-link .sl-t | .sum-abl ol.steps li h3 a.step-link .sl-t *', 'font-weight:500'),
+ ('.sum-abl ol.steps li h3 a.step-link .cta-link', 'margin-right:-22.4px'),
+ # Behandlungen: Reiter und Gruppen in Lora, Beschreibungen in Quicksand, keine Linie unter dem offenen Reiter
+ ('.r-tabs', 'border-bottom:0; background-image:linear-gradient(var(--kl),var(--kl)); background-size:100% 1px; background-position:0 100%; background-repeat:no-repeat'),
+ ('.r-tabs button', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:15.5px'),
+ ('.r-tabs button[aria-selected="true"]', 'box-shadow:none'),
+ ('#leistungen .subgrp-h', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:13.5px; letter-spacing:.09em; text-transform:uppercase'),
+ ('#leistungen .about-g | #leistungen .lon-services p | #leistungen .lon-services p span | #lei-note', Q + '; font-size:15px; line-height:1.6; letter-spacing:0'),
+ ('#lei-note', 'text-align:left; margin:0 0 22px; padding:0; max-width:640px; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
+ ('.intro p:not(.eyebrow) | .contact .txt > p:not(.eyebrow):not(.sum-contact)', 'font-size:16.5px; line-height:1.7'),
+ # „Alle Behandlungen“ nur noch für Vorleseprogramme
+ ('#preisliste > summary', 'font-size:0; padding-bottom:0; min-height:44px'),
+ ('#preisliste > summary .all-info', 'font-size:14px'),
+ ('#preisliste:has(#suche.open) > summary .all-info[aria-expanded="true"]', 'color:var(--rb); -webkit-text-fill-color:var(--rb)'),
+ # Über mich: Stationen in Lora, Beschreibung in Quicksand
+ ('.st-block .st-h', 'font-family:Lora,Georgia,serif; font-size:17px; font-weight:400; letter-spacing:0'),
+ ('.st-block p | .st-block p *', Q + '; font-size:15px; line-height:1.65; letter-spacing:0'),
+ # Werte-Liste: Pfeile ganz sichtbar und feiner, Regenbogen kräftig
+ ('.vrow > summary i', 'width:8px; height:8px; border-right-width:1.5px; border-bottom-width:1.5px; margin-right:5px'),
+ ('.vrow:last-child summary svg .fl', 'fill-opacity:1'),
+ # Info: nur eine Beschriftung über dem Muskelatlas
+ ('.atlas-pillwrap', 'display:none'),
+ # Kontaktseite: mehr Luft zwischen den Knöpfen und dem Formular
+ # Kontakt: Sanduhr-Trenner zwischen Knöpfen und Formular, „i“ neben dem Senden-Knopf
+ ('.div.contact-div', 'margin:44px 0; padding:0; width:100%; max-width:none; justify-self:stretch'),
+ ('#contact-form', 'margin-top:0'),
+ ('#contact-form div.full', 'display:flex; align-items:center; gap:16px'),
+ # Kopfleiste der Startseite: am Anfang nur das Menü, Leiste mit Logo und Name fährt beim Scrollen herunter
+ ('body.home-page .mast .mastnav.mastnav.mastnav.mastnav.mastnav', 'background:transparent; border-color:transparent'),
+ ('body.home-page .mast', 'background:transparent'),
+ ('body.home-page nav#mastnav::before', 'content:""; display:block; position:absolute; inset:0; box-sizing:border-box; z-index:-1; opacity:1; filter:none; transform:none; border-radius:0; box-shadow:none; background:var(--rb); border:0; border-bottom:1px solid var(--rl); translate:0 0; transform-origin:50% 50%; transition:transform .65s cubic-bezier(.2,.75,.25,1),opacity .45s ease,filter .55s ease'),
+ ('body.home-page #wm | body.home-page #wmk | body.home-page .mastnav .pl', 'translate:0 0; transition:translate .45s cubic-bezier(.25,.8,.35,1),visibility 0s'),
+ ('body.home-page.leiste-weg nav#mastnav::before', 'opacity:0; transform:scale(1.7); filter:blur(10px)'),
+ ('body.home-page.name-weg #wm | body.home-page.name-weg #wmk | body.home-page.name-weg .mastnav .pl', 'translate:0 -90px; visibility:hidden; transition:translate .3s ease,visibility 0s .3s'),
+ ('html.calm body.home-page nav#mastnav::before | html.calm body.home-page #wm | html.calm body.home-page #wmk', 'transition:none'),
+ # Kontakt und Fuß: ein ruhiger blauer Abschluss ohne Verlauf
+ ('.sum.sum-kon', 'background:#0a1a46; margin-top:64px; padding-top:48px'),
+ ('.sum-kon h2 | .sum-kon p:not(.eyebrow) | .sum-kon .kon-addr *', 'color:#fff; -webkit-text-fill-color:#fff'),
+ ('.sum-kon .eyebrow | .sum-kon .eyebrow a.eyebrow-link', 'color:#fff; -webkit-text-fill-color:#fff'),
+ ('.sum-kon .eyebrow::after', 'background:#fff; opacity:.28'),
+ ('.sum-kon a.btn', 'border-color:rgba(255,255,255,.42); color:#fff; -webkit-text-fill-color:#fff'),
+ ('.sum-kon a.btn *', 'color:#fff; -webkit-text-fill-color:#fff'),
+ ('.sum-kon svg | .sum-kon svg * | .sum-kon a.btn svg | .sum-kon a.btn svg *', 'color:#fff; stroke:#fff'),
+ ('@dark .sum-kon svg | @dark .sum-kon svg * | @dark .sum-kon a.btn svg | @dark .sum-kon a.btn svg * | @dark .sum-kon .eyebrow | @dark .sum-kon .eyebrow a.eyebrow-link', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c; stroke:#e2b64c'),
+ ('@dark .sum-kon .eyebrow::after', 'background:#e2b64c'),
+ ('.sum-kon + footer | main ~ footer | footer', 'background:#0a1a46; border-top:1px solid rgba(255,255,255,.16)'),
+ ('footer a', 'color:#dfe7f8; -webkit-text-fill-color:#dfe7f8'),
+ # Behandlungen: Reiter wie Karteikarten. Die Linie läuft unter den geschlossenen Reitern,
+ # der offene geht ohne Linie in die Karte darunter über; alle sichtbar, nichts zum Scrollen
+ ('#preisliste .r-tabs', 'flex-wrap:nowrap; align-items:stretch; overflow:visible; gap:0; margin:0; padding:0; background:linear-gradient(var(--kl),var(--kl)) bottom / 100% 1px no-repeat; border:0; border-radius:0'),
+ ('#preisliste .r-tabs button', 'border:1px solid transparent; border-radius:10px 10px 0 0; background:transparent; padding:12px 18px 13px'),
+ ('#preisliste .r-tabs button[aria-selected="true"]', 'border-color:var(--kl); border-bottom-color:var(--kb); background:var(--kb); box-shadow:none; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('#leistungen .groups:not(.searching) | #leistungen .lon-services', 'margin-top:0; padding-top:18px'),
+ # Über mich: Stationen wie auf der Startseite, Karte mit umrandetem Kreis und Linie
+ ('#ueber-mich .st-block', KARTE),
+ # letzter Kreis: großes Logo in Blau (dunkel: Gold) wie auf der Startseite
+ ('#ueber-mich .about-tl-node .wmk | #ueber-mich .st-block .st-ico .wmk', 'width:38px; height:38px'),
+ ('#ueber-mich .about-tl-node .wmk .lg-s | #ueber-mich .about-tl-node .wmk .lg-f | #ueber-mich .st-ico .wmk .lg-s | #ueber-mich .st-ico .wmk .lg-f', 'width:100%; height:100%; background-color:#012265'),
+ ('@dark #ueber-mich .about-tl-node .wmk .lg-s | @dark #ueber-mich .about-tl-node .wmk .lg-f | @dark #ueber-mich .st-ico .wmk .lg-s | @dark #ueber-mich .st-ico .wmk .lg-f', 'background-color:#e2b64c'),
+ # Feinere Schrift, Werte in Lora, Atlas-Hinweis nur noch hinter dem i, Ablauf-Linie läuft aus
+ ('ul.quals li | ul.quals li span', Q + '; font-size:14px; font-weight:400; letter-spacing:.015em; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
+ ('.vrow-t', 'font-family:Lora,Georgia,serif; font-weight:400; letter-spacing:0'),
+ ('#kafix-mimik .kafix-trigger', 'font-weight:400'),
+ ('#kafix-mimik figcaption.kafix-hinweis', 'display:none'),
+ ('#ablauf ol.steps::before', 'background:linear-gradient(180deg,var(--ra) 0,var(--ra) calc(100% - 110px),transparent 100%)'),
+ # Zeitstrahl: Linie blendet weich ein und aus (die Lücken an den noch leeren Kreisen bleiben)
+ ('.tl::before', '-webkit-mask-image:var(--nm, linear-gradient(#000,#000)), var(--aus); mask-image:var(--nm, linear-gradient(#000,#000)), var(--aus); -webkit-mask-composite:source-in; mask-composite:intersect'),
+ # Sanduhr-Trenner wie im Theme; auf der Startseite mit Luft nach oben. Der in der Longevity-Liste entfällt (dort stehen jetzt Reiter)
+ ('.view-home .divwrap', 'margin-top:40px; margin-bottom:8px'), ('.div.lon-div', 'display:none'),
+ # „Über mich“ als Abschnittsmarke an der Stelle des ersten Trenners
+ ('.view-home .hello-eb', 'margin-top:60px'), ('.view-home .hello-eb + .sum-hello', 'padding-top:12px'),
+ # Startseite: mehr Luft um die Begrüßung
+ ('.sum-hello .h7-text', 'margin-top:28px'), ('.sum-hello .h7-phil', 'margin-top:56px'),
+ # Startseite: Begrüßung mittig
+ ('.sum-hello .h7-name | .sum-hello .h7-sub | .sum-hello .h7-text', 'text-align:center; text-wrap:balance; margin-left:auto; margin-right:auto'),
+ # „… und vieles mehr“ mittig unter der Büste
+ ('.sum-lei .zt-more.zt-more.zt-more', 'left:50%; right:auto; top:calc(100% + 10px); bottom:auto; translate:-50% 0; transform:none; margin:0; white-space:nowrap'),
+ ('.sum-lei #zonen', 'margin-bottom:44px'),
+ # Zeitstrahl Startseite: die Symbole füllen sich blassgrün, das letzte steht im Negativ (dunkel: gold)
+ ('.tl .node .nf svg .r-fuell', 'fill:#cdebd7; stroke:none'),
+ ('@dark .tl .node .nf svg .r-fuell', 'fill:rgba(226,182,76,.32)'),
+ ('.tl .ka-card:last-child .node', 'transition:background-color .5s ease,border-color .5s ease'),
+ ('.tl .ka-card:last-child.hit .node', 'background:#004d17; border-color:#004d17'),
+ ('.tl .ka-card:last-child.hit .node .lg-s | .tl .ka-card:last-child.hit .node .lg-f', 'background-color:#fff'),
+ ('@dark .tl .ka-card:last-child.hit .node', 'background:#e2b64c; border-color:#e2b64c'),
+ ('@dark .tl .ka-card:last-child.hit .node .lg-s | @dark .tl .ka-card:last-child.hit .node .lg-f', 'background-color:#0a1a46'),
+ # Mehr Platz um „Mein Weg“ und den Ablauf
+ ('.sum.sum-about | .sum.sum-abl', 'padding-top:68px'),
+ ('.sum-about .intro', 'margin-bottom:36px'),
+ ('.sum.sum-abl', 'padding-bottom:84px'),
+ # Ablauf-Spalte und daneben (am Handy darunter) ein paar Fragen
+ ('.sum-abl .r-faq', 'margin-top:64px; min-width:0'),
+ ('.sum-abl .r-faq h3', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:22px; line-height:1.3; margin:0 0 16px; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.sum-abl .r-faq-mehr', 'margin:20px 0 0; text-align:center'),
+ ('.sum-abl .r-faq-mehr a', Q + '; display:inline-block; font-size:15px; line-height:1.4; padding:10px 24px; border:1px solid var(--kl); border-radius:999px; color:var(--rf); -webkit-text-fill-color:var(--rf); text-decoration:none'),
+ # Startseite: nach „Meine Werte“ und nach „Mein Weg“ kein Trenner, dafür Luft
+ ('.view-home .sum-hello + .divwrap | .view-home .sum-about + .divwrap | .view-home .sum-lei + .divwrap', 'display:none'),
+ ('.sum.sum-lei', 'padding-top:72px'),
+ # Ablauf auf der Startseite: dünne Striche zu den Karten; hell ist der ganze Strahl dunkelblau
+ ('.sum-abl .steps.steps li::after', 'height:1px'),
+ ('html:not([data-theme="dark"]) .sum-abl .steps.steps::before | html:not([data-theme="dark"]) .sum-abl .steps.steps li::after', 'background-color:#012265'),
+ ('html:not([data-theme="dark"]) .sum-abl .steps.steps li::before', 'border-color:#012265'),
+ ('html:not([data-theme="dark"]) .sum-abl .steps.steps li.st-hit::before', 'background-color:#012265'),
+ # Hochformat: Pakete als Zeile mit + und − unten in der Preiskarte
+ ('#preisliste .r-tabs button.r-weg', 'display:none'),
+ ('#leistungen .r-zk', 'display:none'),
+ ('#leistungen .groups.r-hoch:not(.searching):not(.r-aus)', 'display:flex; flex-direction:column'),
+ ('#leistungen .groups:not(.searching) > .grp.r-zeile.r-zeile:not([hidden])', 'display:block; order:9'),
+ ('#leistungen .groups:not(.searching) > .grp.r-zeile.r-zeile > .r-zk', 'display:flex; align-items:center; justify-content:space-between; width:100%; margin:0; padding:15px 0 11px; min-height:48px; background:none; border:0; border-top:1px solid var(--kl); border-radius:0; box-shadow:none; font-family:Lora,Georgia,serif; font-weight:400; font-size:19px; letter-spacing:0; text-transform:none; text-align:left; color:var(--rf); -webkit-text-fill-color:var(--rf); -webkit-tap-highlight-color:transparent; cursor:pointer'),
+ ('#leistungen .r-zeile > .r-zk::after', 'content:"+"; font-family:Quicksand,sans-serif; font-weight:400; font-size:26px; line-height:1'),
+ ('#leistungen .r-zeile > .r-zk[aria-expanded="true"]::after', 'content:"\\2212"'),
+ ('#leistungen .r-zeile.r-auf > .r-zk', 'margin-bottom:14px'),
+ ('#leistungen .groups.r-hoch:not(.searching) > .grp.r-on:not(.r-zeile) .subgrp:last-child', 'margin-bottom:8px'),
+ ('#leistungen .groups:not(.searching) > .grp.r-zeile.r-zeile:not(.r-auf) > :not(.r-zk)', 'display:none'),
+ # Longevity: eigene Karte unter den Preisen
+ ('#leistungen .lon-services.r-karte.r-karte', 'display:block; margin:24px 0 0; border:1px solid var(--kl); border-radius:16px; padding:20px 20px 22px'),
+ ('#leistungen .lon-services.r-karte.r-karte > h3', 'display:block; margin:0 0 12px; padding:0; font-family:Lora,Georgia,serif; font-weight:400; font-size:22px; line-height:1.3; text-align:left; color:var(--rf); -webkit-text-fill-color:var(--rf); cursor:default; pointer-events:none'),
+ ('#leistungen .groups.searching ~ .lon-services.r-karte.r-karte', 'display:none'),
+ # grüne Abschnittsnamen etwas größer
+ ('.eyebrow | a.eyebrow | p.eyebrow | .eyebrow a.eyebrow-link', 'font-size:18px; font-weight:400'),
+ # Startseite: „Meine Werte“ als Überschrift wie „Hallo, ich bin Manuel!“, darunter die drei Werte als Karten
+ ('.sum-hello .h7-phil-h', 'margin:0 0 18px; text-align:center'),
+ ('.sum-hello .h7-phil-h a.eyebrow.phil-pill', 'display:flex; justify-content:center; margin:0; font-family:Lora,Georgia,serif; font-weight:500; font-size:26px; line-height:1.28; letter-spacing:0; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.sum-hello .h7-phil-h a.eyebrow.phil-pill::after', 'display:none'),
+ ('.sum-hello .h7-vals', 'display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding:0; max-width:480px; margin-left:auto; margin-right:auto'),
+ ('.sum-hello .h7-vals li', KARTE + '; width:auto; min-width:0; padding:0; justify-content:flex-start'),
+ ('.sum-hello .h7-vals li a', 'align-items:center; justify-content:flex-start; gap:10px; padding:18px 2px 15px; height:100%; width:100%'),
+ ('.sum-hello .h7-vals li a span', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:clamp(10.5px,3.3vw,14px); line-height:1.35; letter-spacing:0; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ # Zeitstrahl: Symbole wieder als Wasserzeichen am rechten Rand, der Umdreh-Pfeil oben rechts
+ ('.tl .tl-front .tl-wic | .tl .tl-front img.tl-wm', 'display:block; position:absolute; left:auto; right:12px; top:auto; bottom:12px; width:72px; height:72px; margin:0; padding:0; transform:none; translate:none; opacity:.14; pointer-events:none; color:var(--ra); -webkit-text-fill-color:var(--ra); z-index:0; filter:none'),
+ ('.tl .tl-front .tl-wic svg', 'display:block; width:100%; height:100%; margin:0; fill:none; stroke:currentColor; stroke-width:1.1px'),
+ ('.tl .tl-front img.tl-wm', 'object-fit:contain; left:50%; right:auto; top:50%; bottom:auto; width:150px; height:150px; transform:translate(-50%,-50%); opacity:.09'),
+ ('@dark .tl .tl-front img.tl-wm', 'filter:brightness(0) invert(1); opacity:.12'),
+ ('.tl .tl-front > b', 'position:relative; z-index:1'),
+ ('.tl .tl-turn', 'top:10px; right:10px; bottom:auto; transform:none'),
+ # „Zum Chat“: Schrift und Rahmen dunkelblau
+ ('.sum-lei .lei-btn.lei-btn-line | .sum-lei .lei-btn.lei-btn-line svg', 'border-color:#012265; color:#012265; -webkit-text-fill-color:#012265'),
+ ('@dark .sum-lei .lei-btn.lei-btn-line | @dark .sum-lei .lei-btn.lei-btn-line svg', 'border-color:#dfe7f8; color:#fff; -webkit-text-fill-color:#fff'),
+ ('.sum-abl .r-faq-mehr a', 'border-color:#012265; color:#012265; -webkit-text-fill-color:#012265'),
+ ('@dark .sum-abl .r-faq-mehr a', 'border-color:#dfe7f8; color:#fff; -webkit-text-fill-color:#fff'),
+ # Leiste dunkelblau, Name fliegt hinein, goldene Sandlinie, Schatten hinter der Büste, Kategorie auf den Schildern
+ ('.ka-flug', 'position:fixed; left:0; top:0; z-index:31; margin:0; padding:.2em 0; white-space:nowrap; font-family:Lora,Georgia,serif; font-weight:400; letter-spacing:-.01em; line-height:1.1; color:transparent; -webkit-text-fill-color:transparent; -webkit-background-clip:text; background-clip:text; pointer-events:none; transform-origin:50% 50%'),
+ ('#wm | #wm .wm-in', 'font-family:Lora,Georgia,serif; font-weight:400; letter-spacing:-.01em'),
+ ('body.home-page.flug-an.name-weg #wm', 'translate:0 0; visibility:hidden; transition:none'),
+ ('@dark .mast .mastnav.mastnav.mastnav.mastnav', 'background:#0a1a46; border-color:transparent'),
+ ('@dark body.home-page nav#mastnav::before', 'background:#0a1a46; border-bottom:0'),
+ ('@dark body:not(.leiste-weg) .mast .mn-links > a | @dark body:not(.leiste-weg) .mast .mn-grp > a | @dark body:not(.leiste-weg) .mast .mn-cta | @dark body:not(.leiste-weg) .mast .mn-cta span | @dark body:not(.leiste-weg) .mast #wm | @dark body:not(.leiste-weg) .mast #wm .wm-in | @dark body:not(.leiste-weg) .mast .hb', 'color:#fff; -webkit-text-fill-color:#fff'),
+ ('@dark body:not(.leiste-weg) .mast .hb span | @dark body:not(.leiste-weg) .mast .hb span::before | @dark body:not(.leiste-weg) .mast .hb span::after | @dark body:not(.leiste-weg) .mast #wmk > *', 'background-color:#fff'),
+ ('@dark body:not(.leiste-weg) .mast .hb svg', 'color:#fff; stroke:#fff'),
+ ('@dark body:not(.leiste-weg) .mast .hb', '--head:#fff'),
+ ('@dark body:not(.leiste-weg) .mast .hb span', 'box-shadow:0 -7px 0 #fff,0 7px 0 #fff'),
+ ('body:has(#navmenu.open) .ka-flug', 'display:none'),
+ ('.hero6 .h6-bust img.h6-img', 'filter:drop-shadow(18px 10px 14px rgba(1,14,54,.34))'),
+ ('.hero6 .h6-bust img.ka-sockel', 'transform-origin:48.9% 72.9%; clip-path:polygon(-15% 72.6%,26.5% 72.6%,26.5% 76.6%,73.5% 76.6%,73.5% 72.6%,115% 72.6%,115% 115%,-15% 115%); pointer-events:none'),
+ ('.hero6 .h6-bust img.h6-img-p:not(.ka-sockel)', 'clip-path:polygon(-20% -10%,120% -10%,120% 77.2%,-20% 77.2%)'),
+ ('.zt-pop .zt-main small.zt-kat', 'color:#004d17; -webkit-text-fill-color:#004d17; font-weight:600; opacity:1'),
+ ('@dark .zt-pop .zt-main small.zt-kat', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c'),
+ # Werte-Karten, Preis auf den Schildern, Schriften der Fragen
+ ('.sum-hello .h7-vals li', 'aspect-ratio:1 / 1; border-radius:16px; overflow:hidden'),
+ ('.sum-hello .h7-vals li a', 'align-items:center; justify-content:center; text-align:center; padding:6px 2px; gap:12px'),
+ ('.sum-hello .h7-vals li a span', 'text-align:center'),
+ ('.zt-pop .zt-main span:not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k)', 'color:#004d17; -webkit-text-fill-color:#004d17'),
+ ('@dark .zt-pop .zt-main span:not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k)', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c'),
+ ('.faq details summary | .r-faq details summary', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:15px; letter-spacing:0'),
+ ('.faq details p | .r-faq details p', 'font-family:Quicksand,sans-serif; font-weight:400; letter-spacing:0'),
+ # Menü mit Logo, Linie im Menü, Leiste zoomt
+ ('.side-links a | .side-links a:hover | .side-links a[aria-current="page"]', 'transform:none; scale:none'),
+ ('.side .side-top', 'position:absolute; left:22px; right:18px; top:14px; height:0; padding:0; margin:0; display:block; z-index:3'),
+ ('.side .side-top .side-close', 'position:absolute; right:0; top:6px; transform:none'),
+ ('#navmenu.side .side-top #sidehg', 'display:block; position:absolute; left:0; top:0; width:52px; height:52px; margin:0; transform:none'),
+ ('#navmenu.side .side-top #sidehg .lg-f', 'transform:none'),
+ ('#navmenu.side.open .side-top #sidehg .lg-f', 'animation:ka-halb .9s cubic-bezier(.45,0,.2,1) .25s 1 both'),
+ ('html.calm #navmenu.side.open .side-top #sidehg .lg-f', 'animation:none'),
+ ('.side .side-top .side-home', 'display:block; position:absolute; left:0; top:0; width:52px; height:52px; margin:0; transform:none; z-index:4; border-radius:50%'),
+ ('.mast .mn-links > a | .mast .mn-grp > a | .mast .mn-cta | .mast .hb span | .mast #wmk > *', 'transition:color .4s ease,background-color .4s ease,box-shadow .4s ease,border-color .4s ease,-webkit-text-fill-color .4s ease'),
+ # Logo zoomt mit der Leiste heran; Zeichen in der Zeitleiste unten rechts, im letzten Feld mittig hinter dem Text
+ ('body.home-page #wmk | body.home-page .mastnav .pl', 'transition:opacity .45s ease,visibility 0s'),
+ ('body.home-page.name-weg #wmk | body.home-page.name-weg .mastnav .pl', 'translate:0 0; opacity:0; transition:opacity .2s ease,visibility 0s .2s'),
+ ('body.home-page #wmk > *', 'transition:scale .65s cubic-bezier(.2,.75,.25,1)'),
+ ('body.home-page.name-weg #wmk > *', 'scale:1.6'),
+ ('html.calm body.home-page #wmk > *', 'transition:none'),
+ # Leiste: die Sanduhr macht beim Hereinkommen eine halbe Drehung nach links, Schrift und Monogramm stehen still
+ ('body:not(.home-page) #wmk .lg-f', 'transform:none; transition:background-color .4s ease'),
+ ('body.home-page #wmk > .lg-f', 'transform:rotate(-180deg); transition:transform .8s cubic-bezier(.45,0,.2,1),scale .65s cubic-bezier(.2,.75,.25,1),background-color .4s ease'),
+ ('body.home-page.name-weg #wmk > .lg-f', 'transform:rotate(0deg); transition:transform 0s .2s,scale .65s cubic-bezier(.2,.75,.25,1),background-color .4s ease'),
+ ('html.calm body.home-page #wmk > .lg-f', 'transition:none'),
+ # Knöpfe der Startkarte etwas größer
+ ('.hero6 .h6-copy a.btn', 'font-size:clamp(13.5px,3.9vw,16px); padding-top:11px; padding-bottom:11px'),
+]
+HYBRID_KARTE_HOCH = [
+ ('.sum-hello figure.h7-portrait', 'margin:32px 0 68px'),
+ ('.sum-hello figure.h7-portrait .h7-img', 'translate:8.5% 0'),
+ ('.hero6 .h6-bust img.h6-img', 'filter:drop-shadow(12px 8px 10px rgba(1,14,54,.3))'),
+ # fünf Reiter in einer Zeile: lange Namen brechen um
+ ('#preisliste .r-tabs button', 'flex:1 1 auto; display:flex; align-items:center; justify-content:center; padding:9px 2px 10px; font-size:clamp(11px,3.2vw,13.5px); line-height:1.3; white-space:normal; text-align:center'),
+ ('#ueber-mich .st-block', 'padding:16px 14px; margin:0 0 20px; grid-template-columns:48px minmax(0,1fr); column-gap:12px'),
+ ('#ueber-mich .st-block .st-ico', 'width:48px; height:48px; border-radius:50%; background:var(--kb); border:1px solid var(--ra); position:relative; z-index:3'),
+ ('#ueber-mich .st-block.st-last .st-ico', 'border-color:var(--kl); width:56px; height:56px; margin:-4px 0 0 -4px'),
+ ('#ueber-mich .st-block::before', 'left:38px; top:64px; bottom:-38px; z-index:2'),
+ ('#ueber-mich .st-block .st-h', 'padding-top:12px'),
+ # Porträt: mehr Luft zur Karte darüber und zur Begrüßung darunter
+ ('.sum-hello .h7-portrait', 'margin-top:8px; margin-bottom:48px'),
+ ('.hero6 .h6-card::before', 'background:#fff'),
+ ('.hero6 .h6-card::after', 'background:none'),
+]
+HYBRID_KARTE_QUER = [
+ ('.sum.sum-lei', 'padding-top:104px'),
+ ('.sum.sum-about | .sum.sum-abl', 'padding-top:104px'),
+ ('.sum-about .intro', 'margin-bottom:48px'),
+ ('.sum.sum-abl', 'padding-bottom:116px'),
+ ('.view-home .divwrap', 'margin-top:52px'),
+ ('.view-home .hello-eb', 'margin-top:80px'), ('.view-home .hello-eb + .sum-hello', 'padding-top:28px'),
+ ('#ueber-mich .st-block', 'padding:16px 18px 18px; margin-left:14px'),
+ ('#ueber-mich .about-tl-node', 'width:48px; height:48px; margin:-24px 0 0 -24px; background:var(--kb); border:1px solid var(--ra)'),
+ ('#ueber-mich .about-tl-node:has(.wmk)', 'border-color:var(--kl); width:56px; height:56px; margin:-28px 0 0 -28px'),
+ ('.hero6 .h6-card::before', 'background:#fff'),
+ ('.hero6 .h6-card::after', 'background:none'),
+ ('.hero6 .h6-copy .h6-tag', 'margin-top:4px'),
+]
+# sehr schmale Handys: Knöpfe der Startkarte, damit „Behandlungen“ hineinpasst
+HYBRID_ENG = [
+ ('.hero6 .h6-copy a.btn', 'font-size:12.5px; padding-left:6px; padding-right:6px'),
+]
+# Überschriften mittig; hochkant liegt „Dein Weg“ im oberen Teil der Sanduhr
+HYBRID_SCHMAL = [
+ ('.sum-abl > .wrap > .intro > h2', 'text-align:center; position:relative; top:48px; z-index:3; pointer-events:none; text-shadow:0 0 4px var(--rb),0 0 12px var(--rb),0 0 22px var(--rb)'),
+ ('.sum-abl .r-faq h3', 'text-align:center'),
+]
+# Querformat (auch Tablet und Computer): Begrüßung und „Meine Werte“ linksbündig
+HYBRID_LINKS = [
+ ('.sum-abl .r-faq > h3', 'font-size:26px; font-weight:500; line-height:1.28'),
+ ('.sum-hello .h7-name | .sum-hello .h7-sub | .sum-hello .h7-text', 'text-align:left; margin-left:0; margin-right:0'),
+ ('.sum-hello .h7-vals', 'margin-left:0; margin-right:0'),
+ ('.sum-hello .h7-phil-h', 'text-align:left'),
+ ('.sum-hello .h7-phil-h a.eyebrow.phil-pill', 'justify-content:flex-start'),
+]
+# ab 820px: Ablauf links, Fragen rechts
+HYBRID_ZWEI = [
+ ('.sum-abl > .wrap', 'display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:56px; align-items:start'),
+ # die Überschrift liegt mittig auf dem Sand der oberen Kugel, „Gut zu wissen“ gleich groß auf derselben Höhe
+ ('.sum-abl > .wrap > .intro', 'display:contents'),
+ ('.sum-abl > .wrap > .intro > .eyebrow', 'grid-column:1 / -1; grid-row:1'),
+ ('.sum-abl > .wrap > .intro > h2', 'grid-column:1; grid-row:2; justify-self:center; align-self:start; margin:40px 0 0; position:relative; z-index:3; text-align:center; white-space:nowrap; text-shadow:0 0 4px var(--rb),0 0 12px var(--rb),0 0 22px var(--rb)'),
+ ('.sum-abl .sand-weg', 'grid-column:1; grid-row:2; margin-left:0; margin-right:0; margin-top:140px; width:auto'),
+ ('.sum-abl .r-faq', 'grid-column:2; grid-row:2; align-self:start; margin-top:0'),
+ ('.sum-abl .r-faq h3', 'text-align:center; margin:40px 0 24px; font-size:26px; font-weight:500; line-height:1.28'),
+ ('.sum-abl .r-faq-mehr', 'text-align:center'),
+]
+HYBRID_TABLET = [
+]
+HYBRID_TL_HOCH = [
+ ('.tl::before', '--aus:linear-gradient(180deg,transparent 0,#000 64px,#000 calc(100% - 96px),rgba(0,0,0,.12) 100%)'),
+ # drei Punkte in der Karte, je Scrollschritt einer (--dn kommt aus dem Skript, nie per Zeit)
+ ('.tl > li:last-child::after', 'left:34px; top:142px; bottom:auto; height:48px; background-size:6px 16px; background-position:50% 0; clip-path:inset(0 0 calc(100% - max(0, var(--dn,0) - 1)*16px) 0)'),
+ ('.tl > li:last-child:not(.hit)::after', 'clip-path:inset(0 0 100% 0)'),
+ ('.tl::before', 'bottom:116px'),
+ ('.tl .ka-card', 'height:220px'),
+ ('.tl .tl-front', 'height:208px'),
+ ('.tl .tl-back', 'height:208px; border-radius:16px'),
+ ('.tl .ka-card:last-child .tl-front', KARTE),
+ ('.tl .node', 'margin-top:80px; margin-left:13px'),
+ ('.tl .ka-card:last-child .node', 'margin-top:76px; top:0'),
+]
+HYBRID_TL_QUER = [
+ ('#tl', '--ch:248px'),
+ ('.tl::before', 'left:16px; --aus:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 96px),rgba(0,0,0,.12) 100%)'),
+ ('.tl .tl-front', 'border-radius:16px'),
+]
+HYBRID_PHONE = [
+ ('.lei-sum.lei-sum', 'padding:18px 18px 22px'),
+ ('.vlist', KARTE + '; padding:0 16px; overflow:hidden'),
+ # Regenbogen füllt die Karte bis an den Rand
+ ('.vrow:last-child', 'margin:0 -16px'),
+ ('.vrow:last-child summary', 'padding-left:16px; padding-right:16px'),
+ ('.vrow:last-child > p', 'margin:0; padding:4px 16px 20px'),
+ ('.vrow:last-child', 'border-bottom:0'),
+]
+HYBRID_DESK = [
+ ('.sum-abl .r-faq h3.r-faq-h | .sum-abl .r-faq > h3', 'font-size:32px'),
+ ('.sum-hello .h7-phil-h a.eyebrow.phil-pill', 'font-size:32px'),
+ ('.div.contact-div', 'max-width:640px; justify-self:start'),
+ ('.lei-sum.lei-sum', 'padding:26px 32px'),
+ ('.vrow[open] summary', 'background:var(--kb); border-color:var(--kl); box-shadow:0 1px 0 0 var(--kb)'),
+ ('.vlist', 'border-color:var(--kl)'),
+ ('.vpanel', KARTE + '; border-top:0; border-radius:0 0 16px 16px; padding:22px 24px; max-width:none; width:100%'),
+ ('#contact-form', 'padding:28px 30px'),
+]
+HYBRID_ROOT = """
+@keyframes ka-halb{from{rotate:0deg}to{rotate:-180deg}}
+%s { --rb:#f5f8fd; --rl:#d9e0ec; --rk:#012265; --rs:#ffffff; --kb:#ffffff; --kl:#c9d5e8; }
+%s[data-theme="dark"] { --rb:#0c276d; --rk:#e9eefa; --rs:rgba(10,26,70,.45); --rl:rgba(223,231,248,.22); --rm:#c0cae2; --kb:#0a1a46; --kl:rgba(223,231,248,.26); }
+""" % (H, H)
+
+
+def ohne(rules):
+    return [x for x in rules if not any(t.strip() in NUR_REDUZIERT or any(t.strip().startswith(n + e) for n in NUR_REDUZIERT for e in (' ', '::')) for t in x[0].split('|'))]
+
+
+# Regel für alle Knöpfe: durchsichtig mit dunkelblauem Rahmen, Schrift und Symbol (auf dunklem Grund weiß);
+# nur Terminanfragen sind gefüllt. Die Symbole füllen sich beim Scrollen.
+def knopf(art, rest='', dunkel=False):
+    b = '.kn' * 6 + '.kn-' + art
+    wege = [b, '#contact-form ' + b, '#wa-float' + b]
+    if dunkel:
+        return ' | '.join(['@dark ' + w + rest for w in wege] + [w + '.kn-d' + rest for w in wege])
+    return ' | '.join(w + rest for w in wege)
+
+
+def symbol(art, tief=''):
+    return ' | '.join(knopf(art, ' svg .kabf.kabf.kabf' + tief, d) for d in (False, True))
+
+
+HYBRID_KNOPF = [
+ (knopf('o'), 'background:transparent; background-image:none; border:1px solid #012265; box-shadow:none; color:#012265; -webkit-text-fill-color:#012265'),
+ (knopf('o', ' *'), 'background:transparent; background-image:none; box-shadow:none; color:#012265; -webkit-text-fill-color:#012265'),
+ (knopf('o', ' svg') + ' | ' + knopf('o', ' svg *'), 'color:#012265; stroke:#012265'),
+ (knopf('o', dunkel=True), 'border-color:#fff; color:#fff; -webkit-text-fill-color:#fff'),
+ (knopf('o', ' *', True), 'color:#fff; -webkit-text-fill-color:#fff'),
+ (knopf('o', ' svg', True) + ' | ' + knopf('o', ' svg *', True), 'color:#fff; stroke:#fff'),
+ (knopf('t'), 'background:#012265; background-image:none; border:1px solid #012265; box-shadow:none; color:#fff; -webkit-text-fill-color:#fff'),
+ (knopf('t', ' *'), 'background:transparent; color:#fff; -webkit-text-fill-color:#fff'),
+ (knopf('t', ' svg') + ' | ' + knopf('t', ' svg *'), 'color:#fff; stroke:#fff'),
+ (knopf('t', dunkel=True), 'background:#fff; border-color:#fff; color:#012265; -webkit-text-fill-color:#012265'),
+ (knopf('t', ' *', True), 'color:#012265; -webkit-text-fill-color:#012265'),
+ (knopf('t', ' svg', True) + ' | ' + knopf('t', ' svg *', True), 'color:#012265; stroke:#012265'),
+ # Startkarte und Antwortleiste im Chat sind auch im dunklen Modus hell
+ ('@dark ' + '.kn' * 6 + '.kn-o.kn-h', 'border-color:#012265; color:#012265; -webkit-text-fill-color:#012265'),
+ ('@dark ' + '.kn' * 6 + '.kn-o.kn-h *', 'color:#012265; -webkit-text-fill-color:#012265'),
+ ('@dark ' + '.kn' * 6 + '.kn-o.kn-h svg | @dark ' + '.kn' * 6 + '.kn-o.kn-h svg *', 'color:#012265; stroke:#012265'),
+ # der schwebende WhatsApp-Knopf liegt über Inhalten und braucht einen leicht deckenden Grund
+ ('#wa-float' + '.kn' * 6 + '.kn-o', 'background:rgba(245,248,253,.88); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px)'),
+ ('@dark #wa-float' + '.kn' * 6 + '.kn-o', 'background:rgba(10,26,70,.86)'),
+ (symbol('o') + ' | ' + symbol('t'), 'fill:currentColor; fill-opacity:.55; stroke:none; opacity:1; visibility:visible; transition:none; clip-path:inset(0 0 calc(100% - var(--kab,0) * 1%) 0)'),
+ (symbol('o', ' *') + ' | ' + symbol('t', ' *'), 'fill:currentColor; stroke:none'),
+ (knopf('o', ' svg path.chkw') + ' | ' + knopf('t', ' svg path.chkw'), 'display:none'),
+ ('html.calm ' + '.kn' * 6 + ' svg .kabf.kabf.kabf', 'clip-path:none'),
+]
+
+# Kommentare: Rahmen der Schalter dunkelblau, Begrüßung luftiger und besser lesbar, Preise feiner
+HYBRID_FEIN = [
+ ('#navmenu.side .seg.seg.seg', 'border:1px solid #012265'),
+ ('@dark #navmenu.side .seg.seg.seg', 'border-color:#fff'),
+ ('#navmenu.side .calm-sw.calm-sw.calm-sw input + .sw', 'box-shadow:0 0 0 1px #012265'),
+ ('@dark #navmenu.side .calm-sw.calm-sw.calm-sw input + .sw', 'box-shadow:0 0 0 1px #fff'),
+ ('.view-home .sum-hello .h7-name', 'letter-spacing:.035em'),
+ ('.view-home .sum-hello .h7-sub', 'font-size:clamp(17px,4.5vw,18.5px); line-height:1.55; letter-spacing:.015em'),
+ ('.zt-pop .zt-main span:not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k)', 'font-family:Quicksand,sans-serif; font-weight:400; font-size:13px; letter-spacing:.04em'),
+ ('.zt-pop .zt-main b', 'font-weight:400; letter-spacing:.01em'),
+ ('.zt-pop .zt-main small.zt-kat', 'font-weight:500; letter-spacing:.03em'),
+ ('.sum-lei .zt-more.zt-more.zt-more', 'font-size:clamp(17px,4.5vw,19px)'),
+ ('.sum-lei #zonen', 'margin-bottom:52px'),
+]
+HYBRID_FEIN_ENG = [
+ ('.view-home .sum-hello .h7-name', 'font-size:23.5px'),
+]
+
+# Zeitleiste: Linie so dünn wie die Kreise, blass und erst beim Überfahren dunkelgrün (dunkel gold);
+# Wasserzeichen groß im Anschnitt; Werte-Karten kleiner
+def linie(winkel):
+    return [
+     ('.tl::before', 'background:linear-gradient(%s,#004d17 var(--tlp,0%%),rgba(0,77,23,.18) var(--tlp,0%%))' % winkel),
+     ('@dark .tl::before', 'background:linear-gradient(%s,#e2b64c var(--tlp,0%%),rgba(226,182,76,.26) var(--tlp,0%%))' % winkel),
+    ]
+
+
+HYBRID_FEIN += [
+ ('#ueber-mich .st-block:not(.st-last)::before', 'width:1px; left:17.5px'),
+ ('#ueber-mich .st-block .st-ico.st-ico', 'border-width:1px'),
+ ('.tl .ka-card:not(:last-child) .node | .tl .ka-card:last-child:not(.hit) .node', 'border:1px solid rgba(0,77,23,.22)'),
+ ('@dark .tl .ka-card:not(:last-child) .node | @dark .tl .ka-card:last-child:not(.hit) .node', 'border-color:rgba(226,182,76,.34)'),
+ ('.tl .tl-front .tl-wic', 'right:-26px; bottom:-24px; width:132px; height:132px; opacity:.12'),
+ ('.sum-hello .h7-vals', 'grid-template-columns:repeat(3,minmax(0,94px)); justify-content:center'),
+ ('.sum-hello .h7-vals li', 'border-radius:14px'),
+ ('.sum-hello .h7-vals li a', 'gap:8px; padding:4px 2px'),
+ ('.sum-hello .h7-vals li a svg.ico.fillable.fillable', 'width:27px; height:27px'),
+ ('.sum-hello .h7-vals li a span', 'font-size:clamp(10px,2.9vw,11.5px)'),
+]
+HYBRID_FEIN_HOCH = linie('180deg') + [
+ ('.tl::before', 'width:1px; left:36.5px'),
+ # Titel mittig zwischen dem rechten Rand des Kreises und dem rechten Rand der Karte
+ ('.tl .tl-front', 'padding:16px 10px 16px 71px; align-items:center; text-align:center'),
+ ('.tl .ka-card:last-child .tl-front', 'padding-left:75px'),
+ ('.tl .tl-front > b', 'width:100%; text-align:center'),
+ ('.tl .tl-front img.tl-wm', 'left:calc(50% + 32px); width:176px; height:176px'),
+]
+HYBRID_FEIN_BREIT = linie('90deg') + [
+ ('.tl::before', 'height:1px; top:calc(var(--ch) + 42.5px); border-radius:0'),
+ ('.tl > li:not(:last-child)::after', 'width:1px; margin-left:.5px; background:rgba(0,77,23,.18)'),
+ ('.tl > li.hit:not(:last-child)::after', 'background:#004d17'),
+ ('@dark .tl > li:not(:last-child)::after', 'background:rgba(226,182,76,.26)'),
+ ('@dark .tl > li.hit:not(:last-child)::after', 'background:#e2b64c'),
+ ('.tl .tl-front img.tl-wm', 'width:176px; height:176px'),
+ ('.sum-hello .h7-vals', 'grid-template-columns:repeat(3,minmax(0,112px))'),
+ ('.sum-hello .h7-vals li a span', 'font-size:12.5px'),
+]
+HYBRID_FEIN_LINKS = [
+ ('.sum-hello .h7-vals', 'justify-content:start'),
+]
+HYBRID_FEIN_STEHEND = [
+ ('.sum-abl .r-faq', 'padding-top:56px'),
+]
+
+# Behandlungen: die Pakete als eigener, getönter Teil der Karte; „Eine Auswahl“ als kleine grüne Zeile;
+# das i wird beim Öffnen gefüllt
+I_AUF = '.tinfo-btn.tinfo-btn' + '.kn' * 6 + '.kn-o'
+HYBRID_FEIN += [
+ ('#leistungen .groups #grp-pakete.r-zeile', 'background:#e9eff9; margin:14px -20px -6px; width:calc(100% + 40px); max-width:none; box-sizing:border-box; padding:0 20px 6px; border-top:1px solid #9fb3d6; border-radius:0 0 15px 15px'),
+ ('@dark #leistungen .groups #grp-pakete.r-zeile', 'background:#152a63; border-top-color:rgba(255,255,255,.34)'),
+ ('#leistungen .groups #grp-pakete.r-zeile > .r-zk', 'border-top:0'),
+ ('#leistungen p.pk-note', 'font-family:Lora,Georgia,serif; font-size:11.5px; font-weight:400; text-transform:uppercase; letter-spacing:.12em; color:#004d17; -webkit-text-fill-color:#004d17; opacity:1'),
+ ('@dark #leistungen p.pk-note', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c'),
+ (I_AUF + '[aria-expanded="true"] | ' + I_AUF + ':focus-visible', 'background:#012265; border-color:#012265; color:#fff; -webkit-text-fill-color:#fff'),
+ ('@dark ' + I_AUF + '[aria-expanded="true"] | @dark ' + I_AUF + ':focus-visible', 'background:#fff; border-color:#fff; color:#012265; -webkit-text-fill-color:#012265'),
+]
+# Erstgespräch: Fließtext in Quicksand wie die Liste darunter
+HYBRID_FEIN += [
+ ('#checkliste.check p', 'font-family:Quicksand,sans-serif; font-weight:400; letter-spacing:.01em'),
+ ('#checkliste.check > p:first-of-type', 'font-size:15.5px; line-height:1.75'),
+]
+HYBRID_FEIN_MAUS = [
+ (I_AUF + ':hover', 'background:#012265; border-color:#012265; color:#fff; -webkit-text-fill-color:#fff'),
+ ('@dark ' + I_AUF + ':hover', 'background:#fff; border-color:#fff; color:#012265; -webkit-text-fill-color:#012265'),
+]
+
+JS = r"""
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function ic(d){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','r-ic');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');var p=document.createElementNS(NS,'path');p.setAttribute('d',d);s.appendChild(p);return s}
+  /* Menü: ein schlichtes Symbol vor jedem Punkt */
+  var I=['M4 11l8-7 8 7v9h-5v-6H9v6H4z','M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8zM19 16v4M17 18h4','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0','M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01','M4 6h16v12H4zM4 7l8 6 8-6'];
+  [].forEach.call(document.querySelectorAll('#sidelinks > a, #sidelinks > .side-grp > a'),function(a,i){if(I[i])a.insertBefore(ic(I[i]),a.firstChild)});
+
+  /* Behandlungen: Reiter mit Linie statt Aufklapp-Karten */
+  var wrap=document.querySelector('#leistungen .groups'),lon=document.querySelector('#leistungen .lon-services');if(!wrap)return;
+  var items=[].slice.call(wrap.querySelectorAll('.grp'));
+if(lon)items.push(lon);
+  /* feste Reihenfolge, unabhängig davon, wie die Karten am Computer umsortiert werden */
+  var ORD=['grp-wave','grp-face','grp-leaf','grp-pakete'];
+  items.sort(function(a,b){function n(x){var i=ORD.indexOf(x.id);return i<0?9:i}return n(a)-n(b)});
+  var bar=document.createElement('div'),btns=[],cur=0;bar.className='r-tabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label',{en:'Treatments',es:'Tratamientos'}[(document.documentElement.lang||'').slice(0,2)]||'Behandlungen');
+  /* Hybrid im Hochformat: die letzten zwei sind keine Reiter. Pakete ist eine Zeile zum Aufklappen
+     unten in der Karte, Longevity eine eigene Karte darunter */
+  var hyb=!!(lon&&lon.classList.contains('r-hyb')),mq=window.matchMedia('(min-width:701px), (orientation:landscape)'),pak=hyb?document.getElementById('grp-pakete'):null,zk=null;
+  function hoch(){return hyb&&!mq.matches}
+  function zahl(){return hoch()&&pak?items.length-2:items.length}
+  function auf(o){pak.classList.toggle('r-auf',o);zk.setAttribute('aria-expanded',o?'true':'false')}
+  if(pak){
+    zk=document.createElement('button');zk.type='button';zk.className='r-zk';zk.textContent=(pak.querySelector('h3').textContent||'').trim();zk.setAttribute('aria-expanded','false');
+    zk.addEventListener('click',function(){auf(!pak.classList.contains('r-auf'))});pak.insertBefore(zk,pak.firstChild);
+    var lh=lon.querySelector('h3');['role','tabindex','aria-expanded','aria-level'].forEach(function(a){lh.removeAttribute(a)});
+  }
+  function show(i,focus){
+    var n=zahl();if(i>=n){if(items[i]===pak)auf(true);i=cur<n?cur:0}
+    if(pak){var h=hoch();wrap.classList.toggle('r-hoch',h);pak.classList.toggle('r-zeile',h);lon.classList.toggle('r-karte',h);if(h){pak.classList.add('open');lon.classList.add('open')}}
+    btns.forEach(function(x,k){x.classList.toggle('r-weg',k>=n)});
+    cur=i;items.forEach(function(g,k){var on=k===i;g.classList.toggle('r-on',on);if(on)g.classList.add('open');btns[k].setAttribute('aria-selected',on?'true':'false');btns[k].tabIndex=on?0:-1});
+    wrap.classList.toggle('r-aus',items[i]===lon);
+    var b=btns[i];bar.scrollTo({left:b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2,behavior:'smooth'});if(focus)b.focus({preventScroll:true});
+  }
+  items.forEach(function(g,i){
+    var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=(g.querySelector('h3').textContent||'').trim();
+    if(!g.id)g.id='r-p'+i;b.setAttribute('aria-controls',g.id);g.setAttribute('role','tabpanel');g.setAttribute('aria-label',b.textContent);
+    b.addEventListener('click',function(){show(i)});
+    b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();show((i+d+zahl())%zahl(),true)});
+    btns.push(b);bar.appendChild(b);
+  });
+  wrap.parentNode.insertBefore(bar,wrap);show(0);
+  var q=document.getElementById('preissuche');
+  if(q)q.addEventListener('input',function(){var s=!!q.value.trim();bar.style.setProperty('display',s?'none':'flex','important');if(s){wrap.classList.remove('r-aus');items.forEach(function(g){if(g!==lon)g.classList.add('open')});if(lon)lon.classList.remove('r-on')}else show(cur)});
+  window.addEventListener('resize',function(){setTimeout(function(){if(!wrap.classList.contains('searching'))show(cur)},60)});
+  function hash(){var m=/(grp-[a-z]+)$/.exec(location.hash);if(!m)return;items.forEach(function(g,i){if(g.id===m[1])show(i)})}
+  window.addEventListener('hashchange',hash);hash();
+  /* Sprung vom Preisschild: die Reiter bleiben unter der Kopfleiste sichtbar (nach dem Scrollen aus script.js) */
+  function unter(){if(!wrap.classList.contains('searching'))window.scrollTo(0,bar.getBoundingClientRect().top+(window.pageYOffset||0)-72)}
+  if(/grp-[a-z]+$/.test(location.hash))window.addEventListener('load',function(){setTimeout(unter,560)});
+  var sprung=false;window.addEventListener('hashchange',function(){if(sprung){sprung=false;setTimeout(unter,320)}});
+  /* Preisschild auf der Startseite angetippt: gleich den passenden Reiter zeigen */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="grp-"]'),m=a&&/(grp-[a-z]+)$/.exec(a.getAttribute('href'));if(m){items.forEach(function(g,i){if(g.id===m[1])show(i)});sprung=true}},true);
+})();
+"""
+
+HYBRID_TL_LOGO = [
+ ('.tl .tl-front img.tl-wm', 'left:calc(50% + 39px)'),
+]
+HYBRID_QUER = [
+ ('.sum-lei .lei-sum > p', 'max-width:31ch; margin-left:auto; margin-right:auto; font-size:16.5px; line-height:2.05; text-wrap:balance'),
+ ('.hero6 .h6-card', 'grid-template-columns:minmax(0,7fr) minmax(0,10fr)'),
+ ('.hero6 .h6-copy', 'padding-left:12px; padding-right:16px'),
+]
+HYBRID_SOCKEL = [
+ ('.view-home > ul.ka-trust', 'display:flex; flex-direction:column; flex-wrap:nowrap; align-items:flex-start; gap:2px; padding:0; box-sizing:border-box; position:relative; z-index:4; isolation:isolate; background:none; border:0; box-shadow:none'),
+ ('.view-home > ul.ka-trust::before', 'content:""; display:block; position:absolute; z-index:-1; inset:-10px -16px; filter:blur(10px); background:radial-gradient(ellipse at center,rgba(255,252,244,.9) 0,rgba(255,250,240,.78) 45%,rgba(255,250,240,0) 74%); pointer-events:none'),
+ ('.view-home > ul.ka-trust li', 'font-size:inherit; line-height:1.4; gap:.55em; white-space:nowrap; font-weight:500; color:#0b1a44; -webkit-text-fill-color:#0b1a44; text-shadow:0 0 6px rgba(255,255,255,.9),0 0 12px rgba(255,255,255,.7)'),
+ ('.view-home > ul.ka-trust li svg', 'width:1.15em; height:1.15em'),
+ # auf dem hellen Holz auch dunkel grün, wie am Handy
+ ('.view-home > ul.ka-trust li svg | .view-home > ul.ka-trust li svg *:not(.chkw)', 'color:#004d17; stroke:#004d17'),
+ ('.view-home > ul.ka-trust li svg .fl', 'fill:#004d17'),
+]
+HYBRID_RUND = [
+ ('#navmenu.side .seg button | #navmenu.side .seg a', 'box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; min-width:34px; padding:0; border-radius:50%; flex:none'),
+]
+HYBRID_JS = r"""
+/* Alle Knöpfe einheitlich: Umriss, nur Terminanfragen gefüllt; die Symbole füllen sich beim Scrollen */
+(function(){
+  var T='.mn-cta,#chat-book,.cbtn,#contact-form button.btn',
+      S=T+',.hero6 .h6-copy a.btn,.sum-lei a.lei-btn,.r-faq-mehr a,.sum-kon a.btn,.kon-page-btns a.btn,.check a.ck-btn,.cchip,#wa-float,.tinfo-btn';
+  var NS='http://www.w3.org/2000/svg',tick=false;
+  function fuellung(s){
+    s.setAttribute('data-kab','1');
+    var fl=s.querySelector('path.fl');if(fl){fl.classList.add('kabf');return}
+    var g=document.createElementNS(NS,'g');g.setAttribute('class','kabf');
+    [].slice.call(s.children).forEach(function(c){var n=c.cloneNode(true);n.removeAttribute('class');g.appendChild(n)});
+    s.insertBefore(g,s.firstChild);
+  }
+  function lauf(){
+    tick=false;
+    [].forEach.call(document.querySelectorAll(S),function(e){
+      if(e.classList.contains('kafix-footbtn'))return;
+      if(!e.classList.contains('kn-o')&&!e.classList.contains('kn-t')){
+        e.classList.add('kn',e.matches(T)||/Termin\s*anfrag|request an appointment|appointment request|(pedir|solicitar) cita|solicitud de cita/i.test(e.textContent)?'kn-t':'kn-o');
+        if(e.closest('.sum-kon'))e.classList.add('kn-d');
+        if(e.closest('.hero6,.chat-chips'))e.classList.add('kn-h');
+      }
+      var s=e.querySelector('svg');if(!s)return;
+      if(!s.getAttribute('data-kab'))fuellung(s);
+      if(!e.getClientRects().length)return;
+      var vh=window.innerHeight,y=window.pageYOffset||0,p;
+      if(e.id==='wa-float'||e.classList.contains('mn-cta'))p=y/220;
+      else{
+        var oben=e.getBoundingClientRect().top+y,a=Math.max(0,oben-vh*.82),
+            z=Math.min(a+220,Math.max(a+60,oben-110),Math.max(document.documentElement.scrollHeight-vh,a+1));
+        p=(y-a)/(z-a);
+      }
+      p=String(Math.round(Math.max(0,Math.min(1,p))*100));
+      if(s.style.getPropertyValue('--kab')!==p)s.style.setProperty('--kab',p);
+    });
+  }
+  function bald(){if(!tick){tick=true;requestAnimationFrame(lauf)}}
+  window.addEventListener('scroll',bald,{passive:true});window.addEventListener('resize',bald);window.addEventListener('hashchange',function(){setTimeout(bald,80)});
+  new MutationObserver(bald).observe(document.body,{childList:true,subtree:true});
+  lauf();setTimeout(bald,500);
+})();
+/* Sockel vergrößern: eine Kopie des Bildes zeigt nur das Holz (ohne die Büste) und ist etwas größer gezogen */
+(function(){
+  var img=document.querySelector('.h6-bust .h6-img-p');
+  if(!img)return;
+  var k=img.cloneNode(false);k.classList.add('ka-sockel');k.setAttribute('aria-hidden','true');k.removeAttribute('loading');
+  img.parentNode.insertBefore(k,img.nextSibling);
+  function legen(){
+    k.style.removeProperty('transform');
+    var t=getComputedStyle(img).transform;
+    k.style.setProperty('transform',(t==='none'?'':t+' ')+'scale(1.14,1.12)','important');
+  }
+  ['ka-fit','load','resize','hashchange'].forEach(function(ev){window.addEventListener(ev,function(){legen();setTimeout(legen,300)})});
+  legen();setTimeout(legen,700);
+})();
+/* Startseite: der Praxisname wandert beim Scrollen aus der Startkarte nach oben und bleibt in der Leiste */
+(function(){
+  var b=document.body,h=document.getElementById('wmslot'),w=document.getElementById('wm'),m=document.getElementById('mast');
+  if(!h||!w||!m)return;
+  var ruhig=document.documentElement.classList.contains('calm')||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches);
+  var f=document.createElement('span');f.className='ka-flug';f.setAttribute('aria-hidden','true');f.textContent=h.textContent.trim();b.appendChild(f);
+  function mass(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect()}
+  window.kaFlug=function(){
+    var y=window.pageYOffset||0;
+    if(ruhig||!b.classList.contains('home-page')||h.offsetParent===null){f.style.display='none';h.style.visibility='';b.classList.remove('flug-an');return false}
+    b.classList.add('flug-an');h.style.visibility='hidden';
+    var r=mass(h),d=mass(w.querySelector('.wm-in')||w);
+    var zy=d.top+d.height/2,hy=r.top+r.height/2,p=Math.max(0,Math.min(1,y/Math.max(1,hy+y-zy)));
+    b.classList.toggle('name-weg',p<1);
+    b.classList.toggle('leiste-weg',window.innerWidth>700?y<8:p<.7);
+    if(p>=1){f.style.display='none';return true}
+    var e=Math.min(1,p*1.25);e=e*e*(3-2*e);
+    var hx=r.left+r.width/2,cx=hx+(d.left+d.width/2-hx)*e,cy=Math.max(zy,hy),k=1+(d.width/r.width-1)*e;
+    f.style.display='';f.style.fontSize=getComputedStyle(h).fontSize;
+    f.style.transform='translate('+(cx-f.offsetWidth/2).toFixed(1)+'px,'+(cy-f.offsetHeight/2).toFixed(1)+'px) scale('+k.toFixed(4)+')';
+    var kante=b.classList.contains('leiste-weg')||document.documentElement.getAttribute('data-theme')!=='dark'?0:57,n=(kante-(cy-f.offsetHeight*k/2))/k;
+    f.style.backgroundImage='linear-gradient(180deg,#fff '+n.toFixed(1)+'px,#012265 '+n.toFixed(1)+'px)';
+    /* unterwegs ein heller Schein, damit der Name auch über der Büste lesbar bleibt */
+    f.style.filter=p>.03&&n<=0?'drop-shadow(0 0 5px #fff) drop-shadow(0 0 12px rgba(255,255,255,.9))':'none';
+    return true;
+  };
+  function los(){window.kaFlug();setTimeout(window.kaFlug,150)}
+  ['ka-fit','load','hashchange','resize'].forEach(function(ev){window.addEventListener(ev,los)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(los);
+  los();setTimeout(los,700);
+})();
+/* ab 701px: die drei Häkchenzeilen liegen wie am Handy auf dem Sockel der Büste */
+(function(){
+  var mq=window.matchMedia('(min-width:701px)');
+  var u=document.querySelector('.view-home > ul.ka-trust'),img=document.querySelector('.h6-bust .h6-img-p');
+  if(!u||!img)return;
+  function ort(el){var x=0,y=0;while(el){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return[x,y]}
+  var an=false;
+  function legen(){
+    var sp=function(p,v){u.style.setProperty(p,v,'important')};
+    if(!mq.matches){if(an){an=false;['width','margin-left','margin-right','margin-top','margin-bottom'].forEach(function(p){u.style.removeProperty(p)})}fuellen();return}
+    if(!u.offsetParent||!img.offsetWidth)return;
+    an=true;
+    var W=img.offsetWidth,H=img.offsetHeight;
+    sp('width',(W*.80).toFixed(1)+'px');['margin-left','margin-right','margin-top','margin-bottom'].forEach(function(p){sp(p,'0px')});
+    sp('font-size','14px');
+    var mw=0;[].forEach.call(u.children,function(l){var r=document.createRange();r.selectNodeContents(l);mw=Math.max(mw,r.getBoundingClientRect().width)});
+    if(mw)sp('font-size',Math.min(17,14*W*.80/mw).toFixed(2)+'px');
+    var a=ort(img),b=ort(u),h=u.offsetHeight;
+    var oben=a[1]+H*.804;
+    /* waagerecht: sichtbare Lage, denn die Büste ist per Verschiebung mittig gesetzt */
+    var ib=img.getBoundingClientRect(),ub=u.getBoundingClientRect();
+    sp('margin-left',(ib.left+ib.width*.495-ub.width/2-ub.left).toFixed(1)+'px');
+    sp('margin-top',(oben-b[1]).toFixed(1)+'px');
+    sp('margin-bottom',Math.max(0,a[1]+H-(oben+h)).toFixed(1)+'px');
+    fuellen();
+  }
+  /* Schrift so groß, dass die Zeilen die Vorderseite des Sockels ausfüllen, und darauf mittig */
+  function fuellen(){
+    var k=document.querySelector('.h6-bust img.ka-sockel')||img;
+    if(!u.offsetParent||!k.offsetWidth)return;
+    var sp=function(p,v){u.style.setProperty(p,v,'important')};
+    function kasten(){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;[].forEach.call(u.children,function(l){var r=document.createRange();r.selectNodeContents(l);var q=r.getBoundingClientRect();x0=Math.min(x0,q.left);y0=Math.min(y0,q.top);x1=Math.max(x1,q.right);y1=Math.max(y1,q.bottom)});return{x:(x0+x1)/2,y:(y0+y1)/2,w:x1-x0}}
+    u.style.removeProperty('translate');
+    var q=k.getBoundingClientRect(),fw=q.width*.81,fh=q.height*.205;
+    function gross(px){sp('font-size',px);[].forEach.call(u.children,function(l){l.style.setProperty('font-size',px,'important');l.style.setProperty('line-height','1.75','important')})}
+    gross('14px');
+    var b=kasten();if(!b.w)return;
+    gross(Math.min(14*fw*.89/b.w,fh*.84/5.25,20).toFixed(2)+'px');
+    b=kasten();q=k.getBoundingClientRect();
+    sp('translate',(q.left+q.width*.488-b.x).toFixed(1)+'px '+(q.top+q.height*.865-b.y).toFixed(1)+'px');
+  }
+  ['ka-fit','resize','load','hashchange'].forEach(function(e){window.addEventListener(e,function(){legen();setTimeout(legen,120)})});
+  if(window.ResizeObserver)new ResizeObserver(legen).observe(img);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(legen);
+  legen();setTimeout(legen,600);setTimeout(legen,1600);
+})();
+/* Praxisname in 90 % der Spaltenbreite; die Unterzeile ist klein, zart, weit gesperrt und nie breiter als der Name */
+(function(){
+  function breite(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width}
+  function gross(){
+    var b=document.querySelector('.hero6 .h6-brand'),t=document.querySelector('.hero6 .h6-tag');
+    if(!b||!t||b.offsetParent===null)return;
+    var cp=b.closest('.h6-copy'),cs=getComputedStyle(cp),karte=b.closest('.h6-card'),av=cs.display==='contents'?karte.clientWidth-36:cp.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    var sp=function(el,p,v){el.style.setProperty(p,v,'important')};
+    var w=breite(b),f0=parseFloat(getComputedStyle(b).fontSize);if(!w||!av)return;
+    var gr=.9*Math.min(64,f0*av*.97/w);sp(b,'font-size',gr.toFixed(2)+'px');
+    var ziel=breite(b);
+    sp(t,'width','auto');sp(t,'margin-left','auto');sp(t,'margin-right','auto');sp(t,'padding-right','0');sp(t,'font-weight','400');
+    var n=t.textContent.trim().length,fs=Math.max(10,Math.min(15,gr*.29)),platz=ziel*.985;
+    sp(t,'letter-spacing','0px');sp(t,'padding-left','0px');sp(t,'font-size',fs+'px');
+    var tw=breite(t),eng=tw+.12*fs*(n-1);if(!tw||n<2)return;
+    if(eng>platz){fs*=platz/eng;tw*=platz/eng;sp(t,'font-size',fs.toFixed(2)+'px')}
+    var ls=Math.max(0,(platz-tw)/(n-1));
+    sp(t,'letter-spacing',ls.toFixed(2)+'px');sp(t,'padding-left',ls.toFixed(2)+'px');
+  }
+  window.addEventListener('ka-fit',gross);window.addEventListener('resize',function(){setTimeout(gross,80)});gross();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(gross);
+})();
+(function(){
+  /* Zeitstrahl: je Symbol eine Füllfläche, sichtbar, sobald die Linie das Symbol erreicht */
+  var fl=['M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5v-4.500L12 14z','M3 12l18-8-7 17-3-7z','M8 3h4l1 6H7zM16 9a4 4 0 0 1 0 8z','M11 4c-3.200.4-5 3.200-5 6.700 0 4.500 2.600 8.300 6 9.800 3.400-1.500 6-5.300 6-7.200V9z'];
+  [].forEach.call(document.querySelectorAll('#tl .node .nf svg'),function(v,i){if(!fl[i])return;var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',fl[i]);p.setAttribute('class','r-fuell');v.insertBefore(p,v.firstChild)});
+  /* Startseite: Name und Logo erscheinen in der Leiste erst, wenn der Name in der Karte oben hinausgescrollt ist */
+  var b=document.body,t=document.getElementById('wmslot'),tick=false;
+  function kopf(){tick=false;if(window.kaFlug&&window.kaFlug())return;var home=b.classList.contains('home-page')&&t&&t.offsetParent!==null,y=window.pageYOffset||0,da=home&&t.getBoundingClientRect().bottom>52;
+    b.classList.toggle('name-weg',da);b.classList.toggle('leiste-weg',home&&(window.innerWidth>700?y<8:da))}
+  function req(){if(!tick){tick=true;requestAnimationFrame(kopf)}}
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);window.addEventListener('hashchange',function(){setTimeout(kopf,0);setTimeout(kopf,80)});kopf();
+})();
+"""
+
+if __name__ == '__main__':
+    wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')])
+    kopf = '/* Erzeugt von uebergabe/hybrid_bauen.py. Dort ändern, nicht hier. */\n'
+    for name, inhalt in (('hybrid.css', style), ('hybrid.js', JS + HYBRID_JS)):
+        with open(os.path.join(wurzel, name), 'w', encoding='utf8') as aus:
+            aus.write(kopf + inhalt.strip() + '\n')
+    print('hybrid.css und hybrid.js geschrieben')
