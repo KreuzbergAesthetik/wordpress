@@ -524,6 +524,8 @@ HYBRID = [
  # „Zum Chat“: Schrift und Rahmen dunkelblau
  ('.sum-lei .lei-btn.lei-btn-line | .sum-lei .lei-btn.lei-btn-line svg', 'border-color:#012265; color:#012265; -webkit-text-fill-color:#012265'),
  ('@dark .sum-lei .lei-btn.lei-btn-line | @dark .sum-lei .lei-btn.lei-btn-line svg', 'border-color:#dfe7f8; color:#fff; -webkit-text-fill-color:#fff'),
+ ('.sum-abl .r-faq-mehr a', 'border-color:#012265; color:#012265; -webkit-text-fill-color:#012265'),
+ ('@dark .sum-abl .r-faq-mehr a', 'border-color:#dfe7f8; color:#fff; -webkit-text-fill-color:#fff'),
 ]
 HYBRID_KARTE_HOCH = [
  # fünf Reiter in einer Zeile: lange Namen brechen um
@@ -567,10 +569,10 @@ HYBRID_ZWEI = [
  # die Überschrift liegt mittig auf dem Sand der oberen Kugel, „Gut zu wissen“ gleich groß auf derselben Höhe
  ('.sum-abl > .wrap > .intro', 'display:contents'),
  ('.sum-abl > .wrap > .intro > .eyebrow', 'grid-column:1 / -1; grid-row:1'),
- ('.sum-abl > .wrap > .intro > h2', 'grid-column:1; grid-row:2; justify-self:center; align-self:start; margin:96px 0 0; position:relative; z-index:3; text-align:center; white-space:nowrap; text-shadow:0 0 4px var(--rb),0 0 12px var(--rb),0 0 22px var(--rb)'),
+ ('.sum-abl > .wrap > .intro > h2', 'grid-column:1; grid-row:2; justify-self:center; align-self:start; margin:80px 0 0; position:relative; z-index:3; text-align:center; white-space:nowrap; text-shadow:0 0 4px var(--rb),0 0 12px var(--rb),0 0 22px var(--rb)'),
  ('.sum-abl .sand-weg', 'grid-column:1; grid-row:2; margin-left:0; margin-right:0; margin-top:180px; width:auto'),
  ('.sum-abl .r-faq', 'grid-column:2; grid-row:2; align-self:start; margin-top:0'),
- ('.sum-abl .r-faq h3', 'margin:96px 0 24px; font-size:26px; font-weight:500; line-height:1.28'),
+ ('.sum-abl .r-faq h3', 'margin:80px 0 24px; font-size:26px; font-weight:500; line-height:1.28'),
  ('.sum-abl .r-faq-mehr', 'text-align:left'),
 ]
 HYBRID_TABLET = [
@@ -778,6 +780,17 @@ if __name__ == '__main__':
         # Startseite: statt des Sanduhr-Trenners vor „Hallo“ die Abschnittsmarke „Über mich“
         h, n = re.subn(r'<div class="wrap divwrap h6-after"[^>]*><div class="div"><span class="hgi"></span></div></div>', '<div class="wrap hello-eb"><p class="eyebrow"><a class="eyebrow-link" href="#ueber-mich">Über mich</a></p></div>', h, count=1)
         assert n == 1, 'Trenner vor Hallo nicht gefunden'
+    if hyb:
+        # Fragezeichen und Klemmbrett füllen sich beim Scrollen wie die anderen Frage-Symbole
+        frage = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'
+        brett = 'M7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1'
+        for alt, umriss, flaeche, innen in (
+                (frage + 'M9.6 9.2a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.2 1-1.2 1.8M12 17h.01', frage, frage, 'M9.6 9.2a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.2 1-1.2 1.8M12 17h.01'),
+                ('M9 4h6v3H9z' + brett + 'M9 14l2 2 4-4', 'M9 4h6v3H9z' + brett, brett + 'z', 'M9 14l2 2 4-4')):
+            muster = r'<svg class="ico"([^>]*)><path d="' + re.escape(alt) + r'"\s*(?:/>|></path>)</svg>'
+            neu = ('<svg class="ico fillable"\\1><path d="%s"/><path class="fl" d="%s"/><path class="chk" d="%s"/><path class="chkw" d="%s"/></svg>') % (umriss, flaeche, innen, innen)
+            h, n = re.subn(muster, neu, h)
+            assert n >= 1, 'Frage-Symbol nicht gefunden: ' + alt[:20]
     if hyb:
         # Startseite: neben dem Ablauf ein paar Fragen aus der Ablaufseite, mit dem Verweis auf alle
         wahl = ('Wie bekomme ich einen Termin?', 'Was passiert im Erstgespräch?', 'Wird direkt behandelt?', 'Übernimmt die Krankenkasse die Kosten?')
