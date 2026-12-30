@@ -602,6 +602,10 @@ HYBRID_KARTE_QUER = [
  ('.hero6 .h6-card::after', 'background:none'),
  ('.hero6 .h6-copy .h6-tag', 'margin-top:4px'),
 ]
+# sehr schmale Handys: Knöpfe der Startkarte, damit „Behandlungen“ hineinpasst
+HYBRID_ENG = [
+ ('.hero6 .h6-copy a.btn', 'font-size:12.5px; padding-left:6px; padding-right:6px'),
+]
 # Überschriften mittig; hochkant liegt „Dein Weg“ im oberen Teil der Sanduhr
 HYBRID_SCHMAL = [
  ('.sum-abl > .wrap > .intro > h2', 'text-align:center; position:relative; top:48px; z-index:3; pointer-events:none; text-shadow:0 0 4px var(--rb),0 0 12px var(--rb),0 0 22px var(--rb)'),
@@ -830,7 +834,7 @@ HYBRID_JS = r"""
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(legen);
   legen();setTimeout(legen,600);
 })();
-/* Praxisname füllt die Textspalte, die Unterzeile ist gleich breit (Handy, Tablet, Computer) */
+/* Praxisname in 90 % der Spaltenbreite; die Unterzeile ist klein, zart, weit gesperrt und nie breiter als der Name */
 (function(){
   function breite(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width}
   function gross(){
@@ -839,10 +843,15 @@ HYBRID_JS = r"""
     var cp=b.closest('.h6-copy'),cs=getComputedStyle(cp),karte=b.closest('.h6-card'),av=cs.display==='contents'?karte.clientWidth-36:cp.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
     var sp=function(el,p,v){el.style.setProperty(p,v,'important')};
     var w=breite(b),f0=parseFloat(getComputedStyle(b).fontSize);if(!w||!av)return;
-    sp(b,'font-size',Math.min(64,f0*av*.97/w).toFixed(2)+'px');
+    var gr=.9*Math.min(64,f0*av*.97/w);sp(b,'font-size',gr.toFixed(2)+'px');
     var ziel=breite(b);
-    sp(t,'width','auto');sp(t,'margin-left','auto');sp(t,'margin-right','auto');sp(t,'padding-left','.18em');sp(t,'padding-right','0');sp(t,'letter-spacing','.18em');sp(t,'font-size','16px');
-    var tw=breite(t)-16*.18;if(tw>0)sp(t,'font-size',(16*ziel/tw).toFixed(2)+'px');
+    sp(t,'width','auto');sp(t,'margin-left','auto');sp(t,'margin-right','auto');sp(t,'padding-right','0');sp(t,'font-weight','400');
+    var n=t.textContent.trim().length,fs=Math.max(10,Math.min(15,gr*.29)),platz=ziel*.985;
+    sp(t,'letter-spacing','0px');sp(t,'padding-left','0px');sp(t,'font-size',fs+'px');
+    var tw=breite(t),eng=tw+.12*fs*(n-1);if(!tw||n<2)return;
+    if(eng>platz){fs*=platz/eng;tw*=platz/eng;sp(t,'font-size',fs.toFixed(2)+'px')}
+    var ls=Math.max(0,(platz-tw)/(n-1));
+    sp(t,'letter-spacing',ls.toFixed(2)+'px');sp(t,'padding-left',ls.toFixed(2)+'px');
   }
   window.addEventListener('ka-fit',gross);window.addEventListener('resize',function(){setTimeout(gross,80)});gross();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(gross);
@@ -873,7 +882,7 @@ if __name__ == '__main__':
         assert alt in h, 'Porträt nicht in der Vorschau gefunden'
         h = h.replace(alt, neu)
     f = ohne if hyb else list
-    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')] if hyb else [])])
+    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')] if hyb else [])])
     if hyb:
         # Kontaktformular: der letzte Satz steht hinter einem i neben dem Senden-Knopf
         m = re.search(r'<p class="full form-srv">(.*?)</p>', h, re.S)
