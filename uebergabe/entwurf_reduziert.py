@@ -3,7 +3,7 @@
 # hybrid = Porträt, Sanduhr, gefüllte Symbole und Kontaktblock wie bisher, Karten flach mit feinem Rand,
 #          Startkarte in beiden Modi gleich (Büste auf Dunkelblau, Titel auf Weiß), alles andere reduziert.
 # Hängt einen Stil- und einen Skriptblock an die fertige Vorschau an, das Theme bleibt unberührt.
-import re, sys
+import base64, os, re, sys
 
 K = ':not(' + '#k' * 24 + ')'
 H = 'html' + K * 11 + ':not(' + '.k' * 30 + ')'
@@ -861,6 +861,12 @@ HYBRID_JS = r"""
 if __name__ == '__main__':
     h = open(sys.argv[1], encoding='utf8').read()
     hyb = len(sys.argv) > 3 and sys.argv[3] == 'hybrid'
+    if hyb:  # Porträt in natürlicheren Farben (siehe portrait_korrektur.py); das Theme behält das Original
+        wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        alt, neu = (base64.b64encode(open(os.path.join(wurzel, p), 'rb').read()).decode()
+                    for p in ('assets/portrait-hero-2026.webp', 'uebergabe/portrait-natuerlich.webp'))
+        assert alt in h, 'Porträt nicht in der Vorschau gefunden'
+        h = h.replace(alt, neu)
     f = ohne if hyb else list
     style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')] if hyb else [])])
     if hyb:
