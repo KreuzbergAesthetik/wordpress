@@ -146,7 +146,7 @@ R = [
  ('.ka-gal | .tl-wm | .tl-wic', 'display:none'),
  ('.tl .ka-card:not(:last-child) .node', 'background:var(--rb); border:1px solid var(--rl); box-shadow:none; color:var(--rm)'),
  ('.tl .ka-card:last-child .node', 'background:var(--rb); border:1px solid var(--rl); box-shadow:none'),
- ('.tl .ka-card:last-child .node .lg-s | .tl .ka-card:last-child .node .lg-f', 'background-color:#012265'),
+ ('.tl .ka-card:last-child .node .lg-s | .tl .ka-card:last-child .node .lg-f', 'background-color:#004d17; transition:background-color .5s ease'),
  ('@dark .tl .ka-card:last-child .node .lg-s | @dark .tl .ka-card:last-child .node .lg-f', 'background-color:#e2b64c'),
  ('.tl .node .nf', 'background:var(--rb); border:1px solid var(--ra); box-shadow:none; color:var(--ra)'),
  ('.tl .node svg | .tl .node .nf svg', 'width:19px; height:19px'),
@@ -683,7 +683,46 @@ HYBRID_QUER = [
  ('.hero6 .h6-card', 'grid-template-columns:minmax(0,4fr) minmax(0,5fr)'),
  ('.hero6 .h6-copy', 'padding-left:12px; padding-right:16px'),
 ]
+HYBRID_SOCKEL = [
+ ('.view-home > ul.ka-trust', 'display:flex; flex-direction:column; flex-wrap:nowrap; align-items:flex-start; gap:2px; padding:0; box-sizing:border-box; position:relative; z-index:4; isolation:isolate; background:none; border:0; box-shadow:none'),
+ ('.view-home > ul.ka-trust::before', 'content:""; display:block; position:absolute; z-index:-1; inset:-10px -16px; filter:blur(10px); background:radial-gradient(ellipse at center,rgba(255,252,244,.9) 0,rgba(255,250,240,.78) 45%,rgba(255,250,240,0) 74%); pointer-events:none'),
+ ('.view-home > ul.ka-trust li', 'font-size:inherit; line-height:1.4; gap:.55em; white-space:nowrap; font-weight:500; color:#0b1a44; -webkit-text-fill-color:#0b1a44; text-shadow:0 0 6px rgba(255,255,255,.9),0 0 12px rgba(255,255,255,.7)'),
+ ('.view-home > ul.ka-trust li svg', 'width:1.15em; height:1.15em'),
+ # auf dem hellen Holz auch dunkel grün, wie am Handy
+ ('.view-home > ul.ka-trust li svg | .view-home > ul.ka-trust li svg *:not(.chkw)', 'color:#004d17; stroke:#004d17'),
+ ('.view-home > ul.ka-trust li svg .fl', 'fill:#004d17'),
+]
 HYBRID_JS = r"""
+/* ab 701px: die drei Häkchenzeilen liegen wie am Handy auf dem Sockel der Büste */
+(function(){
+  var mq=window.matchMedia('(min-width:701px)');
+  var u=document.querySelector('.view-home > ul.ka-trust'),img=document.querySelector('.h6-bust .h6-img-p');
+  if(!u||!img)return;
+  function ort(el){var x=0,y=0;while(el){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return[x,y]}
+  var an=false;
+  function legen(){
+    var sp=function(p,v){u.style.setProperty(p,v,'important')};
+    if(!mq.matches){if(an){an=false;['width','margin-left','margin-right','margin-top','margin-bottom'].forEach(function(p){u.style.removeProperty(p)})}return}
+    if(!u.offsetParent||!img.offsetWidth)return;
+    an=true;
+    var W=img.offsetWidth,H=img.offsetHeight;
+    sp('width',(W*.80).toFixed(1)+'px');['margin-left','margin-right','margin-top','margin-bottom'].forEach(function(p){sp(p,'0px')});
+    sp('font-size','14px');
+    var mw=0;[].forEach.call(u.children,function(l){var r=document.createRange();r.selectNodeContents(l);mw=Math.max(mw,r.getBoundingClientRect().width)});
+    if(mw)sp('font-size',Math.min(16,14*W*.76/mw).toFixed(2)+'px');
+    var a=ort(img),b=ort(u),h=u.offsetHeight;
+    var oben=a[1]+H*.792;
+    /* waagerecht: sichtbare Lage, denn die Büste ist per Verschiebung mittig gesetzt */
+    var ib=img.getBoundingClientRect(),ub=u.getBoundingClientRect();
+    sp('margin-left',(ib.left+ib.width*.495-ub.width/2-ub.left).toFixed(1)+'px');
+    sp('margin-top',(oben-b[1]).toFixed(1)+'px');
+    sp('margin-bottom',Math.max(0,a[1]+H-(oben+h)).toFixed(1)+'px');
+  }
+  ['ka-fit','resize','load','hashchange'].forEach(function(e){window.addEventListener(e,function(){legen();setTimeout(legen,120)})});
+  if(window.ResizeObserver)new ResizeObserver(legen).observe(img);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(legen);
+  legen();setTimeout(legen,600);
+})();
 /* Querformat: Praxisname füllt die Textspalte, die Unterzeile ist gleich breit und größer als zuvor */
 (function(){
   var mq=window.matchMedia('(min-width:701px) and (orientation:landscape)');
@@ -722,7 +761,7 @@ if __name__ == '__main__':
     h = open(sys.argv[1], encoding='utf8').read()
     hyb = len(sys.argv) > 3 and sys.argv[3] == 'hybrid'
     f = ohne if hyb else list
-    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)')] if hyb else [])])
+    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_SOCKEL, '(min-width:701px)')] if hyb else [])])
     if hyb:
         # Kontaktformular: der letzte Satz steht hinter einem i neben dem Senden-Knopf
         m = re.search(r'<p class="full form-srv">(.*?)</p>', h, re.S)
