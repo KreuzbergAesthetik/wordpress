@@ -556,8 +556,9 @@ HYBRID = [
  ('.side .side-top', 'position:absolute; left:22px; right:18px; top:14px; height:0; padding:0; margin:0; display:block; z-index:3'),
  ('.side .side-top .side-close', 'position:absolute; right:0; top:6px; transform:none'),
  ('#navmenu.side .side-top #sidehg', 'display:block; position:absolute; left:0; top:0; width:52px; height:52px; margin:0; transform:none'),
- ('#navmenu.side.open .side-top #sidehg', 'animation:ka-dreh 1.1s cubic-bezier(.45,0,.2,1) .2s 1 both'),
- ('html.calm #navmenu.side.open .side-top #sidehg', 'animation:none'),
+ ('#navmenu.side .side-top #sidehg .lg-f', 'transform:none'),
+ ('#navmenu.side.open .side-top #sidehg .lg-f', 'animation:ka-halb .9s cubic-bezier(.45,0,.2,1) .25s 1 both'),
+ ('html.calm #navmenu.side.open .side-top #sidehg .lg-f', 'animation:none'),
  ('.side .side-top .side-home', 'display:block; position:absolute; left:0; top:0; width:52px; height:52px; margin:0; transform:none; z-index:4; border-radius:50%'),
  ('.mast .mn-links > a | .mast .mn-grp > a | .mast .mn-cta | .mast .hb span | .mast #wmk > *', 'transition:color .4s ease,background-color .4s ease,box-shadow .4s ease,border-color .4s ease,-webkit-text-fill-color .4s ease'),
  # Logo zoomt mit der Leiste heran; Zeichen in der Zeitleiste unten rechts, im letzten Feld mittig hinter dem Text
@@ -566,6 +567,11 @@ HYBRID = [
  ('body.home-page #wmk > *', 'transition:scale .65s cubic-bezier(.2,.75,.25,1)'),
  ('body.home-page.name-weg #wmk > *', 'scale:1.6'),
  ('html.calm body.home-page #wmk > *', 'transition:none'),
+ # Leiste: die Sanduhr macht beim Hereinkommen eine halbe Drehung nach links, Schrift und Monogramm stehen still
+ ('body:not(.home-page) #wmk .lg-f', 'transform:none; transition:background-color .4s ease'),
+ ('body.home-page #wmk > .lg-f', 'transform:rotate(-180deg); transition:transform .8s cubic-bezier(.45,0,.2,1),scale .65s cubic-bezier(.2,.75,.25,1),background-color .4s ease'),
+ ('body.home-page.name-weg #wmk > .lg-f', 'transform:rotate(0deg); transition:transform 0s .2s,scale .65s cubic-bezier(.2,.75,.25,1),background-color .4s ease'),
+ ('html.calm body.home-page #wmk > .lg-f', 'transition:none'),
  # Knöpfe der Startkarte etwas größer
  ('.hero6 .h6-copy a.btn', 'font-size:clamp(13.5px,3.9vw,16px); padding-top:11px; padding-bottom:11px'),
 ]
@@ -668,7 +674,7 @@ HYBRID_DESK = [
  ('#contact-form', 'padding:28px 30px'),
 ]
 HYBRID_ROOT = """
-@keyframes ka-dreh{from{rotate:-360deg}to{rotate:0deg}}
+@keyframes ka-halb{from{rotate:0deg}to{rotate:-180deg}}
 %s { --rb:#f5f8fd; --rl:#d9e0ec; --rk:#012265; --rs:#ffffff; --kb:#ffffff; --kl:#c9d5e8; }
 %s[data-theme="dark"] { --rb:#0c276d; --rk:#e9eefa; --rs:rgba(10,26,70,.45); --rl:rgba(223,231,248,.22); --rm:#c0cae2; --kb:#0a1a46; --kl:rgba(223,231,248,.26); }
 """ % (H, H)
@@ -716,6 +722,24 @@ HYBRID_KNOPF = [
  (symbol('o', ' *') + ' | ' + symbol('t', ' *'), 'fill:currentColor; stroke:none'),
  (knopf('o', ' svg path.chkw') + ' | ' + knopf('t', ' svg path.chkw'), 'display:none'),
  ('html.calm ' + '.kn' * 6 + ' svg .kabf.kabf.kabf', 'clip-path:none'),
+]
+
+# Kommentare: Rahmen der Schalter dunkelblau, Begrüßung luftiger und besser lesbar, Preise feiner
+HYBRID_FEIN = [
+ ('#navmenu.side .seg.seg.seg', 'border:1px solid #012265'),
+ ('@dark #navmenu.side .seg.seg.seg', 'border-color:#fff'),
+ ('#navmenu.side .calm-sw.calm-sw.calm-sw input + .sw', 'box-shadow:0 0 0 1px #012265'),
+ ('@dark #navmenu.side .calm-sw.calm-sw.calm-sw input + .sw', 'box-shadow:0 0 0 1px #fff'),
+ ('.view-home .sum-hello .h7-name', 'letter-spacing:.035em'),
+ ('.view-home .sum-hello .h7-sub', 'font-size:clamp(17px,4.5vw,18.5px); line-height:1.55; letter-spacing:.015em'),
+ ('.zt-pop .zt-main span:not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k)', 'font-family:Quicksand,sans-serif; font-weight:400; font-size:13px; letter-spacing:.04em'),
+ ('.zt-pop .zt-main b', 'font-weight:400; letter-spacing:.01em'),
+ ('.zt-pop .zt-main small.zt-kat', 'font-weight:500; letter-spacing:.03em'),
+ ('.sum-lei .zt-more.zt-more.zt-more', 'font-size:clamp(17px,4.5vw,19px)'),
+ ('.sum-lei #zonen', 'margin-bottom:52px'),
+]
+HYBRID_FEIN_ENG = [
+ ('.view-home .sum-hello .h7-name', 'font-size:23.5px'),
 ]
 
 JS = r"""
@@ -890,7 +914,7 @@ HYBRID_JS = r"""
   var an=false;
   function legen(){
     var sp=function(p,v){u.style.setProperty(p,v,'important')};
-    if(!mq.matches){if(an){an=false;['width','margin-left','margin-right','margin-top','margin-bottom'].forEach(function(p){u.style.removeProperty(p)})}return}
+    if(!mq.matches){if(an){an=false;['width','margin-left','margin-right','margin-top','margin-bottom'].forEach(function(p){u.style.removeProperty(p)})}fuellen();return}
     if(!u.offsetParent||!img.offsetWidth)return;
     an=true;
     var W=img.offsetWidth,H=img.offsetHeight;
@@ -905,11 +929,27 @@ HYBRID_JS = r"""
     sp('margin-left',(ib.left+ib.width*.495-ub.width/2-ub.left).toFixed(1)+'px');
     sp('margin-top',(oben-b[1]).toFixed(1)+'px');
     sp('margin-bottom',Math.max(0,a[1]+H-(oben+h)).toFixed(1)+'px');
+    fuellen();
+  }
+  /* Schrift so groß, dass die Zeilen die Vorderseite des Sockels ausfüllen, und darauf mittig */
+  function fuellen(){
+    var k=document.querySelector('.h6-bust img.ka-sockel')||img;
+    if(!u.offsetParent||!k.offsetWidth)return;
+    var sp=function(p,v){u.style.setProperty(p,v,'important')};
+    function kasten(){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;[].forEach.call(u.children,function(l){var r=document.createRange();r.selectNodeContents(l);var q=r.getBoundingClientRect();x0=Math.min(x0,q.left);y0=Math.min(y0,q.top);x1=Math.max(x1,q.right);y1=Math.max(y1,q.bottom)});return{x:(x0+x1)/2,y:(y0+y1)/2,w:x1-x0}}
+    u.style.removeProperty('translate');
+    var q=k.getBoundingClientRect(),fw=q.width*.81,fh=q.height*.205;
+    function gross(px){sp('font-size',px);[].forEach.call(u.children,function(l){l.style.setProperty('font-size',px,'important');l.style.setProperty('line-height','1.75','important')})}
+    gross('14px');
+    var b=kasten();if(!b.w)return;
+    gross(Math.min(14*fw*.89/b.w,fh*.84/5.25,20).toFixed(2)+'px');
+    b=kasten();q=k.getBoundingClientRect();
+    sp('translate',(q.left+q.width*.488-b.x).toFixed(1)+'px '+(q.top+q.height*.865-b.y).toFixed(1)+'px');
   }
   ['ka-fit','resize','load','hashchange'].forEach(function(e){window.addEventListener(e,function(){legen();setTimeout(legen,120)})});
   if(window.ResizeObserver)new ResizeObserver(legen).observe(img);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(legen);
-  legen();setTimeout(legen,600);
+  legen();setTimeout(legen,600);setTimeout(legen,1600);
 })();
 /* Praxisname in 90 % der Spaltenbreite; die Unterzeile ist klein, zart, weit gesperrt und nie breiter als der Name */
 (function(){
@@ -959,7 +999,7 @@ if __name__ == '__main__':
         assert alt in h, 'Porträt nicht in der Vorschau gefunden'
         h = h.replace(alt, neu)
     f = ohne if hyb else list
-    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_KNOPF), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')] if hyb else [])])
+    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_KNOPF), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')] if hyb else [])])
     if hyb:
         # Kontaktformular: der letzte Satz steht hinter einem i neben dem Senden-Knopf
         m = re.search(r'<p class="full form-srv">(.*?)</p>', h, re.S)
