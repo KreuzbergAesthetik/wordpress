@@ -800,6 +800,11 @@ HYBRID_FEIN += [
  (I_AUF + '[aria-expanded="true"] | ' + I_AUF + ':focus-visible', 'background:#012265; border-color:#012265; color:#fff; -webkit-text-fill-color:#fff'),
  ('@dark ' + I_AUF + '[aria-expanded="true"] | @dark ' + I_AUF + ':focus-visible', 'background:#fff; border-color:#fff; color:#012265; -webkit-text-fill-color:#012265'),
 ]
+# Erstgespräch: Fließtext in Quicksand wie die Liste darunter
+HYBRID_FEIN += [
+ ('#checkliste.check p', 'font-family:Quicksand,sans-serif; font-weight:400; letter-spacing:.01em'),
+ ('#checkliste.check > p:first-of-type', 'font-size:15.5px; line-height:1.75'),
+]
 HYBRID_FEIN_MAUS = [
  (I_AUF + ':hover', 'background:#012265; border-color:#012265; color:#fff; -webkit-text-fill-color:#fff'),
  ('@dark ' + I_AUF + ':hover', 'background:#fff; border-color:#fff; color:#012265; -webkit-text-fill-color:#012265'),
