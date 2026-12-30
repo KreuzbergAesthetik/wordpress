@@ -602,6 +602,11 @@ HYBRID_KARTE_QUER = [
  ('.hero6 .h6-card::after', 'background:none'),
  ('.hero6 .h6-copy .h6-tag', 'margin-top:4px'),
 ]
+# Überschriften mittig; hochkant liegt „Dein Weg“ im oberen Teil der Sanduhr
+HYBRID_SCHMAL = [
+ ('.sum-abl > .wrap > .intro > h2', 'text-align:center; position:relative; top:48px; z-index:3; pointer-events:none; text-shadow:0 0 4px var(--rb),0 0 12px var(--rb),0 0 22px var(--rb)'),
+ ('.sum-abl .r-faq h3', 'text-align:center'),
+]
 # Querformat (auch Tablet und Computer): Begrüßung und „Meine Werte“ linksbündig
 HYBRID_LINKS = [
  ('.sum-abl .r-faq > h3', 'font-size:26px; font-weight:500; line-height:1.28'),
@@ -619,8 +624,8 @@ HYBRID_ZWEI = [
  ('.sum-abl > .wrap > .intro > h2', 'grid-column:1; grid-row:2; justify-self:center; align-self:start; margin:40px 0 0; position:relative; z-index:3; text-align:center; white-space:nowrap; text-shadow:0 0 4px var(--rb),0 0 12px var(--rb),0 0 22px var(--rb)'),
  ('.sum-abl .sand-weg', 'grid-column:1; grid-row:2; margin-left:0; margin-right:0; margin-top:140px; width:auto'),
  ('.sum-abl .r-faq', 'grid-column:2; grid-row:2; align-self:start; margin-top:0'),
- ('.sum-abl .r-faq h3', 'margin:40px 0 24px; font-size:26px; font-weight:500; line-height:1.28'),
- ('.sum-abl .r-faq-mehr', 'text-align:left'),
+ ('.sum-abl .r-faq h3', 'text-align:center; margin:40px 0 24px; font-size:26px; font-weight:500; line-height:1.28'),
+ ('.sum-abl .r-faq-mehr', 'text-align:center'),
 ]
 HYBRID_TABLET = [
 ]
@@ -868,7 +873,7 @@ if __name__ == '__main__':
         assert alt in h, 'Porträt nicht in der Vorschau gefunden'
         h = h.replace(alt, neu)
     f = ohne if hyb else list
-    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')] if hyb else [])])
+    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')] if hyb else [])])
     if hyb:
         # Kontaktformular: der letzte Satz steht hinter einem i neben dem Senden-Knopf
         m = re.search(r'<p class="full form-srv">(.*?)</p>', h, re.S)
