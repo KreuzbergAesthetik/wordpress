@@ -81,10 +81,10 @@ R = [
  ('.mn-cta svg | .mn-cta svg path:not([class])', 'color:var(--ra); stroke:var(--ra)'),
 
  # --- Menü: schlichte Liste mit Symbol und Wort ---
- ('.side', 'background:var(--rb); background-image:none; backdrop-filter:none; -webkit-backdrop-filter:none; padding:74px 24px 28px'),
- ('.side::before | .side::after | .side .side-wm | .side .wmk-side | .side .side-div | .side .side-pages-t', 'display:none'),
+ ('.side', 'padding:76px 24px 28px'),
+ ('.side .side-div | .side .side-pages-t', 'display:none'),
  ('.side-links', 'padding:0; display:block; max-width:none; margin:0; width:100%'),
- ('.side-links > a | .side-grp > a', FLAT + '; display:flex; align-items:center; gap:16px; text-align:left; justify-content:flex-start; ' + Q + '; font-size:17px; font-weight:500; padding:15px 0; margin:0; width:100%; color:var(--rf); -webkit-text-fill-color:var(--rf); letter-spacing:.01em'),
+ ('.side-links > a | .side-grp > a', FLAT + '; display:flex; align-items:center; gap:16px; text-align:left; justify-content:flex-start; ' + Q + '; font-size:17px; font-weight:400; padding:15px 0; margin:0; width:100%; color:var(--rf); -webkit-text-fill-color:var(--rf); letter-spacing:.01em'),
  ('.side-links a::before | .side-links a::after | .side-grp::before | .side-grp::after', 'display:none'),
  ('.side-links > a | .side-grp', 'border-bottom:1px solid var(--rl); margin:0'),
  ('.side-links a[aria-current="page"]', 'color:var(--ra); -webkit-text-fill-color:var(--ra)'),
@@ -416,9 +416,9 @@ HYBRID = [
  # Kopfleiste der Startseite: am Anfang nur das Menü, Leiste mit Logo und Name fährt beim Scrollen herunter
  ('body.home-page .mast .mastnav.mastnav.mastnav.mastnav.mastnav', 'background:transparent; border-color:transparent'),
  ('body.home-page .mast', 'background:transparent'),
- ('body.home-page nav#mastnav::before', 'content:""; display:block; position:absolute; inset:0; box-sizing:border-box; z-index:-1; opacity:1; filter:none; transform:none; border-radius:0; box-shadow:none; background:var(--rb); border:0; border-bottom:1px solid var(--rl); translate:0 0; transition:translate .45s cubic-bezier(.25,.8,.35,1)'),
+ ('body.home-page nav#mastnav::before', 'content:""; display:block; position:absolute; inset:0; box-sizing:border-box; z-index:-1; opacity:1; filter:none; transform:none; border-radius:0; box-shadow:none; background:var(--rb); border:0; border-bottom:1px solid var(--rl); translate:0 0; transform-origin:50% 50%; transition:transform .65s cubic-bezier(.2,.75,.25,1),opacity .45s ease,filter .55s ease'),
  ('body.home-page #wm | body.home-page #wmk | body.home-page .mastnav .pl', 'translate:0 0; transition:translate .45s cubic-bezier(.25,.8,.35,1),visibility 0s'),
- ('body.home-page.leiste-weg nav#mastnav::before', 'translate:0 -110%'),
+ ('body.home-page.leiste-weg nav#mastnav::before', 'opacity:0; transform:scale(1.7); filter:blur(10px)'),
  ('body.home-page.name-weg #wm | body.home-page.name-weg #wmk | body.home-page.name-weg .mastnav .pl', 'translate:0 -90px; visibility:hidden; transition:translate .3s ease,visibility 0s .3s'),
  ('html.calm body.home-page nav#mastnav::before | html.calm body.home-page #wm | html.calm body.home-page #wmk', 'transition:none'),
  # Kontakt und Fuß: ein ruhiger blauer Abschluss ohne Verlauf
@@ -475,7 +475,7 @@ HYBRID = [
  # Mehr Platz um „Mein Weg“ und den Ablauf
  ('.sum.sum-about | .sum.sum-abl', 'padding-top:68px'),
  ('.sum-about .intro', 'margin-bottom:36px'),
- ('.sum.sum-abl', 'padding-bottom:56px'),
+ ('.sum.sum-abl', 'padding-bottom:84px'),
  # Ablauf-Spalte und daneben (am Handy darunter) ein paar Fragen
  ('.sum-abl .r-faq', 'margin-top:64px; min-width:0'),
  ('.sum-abl .r-faq h3', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:22px; line-height:1.3; margin:0 0 16px; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
@@ -515,9 +515,9 @@ HYBRID = [
  ('.sum-hello .h7-vals li a', 'align-items:center; justify-content:flex-start; gap:10px; padding:18px 2px 15px; height:100%; width:100%'),
  ('.sum-hello .h7-vals li a span', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:clamp(10.5px,3.3vw,14px); line-height:1.35; letter-spacing:0; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
  # Zeitstrahl: Symbole wieder als Wasserzeichen am rechten Rand, der Umdreh-Pfeil oben rechts
- ('.tl .tl-front .tl-wic | .tl .tl-front img.tl-wm', 'display:block; position:absolute; left:auto; right:12px; top:50%; bottom:auto; width:80px; height:80px; margin:0; padding:0; transform:translateY(-50%); translate:none; opacity:.12; pointer-events:none; color:var(--ra); -webkit-text-fill-color:var(--ra); z-index:0; filter:none'),
+ ('.tl .tl-front .tl-wic | .tl .tl-front img.tl-wm', 'display:block; position:absolute; left:auto; right:12px; top:auto; bottom:12px; width:72px; height:72px; margin:0; padding:0; transform:none; translate:none; opacity:.14; pointer-events:none; color:var(--ra); -webkit-text-fill-color:var(--ra); z-index:0; filter:none'),
  ('.tl .tl-front .tl-wic svg', 'display:block; width:100%; height:100%; margin:0; fill:none; stroke:currentColor; stroke-width:1.1px'),
- ('.tl .tl-front img.tl-wm', 'object-fit:contain; right:10px; opacity:.1'),
+ ('.tl .tl-front img.tl-wm', 'object-fit:contain; left:50%; right:auto; top:50%; bottom:auto; width:150px; height:150px; transform:translate(-50%,-50%); opacity:.09'),
  ('@dark .tl .tl-front img.tl-wm', 'filter:brightness(0) invert(1); opacity:.12'),
  ('.tl .tl-front > b', 'position:relative; z-index:1'),
  ('.tl .tl-turn', 'top:10px; right:10px; bottom:auto; transform:none'),
@@ -530,22 +530,17 @@ HYBRID = [
  ('.ka-flug', 'position:fixed; left:0; top:0; z-index:31; margin:0; padding:.2em 0; white-space:nowrap; font-family:Lora,Georgia,serif; font-weight:400; letter-spacing:-.01em; line-height:1.1; color:transparent; -webkit-text-fill-color:transparent; -webkit-background-clip:text; background-clip:text; pointer-events:none; transform-origin:50% 50%'),
  ('#wm | #wm .wm-in', 'font-family:Lora,Georgia,serif; font-weight:400; letter-spacing:-.01em'),
  ('body.home-page.flug-an.name-weg #wm', 'translate:0 0; visibility:hidden; transition:none'),
- ('.mast .mastnav.mastnav.mastnav.mastnav', 'background:#012265; border-color:transparent'),
- ('@dark .mast .mastnav.mastnav.mastnav.mastnav', 'background:#0a1a46'),
- ('body.home-page nav#mastnav::before', 'background:#012265; border-bottom:0'),
- ('@dark body.home-page nav#mastnav::before', 'background:#0a1a46'),
- ('body:not(.leiste-weg) .mast .mn-links > a | body:not(.leiste-weg) .mast .mn-grp > a | body:not(.leiste-weg) .mast .mn-cta | body:not(.leiste-weg) .mast .mn-cta span | body:not(.leiste-weg) .mast #wm | body:not(.leiste-weg) .mast #wm .wm-in | body:not(.leiste-weg) .mast .hb', 'color:#fff; -webkit-text-fill-color:#fff'),
- ('body:not(.leiste-weg) .mast .hb span | body:not(.leiste-weg) .mast .hb span::before | body:not(.leiste-weg) .mast .hb span::after | body:not(.leiste-weg) .mast #wmk > *', 'background-color:#fff'),
- ('body:not(.leiste-weg) .mast .hb svg', 'color:#fff; stroke:#fff'),
- ('body:not(.leiste-weg) .mast .mn-cta', 'background:transparent; border-color:#e2b64c'),
- ('body:not(.leiste-weg) .mast .mn-cta svg', 'color:#e2b64c; stroke:#e2b64c'),
- ('body:not(.leiste-weg) .mast .hb', '--head:#fff'),
- ('body:not(.leiste-weg) .mast .hb span', 'box-shadow:0 -7px 0 #fff,0 7px 0 #fff'),
- ('body:not(.leiste-weg) .mast .mastnav .mn-cta:not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k) svg | body:not(.leiste-weg) .mast .mastnav .mn-cta:not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k) svg *', 'color:#e2b64c; stroke:#e2b64c'),
- ('.ka-sand', 'position:fixed; left:0; top:56px; width:100%; height:2px; z-index:31; pointer-events:none; transform-origin:0 50%; background:linear-gradient(90deg,#b8892b,#e2b64c 55%,#f6dd9a)'),
- ('body.leiste-weg .ka-sand | body:has(#navmenu.open) .ka-sand | body:has(#navmenu.open) .ka-flug', 'display:none'),
- ('body.home-page.flug-an:not(.name-weg) #wmk > *', 'animation:ka-dreh .9s cubic-bezier(.4,0,.2,1) 1 both'),
- ('html.calm body.home-page #wmk > *', 'animation:none'),
+ ('@dark .mast .mastnav.mastnav.mastnav.mastnav', 'background:#0a1a46; border-color:transparent'),
+ ('@dark body.home-page nav#mastnav::before', 'background:#0a1a46; border-bottom:0'),
+ ('@dark body:not(.leiste-weg) .mast .mn-links > a | @dark body:not(.leiste-weg) .mast .mn-grp > a | @dark body:not(.leiste-weg) .mast .mn-cta | @dark body:not(.leiste-weg) .mast .mn-cta span | @dark body:not(.leiste-weg) .mast #wm | @dark body:not(.leiste-weg) .mast #wm .wm-in | @dark body:not(.leiste-weg) .mast .hb', 'color:#fff; -webkit-text-fill-color:#fff'),
+ ('@dark body:not(.leiste-weg) .mast .hb span | @dark body:not(.leiste-weg) .mast .hb span::before | @dark body:not(.leiste-weg) .mast .hb span::after | @dark body:not(.leiste-weg) .mast #wmk > *', 'background-color:#fff'),
+ ('@dark body:not(.leiste-weg) .mast .hb svg', 'color:#fff; stroke:#fff'),
+ ('@dark body:not(.leiste-weg) .mast .mn-cta', 'background:transparent; border-color:#e2b64c'),
+ ('@dark body:not(.leiste-weg) .mast .mn-cta svg', 'color:#e2b64c; stroke:#e2b64c'),
+ ('@dark body:not(.leiste-weg) .mast .hb', '--head:#fff'),
+ ('@dark body:not(.leiste-weg) .mast .hb span', 'box-shadow:0 -7px 0 #fff,0 7px 0 #fff'),
+ ('@dark body:not(.leiste-weg) .mast .mastnav .mn-cta:not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k) svg | @dark body:not(.leiste-weg) .mast .mastnav .mn-cta:not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k) svg *', 'color:#e2b64c; stroke:#e2b64c'),
+ ('body:has(#navmenu.open) .ka-flug', 'display:none'),
  ('.hero6 .h6-bust img.h6-img', 'filter:drop-shadow(18px 10px 14px rgba(1,14,54,.34))'),
  ('.hero6 .h6-bust img.ka-sockel', 'transform-origin:48.9% 72.9%; clip-path:polygon(-15% 72.6%,26.5% 72.6%,26.5% 76.6%,73.5% 76.6%,73.5% 72.6%,115% 72.6%,115% 115%,-15% 115%); pointer-events:none'),
  ('.hero6 .h6-bust img.h6-img-p:not(.ka-sockel)', 'clip-path:polygon(-20% -10%,120% -10%,120% 77.2%,-20% 77.2%)'),
@@ -559,6 +554,23 @@ HYBRID = [
  ('@dark .zt-pop .zt-main span:not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k)', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c'),
  ('.faq details summary | .r-faq details summary', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:15px; letter-spacing:0'),
  ('.faq details p | .r-faq details p', 'font-family:Quicksand,sans-serif; font-weight:400; letter-spacing:0'),
+ # Menü mit Logo, Linie im Menü, Leiste zoomt
+ ('.side-links a | .side-links a:hover | .side-links a[aria-current="page"]', 'transform:none; scale:none'),
+ ('.side .side-top', 'position:absolute; left:22px; right:18px; top:14px; height:0; padding:0; margin:0; display:block; z-index:3'),
+ ('.side .side-top .side-close', 'position:absolute; right:0; top:6px; transform:none'),
+ ('#navmenu.side .side-top #sidehg', 'display:block; position:absolute; left:0; top:0; width:52px; height:52px; margin:0; transform:none'),
+ ('#navmenu.side.open .side-top #sidehg', 'animation:ka-dreh 1.1s cubic-bezier(.45,0,.2,1) .2s 1 both'),
+ ('html.calm #navmenu.side.open .side-top #sidehg', 'animation:none'),
+ ('.side .side-top .side-home', 'display:block; position:absolute; left:0; top:0; width:52px; height:52px; margin:0; transform:none; z-index:4; border-radius:50%'),
+ ('.mast .mn-links > a | .mast .mn-grp > a | .mast .mn-cta | .mast .hb span | .mast #wmk > *', 'transition:color .4s ease,background-color .4s ease,box-shadow .4s ease,border-color .4s ease,-webkit-text-fill-color .4s ease'),
+ # Logo zoomt mit der Leiste heran; Zeichen in der Zeitleiste unten rechts, im letzten Feld mittig hinter dem Text
+ ('body.home-page #wmk | body.home-page .mastnav .pl', 'transition:opacity .45s ease,visibility 0s'),
+ ('body.home-page.name-weg #wmk | body.home-page.name-weg .mastnav .pl', 'translate:0 0; opacity:0; transition:opacity .2s ease,visibility 0s .2s'),
+ ('body.home-page #wmk > *', 'transition:scale .65s cubic-bezier(.2,.75,.25,1)'),
+ ('body.home-page.name-weg #wmk > *', 'scale:1.6'),
+ ('html.calm body.home-page #wmk > *', 'transition:none'),
+ # Knöpfe der Startkarte etwas größer
+ ('.hero6 .h6-copy a.btn', 'font-size:clamp(13.5px,3.9vw,16px); padding-top:11px; padding-bottom:11px'),
 ]
 HYBRID_KARTE_HOCH = [
  ('.sum-hello figure.h7-portrait', 'margin:32px 0 68px'),
@@ -580,7 +592,7 @@ HYBRID_KARTE_QUER = [
  ('.sum.sum-lei', 'padding-top:104px'),
  ('.sum.sum-about | .sum.sum-abl', 'padding-top:104px'),
  ('.sum-about .intro', 'margin-bottom:48px'),
- ('.sum.sum-abl', 'padding-bottom:80px'),
+ ('.sum.sum-abl', 'padding-bottom:116px'),
  ('.view-home .divwrap', 'margin-top:52px'),
  ('.view-home .hello-eb', 'margin-top:80px'), ('.view-home .hello-eb + .sum-hello', 'padding-top:28px'),
  ('#ueber-mich .st-block', 'padding:16px 18px 18px; margin-left:14px'),
@@ -604,10 +616,10 @@ HYBRID_ZWEI = [
  # die Überschrift liegt mittig auf dem Sand der oberen Kugel, „Gut zu wissen“ gleich groß auf derselben Höhe
  ('.sum-abl > .wrap > .intro', 'display:contents'),
  ('.sum-abl > .wrap > .intro > .eyebrow', 'grid-column:1 / -1; grid-row:1'),
- ('.sum-abl > .wrap > .intro > h2', 'grid-column:1; grid-row:2; justify-self:center; align-self:start; margin:80px 0 0; position:relative; z-index:3; text-align:center; white-space:nowrap; text-shadow:0 0 4px var(--rb),0 0 12px var(--rb),0 0 22px var(--rb)'),
- ('.sum-abl .sand-weg', 'grid-column:1; grid-row:2; margin-left:0; margin-right:0; margin-top:180px; width:auto'),
+ ('.sum-abl > .wrap > .intro > h2', 'grid-column:1; grid-row:2; justify-self:center; align-self:start; margin:40px 0 0; position:relative; z-index:3; text-align:center; white-space:nowrap; text-shadow:0 0 4px var(--rb),0 0 12px var(--rb),0 0 22px var(--rb)'),
+ ('.sum-abl .sand-weg', 'grid-column:1; grid-row:2; margin-left:0; margin-right:0; margin-top:140px; width:auto'),
  ('.sum-abl .r-faq', 'grid-column:2; grid-row:2; align-self:start; margin-top:0'),
- ('.sum-abl .r-faq h3', 'margin:80px 0 24px; font-size:26px; font-weight:500; line-height:1.28'),
+ ('.sum-abl .r-faq h3', 'margin:40px 0 24px; font-size:26px; font-weight:500; line-height:1.28'),
  ('.sum-abl .r-faq-mehr', 'text-align:left'),
 ]
 HYBRID_TABLET = [
@@ -717,9 +729,12 @@ if(lon)items.push(lon);
 })();
 """
 
+HYBRID_TL_LOGO = [
+ ('.tl .tl-front img.tl-wm', 'left:calc(50% + 39px)'),
+]
 HYBRID_QUER = [
  ('.sum-lei .lei-sum > p', 'max-width:31ch; margin-left:auto; margin-right:auto; font-size:16.5px; line-height:2.05; text-wrap:balance'),
- ('.hero6 .h6-card', 'grid-template-columns:minmax(0,4fr) minmax(0,5fr)'),
+ ('.hero6 .h6-card', 'grid-template-columns:minmax(0,7fr) minmax(0,10fr)'),
  ('.hero6 .h6-copy', 'padding-left:12px; padding-right:16px'),
 ]
 HYBRID_SOCKEL = [
@@ -730,6 +745,9 @@ HYBRID_SOCKEL = [
  # auf dem hellen Holz auch dunkel grün, wie am Handy
  ('.view-home > ul.ka-trust li svg | .view-home > ul.ka-trust li svg *:not(.chkw)', 'color:#004d17; stroke:#004d17'),
  ('.view-home > ul.ka-trust li svg .fl', 'fill:#004d17'),
+]
+HYBRID_RUND = [
+ ('#navmenu.side .seg button | #navmenu.side .seg a', 'box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; min-width:34px; padding:0; border-radius:50%; flex:none'),
 ]
 HYBRID_JS = r"""
 /* Sockel vergrößern: eine Kopie des Bildes zeigt nur das Holz (ohne die Büste) und ist etwas größer gezogen */
@@ -752,11 +770,9 @@ HYBRID_JS = r"""
   if(!h||!w||!m)return;
   var ruhig=document.documentElement.classList.contains('calm')||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches);
   var f=document.createElement('span');f.className='ka-flug';f.setAttribute('aria-hidden','true');f.textContent=h.textContent.trim();b.appendChild(f);
-  var s=document.createElement('i');s.className='ka-sand';s.setAttribute('aria-hidden','true');m.appendChild(s);
   function mass(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect()}
   window.kaFlug=function(){
-    var y=window.pageYOffset||0,max=document.documentElement.scrollHeight-window.innerHeight;
-    s.style.transform='scaleX('+(max>0?Math.max(0,Math.min(1,y/max)):0).toFixed(4)+')';
+    var y=window.pageYOffset||0;
     if(ruhig||!b.classList.contains('home-page')||h.offsetParent===null){f.style.display='none';h.style.visibility='';b.classList.remove('flug-an');return false}
     b.classList.add('flug-an');h.style.visibility='hidden';
     var r=mass(h),d=mass(w.querySelector('.wm-in')||w);
@@ -768,7 +784,7 @@ HYBRID_JS = r"""
     var hx=r.left+r.width/2,cx=hx+(d.left+d.width/2-hx)*e,cy=Math.max(zy,hy),k=1+(d.width/r.width-1)*e;
     f.style.display='';f.style.fontSize=getComputedStyle(h).fontSize;
     f.style.transform='translate('+(cx-f.offsetWidth/2).toFixed(1)+'px,'+(cy-f.offsetHeight/2).toFixed(1)+'px) scale('+k.toFixed(4)+')';
-    var kante=b.classList.contains('leiste-weg')?0:57,n=(kante-(cy-f.offsetHeight*k/2))/k;
+    var kante=b.classList.contains('leiste-weg')||document.documentElement.getAttribute('data-theme')!=='dark'?0:57,n=(kante-(cy-f.offsetHeight*k/2))/k;
     f.style.backgroundImage='linear-gradient(180deg,#fff '+n.toFixed(1)+'px,#012265 '+n.toFixed(1)+'px)';
     /* unterwegs ein heller Schein, damit der Name auch über der Büste lesbar bleibt */
     f.style.filter=p>.03&&n<=0?'drop-shadow(0 0 5px #fff) drop-shadow(0 0 12px rgba(255,255,255,.9))':'none';
@@ -809,14 +825,13 @@ HYBRID_JS = r"""
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(legen);
   legen();setTimeout(legen,600);
 })();
-/* Querformat: Praxisname füllt die Textspalte, die Unterzeile ist gleich breit und größer als zuvor */
+/* Praxisname füllt die Textspalte, die Unterzeile ist gleich breit (Handy, Tablet, Computer) */
 (function(){
-  var mq=window.matchMedia('(min-width:701px) and (orientation:landscape)');
   function breite(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width}
   function gross(){
     var b=document.querySelector('.hero6 .h6-brand'),t=document.querySelector('.hero6 .h6-tag');
-    if(!b||!t||!mq.matches||b.offsetParent===null)return;
-    var cp=b.closest('.h6-copy'),cs=getComputedStyle(cp),av=cp.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    if(!b||!t||b.offsetParent===null)return;
+    var cp=b.closest('.h6-copy'),cs=getComputedStyle(cp),karte=b.closest('.h6-card'),av=cs.display==='contents'?karte.clientWidth-36:cp.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
     var sp=function(el,p,v){el.style.setProperty(p,v,'important')};
     var w=breite(b),f0=parseFloat(getComputedStyle(b).fontSize);if(!w||!av)return;
     sp(b,'font-size',Math.min(64,f0*av*.97/w).toFixed(2)+'px');
@@ -824,7 +839,7 @@ HYBRID_JS = r"""
     sp(t,'width','auto');sp(t,'margin-left','auto');sp(t,'margin-right','auto');sp(t,'padding-left','.18em');sp(t,'padding-right','0');sp(t,'letter-spacing','.18em');sp(t,'font-size','16px');
     var tw=breite(t)-16*.18;if(tw>0)sp(t,'font-size',(16*ziel/tw).toFixed(2)+'px');
   }
-  window.addEventListener('ka-fit',gross);gross();
+  window.addEventListener('ka-fit',gross);window.addEventListener('resize',function(){setTimeout(gross,80)});gross();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(gross);
 })();
 (function(){
@@ -847,7 +862,7 @@ if __name__ == '__main__':
     h = open(sys.argv[1], encoding='utf8').read()
     hyb = len(sys.argv) > 3 and sys.argv[3] == 'hybrid'
     f = ohne if hyb else list
-    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_SOCKEL, '(min-width:701px)')] if hyb else [])])
+    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')] if hyb else [])])
     if hyb:
         # Kontaktformular: der letzte Satz steht hinter einem i neben dem Senden-Knopf
         m = re.search(r'<p class="full form-srv">(.*?)</p>', h, re.S)
