@@ -554,6 +554,7 @@ HYBRID_KARTE_QUER = [
 ]
 # Querformat (auch Tablet und Computer): Begrüßung und „Meine Werte“ linksbündig
 HYBRID_LINKS = [
+ ('.sum-abl .r-faq > h3', 'font-size:26px; font-weight:500; line-height:1.28'),
  ('.sum-hello .h7-name | .sum-hello .h7-sub | .sum-hello .h7-text', 'text-align:left; margin-left:0; margin-right:0'),
  ('.sum-hello .h7-vals', 'margin-left:0; margin-right:0'),
  ('.sum-hello .h7-vals li a', 'align-items:flex-start; text-align:left; padding-left:14px'),
@@ -563,9 +564,13 @@ HYBRID_LINKS = [
 # ab 820px: Ablauf links, Fragen rechts
 HYBRID_ZWEI = [
  ('.sum-abl > .wrap', 'display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:56px; align-items:start'),
- ('.sum-abl > .wrap > .intro', 'grid-column:1 / -1'),
- ('.sum-abl .sand-weg', 'grid-column:1; margin-left:0; margin-right:0; width:auto'),
- ('.sum-abl .r-faq', 'grid-column:2; margin-top:0'),
+ # die Überschrift liegt mittig auf dem Sand der oberen Kugel, „Gut zu wissen“ gleich groß auf derselben Höhe
+ ('.sum-abl > .wrap > .intro', 'display:contents'),
+ ('.sum-abl > .wrap > .intro > .eyebrow', 'grid-column:1 / -1; grid-row:1'),
+ ('.sum-abl > .wrap > .intro > h2', 'grid-column:1; grid-row:2; justify-self:center; align-self:start; margin:96px 0 0; position:relative; z-index:3; text-align:center; white-space:nowrap; text-shadow:0 0 4px var(--rb),0 0 12px var(--rb),0 0 22px var(--rb)'),
+ ('.sum-abl .sand-weg', 'grid-column:1; grid-row:2; margin-left:0; margin-right:0; margin-top:180px; width:auto'),
+ ('.sum-abl .r-faq', 'grid-column:2; grid-row:2; align-self:start; margin-top:0'),
+ ('.sum-abl .r-faq h3', 'margin:96px 0 24px; font-size:26px; font-weight:500; line-height:1.28'),
  ('.sum-abl .r-faq-mehr', 'text-align:left'),
 ]
 HYBRID_TABLET = [
@@ -598,6 +603,7 @@ HYBRID_PHONE = [
  ('.vrow:last-child', 'border-bottom:0'),
 ]
 HYBRID_DESK = [
+ ('.sum-abl .r-faq h3.r-faq-h | .sum-abl .r-faq > h3', 'font-size:32px'),
  ('.sum-hello .h7-phil-h a.eyebrow.phil-pill', 'font-size:32px'),
  ('.div.contact-div', 'max-width:640px; justify-self:start'),
  ('.lei-sum.lei-sum', 'padding:26px 32px'),
