@@ -535,11 +535,8 @@ HYBRID = [
  ('@dark body:not(.leiste-weg) .mast .mn-links > a | @dark body:not(.leiste-weg) .mast .mn-grp > a | @dark body:not(.leiste-weg) .mast .mn-cta | @dark body:not(.leiste-weg) .mast .mn-cta span | @dark body:not(.leiste-weg) .mast #wm | @dark body:not(.leiste-weg) .mast #wm .wm-in | @dark body:not(.leiste-weg) .mast .hb', 'color:#fff; -webkit-text-fill-color:#fff'),
  ('@dark body:not(.leiste-weg) .mast .hb span | @dark body:not(.leiste-weg) .mast .hb span::before | @dark body:not(.leiste-weg) .mast .hb span::after | @dark body:not(.leiste-weg) .mast #wmk > *', 'background-color:#fff'),
  ('@dark body:not(.leiste-weg) .mast .hb svg', 'color:#fff; stroke:#fff'),
- ('@dark body:not(.leiste-weg) .mast .mn-cta', 'background:transparent; border-color:#e2b64c'),
- ('@dark body:not(.leiste-weg) .mast .mn-cta svg', 'color:#e2b64c; stroke:#e2b64c'),
  ('@dark body:not(.leiste-weg) .mast .hb', '--head:#fff'),
  ('@dark body:not(.leiste-weg) .mast .hb span', 'box-shadow:0 -7px 0 #fff,0 7px 0 #fff'),
- ('@dark body:not(.leiste-weg) .mast .mastnav .mn-cta:not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k) svg | @dark body:not(.leiste-weg) .mast .mastnav .mn-cta:not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k) svg *', 'color:#e2b64c; stroke:#e2b64c'),
  ('body:has(#navmenu.open) .ka-flug', 'display:none'),
  ('.hero6 .h6-bust img.h6-img', 'filter:drop-shadow(18px 10px 14px rgba(1,14,54,.34))'),
  ('.hero6 .h6-bust img.ka-sockel', 'transform-origin:48.9% 72.9%; clip-path:polygon(-15% 72.6%,26.5% 72.6%,26.5% 76.6%,73.5% 76.6%,73.5% 72.6%,115% 72.6%,115% 115%,-15% 115%); pointer-events:none'),
@@ -681,6 +678,46 @@ def ohne(rules):
     return [x for x in rules if not any(t.strip() in NUR_REDUZIERT or any(t.strip().startswith(n + e) for n in NUR_REDUZIERT for e in (' ', '::')) for t in x[0].split('|'))]
 
 
+# Regel für alle Knöpfe: durchsichtig mit dunkelblauem Rahmen, Schrift und Symbol (auf dunklem Grund weiß);
+# nur Terminanfragen sind gefüllt. Die Symbole füllen sich beim Scrollen.
+def knopf(art, rest='', dunkel=False):
+    b = '.kn' * 6 + '.kn-' + art
+    wege = [b, '#contact-form ' + b, '#wa-float' + b]
+    if dunkel:
+        return ' | '.join(['@dark ' + w + rest for w in wege] + [w + '.kn-d' + rest for w in wege])
+    return ' | '.join(w + rest for w in wege)
+
+
+def symbol(art, tief=''):
+    return ' | '.join(knopf(art, ' svg .kabf.kabf.kabf' + tief, d) for d in (False, True))
+
+
+HYBRID_KNOPF = [
+ (knopf('o'), 'background:transparent; background-image:none; border:1px solid #012265; box-shadow:none; color:#012265; -webkit-text-fill-color:#012265'),
+ (knopf('o', ' *'), 'background:transparent; background-image:none; box-shadow:none; color:#012265; -webkit-text-fill-color:#012265'),
+ (knopf('o', ' svg') + ' | ' + knopf('o', ' svg *'), 'color:#012265; stroke:#012265'),
+ (knopf('o', dunkel=True), 'border-color:#fff; color:#fff; -webkit-text-fill-color:#fff'),
+ (knopf('o', ' *', True), 'color:#fff; -webkit-text-fill-color:#fff'),
+ (knopf('o', ' svg', True) + ' | ' + knopf('o', ' svg *', True), 'color:#fff; stroke:#fff'),
+ (knopf('t'), 'background:#012265; background-image:none; border:1px solid #012265; box-shadow:none; color:#fff; -webkit-text-fill-color:#fff'),
+ (knopf('t', ' *'), 'background:transparent; color:#fff; -webkit-text-fill-color:#fff'),
+ (knopf('t', ' svg') + ' | ' + knopf('t', ' svg *'), 'color:#fff; stroke:#fff'),
+ (knopf('t', dunkel=True), 'background:#fff; border-color:#fff; color:#012265; -webkit-text-fill-color:#012265'),
+ (knopf('t', ' *', True), 'color:#012265; -webkit-text-fill-color:#012265'),
+ (knopf('t', ' svg', True) + ' | ' + knopf('t', ' svg *', True), 'color:#012265; stroke:#012265'),
+ # Startkarte und Antwortleiste im Chat sind auch im dunklen Modus hell
+ ('@dark ' + '.kn' * 6 + '.kn-o.kn-h', 'border-color:#012265; color:#012265; -webkit-text-fill-color:#012265'),
+ ('@dark ' + '.kn' * 6 + '.kn-o.kn-h *', 'color:#012265; -webkit-text-fill-color:#012265'),
+ ('@dark ' + '.kn' * 6 + '.kn-o.kn-h svg | @dark ' + '.kn' * 6 + '.kn-o.kn-h svg *', 'color:#012265; stroke:#012265'),
+ # der schwebende WhatsApp-Knopf liegt über Inhalten und braucht einen leicht deckenden Grund
+ ('#wa-float' + '.kn' * 6 + '.kn-o', 'background:rgba(245,248,253,.88); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px)'),
+ ('@dark #wa-float' + '.kn' * 6 + '.kn-o', 'background:rgba(10,26,70,.86)'),
+ (symbol('o') + ' | ' + symbol('t'), 'fill:currentColor; fill-opacity:.55; stroke:none; opacity:1; visibility:visible; transition:none; clip-path:inset(0 0 calc(100% - var(--kab,0) * 1%) 0)'),
+ (symbol('o', ' *') + ' | ' + symbol('t', ' *'), 'fill:currentColor; stroke:none'),
+ (knopf('o', ' svg path.chkw') + ' | ' + knopf('t', ' svg path.chkw'), 'display:none'),
+ ('html.calm ' + '.kn' * 6 + ' svg .kabf.kabf.kabf', 'clip-path:none'),
+]
+
 JS = r"""
 (function(){
   var NS='http://www.w3.org/2000/svg';
@@ -759,6 +796,46 @@ HYBRID_RUND = [
  ('#navmenu.side .seg button | #navmenu.side .seg a', 'box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; min-width:34px; padding:0; border-radius:50%; flex:none'),
 ]
 HYBRID_JS = r"""
+/* Alle Knöpfe einheitlich: Umriss, nur Terminanfragen gefüllt; die Symbole füllen sich beim Scrollen */
+(function(){
+  var T='.mn-cta,#chat-book,.cbtn,#contact-form button.btn',
+      S=T+',.hero6 .h6-copy a.btn,.sum-lei a.lei-btn,.r-faq-mehr a,.sum-kon a.btn,.kon-page-btns a.btn,.check a.ck-btn,.cchip,#wa-float,.tinfo-btn';
+  var NS='http://www.w3.org/2000/svg',tick=false;
+  function fuellung(s){
+    s.setAttribute('data-kab','1');
+    var fl=s.querySelector('path.fl');if(fl){fl.classList.add('kabf');return}
+    var g=document.createElementNS(NS,'g');g.setAttribute('class','kabf');
+    [].slice.call(s.children).forEach(function(c){var n=c.cloneNode(true);n.removeAttribute('class');g.appendChild(n)});
+    s.insertBefore(g,s.firstChild);
+  }
+  function lauf(){
+    tick=false;
+    [].forEach.call(document.querySelectorAll(S),function(e){
+      if(e.classList.contains('kafix-footbtn'))return;
+      if(!e.classList.contains('kn-o')&&!e.classList.contains('kn-t')){
+        e.classList.add('kn',e.matches(T)||/Termin\s*anfrag/i.test(e.textContent)?'kn-t':'kn-o');
+        if(e.closest('.sum-kon'))e.classList.add('kn-d');
+        if(e.closest('.hero6,.chat-chips'))e.classList.add('kn-h');
+      }
+      var s=e.querySelector('svg');if(!s)return;
+      if(!s.getAttribute('data-kab'))fuellung(s);
+      if(!e.getClientRects().length)return;
+      var vh=window.innerHeight,y=window.pageYOffset||0,p;
+      if(e.id==='wa-float'||e.classList.contains('mn-cta'))p=y/220;
+      else{
+        var oben=e.getBoundingClientRect().top+y,a=Math.max(0,oben-vh*.82),
+            z=Math.min(a+220,Math.max(a+60,oben-110),Math.max(document.documentElement.scrollHeight-vh,a+1));
+        p=(y-a)/(z-a);
+      }
+      p=String(Math.round(Math.max(0,Math.min(1,p))*100));
+      if(s.style.getPropertyValue('--kab')!==p)s.style.setProperty('--kab',p);
+    });
+  }
+  function bald(){if(!tick){tick=true;requestAnimationFrame(lauf)}}
+  window.addEventListener('scroll',bald,{passive:true});window.addEventListener('resize',bald);window.addEventListener('hashchange',function(){setTimeout(bald,80)});
+  new MutationObserver(bald).observe(document.body,{childList:true,subtree:true});
+  lauf();setTimeout(bald,500);
+})();
 /* Sockel vergrößern: eine Kopie des Bildes zeigt nur das Holz (ohne die Büste) und ist etwas größer gezogen */
 (function(){
   var img=document.querySelector('.h6-bust .h6-img-p');
@@ -882,7 +959,7 @@ if __name__ == '__main__':
         assert alt in h, 'Porträt nicht in der Vorschau gefunden'
         h = h.replace(alt, neu)
     f = ohne if hyb else list
-    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')] if hyb else [])])
+    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_KNOPF), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')] if hyb else [])])
     if hyb:
         # Kontaktformular: der letzte Satz steht hinter einem i neben dem Senden-Knopf
         m = re.search(r'<p class="full form-srv">(.*?)</p>', h, re.S)
