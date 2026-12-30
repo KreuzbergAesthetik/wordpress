@@ -1,9 +1,7 @@
-# Entwurf „reduziert“ (nur für eine eigene Vorschau, nicht Teil des Themes).
-# Aufruf: python3 entwurf_reduziert.py <Vorschau.html> <Ziel.html> [hybrid]
-# hybrid = Porträt, Sanduhr, gefüllte Symbole und Kontaktblock wie bisher, Karten flach mit feinem Rand,
-#          Startkarte in beiden Modi gleich (Büste auf Dunkelblau, Titel auf Weiß), alles andere reduziert.
-# Hängt einen Stil- und einen Skriptblock an die fertige Vorschau an, das Theme bleibt unberührt.
-import base64, os, re, sys
+# Erzeugt hybrid.css und hybrid.js im Theme (ab Version 279): die reduzierte, flache Gestaltung über style.css.
+# Hier ändern, dann: python3 uebergabe/hybrid_bauen.py
+# (Die erste Fassung mit Vorschau-Umbauten steht im Git-Verlauf als uebergabe/entwurf_reduziert.py.)
+import os
 
 K = ':not(' + '#k' * 24 + ')'
 H = 'html' + K * 11 + ':not(' + '.k' * 30 + ')'
@@ -825,7 +823,7 @@ if(lon)items.push(lon);
   /* feste Reihenfolge, unabhängig davon, wie die Karten am Computer umsortiert werden */
   var ORD=['grp-wave','grp-face','grp-leaf','grp-pakete'];
   items.sort(function(a,b){function n(x){var i=ORD.indexOf(x.id);return i<0?9:i}return n(a)-n(b)});
-  var bar=document.createElement('div'),btns=[],cur=0;bar.className='r-tabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Behandlungen');
+  var bar=document.createElement('div'),btns=[],cur=0;bar.className='r-tabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label',{en:'Treatments',es:'Tratamientos'}[(document.documentElement.lang||'').slice(0,2)]||'Behandlungen');
   /* Hybrid im Hochformat: die letzten zwei sind keine Reiter. Pakete ist eine Zeile zum Aufklappen
      unten in der Karte, Longevity eine eigene Karte darunter */
   var hyb=!!(lon&&lon.classList.contains('r-hyb')),mq=window.matchMedia('(min-width:701px), (orientation:landscape)'),pak=hyb?document.getElementById('grp-pakete'):null,zk=null;
@@ -905,7 +903,7 @@ HYBRID_JS = r"""
     [].forEach.call(document.querySelectorAll(S),function(e){
       if(e.classList.contains('kafix-footbtn'))return;
       if(!e.classList.contains('kn-o')&&!e.classList.contains('kn-t')){
-        e.classList.add('kn',e.matches(T)||/Termin\s*anfrag/i.test(e.textContent)?'kn-t':'kn-o');
+        e.classList.add('kn',e.matches(T)||/Termin\s*anfrag|request an appointment|appointment request|(pedir|solicitar) cita|solicitud de cita/i.test(e.textContent)?'kn-t':'kn-o');
         if(e.closest('.sum-kon'))e.classList.add('kn-d');
         if(e.closest('.hero6,.chat-chips'))e.classList.add('kn-h');
       }
@@ -1042,9 +1040,6 @@ HYBRID_JS = r"""
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(gross);
 })();
 (function(){
-  /* Info: Beschriftung „Muskelatlas“ steht oben, der Hinweissatz steht nur noch hinter dem i im Atlas */
-  var inf=document.querySelector('.info-intro .intro');
-  if(inf){var ey=inf.querySelector('.eyebrow'),tx=inf.querySelector('p:not(.eyebrow)');if(ey)ey.textContent='Muskelatlas';if(tx)tx.textContent=tx.textContent.replace(/\s*Das ist reine Information und keine Behandlungsempfehlung\./,'')}
   /* Zeitstrahl: je Symbol eine Füllfläche, sichtbar, sobald die Linie das Symbol erreicht */
   var fl=['M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5v-4.500L12 14z','M3 12l18-8-7 17-3-7z','M8 3h4l1 6H7zM16 9a4 4 0 0 1 0 8z','M11 4c-3.200.4-5 3.200-5 6.700 0 4.500 2.600 8.300 6 9.800 3.400-1.500 6-5.300 6-7.200V9z'];
   [].forEach.call(document.querySelectorAll('#tl .node .nf svg'),function(v,i){if(!fl[i])return;var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',fl[i]);p.setAttribute('class','r-fuell');v.insertBefore(p,v.firstChild)});
@@ -1058,63 +1053,10 @@ HYBRID_JS = r"""
 """
 
 if __name__ == '__main__':
-    h = open(sys.argv[1], encoding='utf8').read()
-    hyb = len(sys.argv) > 3 and sys.argv[3] == 'hybrid'
-    if hyb:  # Porträt in natürlicheren Farben (siehe portrait_korrektur.py); das Theme behält das Original
-        wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        alt, neu = (base64.b64encode(open(os.path.join(wurzel, p), 'rb').read()).decode()
-                    for p in ('assets/portrait-hero-2026.webp', 'uebergabe/portrait-natuerlich.webp'))
-        assert alt in h, 'Porträt nicht in der Vorschau gefunden'
-        h = h.replace(alt, neu)
-    f = ohne if hyb else list
-    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')] if hyb else [])])
-    if hyb:
-        # Kontaktformular: der letzte Satz steht hinter einem i neben dem Senden-Knopf
-        m = re.search(r'<p class="full form-srv">(.*?)</p>', h, re.S)
-        if m:
-            h = h[:m.start()] + h[m.end():]
-            i = '<button type="button" class="tinfo-btn" aria-expanded="false" aria-label="Hinweis zur Übermittlung">i</button><template class="tinfo-tpl"><div class="tinfo-in"><p class="tinfo-what">' + m.group(1) + '</p></div></template>'
-            h, n = re.subn(r'(<button class="btn deep" type="submit">.*?</button>)', lambda k: k.group(1) + i, h, count=1, flags=re.S)
-            assert n == 1, 'Senden-Knopf nicht gefunden'
-    if hyb:
-        # Behandlungen: im Hochformat bekommt Longevity eine eigene Karte, Pakete eine Zeile (siehe JS)
-        h, n = re.subn(r'class="(lon-box lon-services[^"]*)"', r'class="\1 r-hyb"', h, count=1)
-        assert n == 1, 'Longevity nicht gefunden'
-    if hyb:
-        # Startseite: statt des Sanduhr-Trenners vor „Hallo“ die Abschnittsmarke „Über mich“
-        h, n = re.subn(r'<div class="wrap divwrap h6-after"[^>]*><div class="div"><span class="hgi"></span></div></div>', '<div class="wrap hello-eb"><p class="eyebrow"><a class="eyebrow-link" href="#ueber-mich">Über mich</a></p></div>', h, count=1)
-        assert n == 1, 'Trenner vor Hallo nicht gefunden'
-    if hyb:
-        # Schilder an der Büste: oben die Kategorie (Neuromodulator, Filler …), darunter die Stelle
-        h, n = re.subn(r'(<a class="zt-main" [^>]*>)\s*<small>([^<]*)</small>\s*<b>([^<]*)</b>', r'\1<small class="zt-kat">\3</small><b>\2</b>', h)
-        assert n >= 5, 'Schilder an der Büste nicht gefunden'
-    if hyb:
-        # Fragezeichen und Klemmbrett füllen sich beim Scrollen wie die anderen Frage-Symbole
-        frage = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'
-        brett = 'M7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1'
-        for alt, umriss, flaeche, innen in (
-                (frage + 'M9.6 9.2a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.2 1-1.2 1.8M12 17h.01', frage, frage, 'M9.6 9.2a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.2 1-1.2 1.8M12 17h.01'),
-                ('M9 4h6v3H9z' + brett + 'M9 14l2 2 4-4', 'M9 4h6v3H9z' + brett, brett + 'z', 'M9 14l2 2 4-4')):
-            muster = r'<svg class="ico"([^>]*)><path d="' + re.escape(alt) + r'"\s*(?:/>|></path>)</svg>'
-            neu = ('<svg class="ico fillable"\\1><path d="%s"/><path class="fl" d="%s"/><path class="chk" d="%s"/><path class="chkw" d="%s"/></svg>') % (umriss, flaeche, innen, innen)
-            zahl = [0]
-            def fuellen(k, muster=muster, neu=neu):
-                t, x = re.subn(muster, neu, k.group(0))
-                zahl[0] += x
-                return t
-            h = re.sub(r'<summary[^>]*>.*?</summary>', fuellen, h, flags=re.S)  # nur in der Fragenliste, nicht im Menü
-            n = zahl[0]
-            assert n >= 1, 'Frage-Symbol nicht gefunden: ' + alt[:20]
-    if hyb:
-        # Startseite: neben dem Ablauf ein paar Fragen aus der Ablaufseite, mit dem Verweis auf alle
-        wahl = ('Wie bekomme ich einen Termin?', 'Was passiert im Erstgespräch?', 'Wird direkt behandelt?', 'Übernimmt die Krankenkasse die Kosten?')
-        fragen = [d for d in re.findall(r'<details name="ka-faq"[^>]*>.*?</details>', h, re.S) if any('class="faq-q">' + q + '<' in d for q in wahl)]
-        assert len(fragen) == len(wahl), 'Fragen nicht gefunden'
-        kurz = ''.join(re.sub(r'<details name="ka-faq"[^>]*>', '<details name="ka-faq-start">', d) for d in fragen)
-        block = '\n    <div class="r-faq"><h3>Gut zu wissen</h3><div class="faq">' + kurz + '</div><p class="r-faq-mehr"><a href="#ablauf#fragen">Alle Fragen ansehen</a></p></div>'
-        m = re.search(r'<section class="sum sum-abl".*?</ol>\s*</div>', h, re.S)
-        assert m, 'Ablauf auf der Startseite nicht gefunden'
-        h = h[:m.end()] + block + h[m.end():]
-    # Stile gleich hinter die des Themes, also vor script.js: es misst die Kopfleiste schon beim Laden
-    kopf, rest = h.split('</style>', 1)
-    open(sys.argv[2], 'w', encoding='utf8').write(kopf + '</style>\n<style id="ka-reduziert">\n' + style + '\n</style>' + rest + '\n<script>' + JS + (HYBRID_JS if hyb else '') + '</script>\n')
+    wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')])
+    kopf = '/* Erzeugt von uebergabe/hybrid_bauen.py. Dort ändern, nicht hier. */\n'
+    for name, inhalt in (('hybrid.css', style), ('hybrid.js', JS + HYBRID_JS)):
+        with open(os.path.join(wurzel, name), 'w', encoding='utf8') as aus:
+            aus.write(kopf + inhalt.strip() + '\n')
+    print('hybrid.css und hybrid.js geschrieben')

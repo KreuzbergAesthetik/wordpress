@@ -6,8 +6,8 @@ bleibt unberührt. Aufruf aus dem Projektordner: python3 uebergabe/portrait_korr
 import cv2
 import numpy as np
 
-QUELLE = 'assets/portrait-hero-2026.webp'
-ZIEL = 'uebergabe/portrait-natuerlich.webp'
+QUELLE = 'uebergabe/portrait-original.webp'
+ZIEL = 'assets/portrait-hero-natuerlich.webp'
 
 
 def ellipse(maske, mitte, achsen, wert):

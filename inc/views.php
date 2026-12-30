@@ -235,7 +235,7 @@ function ka_zone_plate() {
         <div class="zt-item zt-<?php echo esc_attr( $t['p'][0] ); ?>" style="--x:<?php echo esc_attr( $t['p'][1] * 100 ); ?>%;--y:<?php echo esc_attr( $t['p'][2] * 100 ); ?>%">
           <button type="button" class="zt-dot" aria-expanded="false" aria-label="<?php echo esc_attr( $t['zone'] ); ?>"></button>
           <div class="zt-pop">
-            <a class="zt-main" href="<?php echo esc_url( ka_url( 'leistungen' ) . ( $t['grp'] ? '#grp-' . $t['grp'] : '' ) ); ?>"><small><?php echo esc_html( $t['zone'] ); ?></small><b><?php echo esc_html( $t['treat'] ); ?></b><span><?php echo esc_html( $t['price'] ); ?></span></a>
+            <a class="zt-main" href="<?php echo esc_url( ka_url( 'leistungen' ) . ( $t['grp'] ? '#grp-' . $t['grp'] : '' ) ); ?>"><small class="zt-kat"><?php echo esc_html( $t['treat'] ); ?></small><b><?php echo esc_html( $t['zone'] ); ?></b><span><?php echo esc_html( $t['price'] ); ?></span></a>
           </div>
         </div>
         <?php endforeach; ?>
@@ -287,7 +287,7 @@ function ka_view_home() {
 <ul class="ka-trust">
   <?php foreach ( array( 'Approbierter Arzt seit 2018', 'Hintergrund Pathologie', 'Abrechnung nach GOÄ, Preis vorab' ) as $tr ) : ?><li><?php echo ka_icon( 'shield' ); ?><?php echo esc_html( ka_t( $tr ) ); ?></li><?php endforeach; ?>
 </ul>
-<div class="wrap divwrap h6-after" aria-hidden="true"><div class="div"><span class="hgi"></span></div></div>
+<div class="wrap hello-eb"><p class="eyebrow"><a class="eyebrow-link" href="<?php echo esc_url( ka_url( 'ueber-mich' ) ); ?>"><?php echo ka( 'about_eyebrow' ); ?></a></p></div>
 <section class="sum-hello" aria-labelledby="hello-h">
   <div class="h7">
     <div class="h7-copy">
@@ -304,7 +304,7 @@ function ka_view_home() {
       </div>
     </div>
     <figure class="h7-portrait">
-      <img class="h7-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/portrait-hero-2026.webp' ) ); ?>" width="2652" height="3750" alt="<?php echo esc_attr( ka_raw( 'portrait_alt' ) ); ?>" loading="lazy">
+      <img class="h7-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/portrait-hero-natuerlich.webp' ) ); ?>" width="2652" height="3750" alt="<?php echo esc_attr( ka_raw( 'portrait_alt' ) ); ?>" loading="lazy">
     </figure>
   </div>
 </section>
@@ -406,6 +406,7 @@ function ka_view_home() {
       <?php endforeach; ?>
     </ol>
     </div>
+    <?php ka_home_faq(); ?>
   </div>
 </section>
 
@@ -470,7 +471,7 @@ function ka_station_icon( $i, $n ) {
 
 function ka_view_about() {
 	// Über mich: dasselbe Porträt mit Hemd wie im Startbereich
-	$portrait = get_theme_file_uri( 'assets/portrait-hero-2026.webp' );
+	$portrait = get_theme_file_uri( 'assets/portrait-hero-natuerlich.webp' );
 	?>
 <section id="ueber-mich" class="sub-sec">
   <div class="wrap about">
@@ -592,7 +593,7 @@ function ka_view_services() {
       </div>
       <?php if ( $lon_grp ) : ?>
       <div class="div lon-div" aria-hidden="true"><span class="hgi"></span></div>
-      <div class="lon-box lon-services">
+      <div class="lon-box lon-services r-hyb">
         <span class="lon-wm" aria-hidden="true"><?php echo ka_icon( 'lotus', 'ico' ); ?></span>
         <?php if ( $lon_grp['tag'] ) : ?><span class="lon-tag"><?php echo ka_icon( 'lotus', 'ico tag-ico' ); ?><?php echo esc_html( $lon_grp['tag'] ); ?></span><?php endif; ?>
         <h3 class="lon-h" aria-level="2"><?php echo esc_html( $lon_grp['title'] ); ?></h3>
@@ -663,14 +664,40 @@ function ka_view_info() {
 <section class="sub-sec info-intro">
   <div class="wrap">
     <div class="intro">
-      <p class="eyebrow"><?php echo esc_html( ka_t( 'Info' ) ); ?></p>
+      <p class="eyebrow"><?php echo esc_html( ka_t( 'Muskelatlas' ) ); ?></p>
       <h1 class="vh"><?php echo esc_html( ka_t( 'Anatomie zum Nachschauen' ) ); ?></h1>
-      <p><?php echo esc_html( ka_t( 'Hier findest Du den Muskelatlas: eine kleine, interaktive Reise durch die Muskeln von Gesicht und Hals. Tippe einen Muskel an und sieh, wo er liegt und was er bewegt. Das ist reine Information und keine Behandlungsempfehlung.' ) ); ?></p>
+      <p><?php echo esc_html( preg_replace( '/\s*[^.!?]+[.!?]$/u', '', ka_t( 'Hier findest Du den Muskelatlas: eine kleine, interaktive Reise durch die Muskeln von Gesicht und Hals. Tippe einen Muskel an und sieh, wo er liegt und was er bewegt. Das ist reine Information und keine Behandlungsempfehlung.' ) ) ); ?></p>
     </div>
   </div>
 </section>
 <?php
 	ka_atlas();
+}
+
+/** Eine Frage der Fragenliste. */
+function ka_faq_item( $i, $qa, $name, $open = false ) {
+	$ic = array( 'question', 'shield', 'clipboard', 'heart', 'bubble', 'leaf' );
+	?>
+      <details name="<?php echo esc_attr( $name ); ?>"<?php echo $open ? ' open' : ''; ?>><summary><span class="faq-ico" aria-hidden="true"><?php echo ka_icon( $ic[ $i % 6 ], 'ico fillable' ); ?></span><span class="faq-q"><?php echo esc_html( $qa[0] ); ?></span></summary><p><?php echo ka_mark( esc_html( $qa[1] ) ); ?></p></details>
+<?php
+}
+
+/** Startseite: neben dem Ablauf ein paar Fragen aus der Ablaufseite, mit dem Verweis auf alle. */
+function ka_home_faq() {
+	$wahl = array( 'Wie bekomme ich einen Termin?', 'Was passiert im Erstgespräch?', 'Wird direkt behandelt?', 'Übernimmt die Krankenkasse die Kosten?' );
+	// Die Auswahl hängt an den deutschen Fragen; die Übersetzungen haben dieselbe Reihenfolge.
+	$vorher = isset( $GLOBALS['ka_lang'] ) ? $GLOBALS['ka_lang'] : null;
+	$GLOBALS['ka_lang'] = 'de';
+	$nr = array();
+	foreach ( ka_faq() as $i => $qa ) { if ( in_array( $qa[0], $wahl, true ) ) { $nr[] = $i; } }
+	if ( null === $vorher ) { unset( $GLOBALS['ka_lang'] ); } else { $GLOBALS['ka_lang'] = $vorher; }
+	$fragen = ka_faq();
+	if ( ! $nr ) { $nr = array_slice( array_keys( $fragen ), 0, 4 ); }
+	?>
+    <div class="r-faq"><h3><?php echo esc_html( ka_t( 'Gut zu wissen' ) ); ?></h3><div class="faq">
+      <?php foreach ( $nr as $i ) { if ( isset( $fragen[ $i ] ) ) { ka_faq_item( $i, $fragen[ $i ], 'ka-faq-start' ); } } ?>
+    </div><p class="r-faq-mehr"><a href="<?php echo esc_url( ka_url( 'ablauf' ) . '#fragen' ); ?>"><?php echo esc_html( ka_t( 'Alle Fragen ansehen' ) ); ?></a></p></div>
+<?php
 }
 
 function ka_view_faq() {
@@ -682,9 +709,7 @@ function ka_view_faq() {
       <h2><?php echo ka( 'faq_h2' ); ?></h2>
     </div>
     <div class="faq">
-      <?php foreach ( ka_faq() as $i => $qa ) : ?>
-      <details name="ka-faq"<?php echo 0 === $i ? ' open' : ''; ?>><summary><span class="faq-ico" aria-hidden="true"><?php echo ka_icon( array( 'question', 'shield', 'clipboard', 'heart', 'bubble', 'leaf' )[ $i % 6 ], 'ico' ); ?></span><span class="faq-q"><?php echo esc_html( $qa[0] ); ?></span></summary><p><?php echo ka_mark( esc_html( $qa[1] ) ); ?></p></details>
-      <?php endforeach; ?>
+      <?php foreach ( ka_faq() as $i => $qa ) { ka_faq_item( $i, $qa, 'ka-faq', 0 === $i ); } ?>
     </div>
   </div>
 </section>
@@ -721,8 +746,7 @@ function ka_view_contact() {
       <label class="full" for="email"><?php echo esc_html( ka_t( 'E-Mail' ) ); ?><input id="email" name="email" type="email" autocomplete="email" required></label>
       <label class="full" for="nachricht"><?php echo esc_html( ka_t( 'Deine Nachricht' ) ); ?><textarea id="nachricht" name="nachricht" required></textarea></label>
       <label class="full consent" for="consent"><input id="consent" name="consent" value="1" type="checkbox" required><span><?php echo ka( 'kon_consent' ); ?></span></label>
-      <div class="full"><button class="btn deep" type="submit"><?php echo ka( 'kon_send' ); ?></button></div>
-      <p class="full form-srv"><?php echo esc_html( ka_t( 'Deine Angaben werden direkt über meinen eigenen Server übermittelt.' ) ); ?></p>
+      <div class="full"><button class="btn deep" type="submit"><?php echo ka( 'kon_send' ); ?></button><button type="button" class="tinfo-btn" aria-expanded="false" aria-label="<?php echo esc_attr( ka_t( 'Hinweis zur Übermittlung' ) ); ?>">i</button><template class="tinfo-tpl"><div class="tinfo-in"><p class="tinfo-what"><?php echo esc_html( ka_t( 'Deine Angaben werden direkt über meinen eigenen Server übermittelt.' ) ); ?></p></div></template></div>
     </form>
   </div>
 </section>
