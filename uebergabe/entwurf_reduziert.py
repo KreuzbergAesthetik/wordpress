@@ -455,6 +455,8 @@ HYBRID = [
  ('.tl::before', '-webkit-mask-image:var(--nm, linear-gradient(#000,#000)), var(--aus); mask-image:var(--nm, linear-gradient(#000,#000)), var(--aus); -webkit-mask-composite:source-in; mask-composite:intersect'),
  # Sanduhr-Trenner wie im Theme; auf der Startseite mit Luft nach oben. Der in der Longevity-Liste entfällt (dort stehen jetzt Reiter)
  ('.view-home .divwrap', 'margin-top:40px; margin-bottom:8px'), ('.div.lon-div', 'display:none'),
+ # „Über mich“ als Abschnittsmarke an der Stelle des ersten Trenners
+ ('.view-home .hello-eb', 'margin-top:60px'), ('.view-home .hello-eb + .sum-hello', 'padding-top:12px'),
  # Startseite: mehr Luft um die Begrüßung
  ('.sum-hello .h7-text', 'margin-top:28px'), ('.sum-hello .h7-phil', 'margin-top:56px'),
  # Startseite: Begrüßung mittig
@@ -522,6 +524,7 @@ HYBRID_KARTE_QUER = [
  ('.sum-about .intro', 'margin-bottom:48px'),
  ('.sum.sum-abl', 'padding-bottom:80px'),
  ('.view-home .divwrap', 'margin-top:52px'),
+ ('.view-home .hello-eb', 'margin-top:80px'), ('.view-home .hello-eb + .sum-hello', 'padding-top:28px'),
  ('#ueber-mich .st-block', 'padding:16px 18px 18px; margin-left:14px'),
  ('#ueber-mich .about-tl-node', 'width:48px; height:48px; margin:-24px 0 0 -24px; background:var(--kb); border:1px solid var(--ra)'),
  ('#ueber-mich .about-tl-node:has(.wmk)', 'border-color:var(--kl); width:56px; height:56px; margin:-28px 0 0 -28px'),
@@ -683,6 +686,10 @@ if __name__ == '__main__':
         # Behandlungen: im Hochformat bekommt Longevity eine eigene Karte, Pakete eine Zeile (siehe JS)
         h, n = re.subn(r'class="(lon-box lon-services[^"]*)"', r'class="\1 r-hyb"', h, count=1)
         assert n == 1, 'Longevity nicht gefunden'
+    if hyb:
+        # Startseite: statt des Sanduhr-Trenners vor „Hallo“ die Abschnittsmarke „Über mich“
+        h, n = re.subn(r'<div class="wrap divwrap h6-after"[^>]*><div class="div"><span class="hgi"></span></div></div>', '<div class="wrap hello-eb"><p class="eyebrow"><a class="eyebrow-link" href="#ueber-mich">Über mich</a></p></div>', h, count=1)
+        assert n == 1, 'Trenner vor Hallo nicht gefunden'
     if hyb:
         # Startseite: neben dem Ablauf ein paar Fragen aus der Ablaufseite, mit dem Verweis auf alle
         wahl = ('Wie bekomme ich einen Termin?', 'Was passiert im Erstgespräch?', 'Wird direkt behandelt?', 'Übernimmt die Krankenkasse die Kosten?')
