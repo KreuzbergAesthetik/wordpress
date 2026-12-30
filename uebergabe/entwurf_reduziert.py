@@ -504,6 +504,16 @@ HYBRID = [
  ('#leistungen .lon-services.r-karte.r-karte', 'display:block; margin:24px 0 0; border:1px solid var(--kl); border-radius:16px; padding:20px 20px 22px'),
  ('#leistungen .lon-services.r-karte.r-karte > h3', 'display:block; margin:0 0 12px; padding:0; font-family:Lora,Georgia,serif; font-weight:400; font-size:22px; line-height:1.3; text-align:left; color:var(--rf); -webkit-text-fill-color:var(--rf); cursor:default; pointer-events:none'),
  ('#leistungen .groups.searching ~ .lon-services.r-karte.r-karte', 'display:none'),
+ # grüne Abschnittsnamen etwas größer
+ ('.eyebrow | a.eyebrow | p.eyebrow | .eyebrow a.eyebrow-link', 'font-size:16.5px'),
+ # Startseite: „Meine Werte“ als Überschrift wie „Hallo, ich bin Manuel!“, darunter die drei Werte als Karten
+ ('.sum-hello .h7-phil-h', 'margin:0 0 18px; text-align:center'),
+ ('.sum-hello .h7-phil-h a.eyebrow.phil-pill', 'display:flex; justify-content:center; margin:0; font-family:Lora,Georgia,serif; font-weight:500; font-size:26px; line-height:1.28; letter-spacing:0; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('.sum-hello .h7-phil-h a.eyebrow.phil-pill::after', 'display:none'),
+ ('.sum-hello .h7-vals', 'display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding:0; max-width:480px; margin-left:auto; margin-right:auto'),
+ ('.sum-hello .h7-vals li', KARTE + '; width:auto; min-width:0; padding:0; justify-content:flex-start'),
+ ('.sum-hello .h7-vals li a', 'align-items:center; justify-content:flex-start; gap:10px; padding:18px 2px 15px; height:100%; width:100%'),
+ ('.sum-hello .h7-vals li a span', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:clamp(10.5px,3.3vw,14px); line-height:1.35; letter-spacing:0; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
 ]
 HYBRID_KARTE_HOCH = [
  # fünf Reiter in einer Zeile: lange Namen brechen um
@@ -535,10 +545,10 @@ HYBRID_KARTE_QUER = [
 # Querformat (auch Tablet und Computer): Begrüßung und „Meine Werte“ linksbündig
 HYBRID_LINKS = [
  ('.sum-hello .h7-name | .sum-hello .h7-sub | .sum-hello .h7-text', 'text-align:left; margin-left:0; margin-right:0'),
- ('.sum-hello .h7-vals', 'justify-content:flex-start; column-gap:40px; text-align:left'),
- ('.sum-hello .h7-vals li', 'container-type:normal; flex:0 0 auto; width:max-content; max-width:none; align-items:flex-start; text-align:left'),
- ('.sum-hello .h7-vals li a', 'align-items:flex-start; text-align:left'),
- ('.sum-hello .h7-vals li span | .sum-hello .h7-phil-h', 'text-align:left'),
+ ('.sum-hello .h7-vals', 'margin-left:0; margin-right:0'),
+ ('.sum-hello .h7-vals li a', 'align-items:flex-start; text-align:left; padding-left:14px'),
+ ('.sum-hello .h7-vals li a span | .sum-hello .h7-phil-h', 'text-align:left'),
+ ('.sum-hello .h7-phil-h a.eyebrow.phil-pill', 'justify-content:flex-start'),
 ]
 # ab 820px: Ablauf links, Fragen rechts
 HYBRID_ZWEI = [
@@ -578,6 +588,7 @@ HYBRID_PHONE = [
  ('.vrow:last-child', 'border-bottom:0'),
 ]
 HYBRID_DESK = [
+ ('.sum-hello .h7-phil-h a.eyebrow.phil-pill', 'font-size:32px'),
  ('.div.contact-div', 'max-width:640px; justify-self:start'),
  ('.lei-sum.lei-sum', 'padding:26px 32px'),
  ('.vrow[open] summary', 'background:var(--kb); border-color:var(--kl); box-shadow:0 1px 0 0 var(--kb)'),
