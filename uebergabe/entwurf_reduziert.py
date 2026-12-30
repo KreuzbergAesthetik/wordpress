@@ -505,7 +505,7 @@ HYBRID = [
  ('#leistungen .lon-services.r-karte.r-karte > h3', 'display:block; margin:0 0 12px; padding:0; font-family:Lora,Georgia,serif; font-weight:400; font-size:22px; line-height:1.3; text-align:left; color:var(--rf); -webkit-text-fill-color:var(--rf); cursor:default; pointer-events:none'),
  ('#leistungen .groups.searching ~ .lon-services.r-karte.r-karte', 'display:none'),
  # grüne Abschnittsnamen etwas größer
- ('.eyebrow | a.eyebrow | p.eyebrow | .eyebrow a.eyebrow-link', 'font-size:16.5px'),
+ ('.eyebrow | a.eyebrow | p.eyebrow | .eyebrow a.eyebrow-link', 'font-size:20px; font-weight:400'),
  # Startseite: „Meine Werte“ als Überschrift wie „Hallo, ich bin Manuel!“, darunter die drei Werte als Karten
  ('.sum-hello .h7-phil-h', 'margin:0 0 18px; text-align:center'),
  ('.sum-hello .h7-phil-h a.eyebrow.phil-pill', 'display:flex; justify-content:center; margin:0; font-family:Lora,Georgia,serif; font-weight:500; font-size:26px; line-height:1.28; letter-spacing:0; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
