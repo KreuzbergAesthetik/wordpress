@@ -514,6 +514,16 @@ HYBRID = [
  ('.sum-hello .h7-vals li', KARTE + '; width:auto; min-width:0; padding:0; justify-content:flex-start'),
  ('.sum-hello .h7-vals li a', 'align-items:center; justify-content:flex-start; gap:10px; padding:18px 2px 15px; height:100%; width:100%'),
  ('.sum-hello .h7-vals li a span', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:clamp(10.5px,3.3vw,14px); line-height:1.35; letter-spacing:0; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ # Zeitstrahl: Symbole wieder als Wasserzeichen am rechten Rand, der Umdreh-Pfeil oben rechts
+ ('.tl .tl-front .tl-wic | .tl .tl-front img.tl-wm', 'display:block; position:absolute; left:auto; right:-20px; top:50%; bottom:auto; width:104px; height:104px; margin:0; padding:0; transform:translateY(-50%); translate:none; opacity:.14; pointer-events:none; color:var(--ra); -webkit-text-fill-color:var(--ra); z-index:0; filter:none'),
+ ('.tl .tl-front .tl-wic svg', 'display:block; width:100%; height:100%; margin:0; fill:none; stroke:currentColor; stroke-width:1.1px'),
+ ('.tl .tl-front img.tl-wm', 'object-fit:contain; right:-6px; opacity:.1'),
+ ('@dark .tl .tl-front img.tl-wm', 'filter:brightness(0) invert(1); opacity:.12'),
+ ('.tl .tl-front > b', 'position:relative; z-index:1'),
+ ('.tl .tl-turn', 'top:10px; right:10px; bottom:auto; transform:none'),
+ # „Zum Chat“: Schrift und Rahmen dunkelblau
+ ('.sum-lei .lei-btn.lei-btn-line | .sum-lei .lei-btn.lei-btn-line svg', 'border-color:#012265; color:#012265; -webkit-text-fill-color:#012265'),
+ ('@dark .sum-lei .lei-btn.lei-btn-line | @dark .sum-lei .lei-btn.lei-btn-line svg', 'border-color:#dfe7f8; color:#fff; -webkit-text-fill-color:#fff'),
 ]
 HYBRID_KARTE_HOCH = [
  # fünf Reiter in einer Zeile: lange Namen brechen um
@@ -563,18 +573,18 @@ HYBRID_TABLET = [
 HYBRID_TL_HOCH = [
  ('.tl::before', '--aus:linear-gradient(180deg,transparent 0,#000 64px,#000 calc(100% - 96px),rgba(0,0,0,.12) 100%)'),
  # drei Punkte in der Karte, je Scrollschritt einer (--dn kommt aus dem Skript, nie per Zeit)
- ('.tl > li:last-child::after', 'left:34px; top:116px; bottom:30px; background-size:6px 8px; background-position:50% 0; clip-path:inset(0 0 calc(100% - max(0, var(--dn,0) - 1)*8px) 0)'),
+ ('.tl > li:last-child::after', 'left:34px; top:132px; bottom:30px; background-size:6px 8px; background-position:50% 0; clip-path:inset(0 0 calc(100% - max(0, var(--dn,0) - 1)*8px) 0)'),
  ('.tl > li:last-child:not(.hit)::after', 'clip-path:inset(0 0 100% 0)'),
- ('.tl::before', 'bottom:92px'),
- ('.tl .ka-card', 'height:172px'),
- ('.tl .tl-front', 'height:160px'),
- ('.tl .tl-back', 'height:160px; border-radius:16px'),
+ ('.tl::before', 'bottom:108px'),
+ ('.tl .ka-card', 'height:204px'),
+ ('.tl .tl-front', 'height:192px'),
+ ('.tl .tl-back', 'height:192px; border-radius:16px'),
  ('.tl .ka-card:last-child .tl-front', KARTE),
- ('.tl .node', 'margin-top:56px; margin-left:13px'),
- ('.tl .ka-card:last-child .node', 'margin-top:52px; top:0'),
- ('.tl-turn', 'right:14px'),
+ ('.tl .node', 'margin-top:72px; margin-left:13px'),
+ ('.tl .ka-card:last-child .node', 'margin-top:68px; top:0'),
 ]
 HYBRID_TL_QUER = [
+ ('#tl', '--ch:232px'),
  ('.tl::before', 'left:16px; --aus:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 96px),rgba(0,0,0,.12) 100%)'),
  ('.tl .tl-front', 'border-radius:16px'),
 ]
