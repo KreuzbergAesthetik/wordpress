@@ -482,7 +482,7 @@ HYBRID = [
  ('.sum-abl .r-faq-mehr', 'margin:20px 0 0; text-align:center'),
  ('.sum-abl .r-faq-mehr a', Q + '; display:inline-block; font-size:15px; line-height:1.4; padding:10px 24px; border:1px solid var(--kl); border-radius:999px; color:var(--rf); -webkit-text-fill-color:var(--rf); text-decoration:none'),
  # Startseite: nach „Meine Werte“ und nach „Mein Weg“ kein Trenner, dafür Luft
- ('.view-home .sum-hello + .divwrap | .view-home .sum-about + .divwrap', 'display:none'),
+ ('.view-home .sum-hello + .divwrap | .view-home .sum-about + .divwrap | .view-home .sum-lei + .divwrap', 'display:none'),
  ('.sum.sum-lei', 'padding-top:72px'),
  # Ablauf auf der Startseite: dünne Striche zu den Karten; hell ist der ganze Strahl dunkelblau
  ('.sum-abl .steps.steps li::after', 'height:1px'),
@@ -639,7 +639,7 @@ HYBRID_TABLET = [
 HYBRID_TL_HOCH = [
  ('.tl::before', '--aus:linear-gradient(180deg,transparent 0,#000 64px,#000 calc(100% - 96px),rgba(0,0,0,.12) 100%)'),
  # drei Punkte in der Karte, je Scrollschritt einer (--dn kommt aus dem Skript, nie per Zeit)
- ('.tl > li:last-child::after', 'left:34px; top:140px; bottom:30px; background-size:6px 8px; background-position:50% 0; clip-path:inset(0 0 calc(100% - max(0, var(--dn,0) - 1)*8px) 0)'),
+ ('.tl > li:last-child::after', 'left:34px; top:142px; bottom:auto; height:48px; background-size:6px 16px; background-position:50% 0; clip-path:inset(0 0 calc(100% - max(0, var(--dn,0) - 1)*16px) 0)'),
  ('.tl > li:last-child:not(.hit)::after', 'clip-path:inset(0 0 100% 0)'),
  ('.tl::before', 'bottom:116px'),
  ('.tl .ka-card', 'height:220px'),
@@ -740,6 +740,52 @@ HYBRID_FEIN = [
 ]
 HYBRID_FEIN_ENG = [
  ('.view-home .sum-hello .h7-name', 'font-size:23.5px'),
+]
+
+# Zeitleiste: Linie so dünn wie die Kreise, blass und erst beim Überfahren dunkelgrün (dunkel gold);
+# Wasserzeichen groß im Anschnitt; Werte-Karten kleiner
+def linie(winkel):
+    return [
+     ('.tl::before', 'background:linear-gradient(%s,#004d17 var(--tlp,0%%),rgba(0,77,23,.18) var(--tlp,0%%))' % winkel),
+     ('@dark .tl::before', 'background:linear-gradient(%s,#e2b64c var(--tlp,0%%),rgba(226,182,76,.26) var(--tlp,0%%))' % winkel),
+    ]
+
+
+HYBRID_FEIN += [
+ ('#ueber-mich .st-block:not(.st-last)::before', 'width:1px; left:17.5px'),
+ ('#ueber-mich .st-block .st-ico.st-ico', 'border-width:1px'),
+ ('.tl .ka-card:not(:last-child) .node | .tl .ka-card:last-child:not(.hit) .node', 'border:1px solid rgba(0,77,23,.22)'),
+ ('@dark .tl .ka-card:not(:last-child) .node | @dark .tl .ka-card:last-child:not(.hit) .node', 'border-color:rgba(226,182,76,.34)'),
+ ('.tl .tl-front .tl-wic', 'right:-26px; bottom:-24px; width:132px; height:132px; opacity:.12'),
+ ('.sum-hello .h7-vals', 'grid-template-columns:repeat(3,minmax(0,94px)); justify-content:center'),
+ ('.sum-hello .h7-vals li', 'border-radius:14px'),
+ ('.sum-hello .h7-vals li a', 'gap:8px; padding:4px 2px'),
+ ('.sum-hello .h7-vals li a svg.ico.fillable.fillable', 'width:27px; height:27px'),
+ ('.sum-hello .h7-vals li a span', 'font-size:clamp(10px,2.9vw,11.5px)'),
+]
+HYBRID_FEIN_HOCH = linie('180deg') + [
+ ('.tl::before', 'width:1px; left:36.5px'),
+ # Titel mittig zwischen dem rechten Rand des Kreises und dem rechten Rand der Karte
+ ('.tl .tl-front', 'padding:16px 10px 16px 71px; align-items:center; text-align:center'),
+ ('.tl .ka-card:last-child .tl-front', 'padding-left:75px'),
+ ('.tl .tl-front > b', 'width:100%; text-align:center'),
+ ('.tl .tl-front img.tl-wm', 'left:calc(50% + 32px); width:176px; height:176px'),
+]
+HYBRID_FEIN_BREIT = linie('90deg') + [
+ ('.tl::before', 'height:1px; top:calc(var(--ch) + 42.5px); border-radius:0'),
+ ('.tl > li:not(:last-child)::after', 'width:1px; margin-left:.5px; background:rgba(0,77,23,.18)'),
+ ('.tl > li.hit:not(:last-child)::after', 'background:#004d17'),
+ ('@dark .tl > li:not(:last-child)::after', 'background:rgba(226,182,76,.26)'),
+ ('@dark .tl > li.hit:not(:last-child)::after', 'background:#e2b64c'),
+ ('.tl .tl-front img.tl-wm', 'width:176px; height:176px'),
+ ('.sum-hello .h7-vals', 'grid-template-columns:repeat(3,minmax(0,112px))'),
+ ('.sum-hello .h7-vals li a span', 'font-size:12.5px'),
+]
+HYBRID_FEIN_LINKS = [
+ ('.sum-hello .h7-vals', 'justify-content:start'),
+]
+HYBRID_FEIN_STEHEND = [
+ ('.sum-abl .r-faq', 'padding-top:56px'),
 ]
 
 JS = r"""
@@ -999,7 +1045,7 @@ if __name__ == '__main__':
         assert alt in h, 'Porträt nicht in der Vorschau gefunden'
         h = h.replace(alt, neu)
     f = ohne if hyb else list
-    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_KNOPF), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')] if hyb else [])])
+    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')] if hyb else [])])
     if hyb:
         # Kontaktformular: der letzte Satz steht hinter einem i neben dem Senden-Knopf
         m = re.search(r'<p class="full form-srv">(.*?)</p>', h, re.S)
