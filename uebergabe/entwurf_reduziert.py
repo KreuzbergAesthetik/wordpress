@@ -526,8 +526,32 @@ HYBRID = [
  ('@dark .sum-lei .lei-btn.lei-btn-line | @dark .sum-lei .lei-btn.lei-btn-line svg', 'border-color:#dfe7f8; color:#fff; -webkit-text-fill-color:#fff'),
  ('.sum-abl .r-faq-mehr a', 'border-color:#012265; color:#012265; -webkit-text-fill-color:#012265'),
  ('@dark .sum-abl .r-faq-mehr a', 'border-color:#dfe7f8; color:#fff; -webkit-text-fill-color:#fff'),
+ # Leiste dunkelblau, Name fliegt hinein, goldene Sandlinie, Schatten hinter der Büste, Kategorie auf den Schildern
+ ('.ka-flug', 'position:fixed; left:0; top:0; z-index:31; margin:0; padding:.2em 0; white-space:nowrap; font-family:Lora,Georgia,serif; font-weight:400; letter-spacing:-.01em; line-height:1.1; color:transparent; -webkit-text-fill-color:transparent; -webkit-background-clip:text; background-clip:text; pointer-events:none; transform-origin:50% 50%'),
+ ('#wm | #wm .wm-in', 'font-family:Lora,Georgia,serif; font-weight:400; letter-spacing:-.01em'),
+ ('body.home-page.flug-an.name-weg #wm', 'translate:0 0; visibility:hidden; transition:none'),
+ ('.mast .mastnav.mastnav.mastnav.mastnav', 'background:#012265; border-color:transparent'),
+ ('@dark .mast .mastnav.mastnav.mastnav.mastnav', 'background:#0a1a46'),
+ ('body.home-page nav#mastnav::before', 'background:#012265; border-bottom:0'),
+ ('@dark body.home-page nav#mastnav::before', 'background:#0a1a46'),
+ ('body:not(.leiste-weg) .mast .mn-links > a | body:not(.leiste-weg) .mast .mn-grp > a | body:not(.leiste-weg) .mast .mn-cta | body:not(.leiste-weg) .mast .mn-cta span | body:not(.leiste-weg) .mast #wm | body:not(.leiste-weg) .mast #wm .wm-in | body:not(.leiste-weg) .mast .hb', 'color:#fff; -webkit-text-fill-color:#fff'),
+ ('body:not(.leiste-weg) .mast .hb span | body:not(.leiste-weg) .mast .hb span::before | body:not(.leiste-weg) .mast .hb span::after | body:not(.leiste-weg) .mast #wmk > *', 'background-color:#fff'),
+ ('body:not(.leiste-weg) .mast .hb svg', 'color:#fff; stroke:#fff'),
+ ('body:not(.leiste-weg) .mast .mn-cta', 'background:transparent; border-color:#e2b64c'),
+ ('body:not(.leiste-weg) .mast .mn-cta svg', 'color:#e2b64c; stroke:#e2b64c'),
+ ('body:not(.leiste-weg) .mast .hb', '--head:#fff'),
+ ('body:not(.leiste-weg) .mast .hb span', 'box-shadow:0 -7px 0 #fff,0 7px 0 #fff'),
+ ('body:not(.leiste-weg) .mast .mastnav .mn-cta:not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k) svg | body:not(.leiste-weg) .mast .mastnav .mn-cta:not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k) svg *', 'color:#e2b64c; stroke:#e2b64c'),
+ ('.ka-sand', 'position:fixed; left:0; top:56px; width:100%; height:2px; z-index:31; pointer-events:none; transform-origin:0 50%; background:linear-gradient(90deg,#b8892b,#e2b64c 55%,#f6dd9a)'),
+ ('body.leiste-weg .ka-sand | body:has(#navmenu.open) .ka-sand | body:has(#navmenu.open) .ka-flug', 'display:none'),
+ ('body.home-page.flug-an:not(.name-weg) #wmk > *', 'animation:ka-dreh .9s cubic-bezier(.4,0,.2,1) 1 both'),
+ ('html.calm body.home-page #wmk > *', 'animation:none'),
+ ('.hero6 .h6-bust img.h6-img', 'filter:drop-shadow(18px 10px 14px rgba(1,14,54,.34))'),
+ ('.zt-pop .zt-main small.zt-kat', 'color:#004d17; -webkit-text-fill-color:#004d17; font-weight:600; opacity:1'),
+ ('@dark .zt-pop .zt-main small.zt-kat', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c'),
 ]
 HYBRID_KARTE_HOCH = [
+ ('.hero6 .h6-bust img.h6-img', 'filter:drop-shadow(12px 8px 10px rgba(1,14,54,.3))'),
  # fünf Reiter in einer Zeile: lange Namen brechen um
  ('#preisliste .r-tabs button', 'flex:1 1 auto; display:flex; align-items:center; justify-content:center; padding:9px 2px 10px; font-size:clamp(11px,3.2vw,13.5px); line-height:1.3; white-space:normal; text-align:center'),
  ('#ueber-mich .st-block', 'padding:16px 14px; margin:0 0 20px; grid-template-columns:48px minmax(0,1fr); column-gap:12px'),
@@ -615,6 +639,7 @@ HYBRID_DESK = [
  ('#contact-form', 'padding:28px 30px'),
 ]
 HYBRID_ROOT = """
+@keyframes ka-dreh{from{rotate:-360deg}to{rotate:0deg}}
 %s { --rb:#f5f8fd; --rl:#d9e0ec; --rk:#012265; --rs:#ffffff; --kb:#ffffff; --kl:#c9d5e8; }
 %s[data-theme="dark"] { --rb:#0c276d; --rk:#e9eefa; --rs:rgba(10,26,70,.45); --rl:rgba(223,231,248,.22); --rm:#c0cae2; --kb:#0a1a46; --kl:rgba(223,231,248,.26); }
 """ % (H, H)
@@ -695,6 +720,39 @@ HYBRID_SOCKEL = [
  ('.view-home > ul.ka-trust li svg .fl', 'fill:#004d17'),
 ]
 HYBRID_JS = r"""
+/* Startseite: der Praxisname wandert beim Scrollen aus der Startkarte nach oben und bleibt in der Leiste */
+(function(){
+  var b=document.body,h=document.getElementById('wmslot'),w=document.getElementById('wm'),m=document.getElementById('mast');
+  if(!h||!w||!m)return;
+  var ruhig=document.documentElement.classList.contains('calm')||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches);
+  var f=document.createElement('span');f.className='ka-flug';f.setAttribute('aria-hidden','true');f.textContent=h.textContent.trim();b.appendChild(f);
+  var s=document.createElement('i');s.className='ka-sand';s.setAttribute('aria-hidden','true');m.appendChild(s);
+  function mass(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect()}
+  window.kaFlug=function(){
+    var y=window.pageYOffset||0,max=document.documentElement.scrollHeight-window.innerHeight;
+    s.style.transform='scaleX('+(max>0?Math.max(0,Math.min(1,y/max)):0).toFixed(4)+')';
+    if(ruhig||!b.classList.contains('home-page')||h.offsetParent===null){f.style.display='none';h.style.visibility='';b.classList.remove('flug-an');return false}
+    b.classList.add('flug-an');h.style.visibility='hidden';
+    var r=mass(h),d=mass(w.querySelector('.wm-in')||w);
+    var zy=d.top+d.height/2,hy=r.top+r.height/2,p=Math.max(0,Math.min(1,y/Math.max(1,hy+y-zy)));
+    b.classList.toggle('name-weg',p<1);
+    b.classList.toggle('leiste-weg',window.innerWidth>700?y<8:p<.7);
+    if(p>=1){f.style.display='none';return true}
+    var e=Math.min(1,p*1.25);e=e*e*(3-2*e);
+    var hx=r.left+r.width/2,cx=hx+(d.left+d.width/2-hx)*e,cy=Math.max(zy,hy),k=1+(d.width/r.width-1)*e;
+    f.style.display='';f.style.fontSize=getComputedStyle(h).fontSize;
+    f.style.transform='translate('+(cx-f.offsetWidth/2).toFixed(1)+'px,'+(cy-f.offsetHeight/2).toFixed(1)+'px) scale('+k.toFixed(4)+')';
+    var kante=b.classList.contains('leiste-weg')?0:57,n=(kante-(cy-f.offsetHeight*k/2))/k;
+    f.style.backgroundImage='linear-gradient(180deg,#fff '+n.toFixed(1)+'px,#012265 '+n.toFixed(1)+'px)';
+    /* unterwegs ein heller Schein, damit der Name auch über der Büste lesbar bleibt */
+    f.style.filter=p>.03&&n<=0?'drop-shadow(0 0 5px #fff) drop-shadow(0 0 12px rgba(255,255,255,.9))':'none';
+    return true;
+  };
+  function los(){window.kaFlug();setTimeout(window.kaFlug,150)}
+  ['ka-fit','load','hashchange','resize'].forEach(function(ev){window.addEventListener(ev,los)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(los);
+  los();setTimeout(los,700);
+})();
 /* ab 701px: die drei Häkchenzeilen liegen wie am Handy auf dem Sockel der Büste */
 (function(){
   var mq=window.matchMedia('(min-width:701px)');
@@ -752,7 +810,7 @@ HYBRID_JS = r"""
   [].forEach.call(document.querySelectorAll('#tl .node .nf svg'),function(v,i){if(!fl[i])return;var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',fl[i]);p.setAttribute('class','r-fuell');v.insertBefore(p,v.firstChild)});
   /* Startseite: Name und Logo erscheinen in der Leiste erst, wenn der Name in der Karte oben hinausgescrollt ist */
   var b=document.body,t=document.getElementById('wmslot'),tick=false;
-  function kopf(){tick=false;var home=b.classList.contains('home-page')&&t&&t.offsetParent!==null,y=window.pageYOffset||0,da=home&&t.getBoundingClientRect().bottom>52;
+  function kopf(){tick=false;if(window.kaFlug&&window.kaFlug())return;var home=b.classList.contains('home-page')&&t&&t.offsetParent!==null,y=window.pageYOffset||0,da=home&&t.getBoundingClientRect().bottom>52;
     b.classList.toggle('name-weg',da);b.classList.toggle('leiste-weg',home&&(window.innerWidth>700?y<8:da))}
   function req(){if(!tick){tick=true;requestAnimationFrame(kopf)}}
   window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);window.addEventListener('hashchange',function(){setTimeout(kopf,0);setTimeout(kopf,80)});kopf();
@@ -781,6 +839,10 @@ if __name__ == '__main__':
         h, n = re.subn(r'<div class="wrap divwrap h6-after"[^>]*><div class="div"><span class="hgi"></span></div></div>', '<div class="wrap hello-eb"><p class="eyebrow"><a class="eyebrow-link" href="#ueber-mich">Über mich</a></p></div>', h, count=1)
         assert n == 1, 'Trenner vor Hallo nicht gefunden'
     if hyb:
+        # Schilder an der Büste: oben die Kategorie (Neuromodulator, Filler …), darunter die Stelle
+        h, n = re.subn(r'(<a class="zt-main" [^>]*>)\s*<small>([^<]*)</small>\s*<b>([^<]*)</b>', r'\1<small class="zt-kat">\3</small><b>\2</b>', h)
+        assert n >= 5, 'Schilder an der Büste nicht gefunden'
+    if hyb:
         # Fragezeichen und Klemmbrett füllen sich beim Scrollen wie die anderen Frage-Symbole
         frage = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'
         brett = 'M7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1'
@@ -789,7 +851,13 @@ if __name__ == '__main__':
                 ('M9 4h6v3H9z' + brett + 'M9 14l2 2 4-4', 'M9 4h6v3H9z' + brett, brett + 'z', 'M9 14l2 2 4-4')):
             muster = r'<svg class="ico"([^>]*)><path d="' + re.escape(alt) + r'"\s*(?:/>|></path>)</svg>'
             neu = ('<svg class="ico fillable"\\1><path d="%s"/><path class="fl" d="%s"/><path class="chk" d="%s"/><path class="chkw" d="%s"/></svg>') % (umriss, flaeche, innen, innen)
-            h, n = re.subn(muster, neu, h)
+            zahl = [0]
+            def fuellen(k, muster=muster, neu=neu):
+                t, x = re.subn(muster, neu, k.group(0))
+                zahl[0] += x
+                return t
+            h = re.sub(r'<summary[^>]*>.*?</summary>', fuellen, h, flags=re.S)  # nur in der Fragenliste, nicht im Menü
+            n = zahl[0]
             assert n >= 1, 'Frage-Symbol nicht gefunden: ' + alt[:20]
     if hyb:
         # Startseite: neben dem Ablauf ein paar Fragen aus der Ablaufseite, mit dem Verweis auf alle
