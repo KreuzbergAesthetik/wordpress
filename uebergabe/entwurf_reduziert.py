@@ -788,6 +788,23 @@ HYBRID_FEIN_STEHEND = [
  ('.sum-abl .r-faq', 'padding-top:56px'),
 ]
 
+# Behandlungen: die Pakete als eigener, getönter Teil der Karte; „Eine Auswahl“ als kleine grüne Zeile;
+# das i wird beim Öffnen gefüllt
+I_AUF = '.tinfo-btn.tinfo-btn' + '.kn' * 6 + '.kn-o'
+HYBRID_FEIN += [
+ ('#leistungen .groups #grp-pakete.r-zeile', 'background:#e9eff9; margin:14px -20px -6px; width:calc(100% + 40px); max-width:none; box-sizing:border-box; padding:0 20px 6px; border-top:1px solid #9fb3d6; border-radius:0 0 15px 15px'),
+ ('@dark #leistungen .groups #grp-pakete.r-zeile', 'background:#152a63; border-top-color:rgba(255,255,255,.34)'),
+ ('#leistungen .groups #grp-pakete.r-zeile > .r-zk', 'border-top:0'),
+ ('#leistungen p.pk-note', 'font-family:Lora,Georgia,serif; font-size:11.5px; font-weight:400; text-transform:uppercase; letter-spacing:.12em; color:#004d17; -webkit-text-fill-color:#004d17; opacity:1'),
+ ('@dark #leistungen p.pk-note', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c'),
+ (I_AUF + '[aria-expanded="true"] | ' + I_AUF + ':focus-visible', 'background:#012265; border-color:#012265; color:#fff; -webkit-text-fill-color:#fff'),
+ ('@dark ' + I_AUF + '[aria-expanded="true"] | @dark ' + I_AUF + ':focus-visible', 'background:#fff; border-color:#fff; color:#012265; -webkit-text-fill-color:#012265'),
+]
+HYBRID_FEIN_MAUS = [
+ (I_AUF + ':hover', 'background:#012265; border-color:#012265; color:#fff; -webkit-text-fill-color:#fff'),
+ ('@dark ' + I_AUF + ':hover', 'background:#fff; border-color:#fff; color:#012265; -webkit-text-fill-color:#012265'),
+]
+
 JS = r"""
 (function(){
   var NS='http://www.w3.org/2000/svg';
@@ -1045,7 +1062,7 @@ if __name__ == '__main__':
         assert alt in h, 'Porträt nicht in der Vorschau gefunden'
         h = h.replace(alt, neu)
     f = ohne if hyb else list
-    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')] if hyb else [])])
+    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')] if hyb else [])])
     if hyb:
         # Kontaktformular: der letzte Satz steht hinter einem i neben dem Senden-Knopf
         m = re.search(r'<p class="full form-srv">(.*?)</p>', h, re.S)
