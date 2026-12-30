@@ -34,17 +34,14 @@ add_action( 'wp_enqueue_scripts', function () {
 	$v  = wp_get_theme()->get( 'Version' );
 	$vf = function ( $f ) use ( $v ) { $p = get_theme_file_path( $f ); return $v . '.' . ( file_exists( $p ) ? filemtime( $p ) : '0' ); };
 	wp_enqueue_style( 'ka-style', get_stylesheet_uri(), array(), $vf( 'style.css' ) );
-	// Reduzierte Gestaltung (ab 279): liegt über style.css, erzeugt von uebergabe/hybrid_bauen.py
-	wp_enqueue_style( 'ka-hybrid', get_theme_file_uri( 'hybrid.css' ), array( 'ka-style' ), $vf( 'hybrid.css' ) );
 	wp_enqueue_script( 'ka-day-cycle', get_theme_file_uri( 'day-cycle.js' ), array(), $vf( 'day-cycle.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	{
 		wp_enqueue_script( 'ka-script', get_theme_file_uri( 'script.js' ), array(), $vf( 'script.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-		wp_enqueue_script( 'ka-hybrid', get_theme_file_uri( 'hybrid.js' ), array( 'ka-script' ), $vf( 'hybrid.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		wp_add_inline_script( 'ka-script', 'window.KA_DATA=' . wp_json_encode( ka_js_data(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . ';', 'before' );
 	}
 	// Muskelatlas: Seite Ablauf und FAQ (de, en, es). Texte für en/es kommen aus inc/lang/atlas-*.json.
 	if ( in_array( get_query_var( 'pagename' ), array( 'info', 'ablauf' ), true ) ) {
-		wp_enqueue_style( 'ka-atlas', get_theme_file_uri( 'assets/muskelatlas.css' ), array( 'ka-hybrid' ), $vf( 'assets/muskelatlas.css' ) );
+		wp_enqueue_style( 'ka-atlas', get_theme_file_uri( 'assets/muskelatlas.css' ), array( 'ka-style' ), $vf( 'assets/muskelatlas.css' ) );
 		wp_enqueue_script( 'ka-atlas', get_theme_file_uri( 'assets/muskelatlas.js' ), array(), $vf( 'assets/muskelatlas.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		$ka_atlas_t = ka_atlas_dict();
 		if ( $ka_atlas_t ) {

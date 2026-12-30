@@ -53,15 +53,7 @@ function ka_icon( $name, $class = 'ico' ) {
 	);
 	$cls      = esc_attr( $class ) . ( $fillable ? ' fillable' : '' );
 	$inner    = '';
-	// Fragezeichen und Klemmbrett: Fläche füllen, Zeichen und Haken bleiben sichtbar
-	$zeichen = array(
-		'question'  => array( 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M9.6 9.2a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.2 1-1.2 1.8M12 17h.01' ),
-		'clipboard' => array( 'M9 4h6v3H9zM7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1', 'M7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1z', 'M9 14l2 2 4-4' ),
-	);
-	if ( $fillable && isset( $zeichen[ $name ] ) ) {
-		list( $umriss, $flaeche, $innen ) = $zeichen[ $name ];
-		$inner = '<path d="' . $umriss . '"/><path class="fl" d="' . $flaeche . '"/><path class="chk" d="' . $innen . '"/><path class="chkw" d="' . $innen . '"/>';
-	} elseif ( 'shield' === $name ) {
+	if ( 'shield' === $name ) {
 		// Schild mit Haken: Der Haken wird im gefüllten Teil weiß.
 		$body  = 'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z';
 		$check = 'M9 12l2 2 4-4';
