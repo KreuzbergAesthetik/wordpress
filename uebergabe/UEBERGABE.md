@@ -51,6 +51,7 @@ Schritte 1 bis 2 passieren bei jeder gewünschten Änderung. **Ab Schritt 3 nur,
 4. Commit, Push auf `ccr-a91dd6cf-p9csol`. Ist der Zweig schon in `main` gemergt, zuerst `git fetch origin && git checkout -B ccr-a91dd6cf-p9csol origin/main`.
 5. Pull Request nach `main` öffnen und übernehmen (erlaubt, aber nur im Rahmen des Befehls).
 6. Ablauf **„Zu IONOS übertragen“** (`ionos-deploy.yml`) auf `main` starten, Eingabe `publish=true` (Tool `actions_run_trigger`, `run_workflow`).
+   **Achtung (Stand 30. Dezember 2026):** Die Läufe für 278 und 279 sind ohne Freigabe-Abfrage direkt durchgelaufen. Ein gestarteter Lauf ist also sofort live. Schritt 7 nicht als Sicherheitsnetz ankündigen.
 7. **Manuel gibt in GitHub frei** (Actions → Ablauf → „Review deployments“ → Haken `ionos-production` → „Approve and deploy“). Das kann nur er. Der Ablauf wartet bis dahin. Ist ein älterer Ablauf noch wartend, diesen mit `cancel_workflow_run` abbrechen.
 8. Danach Status prüfen (`actions_list`), Manuel sagen: **Autoptimize-Cache leeren** und in der schwarzen Admin-Leiste „Theme NNN“ prüfen.
 
