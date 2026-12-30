@@ -679,7 +679,29 @@ if(lon)items.push(lon);
 })();
 """
 
+HYBRID_QUER = [
+ ('.hero6 .h6-card', 'grid-template-columns:minmax(0,4fr) minmax(0,5fr)'),
+ ('.hero6 .h6-copy', 'padding-left:12px; padding-right:16px'),
+]
 HYBRID_JS = r"""
+/* Querformat: Praxisname füllt die Textspalte, die Unterzeile ist gleich breit und größer als zuvor */
+(function(){
+  var mq=window.matchMedia('(min-width:701px) and (orientation:landscape)');
+  function breite(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width}
+  function gross(){
+    var b=document.querySelector('.hero6 .h6-brand'),t=document.querySelector('.hero6 .h6-tag');
+    if(!b||!t||!mq.matches||b.offsetParent===null)return;
+    var cp=b.closest('.h6-copy'),cs=getComputedStyle(cp),av=cp.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    var sp=function(el,p,v){el.style.setProperty(p,v,'important')};
+    var w=breite(b),f0=parseFloat(getComputedStyle(b).fontSize);if(!w||!av)return;
+    sp(b,'font-size',Math.min(64,f0*av*.97/w).toFixed(2)+'px');
+    var ziel=breite(b);
+    sp(t,'width','auto');sp(t,'margin-left','auto');sp(t,'margin-right','auto');sp(t,'padding-left','.18em');sp(t,'padding-right','0');sp(t,'letter-spacing','.18em');sp(t,'font-size','16px');
+    var tw=breite(t)-16*.18;if(tw>0)sp(t,'font-size',(16*ziel/tw).toFixed(2)+'px');
+  }
+  window.addEventListener('ka-fit',gross);gross();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(gross);
+})();
 (function(){
   /* Info: Beschriftung „Muskelatlas“ steht oben, der Hinweissatz steht nur noch hinter dem i im Atlas */
   var inf=document.querySelector('.info-intro .intro');
@@ -700,7 +722,7 @@ if __name__ == '__main__':
     h = open(sys.argv[1], encoding='utf8').read()
     hyb = len(sys.argv) > 3 and sys.argv[3] == 'hybrid'
     f = ohne if hyb else list
-    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)')] if hyb else [])])
+    style = '\n'.join([ROOT + (HYBRID_ROOT if hyb else ''), css(f(R)), css(f(TL_HOCH), '(max-width:700px)'), css(f(TL_QUER), '(min-width:701px)'), css(f(PHONE), '(max-width:899px)'), css(f(DESK), '(min-width:900px)'), *([css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)')] if hyb else [])])
     if hyb:
         # Kontaktformular: der letzte Satz steht hinter einem i neben dem Senden-Knopf
         m = re.search(r'<p class="full form-srv">(.*?)</p>', h, re.S)
