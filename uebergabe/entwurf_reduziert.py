@@ -505,7 +505,7 @@ HYBRID = [
  ('#leistungen .lon-services.r-karte.r-karte > h3', 'display:block; margin:0 0 12px; padding:0; font-family:Lora,Georgia,serif; font-weight:400; font-size:22px; line-height:1.3; text-align:left; color:var(--rf); -webkit-text-fill-color:var(--rf); cursor:default; pointer-events:none'),
  ('#leistungen .groups.searching ~ .lon-services.r-karte.r-karte', 'display:none'),
  # grüne Abschnittsnamen etwas größer
- ('.eyebrow | a.eyebrow | p.eyebrow | .eyebrow a.eyebrow-link', 'font-size:20px; font-weight:400'),
+ ('.eyebrow | a.eyebrow | p.eyebrow | .eyebrow a.eyebrow-link', 'font-size:18px; font-weight:400'),
  # Startseite: „Meine Werte“ als Überschrift wie „Hallo, ich bin Manuel!“, darunter die drei Werte als Karten
  ('.sum-hello .h7-phil-h', 'margin:0 0 18px; text-align:center'),
  ('.sum-hello .h7-phil-h a.eyebrow.phil-pill', 'display:flex; justify-content:center; margin:0; font-family:Lora,Georgia,serif; font-weight:500; font-size:26px; line-height:1.28; letter-spacing:0; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
@@ -515,9 +515,9 @@ HYBRID = [
  ('.sum-hello .h7-vals li a', 'align-items:center; justify-content:flex-start; gap:10px; padding:18px 2px 15px; height:100%; width:100%'),
  ('.sum-hello .h7-vals li a span', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:clamp(10.5px,3.3vw,14px); line-height:1.35; letter-spacing:0; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
  # Zeitstrahl: Symbole wieder als Wasserzeichen am rechten Rand, der Umdreh-Pfeil oben rechts
- ('.tl .tl-front .tl-wic | .tl .tl-front img.tl-wm', 'display:block; position:absolute; left:auto; right:-20px; top:50%; bottom:auto; width:104px; height:104px; margin:0; padding:0; transform:translateY(-50%); translate:none; opacity:.14; pointer-events:none; color:var(--ra); -webkit-text-fill-color:var(--ra); z-index:0; filter:none'),
+ ('.tl .tl-front .tl-wic | .tl .tl-front img.tl-wm', 'display:block; position:absolute; left:auto; right:12px; top:50%; bottom:auto; width:80px; height:80px; margin:0; padding:0; transform:translateY(-50%); translate:none; opacity:.12; pointer-events:none; color:var(--ra); -webkit-text-fill-color:var(--ra); z-index:0; filter:none'),
  ('.tl .tl-front .tl-wic svg', 'display:block; width:100%; height:100%; margin:0; fill:none; stroke:currentColor; stroke-width:1.1px'),
- ('.tl .tl-front img.tl-wm', 'object-fit:contain; right:-6px; opacity:.1'),
+ ('.tl .tl-front img.tl-wm', 'object-fit:contain; right:10px; opacity:.1'),
  ('@dark .tl .tl-front img.tl-wm', 'filter:brightness(0) invert(1); opacity:.12'),
  ('.tl .tl-front > b', 'position:relative; z-index:1'),
  ('.tl .tl-turn', 'top:10px; right:10px; bottom:auto; transform:none'),
@@ -547,10 +547,22 @@ HYBRID = [
  ('body.home-page.flug-an:not(.name-weg) #wmk > *', 'animation:ka-dreh .9s cubic-bezier(.4,0,.2,1) 1 both'),
  ('html.calm body.home-page #wmk > *', 'animation:none'),
  ('.hero6 .h6-bust img.h6-img', 'filter:drop-shadow(18px 10px 14px rgba(1,14,54,.34))'),
+ ('.hero6 .h6-bust img.ka-sockel', 'transform-origin:48.9% 72.9%; clip-path:polygon(-15% 72.6%,26.5% 72.6%,26.5% 76.6%,73.5% 76.6%,73.5% 72.6%,115% 72.6%,115% 115%,-15% 115%); pointer-events:none'),
+ ('.hero6 .h6-bust img.h6-img-p:not(.ka-sockel)', 'clip-path:polygon(-20% -10%,120% -10%,120% 77.2%,-20% 77.2%)'),
  ('.zt-pop .zt-main small.zt-kat', 'color:#004d17; -webkit-text-fill-color:#004d17; font-weight:600; opacity:1'),
  ('@dark .zt-pop .zt-main small.zt-kat', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c'),
+ # Werte-Karten, Preis auf den Schildern, Schriften der Fragen
+ ('.sum-hello .h7-vals li', 'aspect-ratio:1 / 1; border-radius:16px; overflow:hidden'),
+ ('.sum-hello .h7-vals li a', 'align-items:center; justify-content:center; text-align:center; padding:6px 2px; gap:12px'),
+ ('.sum-hello .h7-vals li a span', 'text-align:center'),
+ ('.zt-pop .zt-main span:not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k)', 'color:#004d17; -webkit-text-fill-color:#004d17'),
+ ('@dark .zt-pop .zt-main span:not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k):not(#k)', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c'),
+ ('.faq details summary | .r-faq details summary', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:15px; letter-spacing:0'),
+ ('.faq details p | .r-faq details p', 'font-family:Quicksand,sans-serif; font-weight:400; letter-spacing:0'),
 ]
 HYBRID_KARTE_HOCH = [
+ ('.sum-hello figure.h7-portrait', 'margin:32px 0 68px'),
+ ('.sum-hello figure.h7-portrait .h7-img', 'translate:8.5% 0'),
  ('.hero6 .h6-bust img.h6-img', 'filter:drop-shadow(12px 8px 10px rgba(1,14,54,.3))'),
  # fünf Reiter in einer Zeile: lange Namen brechen um
  ('#preisliste .r-tabs button', 'flex:1 1 auto; display:flex; align-items:center; justify-content:center; padding:9px 2px 10px; font-size:clamp(11px,3.2vw,13.5px); line-height:1.3; white-space:normal; text-align:center'),
@@ -583,8 +595,7 @@ HYBRID_LINKS = [
  ('.sum-abl .r-faq > h3', 'font-size:26px; font-weight:500; line-height:1.28'),
  ('.sum-hello .h7-name | .sum-hello .h7-sub | .sum-hello .h7-text', 'text-align:left; margin-left:0; margin-right:0'),
  ('.sum-hello .h7-vals', 'margin-left:0; margin-right:0'),
- ('.sum-hello .h7-vals li a', 'align-items:flex-start; text-align:left; padding-left:14px'),
- ('.sum-hello .h7-vals li a span | .sum-hello .h7-phil-h', 'text-align:left'),
+ ('.sum-hello .h7-phil-h', 'text-align:left'),
  ('.sum-hello .h7-phil-h a.eyebrow.phil-pill', 'justify-content:flex-start'),
 ]
 # ab 820px: Ablauf links, Fragen rechts
@@ -604,18 +615,18 @@ HYBRID_TABLET = [
 HYBRID_TL_HOCH = [
  ('.tl::before', '--aus:linear-gradient(180deg,transparent 0,#000 64px,#000 calc(100% - 96px),rgba(0,0,0,.12) 100%)'),
  # drei Punkte in der Karte, je Scrollschritt einer (--dn kommt aus dem Skript, nie per Zeit)
- ('.tl > li:last-child::after', 'left:34px; top:132px; bottom:30px; background-size:6px 8px; background-position:50% 0; clip-path:inset(0 0 calc(100% - max(0, var(--dn,0) - 1)*8px) 0)'),
+ ('.tl > li:last-child::after', 'left:34px; top:140px; bottom:30px; background-size:6px 8px; background-position:50% 0; clip-path:inset(0 0 calc(100% - max(0, var(--dn,0) - 1)*8px) 0)'),
  ('.tl > li:last-child:not(.hit)::after', 'clip-path:inset(0 0 100% 0)'),
- ('.tl::before', 'bottom:108px'),
- ('.tl .ka-card', 'height:204px'),
- ('.tl .tl-front', 'height:192px'),
- ('.tl .tl-back', 'height:192px; border-radius:16px'),
+ ('.tl::before', 'bottom:116px'),
+ ('.tl .ka-card', 'height:220px'),
+ ('.tl .tl-front', 'height:208px'),
+ ('.tl .tl-back', 'height:208px; border-radius:16px'),
  ('.tl .ka-card:last-child .tl-front', KARTE),
- ('.tl .node', 'margin-top:72px; margin-left:13px'),
- ('.tl .ka-card:last-child .node', 'margin-top:68px; top:0'),
+ ('.tl .node', 'margin-top:80px; margin-left:13px'),
+ ('.tl .ka-card:last-child .node', 'margin-top:76px; top:0'),
 ]
 HYBRID_TL_QUER = [
- ('#tl', '--ch:232px'),
+ ('#tl', '--ch:248px'),
  ('.tl::before', 'left:16px; --aus:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 96px),rgba(0,0,0,.12) 100%)'),
  ('.tl .tl-front', 'border-radius:16px'),
 ]
@@ -707,6 +718,7 @@ if(lon)items.push(lon);
 """
 
 HYBRID_QUER = [
+ ('.sum-lei .lei-sum > p', 'max-width:31ch; margin-left:auto; margin-right:auto; font-size:16.5px; line-height:2.05; text-wrap:balance'),
  ('.hero6 .h6-card', 'grid-template-columns:minmax(0,4fr) minmax(0,5fr)'),
  ('.hero6 .h6-copy', 'padding-left:12px; padding-right:16px'),
 ]
@@ -720,6 +732,20 @@ HYBRID_SOCKEL = [
  ('.view-home > ul.ka-trust li svg .fl', 'fill:#004d17'),
 ]
 HYBRID_JS = r"""
+/* Sockel vergrößern: eine Kopie des Bildes zeigt nur das Holz (ohne die Büste) und ist etwas größer gezogen */
+(function(){
+  var img=document.querySelector('.h6-bust .h6-img-p');
+  if(!img)return;
+  var k=img.cloneNode(false);k.classList.add('ka-sockel');k.setAttribute('aria-hidden','true');k.removeAttribute('loading');
+  img.parentNode.insertBefore(k,img.nextSibling);
+  function legen(){
+    k.style.removeProperty('transform');
+    var t=getComputedStyle(img).transform;
+    k.style.setProperty('transform',(t==='none'?'':t+' ')+'scale(1.14,1.12)','important');
+  }
+  ['ka-fit','load','resize','hashchange'].forEach(function(ev){window.addEventListener(ev,function(){legen();setTimeout(legen,300)})});
+  legen();setTimeout(legen,700);
+})();
 /* Startseite: der Praxisname wandert beim Scrollen aus der Startkarte nach oben und bleibt in der Leiste */
 (function(){
   var b=document.body,h=document.getElementById('wmslot'),w=document.getElementById('wm'),m=document.getElementById('mast');
@@ -769,9 +795,9 @@ HYBRID_JS = r"""
     sp('width',(W*.80).toFixed(1)+'px');['margin-left','margin-right','margin-top','margin-bottom'].forEach(function(p){sp(p,'0px')});
     sp('font-size','14px');
     var mw=0;[].forEach.call(u.children,function(l){var r=document.createRange();r.selectNodeContents(l);mw=Math.max(mw,r.getBoundingClientRect().width)});
-    if(mw)sp('font-size',Math.min(16,14*W*.76/mw).toFixed(2)+'px');
+    if(mw)sp('font-size',Math.min(17,14*W*.80/mw).toFixed(2)+'px');
     var a=ort(img),b=ort(u),h=u.offsetHeight;
-    var oben=a[1]+H*.792;
+    var oben=a[1]+H*.804;
     /* waagerecht: sichtbare Lage, denn die Büste ist per Verschiebung mittig gesetzt */
     var ib=img.getBoundingClientRect(),ub=u.getBoundingClientRect();
     sp('margin-left',(ib.left+ib.width*.495-ub.width/2-ub.left).toFixed(1)+'px');
