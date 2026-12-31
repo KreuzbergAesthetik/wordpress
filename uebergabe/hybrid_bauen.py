@@ -482,12 +482,16 @@ HYBRID = [
  # Startseite: nach „Meine Werte“ und nach „Mein Weg“ kein Trenner, dafür Luft
  ('.view-home .sum-hello + .divwrap | .view-home .sum-about + .divwrap | .view-home .sum-lei + .divwrap', 'display:none'),
  ('.sum.sum-lei', 'padding-top:72px'),
- # Ablauf auf der Startseite: dünne Striche zu den Karten; der Strahl ist der fallende Sand und hat dessen Farbe
+ # Ablauf auf der Startseite: dünne Striche zu den Karten; hell ist der ganze Strahl dunkelblau,
+ # dunkel läuft die Sanduhr mit orangem Sand, der Strahl hat dort die Sandfarbe
  ('.sum-abl .steps.steps li::after', 'height:1px'),
- ('.sum-abl.sum-abl.sum-abl', '--sc:#d98704'),
+ ('html:not([data-theme="dark"]) .sum-abl .steps.steps::before | html:not([data-theme="dark"]) .sum-abl .steps.steps li::after', 'background-color:#012265'),
+ ('html:not([data-theme="dark"]) .sum-abl .steps.steps li::before', 'border-color:#012265'),
+ ('html:not([data-theme="dark"]) .sum-abl .steps.steps li.st-hit::before', 'background-color:#012265'),
  ('@dark .sum-abl.sum-abl.sum-abl', '--sc:#ef9a0a'),
- ('.sum-abl.sum-abl.sum-abl .sand-weg .sd-hinten img', 'opacity:.85'),
- ('@dark .sum-abl.sum-abl.sum-abl .sand-weg .sd-hinten img', 'opacity:.8'),
+ ('.sum-abl.sum-abl.sum-abl .sand-weg .sd-hinten img.sd-nacht', 'display:none'),
+ ('@dark .sum-abl.sum-abl.sum-abl .sand-weg .sd-hinten img.sd-tag', 'display:none'),
+ ('@dark .sum-abl.sum-abl.sum-abl .sand-weg .sd-hinten img.sd-nacht', 'display:block; opacity:.8'),
  # Hochformat: Pakete als Zeile mit + und − unten in der Preiskarte
  ('#preisliste .r-tabs button.r-weg', 'display:none'),
  ('#leistungen .r-zk', 'display:none'),
