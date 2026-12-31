@@ -878,6 +878,22 @@ HYBRID_QUER = [
  ('.hero6 .h6-card', 'grid-template-columns:minmax(0,7fr) minmax(0,10fr)'),
  ('.hero6 .h6-copy', 'padding-left:12px; padding-right:16px'),
 ]
+# Querformat ab 900px: Ablaufseite und Kontakt zweispaltig, damit die Kästen die ganze Zeile füllen
+HYBRID_ZWEISPALTIG = [
+ ('#ablauf.sub-sec > .wrap', 'display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:40px; align-items:start'),
+ ('#ablauf.sub-sec > .wrap > .intro', 'grid-column:1 / -1'),
+ ('#ablauf.sub-sec > .wrap > ol.steps.steps', 'grid-column:1; grid-row:2; width:auto; max-width:none; margin:0'),
+ ('#ablauf.sub-sec > .wrap > .check.check', 'grid-column:2; grid-row:2; width:auto; max-width:none; margin:0'),
+ ('#ablauf.sub-sec > .wrap > .step-check-div', 'display:none'),
+ # Kontakt: Kopfzeile über die ganze Breite, darunter links der Text, rechts das Formular
+ ('#kontakt.sub-sec > .wrap.contact', 'display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); grid-template-rows:auto auto auto 1fr; gap:0 56px; align-items:start'),
+ ('#kontakt.sub-sec > .wrap.contact > .txt', 'display:contents'),
+ ('#kontakt.sub-sec > .wrap.contact > .txt > .eyebrow | #kontakt.sub-sec > .wrap.contact > .txt > h1', 'grid-column:1 / -1'),
+ ('#kontakt.sub-sec > .wrap.contact > .txt > p:not(.eyebrow)', 'grid-column:1; max-width:none; margin-top:22px; margin-bottom:0'),
+ ('#kontakt.sub-sec > .wrap.contact > .txt > p.kon-page-btns', 'align-self:start; margin-top:28px'),
+ ('#kontakt.sub-sec > .wrap.contact > .contact-div', 'display:none'),
+ ('#kontakt.sub-sec > .wrap.contact > #contact-form', 'grid-column:2; grid-row:3 / span 2; width:auto; max-width:none; margin:22px 0 0'),
+]
 HYBRID_SOCKEL = [
  ('.view-home > ul.ka-trust', 'display:flex; flex-direction:column; flex-wrap:nowrap; align-items:flex-start; gap:2px; padding:0; box-sizing:border-box; position:relative; z-index:4; isolation:isolate; background:none; border:0; box-shadow:none'),
  ('.view-home > ul.ka-trust::before', 'content:""; display:block; position:absolute; z-index:-1; inset:-10px -16px; filter:blur(10px); background:radial-gradient(ellipse at center,rgba(255,252,244,.9) 0,rgba(255,250,240,.78) 45%,rgba(255,250,240,0) 74%); pointer-events:none'),
@@ -1059,7 +1075,7 @@ HYBRID_JS = r"""
 
 if __name__ == '__main__':
     wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)')])
+    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
     kopf = '/* Erzeugt von uebergabe/hybrid_bauen.py. Dort ändern, nicht hier. */\n'
     for name, inhalt in (('hybrid.css', style), ('hybrid.js', JS + HYBRID_JS)):
         with open(os.path.join(wurzel, name), 'w', encoding='utf8') as aus:
