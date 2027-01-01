@@ -892,6 +892,32 @@ HYBRID_WAS = [
  ('.hero6 .h6-was', 'order:3; display:block; box-sizing:border-box; margin:18px auto 0; padding:0; font-family:Lora,Georgia,serif; font-weight:300; font-size:14.5px; line-height:1.75; letter-spacing:.01em; text-align:center; text-wrap:pretty; color:#3a4766; -webkit-text-fill-color:#3a4766; position:relative; z-index:3'),
  ('@dark .hero6 .h6-was', 'color:#dfe7f8; -webkit-text-fill-color:#dfe7f8'),
 ]
+# Über mich: ohne Sanduhr-Trenner, Karten beim Drehen unverändert groß; hochkant untereinander und mittig,
+# breit nebeneinander (links die Begrüßung, rechts das Porträt), darunter der Weg
+HYBRID_UEBER = [
+ ('#ueber-mich .div.about-div | .view-about .divwrap', 'display:none'),
+ ('.view-about .hgi', 'display:none'),
+ ('#ueber-mich .st-block.st-um', 'min-height:0'),
+]
+HYBRID_UEBER_HOCH = [
+ ('#ueber-mich .st-block:not(.st-last)::before', 'left:37.5px'),
+ ('#ueber-mich .pframe', 'display:flex; justify-content:center; justify-self:center; width:100%; margin-left:auto; margin-right:auto'),
+ ('#ueber-mich .pframe img.portrait', 'margin-left:auto; margin-right:auto'),
+ ('#ueber-mich .about-head | #ueber-mich .about-h2 | #ueber-mich .about-sub', 'text-align:center; margin-left:auto; margin-right:auto'),
+ ('#ueber-mich .about-h2 span', 'display:table; text-align:center; margin-left:auto; margin-right:auto'),
+ ('#ueber-mich img.portrait', 'transform:translateX(18px)'),
+ ('#ueber-mich .about-head .eyebrow', 'justify-content:center; text-align:center'),
+ ('#ueber-mich .about-head .eyebrow::after', 'display:none'),
+]
+HYBRID_UEBER_BREIT = [
+ ('#ueber-mich .wrap.about', 'display:grid; grid-template-columns:50px minmax(0,1fr) auto; column-gap:0; row-gap:0; align-items:start'),
+ ('#ueber-mich .wrap.about > div:not(.pframe):not(.about-tl)', 'display:contents'),
+ ('#ueber-mich .wrap.about > div > *', 'grid-column:2 / 4'),
+ ('#ueber-mich .wrap.about > div > .about-head', 'grid-column:1 / 3; grid-row:1; align-self:center; margin:0; padding-right:28px'),
+ ('#ueber-mich .pframe', 'grid-column:3; grid-row:1; position:static; margin:0 0 26px; width:clamp(270px,29vw,340px); height:auto; min-height:0'),
+ ('#ueber-mich .pframe img.portrait', 'display:block; width:100%; height:auto; max-height:none; aspect-ratio:9/10; object-fit:cover; object-position:50% 92%; transform:none; margin:0'),
+ ('#ueber-mich .about-tl', 'grid-column:1; grid-row:2 / span 24; align-self:stretch; justify-self:start; margin-left:25px'),
+]
 # Nebeneinander: links der Name (so fliegt er ohne Umweg in die Leiste), rechts die Büste
 HYBRID_HERO_SEITE = [
  ('.hero6 .h6-card.h6-card', 'grid-template-columns:minmax(0,11fr) minmax(262px,7fr); column-gap:28px; align-items:center'),
@@ -1302,7 +1328,7 @@ HYBRID_JS = r"""
 
 if __name__ == '__main__':
     wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
+    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_UEBER), css(HYBRID_UEBER_HOCH, '(max-width:700px)'), css(HYBRID_UEBER_BREIT, '(min-width:701px)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
     kopf = '/* Erzeugt von uebergabe/hybrid_bauen.py. Dort ändern, nicht hier. */\n'
     for name, inhalt in (('hybrid.css', style), ('hybrid.js', JS + HYBRID_JS)):
         with open(os.path.join(wurzel, name), 'w', encoding='utf8') as aus:
