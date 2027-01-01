@@ -875,8 +875,8 @@ HYBRID_ZWEISPALTIG = [
 ]
 # Nebeneinander: links der Name (so fliegt er ohne Umweg in die Leiste), rechts die Büste
 HYBRID_HERO_SEITE = [
- ('.hero6 .h6-card.h6-card', 'grid-template-columns:minmax(0,10fr) minmax(0,7fr); column-gap:24px; align-items:center'),
- ('.hero6 .h6-card.h6-card > .h6-copy', 'grid-column:1; grid-row:1; padding-left:0; padding-right:0; min-width:0'),
+ ('.hero6 .h6-card.h6-card', 'grid-template-columns:minmax(0,11fr) minmax(262px,7fr); column-gap:28px; align-items:center'),
+ ('.hero6 .h6-card.h6-card > .h6-copy', 'grid-column:1; grid-row:1; padding-left:0; padding-right:0; min-width:0; margin-left:0; margin-right:0'),
  ('.hero6 .h6-card.h6-card > .h6-bust', 'grid-column:2; grid-row:1'),
 ]
 HYBRID_SOCKEL = [
