@@ -1000,8 +1000,13 @@ HYBRID_ABLAUF = [
  ('#ablauf .abl-d .check > h3', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:17px; margin:0 0 8px; white-space:normal'),
  ('#ablauf .ck-liste', 'display:grid; gap:0; margin:10px 0 14px; padding:0'),
  ('#ablauf .ck-zeile label', 'display:flex; align-items:flex-start; gap:.75rem; padding:11px 0; border-top:1px solid var(--rl); font-size:14px; line-height:1.6; font-weight:400; cursor:pointer; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
- ('#ablauf .abl-btns', 'display:flex; flex-wrap:wrap; justify-content:flex-start; gap:10px; margin:12px 0 2px'),
- ('#ablauf .abl-btns a.btn', 'margin:0; flex:0 1 auto'),
+ ('#ablauf .abl-btns', 'display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:12px 0 2px'),
+ ('#ablauf .abl-btns a.btn', 'display:inline-flex; align-items:center; gap:9px; margin:0; width:100%; min-width:0; height:38px; min-height:38px; padding:0 10px; justify-content:center; box-sizing:border-box'),
+ ('#ablauf .abl-d #contact-form', FLAT + '; margin:12px 0 0; padding:12px 0 0; width:100%; max-width:none; box-sizing:border-box; border-top:1px solid var(--rl); row-gap:7px; column-gap:10px'),
+ ('#ablauf .abl-d #contact-form label', Q + '; font-size:13.5px; margin:0; min-width:0'),
+ ('#ablauf .abl-d #contact-form input:not([type="checkbox"])', 'height:36px; min-height:36px; padding:6px 10px; margin-top:3px; min-width:0; width:100%; box-sizing:border-box'),
+ ('#ablauf .abl-d #contact-form textarea', 'height:62px; min-height:62px; padding:8px 10px; margin-top:4px; width:100%; box-sizing:border-box'),
+ ('#ablauf .abl-d #contact-form .consent span', 'font-size:12px; line-height:1.5'),
  ('#ablauf .abl-akk', 'margin:0'),
  ('#ablauf .abl-grp', 'padding:0 0 14px 34px'),
  ('#ablauf .abl-grp h4', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:13px; letter-spacing:.08em; text-transform:uppercase; margin:12px 0 2px; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
@@ -1043,7 +1048,7 @@ HYBRID_ABLAUF = [
  ('@dark #ablauf .abl-quer .abl-verb', 'background:#ef9a0a'),
  ('#ablauf .abl-quer .abl-panel', 'position:relative; min-width:0; margin-top:30px; overflow:hidden; border:1px solid var(--kl); border-radius:16px; background:var(--kb)'),
  ('#ablauf .abl-quer .abl-panel::after', 'content:""; position:absolute; left:1px; right:1px; bottom:1px; height:30px; border-radius:0 0 16px 16px; background:linear-gradient(transparent,var(--kb)); pointer-events:none'),
- ('#ablauf .abl-quer .abl-scroll', 'position:absolute; inset:0; overflow:auto; overscroll-behavior:contain; padding:22px 22px 30px'),
+ ('#ablauf .abl-quer .abl-scroll', 'position:absolute; inset:0; overflow:auto; overscroll-behavior:contain; padding:18px 22px 24px'),
  ('#ablauf .abl-quer .abl-d', 'margin:0; padding:0; border:0'),
  ('#ablauf .abl-quer .abl-d h3.abl-ptitel', 'display:block; font-family:Lora,Georgia,serif; font-weight:400; font-size:20px; line-height:1.3; margin:0 0 10px; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
  ('#ablauf .abl-quer .abl-d .check > h3', 'font-size:20px'),
@@ -1054,7 +1059,7 @@ HYBRID_JS = r"""
 /* Alle Knöpfe einheitlich: Umriss, nur Terminanfragen gefüllt; die Symbole füllen sich beim Scrollen */
 (function(){
   var T='.mn-cta,#chat-book,.cbtn,#contact-form button.btn',
-      S=T+',.hero6 .h6-copy a.btn,.sum-lei a.lei-btn,.r-faq-mehr a,.sum-kon a.btn,.kon-page-btns a.btn,.check a.ck-btn,.cchip,#wa-float,.tinfo-btn';
+      S=T+',.hero6 .h6-copy a.btn,.sum-lei a.lei-btn,.r-faq-mehr a,.sum-kon a.btn,.kon-page-btns a.btn,.abl-btns a.btn,.check a.ck-btn,.cchip,#wa-float,.tinfo-btn';
   var NS='http://www.w3.org/2000/svg',tick=false;
   function fuellung(s){
     s.setAttribute('data-kab','1');
@@ -1072,6 +1077,7 @@ HYBRID_JS = r"""
         if(e.closest('.sum-kon'))e.classList.add('kn-d');
         if(e.closest('.chat-chips'))e.classList.add('kn-h');
       }
+      if(e.closest('.abl-split'))return;/* in der Ablauf-Übersicht bleiben die Symbole ungefüllt */
       var s=e.querySelector('svg');if(!s)return;
       if(!s.getAttribute('data-kab'))fuellung(s);
       if(!e.getClientRects().length)return;
@@ -1314,6 +1320,8 @@ HYBRID_JS = r"""
   function zurListe(){var z=document.getElementById('checkliste');if(!z)return;waehle(1,true);setTimeout(function(){(mq.matches?split:z).scrollIntoView({block:'start'})},80)}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#checkliste"]');if(a)setTimeout(zurListe,120)});
   function adresse(){if(/#checkliste$/.test(location.hash))zurListe()}
+  /* Nach dem Absenden des Formulars: Schritt „Anfrage“ offen zeigen, damit die Rückmeldung sichtbar ist */
+  setTimeout(function(){var n=split.querySelector('#note');if(n&&!n.hidden){waehle(0,true);setTimeout(function(){n.scrollIntoView({block:'center'})},120)}},200);
   window.addEventListener('hashchange',adresse);
   if(mq.addEventListener)mq.addEventListener('change',umbau);else if(mq.addListener)mq.addListener(umbau);
   umbau();adresse();

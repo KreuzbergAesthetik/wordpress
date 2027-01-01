@@ -688,11 +688,11 @@ function ka_view_process() {
     <div class="abl-d" id="abl-d-0">
       <?php $kopf( 0 ); ?>
       <h3 class="abl-ptitel" aria-level="2"><?php echo esc_html( ka_t( 'Kontakt' ) ); ?></h3>
-      <p class="kon-page-btns abl-btns">
-        <a class="btn hero-main kon-wa" href="<?php echo esc_attr( ka_sms_href() ); ?>"><?php echo ka_icon( 'whatsapp', 'ico fillable' ); ?><span>WhatsApp</span></a>
-        <a class="btn hero-main" href="<?php echo esc_attr( ka_mail_href() ); ?>"><?php echo ka_icon( 'mail', 'ico fillable' ); ?><span><?php echo esc_html( ka_t( 'E-Mail' ) ); ?></span></a>
-        <a class="btn hero-main" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><?php echo ka_icon( 'document', 'ico fillable' ); ?><span><?php echo esc_html( ka_t( 'Kontaktformular' ) ); ?></span></a>
+      <p class="abl-btns">
+        <a class="btn hero-main kon-wa" href="<?php echo esc_attr( ka_sms_href() ); ?>"><?php echo ka_icon( 'whatsapp', 'ico' ); ?><span>WhatsApp</span></a>
+        <a class="btn hero-main" href="<?php echo esc_attr( ka_mail_href() ); ?>"><?php echo ka_icon( 'mail', 'ico' ); ?><span><?php echo esc_html( ka_t( 'E-Mail' ) ); ?></span></a>
       </p>
+      <?php ka_contact_form( 'ablauf' ); ?>
     </div>
     <div class="abl-d" id="abl-d-1">
       <?php $kopf( 1 ); ?>
@@ -795,6 +795,28 @@ function ka_view_faq() {
 <?php
 }
 
+/** Das Kontaktformular (Kontaktseite und Ablaufseite). $back = Seite, auf die nach dem Absenden zurückgeleitet wird. */
+function ka_contact_form( $back ) {
+	$ka = isset( $_GET['ka'] ) ? sanitize_key( wp_unslash( $_GET['ka'] ) ) : '';
+	?>
+    <form id="contact-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+      <input type="hidden" name="action" value="ka_contact">
+      <input type="hidden" name="ka_lang" value="<?php echo esc_attr( ka_lang() ); ?>">
+      <input type="hidden" name="ka_back" value="<?php echo esc_url( ka_url( $back ) ); ?>">
+      <?php wp_nonce_field( 'ka_contact', 'ka_nonce' ); $ka_t = time(); ?>
+      <input type="hidden" name="ka_ts" value="<?php echo esc_attr( $ka_t . '.' . wp_hash( 'ka_ts|' . $ka_t ) ); ?>">
+      <p id="note" class="form-note<?php echo ( 'sent' === $ka || 'check' === $ka ) ? ' ok' : ( $ka ? ' err' : '' ); ?>" role="status" tabindex="-1"<?php echo $ka ? '' : ' hidden'; ?>><?php echo 'sent' === $ka ? ka( 'kon_ok' ) : ( 'check' === $ka ? ka( 'kon_check' ) : ( $ka ? ka( 'kon_err' ) : '' ) ); ?></p>
+      <div class="hp" aria-hidden="true"><label><?php echo esc_html( ka_t( 'Bitte leer lassen' ) ); ?><input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label for="vorname"><?php echo esc_html( ka_t( 'Vorname' ) ); ?><input id="vorname" name="vorname" autocomplete="given-name" required></label>
+      <label for="nachname"><?php echo esc_html( ka_t( 'Nachname' ) ); ?><input id="nachname" name="nachname" autocomplete="family-name" required></label>
+      <label class="full" for="email"><?php echo esc_html( ka_t( 'E-Mail' ) ); ?><input id="email" name="email" type="email" autocomplete="email" required></label>
+      <label class="full" for="nachricht"><?php echo esc_html( ka_t( 'Deine Nachricht' ) ); ?><textarea id="nachricht" name="nachricht" required></textarea></label>
+      <label class="full consent" for="consent"><input id="consent" name="consent" value="1" type="checkbox" required><span><?php echo ka( 'kon_consent' ); ?></span></label>
+      <div class="full"><button class="btn deep" type="submit"><?php echo ka( 'kon_send' ); ?></button><button type="button" class="tinfo-btn" aria-expanded="false" aria-label="<?php echo esc_attr( ka_t( 'Hinweis zur Übermittlung' ) ); ?>">i</button><template class="tinfo-tpl"><div class="tinfo-in"><p class="tinfo-what"><?php echo esc_html( ka_t( 'Deine Angaben werden direkt über meinen eigenen Server übermittelt.' ) ); ?></p></div></template></div>
+    </form>
+<?php
+}
+
 function ka_view_contact() {
 	$sms = esc_attr( ka_sms_href() );
 	$ka  = isset( $_GET['ka'] ) ? sanitize_key( wp_unslash( $_GET['ka'] ) ) : '';
@@ -811,21 +833,7 @@ function ka_view_contact() {
       </p>
     </div>
     <div class="div contact-div" aria-hidden="true"><span class="hgi"></span></div>
-    <form id="contact-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-      <input type="hidden" name="action" value="ka_contact">
-      <input type="hidden" name="ka_lang" value="<?php echo esc_attr( ka_lang() ); ?>">
-      <input type="hidden" name="ka_back" value="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>">
-      <?php wp_nonce_field( 'ka_contact', 'ka_nonce' ); $ka_t = time(); ?>
-      <input type="hidden" name="ka_ts" value="<?php echo esc_attr( $ka_t . '.' . wp_hash( 'ka_ts|' . $ka_t ) ); ?>">
-      <p id="note" class="form-note<?php echo ( 'sent' === $ka || 'check' === $ka ) ? ' ok' : ( $ka ? ' err' : '' ); ?>" role="status" tabindex="-1"<?php echo $ka ? '' : ' hidden'; ?>><?php echo 'sent' === $ka ? ka( 'kon_ok' ) : ( 'check' === $ka ? ka( 'kon_check' ) : ( $ka ? ka( 'kon_err' ) : '' ) ); ?></p>
-      <div class="hp" aria-hidden="true"><label><?php echo esc_html( ka_t( 'Bitte leer lassen' ) ); ?><input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <label for="vorname"><?php echo esc_html( ka_t( 'Vorname' ) ); ?><input id="vorname" name="vorname" autocomplete="given-name" required></label>
-      <label for="nachname"><?php echo esc_html( ka_t( 'Nachname' ) ); ?><input id="nachname" name="nachname" autocomplete="family-name" required></label>
-      <label class="full" for="email"><?php echo esc_html( ka_t( 'E-Mail' ) ); ?><input id="email" name="email" type="email" autocomplete="email" required></label>
-      <label class="full" for="nachricht"><?php echo esc_html( ka_t( 'Deine Nachricht' ) ); ?><textarea id="nachricht" name="nachricht" required></textarea></label>
-      <label class="full consent" for="consent"><input id="consent" name="consent" value="1" type="checkbox" required><span><?php echo ka( 'kon_consent' ); ?></span></label>
-      <div class="full"><button class="btn deep" type="submit"><?php echo ka( 'kon_send' ); ?></button><button type="button" class="tinfo-btn" aria-expanded="false" aria-label="<?php echo esc_attr( ka_t( 'Hinweis zur Übermittlung' ) ); ?>">i</button><template class="tinfo-tpl"><div class="tinfo-in"><p class="tinfo-what"><?php echo esc_html( ka_t( 'Deine Angaben werden direkt über meinen eigenen Server übermittelt.' ) ); ?></p></div></template></div>
-    </form>
+    <?php ka_contact_form( 'kontakt' ); ?>
   </div>
 </section>
 <?php

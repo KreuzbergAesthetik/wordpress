@@ -57,7 +57,7 @@ if(lon)items.push(lon);
 /* Alle Knöpfe einheitlich: Umriss, nur Terminanfragen gefüllt; die Symbole füllen sich beim Scrollen */
 (function(){
   var T='.mn-cta,#chat-book,.cbtn,#contact-form button.btn',
-      S=T+',.hero6 .h6-copy a.btn,.sum-lei a.lei-btn,.r-faq-mehr a,.sum-kon a.btn,.kon-page-btns a.btn,.check a.ck-btn,.cchip,#wa-float,.tinfo-btn';
+      S=T+',.hero6 .h6-copy a.btn,.sum-lei a.lei-btn,.r-faq-mehr a,.sum-kon a.btn,.kon-page-btns a.btn,.abl-btns a.btn,.check a.ck-btn,.cchip,#wa-float,.tinfo-btn';
   var NS='http://www.w3.org/2000/svg',tick=false;
   function fuellung(s){
     s.setAttribute('data-kab','1');
@@ -75,6 +75,7 @@ if(lon)items.push(lon);
         if(e.closest('.sum-kon'))e.classList.add('kn-d');
         if(e.closest('.chat-chips'))e.classList.add('kn-h');
       }
+      if(e.closest('.abl-split'))return;/* in der Ablauf-Übersicht bleiben die Symbole ungefüllt */
       var s=e.querySelector('svg');if(!s)return;
       if(!s.getAttribute('data-kab'))fuellung(s);
       if(!e.getClientRects().length)return;
@@ -317,6 +318,8 @@ if(lon)items.push(lon);
   function zurListe(){var z=document.getElementById('checkliste');if(!z)return;waehle(1,true);setTimeout(function(){(mq.matches?split:z).scrollIntoView({block:'start'})},80)}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#checkliste"]');if(a)setTimeout(zurListe,120)});
   function adresse(){if(/#checkliste$/.test(location.hash))zurListe()}
+  /* Nach dem Absenden des Formulars: Schritt „Anfrage“ offen zeigen, damit die Rückmeldung sichtbar ist */
+  setTimeout(function(){var n=split.querySelector('#note');if(n&&!n.hidden){waehle(0,true);setTimeout(function(){n.scrollIntoView({block:'center'})},120)}},200);
   window.addEventListener('hashchange',adresse);
   if(mq.addEventListener)mq.addEventListener('change',umbau);else if(mq.addListener)mq.addListener(umbau);
   umbau();adresse();
