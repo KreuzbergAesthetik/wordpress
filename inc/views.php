@@ -146,7 +146,6 @@ function ka_footer() {
     <a class="btn btn-wa-ico side-form" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>" aria-label="<?php echo esc_attr( ka_t( 'Zum Kontaktformular' ) ); ?>"><?php echo ka_icon( 'document' ); ?></a>
   </div>
 </aside>
-<a class="wa" id="wa-float" href="<?php echo $sms; ?>" aria-label="<?php echo esc_attr( ka_raw( 'msg_label' ) ); ?>"><?php echo ka_icon( 'whatsapp' ); ?><span class="wa-t"><?php echo ka( 'msg_label' ); ?></span></a>
 <?php
 }
 
