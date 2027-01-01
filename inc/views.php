@@ -503,13 +503,13 @@ function ka_view_about() {
         <h1 class="about-h2 vh"><span><?php echo ka( 'about_h2' ); ?></span></h1>
         <p class="about-sub"><span><?php echo ka( 'hero_sub' ); ?></span></p>
         <div class="div about-div" aria-hidden="true"><span class="hgi"></span></div>
-      </div>
-      <?php echo ka_story_blocks( preg_replace( '#^\s*<p>\s*Ich lebe und arbeite in Berlin-Kreuzberg\.?\s*</p>#u', '', ka_html( 'about_main' ), 1 ), ka_timeline() ); ?>
-      <?php $quals = ka_lines( 'about_quals' ); if ( $quals ) : ?>
+        <?php $quals = ka_lines( 'about_quals' ); if ( $quals ) : ?>
       <ul class="quals">
         <?php foreach ( $quals as $q ) : ?><li><?php echo ka_icon( 'shield' ); ?><span><?php echo esc_html( $q ); ?></span></li><?php endforeach; ?>
       </ul>
       <?php endif; ?>
+      </div>
+      <?php echo ka_story_blocks( preg_replace( '#^\s*<p>\s*Ich lebe und arbeite in Berlin-Kreuzberg\.?\s*</p>#u', '', ka_html( 'about_main' ), 1 ), ka_timeline() ); ?>
       <?php $pimg = ka_raw( 'about_practice_img' ); if ( '' !== $pimg ) : ?>
       <figure class="practice-img"><img src="<?php echo esc_url( $pimg ); ?>" alt="<?php echo esc_attr( ka_t( 'Praxis Kreuzberg Ästhetik' ) ); ?>" loading="lazy"></figure>
       <?php endif; ?>

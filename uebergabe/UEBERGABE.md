@@ -6,7 +6,7 @@ Neu im Entwurf (noch nicht live), Ablaufseite, „Anfrage“: WhatsApp und E-Mai
 
 Neu im Entwurf (noch nicht live), Ablaufseite-Sanduhr: eigene Bilder `sanduhr-ganz-*.webp` mit gezeichneter Glaskuppel (`uebergabe/sanduhr_ganz.py`), quer stehen Titel und Erklärtext rechts daneben.
 
-Neu im Entwurf (noch nicht live), Über mich (`HYBRID_UEBER`): ohne Sanduhr-Trenner, Stationskarten bleiben beim Drehen gleich groß, hochkant Porträt und Begrüßung mittig untereinander, ab 701 px Begrüßung links und Porträt rechts.
+Neu im Entwurf (noch nicht live), Über mich (`HYBRID_UEBER`): ohne Sanduhr-Trenner, Stationskarten bleiben beim Drehen gleich groß, in allen Größen Linie „Über mich“ über die ganze Breite, darunter Begrüßung links und Porträt rechts, unter der Begrüßung die drei Kurzangaben (`about_quals`, unter 501 px volle Breite), dann der Lebensweg.
 
 Neu im Entwurf (noch nicht live), Startseite: kurzer Erklärtext unter den beiden Knöpfen (Inhaltsfeld `hero_was`, mit EN/ES; Breite wie der Praxisname). Der Wortlaut ist ein Vorschlag, Manuel hat ihn noch nicht bestätigt.
 
