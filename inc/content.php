@@ -188,6 +188,7 @@ Weitere Pakete | auf Anfrage",
 	$s = 'Ablauf';
 	$add( $s, 'abl_eyebrow', 'Kleine Zeile über der Überschrift', 'text', 'Ablauf und FAQ' );
 	$add( $s, 'abl_h2', 'Überschrift', 'text', 'Dein Weg zur Behandlung' );
+	$add( $s, 'abl_intro', 'Einleitung', 'area', 'Hier siehst Du Schritt für Schritt, wie eine Behandlung bei mir abläuft: von der Anfrage über das Erstgespräch und die Behandlung bis zur Nachsorge. Wähle einen Schritt, um mehr zu erfahren. Weiter unten findest Du Antworten auf häufige Fragen.' );
 	$add( $s, 'abl_same_day', 'Hinweis unter den Schritten (Ablaufseite)', 'text', 'Erstgespräch und Behandlung können am selben Tag stattfinden, müssen aber nicht.' );
 	$add( $s, 'abl_steps', 'Schritte', 'lines', "Anfrage | Du schreibst mir per WhatsApp, E-Mail oder Formular. Ich antworte persönlich.\nErst­gespräch | Wir sprechen über Deine Wünsche, Vorerkrankungen und das, was realistisch ist.\nAuf­klärung & Behand­lung | Du bekommst die Aufklärung in Ruhe. Erst danach entscheiden wir über die Behandlung.\nDoku­mentation & Nach­sorge | Produkt, Menge und Stelle werden festgehalten. Du erfährst, worauf Du danach achten solltest.", 'Eine Zeile pro Schritt im Format: Titel | Text.' );
 	$add( $s, 'check_h3', 'Überschrift der Checkliste', 'text', 'Für Dein Erstgespräch' );

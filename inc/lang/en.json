@@ -1,5 +1,6 @@
 {
  "fields": {
+  "abl_intro": "Here you can see step by step how a treatment with me works: from your enquiry through the initial consultation and the treatment to aftercare. Choose a step to learn more. Further down you will find answers to common questions.",
   "lead_in": "Welcome to",
   "sms_text": "Hi Manuel, I am interested in a treatment at Kreuzberg Ästhetik and would like to request an appointment. My request: ",
   "msg_label": "Message on WhatsApp",
@@ -73,6 +74,13 @@
   "zones": "Forehead and frown lines | Neuromodulator | from 179,- | wave | glabella\nCrow’s feet | Neuromodulator | from 179,- | wave | kraehen\nCheeks and contour | Hyaluronic filler | from 249,- | face |\nLips and chin | Hyaluronic filler | from 249,- | face |\nSkin, neck and décolleté | Boosters, peels, needling | from 149,- | leaf |"
  },
  "ui": {
+  "Vorbereitung": "Preparation",
+  "Nachsorge": "Aftercare",
+  "Kontaktformular": "Contact form",
+  "Mehr": "More",
+  "folgt": "coming soon",
+  "Alle Behandlungen ansehen": "See all treatments",
+  "Hier folgen die Hinweise zur Nachsorge für jede Behandlung zum Nachlesen und Herunterladen.": "Aftercare instructions for each treatment will follow here, to read and download.",
   "Hauptnavigation": "Main navigation",
   "Zur Startseite": "To the home page",
   "Menü öffnen": "Open menu",

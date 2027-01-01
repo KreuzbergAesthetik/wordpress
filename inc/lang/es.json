@@ -1,5 +1,6 @@
 {
  "fields": {
+  "abl_intro": "Aquí ves paso a paso cómo es un tratamiento conmigo: desde tu consulta, pasando por la primera cita y el tratamiento, hasta los cuidados posteriores. Elige un paso para saber más. Más abajo encuentras respuestas a preguntas frecuentes.",
   "lead_in": "Te damos la bienvenida a",
   "sms_text": "Hola Manuel, me interesa un tratamiento en Kreuzberg Ästhetik y me gustaría pedir una cita. Mi consulta: ",
   "msg_label": "Escribir por WhatsApp",
@@ -73,6 +74,13 @@
   "zones": "Frente y entrecejo | Neuromodulador | desde 179,- | wave | glabella\nPatas de gallo | Neuromodulador | desde 179,- | wave | kraehen\nMejillas y contorno | Relleno de ácido hialurónico | desde 249,- | face |\nLabios y mentón | Relleno de ácido hialurónico | desde 249,- | face |\nPiel, cuello y escote | Boosters, peelings, needling | desde 149,- | leaf |"
  },
  "ui": {
+  "Vorbereitung": "Preparación",
+  "Nachsorge": "Cuidados posteriores",
+  "Kontaktformular": "Formulario de contacto",
+  "Mehr": "Más",
+  "folgt": "próximamente",
+  "Alle Behandlungen ansehen": "Ver todos los tratamientos",
+  "Hier folgen die Hinweise zur Nachsorge für jede Behandlung zum Nachlesen und Herunterladen.": "Aquí encontrarás las indicaciones de cuidados posteriores de cada tratamiento, para leer y descargar.",
   "Hauptnavigation": "Navegación principal",
   "Zur Startseite": "A la página de inicio",
   "Menü öffnen": "Abrir menú",

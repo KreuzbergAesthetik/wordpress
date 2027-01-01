@@ -272,6 +272,45 @@ if(lon)items.push(lon);
     setTimeout(function(){tausch(k);k.classList.remove('st-dreh')},240);
   });
 })();
+/* Ablaufseite: Im Querformat zeigt die rechte Seite die Einzelheiten zum gewählten Schritt, hochkant klappen sie in der Karte auf */
+(function(){
+  var split=document.querySelector('#ablauf .abl-split');if(!split)return;
+  var lis=[].slice.call(split.querySelectorAll('ol.steps > li')),scroll=split.querySelector('.abl-scroll');
+  var ds=lis.map(function(li,i){return document.getElementById('abl-d-'+i)}),ks=lis.map(function(li){return li.querySelector('.abl-k')});
+  if(!scroll||ds.some(function(d){return !d}))return;
+  var mq=window.matchMedia('(orientation:landscape) and (min-width:701px) and (min-height:500px)'),wahl=0,offen=-1;
+  function neu(){window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event('scroll'))}
+  function zeigen(){
+    var quer=mq.matches,i=quer?wahl:offen;
+    ds.forEach(function(d,j){d.hidden=j!==i});
+    ks.forEach(function(k,j){if(k)k.setAttribute('aria-expanded',j===i?'true':'false')});
+    lis.forEach(function(li,j){li.classList.toggle('abl-an',j===i)});
+  }
+  function umbau(){
+    split.classList.toggle('abl-quer',mq.matches);
+    ds.forEach(function(d,j){(mq.matches?scroll:lis[j]).appendChild(d)});
+    zeigen();setTimeout(neu,30);
+  }
+  function waehle(i,auf){
+    if(mq.matches){wahl=i;scroll.scrollTop=0}else offen=(offen===i&&!auf)?-1:i;
+    zeigen();setTimeout(neu,30);
+  }
+  split.querySelector('ol.steps').addEventListener('click',function(e){
+    var li=e.target.closest&&e.target.closest('ol.steps > li');if(!li)return;
+    var knopf=e.target.closest('.abl-k');
+    if(!knopf&&e.target.closest('a,button,input,label,summary,.abl-d,.tinfo-pop'))return;
+    waehle(lis.indexOf(li));
+  });
+  /* Höhen ändern sich beim Aufklappen: Rahmen und Punkte neu setzen */
+  if(window.ResizeObserver){var warte=0;var ro=new ResizeObserver(function(){if(!warte)warte=requestAnimationFrame(function(){warte=0;neu()})});lis.forEach(function(li){ro.observe(li)})}
+  else split.addEventListener('toggle',function(){setTimeout(neu,30)},true);
+  function zurListe(){var z=document.getElementById('checkliste');if(!z)return;waehle(1,true);setTimeout(function(){(mq.matches?split:z).scrollIntoView({block:'start'})},80)}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#checkliste"]');if(a)setTimeout(zurListe,120)});
+  function adresse(){if(/#checkliste$/.test(location.hash))zurListe()}
+  window.addEventListener('hashchange',adresse);
+  if(mq.addEventListener)mq.addEventListener('change',umbau);else if(mq.addListener)mq.addListener(umbau);
+  umbau();adresse();
+})();
 (function(){
   /* Zeitstrahl: je Symbol eine Füllfläche, sichtbar, sobald die Linie das Symbol erreicht */
   var fl=['M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5v-4.500L12 14z','M3 12l18-8-7 17-3-7z','M8 3h4l1 6H7zM16 9a4 4 0 0 1 0 8z','M11 4c-3.200.4-5 3.200-5 6.700 0 4.500 2.600 8.300 6 9.800 3.400-1.500 6-5.300 6-7.200V9z'];

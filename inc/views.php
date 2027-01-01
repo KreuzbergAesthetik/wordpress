@@ -630,6 +630,37 @@ function ka_view_services() {
 <?php
 }
 
+/* Ablaufseite: Kurzname eines Schritts (hinter dem „&“) und Beschriftung seines Knopfs */
+function ka_step_short( $title ) {
+	$t = trim( preg_replace( '/^.*(?:&|\s[yY]\s)\s*/u', '', str_replace( "\xC2\xAD", '', $title ) ) );
+	return mb_strtoupper( mb_substr( $t, 0, 1 ) ) . mb_substr( $t, 1 );
+}
+function ka_step_label( $i ) {
+	$l = array( ka_t( 'Kontakt' ), ka_t( 'Vorbereitung' ), ka_t( 'Behandlungen' ), ka_t( 'Nachsorge' ) );
+	return isset( $l[ $i ] ) ? $l[ $i ] : ka_t( 'Mehr' );
+}
+function ka_group_icon( $title ) {
+	$t = mb_strtolower( $title );
+	if ( preg_match( '/filler|relleno/u', $t ) ) { return 'face'; }
+	if ( false !== strpos( $t, 'neuro' ) ) { return 'wave'; }
+	if ( preg_match( '/haut|skin|piel/u', $t ) ) { return 'leaf'; }
+	return 'layers';
+}
+/* Ablaufseite: eine Behandlungskarte als Aufklappzeile, mit Beschreibung und Preisen aus derselben Liste wie die Seite „Behandlungen“ */
+function ka_abl_group( $g ) {
+	?>
+      <details name="abl-beh"><summary><span class="faq-ico" aria-hidden="true"><?php echo ka_icon( ka_group_icon( $g['title'] ), 'ico' ); ?></span><span class="faq-q"><?php echo esc_html( $g['title'] ); ?></span></summary><div class="abl-grp">
+      <?php if ( $g['desc'] ) : ?><p><?php echo ka_mark( esc_html( implode( ' ', $g['desc'] ) ) ); ?></p><?php endif; ?>
+      <?php $offen = false; foreach ( $g['rows'] as $r ) :
+      	if ( ! empty( $r[3] ) ) { if ( $offen ) { echo '</tbody></table>'; $offen = false; } echo '<h4>' . esc_html( $r[3] ) . '</h4>'; continue; }
+      	if ( ! $offen ) { echo '<table><tbody>'; $offen = true; }
+      	$teil = 0 === strpos( $r[0], '+ ' ); ?>
+        <tr<?php echo $teil ? ' class="abl-teil"' : ''; ?>><td><?php echo esc_html( $r[0] ); ?></td><td><?php echo esc_html( $r[1] ); ?></td></tr>
+      <?php endforeach; if ( $offen ) { echo '</tbody></table>'; } ?>
+      </div></details>
+<?php
+}
+
 function ka_view_process() {
 	?>
 <section id="ablauf" class="sub-sec">
@@ -639,28 +670,59 @@ function ka_view_process() {
       <div class="abl-txt">
         <p class="eyebrow"><?php echo ka( 'abl_eyebrow' ); ?></p>
         <h1 class="vh"><?php echo ka( 'abl_h2' ); ?></h1>
+        <p class="abl-lead"><?php echo ka( 'abl_intro' ); ?></p>
       </div>
     </div>
+    <div class="abl-split">
+    <div class="abl-links">
+    <span class="abl-sd" aria-hidden="true"><img class="sd-tag" src="<?php echo esc_url( get_theme_file_uri( 'assets/sanduhr-weg.webp' ) ); ?>" width="700" height="1241" alt="" loading="lazy"><img class="sd-nacht" src="<?php echo esc_url( get_theme_file_uri( 'assets/sanduhr-orange.webp' ) ); ?>" width="700" height="1241" alt="" loading="lazy"></span>
     <ol class="steps">
       <?php $si = array( 'bubble', 'talk', 'clipboard', 'document' ); foreach ( ka_steps() as $i => $s ) : ?>
-      <li class="<?php echo ( 1 === $i || 2 === $i ) ? 'same-day-step' : ( 0 === $i ? 'step-card' : '' ); ?>"><span class="sico"><?php echo ka_icon( $si[ $i % count( $si ) ] ); ?></span><h3 aria-level="2"><?php echo esc_html( $s[0] ); ?></h3><?php if ( 0 === $i ) : ?><a class="step-cta" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><span class="cta-t"><?php echo esc_html( ka_t( 'Kontakt' ) ); ?></span> <span class="cta-arrow" aria-hidden="true">&rarr;</span></a><?php endif; ?><p><?php echo esc_html( $s[1] ); ?></p><?php if ( 1 === $i ) : ?><button type="button" class="tinfo-btn sd-i" aria-expanded="false" aria-label="<?php echo esc_attr( ka_t( 'Hinweis zu Erstgespräch und Behandlung' ) ); ?>">i</button><template class="tinfo-tpl"><div class="tinfo-in"><p class="tinfo-what"><?php echo ka( 'abl_same_day' ); ?></p></div></template><?php endif; ?></li>
+      <li class="<?php echo ( 1 === $i || 2 === $i ) ? 'same-day-step' : ( 0 === $i ? 'step-card' : '' ); ?>"><span class="sico"><?php echo ka_icon( $si[ $i % count( $si ) ] ); ?></span><h3 aria-level="2"><span class="abl-lang"><?php echo esc_html( $s[0] ); ?></span><span class="abl-kurz"><?php echo esc_html( ka_step_short( $s[0] ) ); ?></span></h3><p><?php echo esc_html( $s[1] ); ?></p><?php if ( 1 === $i ) : ?><button type="button" class="tinfo-btn sd-i" aria-expanded="false" aria-label="<?php echo esc_attr( ka_t( 'Hinweis zu Erstgespräch und Behandlung' ) ); ?>">i</button><template class="tinfo-tpl"><div class="tinfo-in"><p class="tinfo-what"><?php echo ka( 'abl_same_day' ); ?></p></div></template><?php endif; ?><button type="button" class="abl-k" aria-expanded="false" aria-controls="abl-d-<?php echo (int) $i; ?>"><span><?php echo esc_html( ka_step_label( $i ) ); ?></span> <span class="abl-pf" aria-hidden="true">&rarr;</span></button></li>
       <?php endforeach; ?>
     </ol>
-    <div class="div step-check-div" aria-hidden="true"><span class="hgi"></span></div>
+    </div>
+    <div class="abl-panel"><div class="abl-scroll">
+    <?php $st = ka_steps(); $kopf = static function ( $i ) use ( $st ) { if ( isset( $st[ $i ] ) ) { echo '<h3 class="abl-kopf" aria-level="2">' . esc_html( $st[ $i ][0] ) . '</h3><p class="abl-kopf">' . esc_html( $st[ $i ][1] ) . '</p>'; } }; ?>
+    <div class="abl-d" id="abl-d-0">
+      <?php $kopf( 0 ); ?>
+      <p class="kon-page-btns abl-btns">
+        <a class="btn hero-main kon-wa" href="<?php echo esc_attr( ka_sms_href() ); ?>"><?php echo ka_icon( 'whatsapp', 'ico fillable' ); ?><span>WhatsApp</span></a>
+        <a class="btn hero-main" href="<?php echo esc_attr( ka_mail_href() ); ?>"><?php echo ka_icon( 'mail', 'ico fillable' ); ?><span><?php echo esc_html( ka_t( 'E-Mail' ) ); ?></span></a>
+        <a class="btn hero-main" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><?php echo ka_icon( 'document', 'ico fillable' ); ?><span><?php echo esc_html( ka_t( 'Kontaktformular' ) ); ?></span></a>
+      </p>
+    </div>
+    <div class="abl-d" id="abl-d-1">
+      <?php $kopf( 1 ); ?>
+      <p class="abl-tag"><?php echo ka( 'abl_same_day' ); ?></p>
     <?php $cl_items = ka_lines( 'check_items' ); ?>
     <div class="check" id="checkliste">
       
       <h3 aria-level="2"><?php echo ka( 'check_h3' ); ?></h3>
       <p><?php echo ka( 'check_intro' ); ?></p>
-      <ul>
+      <div class="ck-liste">
         <?php foreach ( $cl_items as $i => $c ) : ?>
-        <li><label for="c<?php echo (int) $i + 1; ?>"><input id="c<?php echo (int) $i + 1; ?>" type="checkbox"><span><?php echo esc_html( $c ); ?></span></label></li>
+        <div class="ck-zeile"><label for="c<?php echo (int) $i + 1; ?>"><input id="c<?php echo (int) $i + 1; ?>" type="checkbox"><span><?php echo esc_html( $c ); ?></span></label></div>
         <?php endforeach; ?>
-      </ul>
+      </div>
       <div class="ck-acts">
         <a class="btn ck-btn ck-dl" download href="<?php echo esc_url( get_theme_file_uri( 'assets/erstgespraech-checkliste.pdf' ) ); ?>"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><?php echo esc_html( ka_t( 'Liste als PDF' ) ); ?></a>
       </div>
       <p class="ck-hint"><?php echo esc_html( ka_t( 'Das PDF kannst Du am Computer ausfüllen oder ausdrucken und von Hand ausfüllen.' ) ); ?></p>
+    </div>
+    </div>
+    <div class="abl-d" id="abl-d-2">
+      <?php $kopf( 2 ); ?>
+      <div class="faq abl-akk"><?php foreach ( ka_groups() as $g ) { ka_abl_group( $g ); } ?></div>
+      <p class="abl-note"><?php echo ka( 'lei_note' ); ?></p>
+      <p class="abl-mehr-link"><a href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><?php echo esc_html( ka_t( 'Alle Behandlungen ansehen' ) ); ?> &rarr;</a></p>
+    </div>
+    <div class="abl-d" id="abl-d-3">
+      <?php $kopf( 3 ); ?>
+      <p><?php echo esc_html( ka_t( 'Hier folgen die Hinweise zur Nachsorge für jede Behandlung zum Nachlesen und Herunterladen.' ) ); ?></p>
+      <div class="abl-ns"><?php foreach ( ka_groups() as $g ) : if ( ! $g['rows'] || ka_is_pkg( $g['title'] ) ) { continue; } ?><div class="abl-nz"><span class="faq-ico" aria-hidden="true"><?php echo ka_icon( ka_group_icon( $g['title'] ), 'ico' ); ?></span><span class="abl-ns-t"><?php echo esc_html( $g['title'] ); ?></span><span class="abl-ns-s"><?php echo esc_html( ka_t( 'folgt' ) ); ?></span></div><?php endforeach; ?></div>
+    </div>
+    </div></div>
     </div>
   </div>
 </section>
