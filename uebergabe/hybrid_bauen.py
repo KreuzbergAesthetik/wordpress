@@ -894,6 +894,11 @@ HYBRID_WAS = [
 ]
 # Über mich: ohne Sanduhr-Trenner, Karten beim Drehen unverändert groß; hochkant untereinander und mittig,
 # breit nebeneinander (links die Begrüßung, rechts das Porträt), darunter der Weg
+# Ablaufseite quer: Titel und Erklärtext stehen rechts neben der Sanduhr
+HYBRID_ABL_KOPF = [
+ ('#ablauf .abl-intro', 'box-sizing:border-box; min-height:170px; padding-left:196px; margin-bottom:0; display:flex; flex-direction:column; justify-content:flex-end'),
+ ('#ablauf .abl-intro .abl-txt', 'width:100%; margin:0; padding:0'),
+]
 HYBRID_UEBER = [
  ('#ueber-mich .div.about-div | .view-about .divwrap', 'display:none'),
  ('.view-about .hgi', 'display:none'),
@@ -957,12 +962,12 @@ HYBRID_MENUE = [
 # Ablaufseite: Erklärtext, Zeitstrahl vor der Sanduhr in Blau, Einzelheiten je Schritt
 _AB = 'linear-gradient(180deg,{c} 0,{c} calc(100% - 110px),transparent 100%)'
 _MASKE = 'radial-gradient(ellipse 56% 52% at 52% 46%,#000 45%,rgba(0,0,0,.6) 75%,transparent 100%)'
-_KEGEL = 'linear-gradient(180deg,transparent 0,#000 9%,#000 40%,rgba(0,0,0,.45) 52%,transparent 70%)'
+_KEGEL = 'linear-gradient(180deg,#000 0,#000 55%,rgba(0,0,0,.4) 66%,transparent 82%)'
 HYBRID_ABLAUF = [
  ('#ablauf .abl-lead', 'margin:14px 0 0; max-width:none; ' + Q + '; font-size:15.5px; line-height:1.65; letter-spacing:0; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
  ('#ablauf .abl-split', 'position:relative; scroll-margin-top:80px'),
  ('#ablauf .abl-links', 'position:relative; isolation:isolate'),
- ('#ablauf .abl-sd', 'display:block; position:absolute; z-index:-1; top:0; left:50%; height:min(100%,640px); aspect-ratio:700/1241; transform:translateX(-54.65%); pointer-events:none'),
+ ('#ablauf .abl-sd', 'display:block; position:absolute; z-index:-1; top:0; left:50%; height:min(100%,700px); aspect-ratio:760/1500; transform:translateX(-54.2%); pointer-events:none'),
  ('#ablauf .abl-sd img', 'display:block; width:100%; height:100%; max-width:none; opacity:.5; -webkit-mask-image:' + _MASKE + '; mask-image:' + _MASKE),
  ('#ablauf .abl-sd img.sd-nacht', 'display:none'),
  ('@dark #ablauf .abl-sd img.sd-tag', 'display:none'),
@@ -1018,12 +1023,12 @@ HYBRID_ABLAUF = [
  ('#ablauf .abl-d h3.abl-ptitel', 'display:none'),
  # Querformat (Manuels Skizze): links die vollen Karten am Strahl, darüber die Sanduhr, rechts nur das Zusätzliche.
  # Die Höhe geben allein die Karten vor; das rechte Feld ist immer genau so hoch und scrollt innen.
- ('#ablauf .abl-split.abl-quer', 'display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:40px; align-items:stretch; margin-top:12px'),
- ('#ablauf .abl-quer .abl-links', 'padding-left:56px; min-width:0'),
- ('#ablauf .abl-quer .abl-sd', 'top:0; left:72px; height:300px'),
+ ('#ablauf .abl-split.abl-quer', 'display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:40px; align-items:stretch; margin-top:0'),
+ ('#ablauf .abl-quer .abl-links', 'padding-left:70px; min-width:0'),
+ ('#ablauf .abl-quer .abl-sd', 'top:-168px; left:86px; height:380px'),
  ('#ablauf .abl-quer .abl-sd img', 'opacity:.85; -webkit-mask-image:' + _KEGEL + '; mask-image:' + _KEGEL),
  ('@dark #ablauf .abl-quer .abl-sd img.sd-nacht', 'opacity:1'),
- ('#ablauf .abl-quer ol.steps', 'display:flex; flex-direction:column; gap:12px; min-height:520px; width:auto; max-width:none; margin:120px 0 0; padding:0'),
+ ('#ablauf .abl-quer ol.steps', 'display:flex; flex-direction:column; gap:12px; min-height:520px; width:auto; max-width:none; margin:30px 0 0; padding:0'),
  ('#ablauf .abl-quer ol.steps::before', 'top:0; bottom:30px; height:auto'),
  ('#ablauf .abl-quer ol.steps > li', 'flex:1 0 auto; margin-top:0; margin-bottom:0; cursor:pointer'),
  ('#ablauf .abl-quer ol.steps > li.abl-an', 'border-color:#012265; box-shadow:0 0 0 1px #012265'),
@@ -1036,7 +1041,7 @@ HYBRID_ABLAUF = [
  ('#ablauf .abl-verb', 'display:none'),
  ('#ablauf .abl-quer .abl-verb', 'display:block; position:absolute; height:1.5px; background:#012265; pointer-events:none'),
  ('@dark #ablauf .abl-quer .abl-verb', 'background:#ef9a0a'),
- ('#ablauf .abl-quer .abl-panel', 'position:relative; min-width:0; margin-top:120px; overflow:hidden; border:1px solid var(--kl); border-radius:16px; background:var(--kb)'),
+ ('#ablauf .abl-quer .abl-panel', 'position:relative; min-width:0; margin-top:30px; overflow:hidden; border:1px solid var(--kl); border-radius:16px; background:var(--kb)'),
  ('#ablauf .abl-quer .abl-panel::after', 'content:""; position:absolute; left:1px; right:1px; bottom:1px; height:30px; border-radius:0 0 16px 16px; background:linear-gradient(transparent,var(--kb)); pointer-events:none'),
  ('#ablauf .abl-quer .abl-scroll', 'position:absolute; inset:0; overflow:auto; overscroll-behavior:contain; padding:22px 22px 30px'),
  ('#ablauf .abl-quer .abl-d', 'margin:0; padding:0; border:0'),
@@ -1328,7 +1333,7 @@ HYBRID_JS = r"""
 
 if __name__ == '__main__':
     wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_UEBER), css(HYBRID_UEBER_HOCH, '(max-width:700px)'), css(HYBRID_UEBER_BREIT, '(min-width:701px)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
+    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_ABL_KOPF, '(orientation:landscape) and (min-width:701px) and (min-height:500px)'), css(HYBRID_UEBER), css(HYBRID_UEBER_HOCH, '(max-width:700px)'), css(HYBRID_UEBER_BREIT, '(min-width:701px)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
     kopf = '/* Erzeugt von uebergabe/hybrid_bauen.py. Dort ändern, nicht hier. */\n'
     for name, inhalt in (('hybrid.css', style), ('hybrid.js', JS + HYBRID_JS)):
         with open(os.path.join(wurzel, name), 'w', encoding='utf8') as aus:
