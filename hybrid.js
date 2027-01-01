@@ -221,6 +221,8 @@ if(lon)items.push(lon);
       sp(a,'width',w.toFixed(2)+'px');
       [].forEach.call(a.children,function(k){sp(k,'width','100%');sp(k,'min-width','0');sp(k,'margin-left','0');sp(k,'margin-right','0');sp(k,'justify-content','center');sp(k,'box-sizing','border-box')});
     }
+    var was=document.querySelector('.hero6 .h6-was');
+    if(was){sp(was,'width',w.toFixed(2)+'px');sp(was,'max-width','none');sp(was,'margin-left','auto');sp(was,'margin-right','auto');sp(was,'justify-self','center')}
     /* der wandernde Name rechnet sofort mit der fertigen Größe, sonst springt er kurz */
     if(window.kaFlug)window.kaFlug();
   }

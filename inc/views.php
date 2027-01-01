@@ -277,6 +277,7 @@ function ka_view_home() {
           <a class="btn hero-act h6-btn h6-btn-main" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><?php echo ka_icon( 'sparkle', 'ico fillable h6-spk' ); ?><span><?php echo ka( 'lei_eyebrow' ); ?></span></a>
           <a class="btn hero-act h6-btn h6-btn-line" href="<?php echo esc_url( ka_url( 'kontakt' ) ); ?>"><?php echo ka_icon( 'mail', 'ico fillable' ); ?><span><?php echo ka( 'kon_eyebrow' ); ?></span></a>
         </p>
+        <p class="h6-was"><?php echo ka( 'hero_was' ); ?></p>
       </div>
     </div>
   </header>

@@ -23,6 +23,7 @@ function ka_fields() {
 	$add( $s, 'brand', 'Name der Praxis', 'text', 'Kreuzberg Ästhetik' );
 	$add( $s, 'hero_tag', 'Startbereich: Zeile unter dem Praxisnamen', 'inline', 'Ästhetische Medizin &amp; Longevity' );
 	$add( $s, 'hero_loc', 'Startbereich: Ort unter der Zeile', 'text', 'Berlin-Kreuzberg' );
+	$add( $s, 'hero_was', 'Startbereich: Erklärtext unter den Knöpfen', 'area', 'In meiner Privatpraxis biete ich ästhetische Behandlungen an: Faltenbehandlung, Filler und Booster, Behandlungen für Haut und Körper sowie Longevity-Medizin. Am Anfang steht immer ein persönliches Gespräch.' );
 	$add( $s, 'lead_in', 'Begrüßung über dem Praxisnamen', 'text', 'Willkommen bei' );
 	$add( $s, 'email', 'E-Mail-Adresse', 'text', 'info@kreuzberg-aesthetik.de' );
 	$add( $s, 'phone_display', 'Handynummer (so wird sie angezeigt)', 'text', '+49 173 2874413' );
