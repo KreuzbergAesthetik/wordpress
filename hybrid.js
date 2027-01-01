@@ -73,7 +73,7 @@ if(lon)items.push(lon);
       if(!e.classList.contains('kn-o')&&!e.classList.contains('kn-t')){
         e.classList.add('kn',e.matches(T)||/Termin\s*anfrag|request an appointment|appointment request|(pedir|solicitar) cita|solicitud de cita/i.test(e.textContent)?'kn-t':'kn-o');
         if(e.closest('.sum-kon'))e.classList.add('kn-d');
-        if(e.closest('.hero6,.chat-chips'))e.classList.add('kn-h');
+        if(e.closest('.chat-chips'))e.classList.add('kn-h');
       }
       var s=e.querySelector('svg');if(!s)return;
       if(!s.getAttribute('data-kab'))fuellung(s);
@@ -120,21 +120,24 @@ if(lon)items.push(lon);
     if(ruhig||!b.classList.contains('home-page')||h.offsetParent===null){f.style.display='none';h.style.visibility='';b.classList.remove('flug-an');return false}
     b.classList.add('flug-an');h.style.visibility='hidden';
     var r=mass(h),d=mass(w.querySelector('.wm-in')||w);
+    /* ganz oben steht die echte Überschrift: nichts liegt dann über dem Aufklappmenü, und die Farbe stimmt immer */
+    if(y<2){h.style.visibility='';f.style.display='none';b.classList.add('name-weg');b.classList.toggle('leiste-weg',window.innerWidth>700);return false}
     var zy=d.top+d.height/2,hy=r.top+r.height/2,p=Math.max(0,Math.min(1,y/Math.max(1,hy+y-zy)));
     b.classList.toggle('name-weg',p<1);
     b.classList.toggle('leiste-weg',window.innerWidth>700?y<8:p<.7);
     if(p>=1){f.style.display='none';return true}
     var e=Math.min(1,p*1.25);e=e*e*(3-2*e);
     var hx=r.left+r.width/2,cx=hx+(d.left+d.width/2-hx)*e,cy=Math.max(zy,hy),k=1+(d.width/r.width-1)*e;
-    f.style.display='';f.style.fontSize=getComputedStyle(h).fontSize;
+    f.style.display='';f.style.transform='';f.style.fontSize='100px';var fw=mass(f).width;if(fw)f.style.fontSize=(100*r.width/fw).toFixed(2)+'px';
     f.style.transform='translate('+(cx-f.offsetWidth/2).toFixed(1)+'px,'+(cy-f.offsetHeight/2).toFixed(1)+'px) scale('+k.toFixed(4)+')';
-    var kante=b.classList.contains('leiste-weg')||document.documentElement.getAttribute('data-theme')!=='dark'?0:57,n=(kante-(cy-f.offsetHeight*k/2))/k;
-    f.style.backgroundImage='linear-gradient(180deg,#fff '+n.toFixed(1)+'px,#012265 '+n.toFixed(1)+'px)';
-    /* unterwegs ein heller Schein, damit der Name auch über der Büste lesbar bleibt */
-    f.style.filter=p>.03&&n<=0?'drop-shadow(0 0 5px #fff) drop-shadow(0 0 12px rgba(255,255,255,.9))':'none';
+    var dunkel=document.documentElement.getAttribute('data-theme')==='dark',farbe=dunkel?'#fff':'#012265';
+    f.style.backgroundImage='linear-gradient('+farbe+','+farbe+')';
+    /* unterwegs ein feiner Schein, damit der Name auch über Text lesbar bleibt */
+    f.style.filter=p>.03?(dunkel?'drop-shadow(0 0 6px rgba(10,26,70,.95))':'drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px rgba(255,255,255,.9))'):'none';
     return true;
   };
   function los(){window.kaFlug();setTimeout(window.kaFlug,150)}
+  if(window.MutationObserver)new MutationObserver(los).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   ['ka-fit','load','hashchange','resize'].forEach(function(ev){window.addEventListener(ev,los)});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(los);
   los();setTimeout(los,700);
@@ -185,27 +188,46 @@ if(lon)items.push(lon);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(legen);
   legen();setTimeout(legen,600);setTimeout(legen,1600);
 })();
-/* Praxisname in 90 % der Spaltenbreite; die Unterzeile ist klein, zart, weit gesperrt und nie breiter als der Name */
+/* Praxisname, Unterzeile und Knöpfe bilden eine Spalte und sind genau gleich breit. Die Unterzeile wird über den
+   Buchstabenabstand angepasst, nicht über die Größe. Gemessen wird immer das fertige Bild: so stimmt es auch,
+   wenn das Gerät die Schrift vergrößert (Android-Einstellung), denn dann meldet der Browser andere Größen zurück. */
 (function(){
   function breite(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width}
+  var sp=function(el,p,v){el.style.setProperty(p,v,'important')};
   function gross(){
-    var b=document.querySelector('.hero6 .h6-brand'),t=document.querySelector('.hero6 .h6-tag');
-    if(!b||!t||b.offsetParent===null)return;
-    var cp=b.closest('.h6-copy'),cs=getComputedStyle(cp),karte=b.closest('.h6-card'),av=cs.display==='contents'?karte.clientWidth-36:cp.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
-    var sp=function(el,p,v){el.style.setProperty(p,v,'important')};
-    var w=breite(b),f0=parseFloat(getComputedStyle(b).fontSize);if(!w||!av)return;
-    var gr=.9*Math.min(64,f0*av*.97/w);sp(b,'font-size',gr.toFixed(2)+'px');
-    var ziel=breite(b);
-    sp(t,'width','auto');sp(t,'margin-left','auto');sp(t,'margin-right','auto');sp(t,'padding-right','0');sp(t,'font-weight','400');
-    var n=t.textContent.trim().length,fs=Math.max(10,Math.min(15,gr*.29)),platz=ziel*.985;
-    sp(t,'letter-spacing','0px');sp(t,'padding-left','0px');sp(t,'font-size',fs+'px');
-    var tw=breite(t),eng=tw+.12*fs*(n-1);if(!tw||n<2)return;
-    if(eng>platz){fs*=platz/eng;tw*=platz/eng;sp(t,'font-size',fs.toFixed(2)+'px')}
-    var ls=Math.max(0,(platz-tw)/(n-1));
-    sp(t,'letter-spacing',ls.toFixed(2)+'px');sp(t,'padding-left',ls.toFixed(2)+'px');
+    var b=document.querySelector('.hero6 .h6-brand'),t=document.querySelector('.hero6 .h6-tag'),a=document.querySelector('.hero6 .h6-actions');
+    if(!b||!t||!b.closest('.h6-copy').parentNode.offsetParent)return;
+    var cp=b.closest('.h6-copy'),cs=getComputedStyle(cp),karte=b.closest('.h6-card');
+    var av=cs.display==='contents'?karte.clientWidth-36:cp.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    if(av<=0)return;
+    sp(b,'white-space','nowrap');sp(b,'padding-left','0');sp(b,'padding-right','0');sp(b,'font-size','100px');
+    var w=breite(b);if(!w)return;
+    var gr=100*av/w,i;
+    for(i=0;i<3;i++){sp(b,'font-size',gr.toFixed(2)+'px');w=breite(b);if(w<=av+.5&&w>=av-1.5)break;gr*=(av-.5)/w}
+    var n=t.textContent.trim().length;if(n<2)return;
+    ['display:block','white-space:nowrap','padding:0','box-sizing:content-box','font-weight:400','text-align:left','margin-left:auto','margin-right:auto','max-width:none','min-width:0','justify-self:center','letter-spacing:0px'].forEach(function(x){var k=x.split(':');sp(t,k[0],k[1])});
+    var fs=Math.max(10,Math.min(14,av*.027));sp(t,'width','max-content');sp(t,'font-size',fs.toFixed(2)+'px');
+    var w0=breite(t);if(!w0)return;
+    if(w0+(n-1)*fs*.08>w){fs*=w/(w0+(n-1)*fs*.08);sp(t,'font-size',fs.toFixed(2)+'px');w0=breite(t)}
+    sp(t,'letter-spacing','2px');var je=(breite(t)-w0)/2;/* so viel breiter je Pixel Abstand */
+    var ls=je?(w-w0)/(je*(n-1)/n):0;
+    sp(t,'letter-spacing',ls.toFixed(3)+'px');sp(t,'width',w.toFixed(2)+'px');
+    /* Unterzeile unter die Unterlängen: Grundlinie = 79 % der Schrifthöhe von Lora, darunter Platz für das „g“ */
+    sp(t,'line-height','1.2');sp(t,'margin-top','0px');
+    var rg=document.createRange();rg.selectNodeContents(b);var n1=rg.getBoundingClientRect();
+    sp(t,'margin-top',(n1.top+n1.height*1.05-t.getBoundingClientRect().top).toFixed(1)+'px');
+    if(a){
+      ['display:grid','grid-template-columns:minmax(0,1fr) minmax(0,1fr)','column-gap:12px','row-gap:10px','box-sizing:border-box','padding-left:0','padding-right:0','margin-left:auto','margin-right:auto','max-width:none','justify-self:center'].forEach(function(x){var k=x.split(':');sp(a,k[0],k[1])});
+      sp(a,'width',w.toFixed(2)+'px');
+      [].forEach.call(a.children,function(k){sp(k,'width','100%');sp(k,'min-width','0');sp(k,'margin-left','0');sp(k,'margin-right','0');sp(k,'justify-content','center');sp(k,'box-sizing','border-box')});
+    }
+    /* der wandernde Name rechnet sofort mit der fertigen Größe, sonst springt er kurz */
+    if(window.kaFlug)window.kaFlug();
   }
-  window.addEventListener('ka-fit',gross);window.addEventListener('resize',function(){setTimeout(gross,80)});gross();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(gross);
+  function spaeter(){setTimeout(gross,80)}
+  window.addEventListener('ka-fit',gross);window.addEventListener('resize',spaeter);window.addEventListener('load',gross);window.addEventListener('hashchange',spaeter);gross();
+  if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(gross);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',gross)}
+  var k=document.querySelector('.hero6 .h6-card');if(k&&window.ResizeObserver){var lw=0;new ResizeObserver(function(){if(k.clientWidth!==lw){lw=k.clientWidth;gross()}}).observe(k)}
 })();
 (function(){
   /* Zeitstrahl: je Symbol eine Füllfläche, sichtbar, sobald die Linie das Symbol erreicht */

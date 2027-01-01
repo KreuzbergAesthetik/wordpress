@@ -465,8 +465,9 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
       var r=it.ref.getBoundingClientRect();
       if(!r.height)return;
       var p=Math.round(Math.max(0,Math.min(1,(line-r.top)/dist))*1000)/10;
-      /* Schilder auf dem Sockel: oben auf der Seite leer, füllen sich erst mit dem Scrollen */
-      if(it.tr){var sy=Math.max(0,window.scrollY||0),dt=r.top+sy,s0=Math.max(0,dt-line),s1=Math.max(s0+160,dt-kaVH()*0.5);p=Math.round(Math.max(0,Math.min(1,(sy-s0)/(s1-s0)))*1000)/10}
+      /* Schilder auf dem Sockel: oben auf der Seite leer, füllen sich erst mit dem Scrollen,
+         eines nach dem anderen von oben nach unten: jedes hat sein eigenes Stück Scrollweg */
+      if(it.tr){var sy=Math.max(0,window.scrollY||0),erste=items.filter(function(x){return x.tr&&x.ref.getBoundingClientRect().height}),s0=Math.max(0,erste[0].ref.getBoundingClientRect().top+sy-line),weg=70;p=Math.round(Math.max(0,Math.min(1,(sy-s0-erste.indexOf(it)*weg)/weg))*1000)/10}
       if(p!==it.p){it.p=p;it.el.style.setProperty('--p',p)}
     });
   }

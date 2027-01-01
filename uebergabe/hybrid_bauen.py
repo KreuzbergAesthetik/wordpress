@@ -65,12 +65,7 @@ R = [
  ('.intro p:not(.eyebrow) | .contact .txt > p:not(.eyebrow):not(.sum-contact) | .h7-text | .lei-sum p | .phil-box > p | .about-g | .st-block p | .check > p', 'text-align:left; color:var(--rm); -webkit-text-fill-color:var(--rm); max-width:640px; margin-left:0; margin-right:0'),
  ('.intro', 'margin-bottom:22px'),
 
- # --- Kopfleiste: flach, nur eine Linie ---
- ('nav#mastnav::before | nav#mastnav::after | .mast::before | .mast::after', 'display:none'),
- ('.mast | .mast .mastnav | .mastnav.mastnav.mastnav.mastnav', 'background:var(--rb); background-image:none; box-shadow:none; border-radius:0; border-color:var(--rl)'),
- ('nav.mastnav', 'border:0; border-bottom:1px solid var(--rl); left:0; right:0; top:.02px; width:100%; max-width:none; margin:0'),  # nicht genau 0: sonst rechnet script.js mit 12 px und Logo und Name sitzen zu tief
- ('.mn-dd-box', 'background:var(--rb); background-image:none; border:1px solid var(--rl); border-radius:14px; box-shadow:0 10px 30px rgba(20,38,79,.08)'),
- ('.mn-dd-box::after', 'display:none'),
+ # --- Kopfleiste: die schwebende Pille aus dem Theme, hier nicht überschrieben ---
  ('.mn-dd-ico', FLAT),
  ('.mn-dd-ico svg | .mn-dd-ico svg path:not([class])', 'color:var(--ra); stroke:var(--ra)'),
  ('.mn-dd-ico svg .fl', 'fill:none'),
@@ -339,15 +334,17 @@ NUR_REDUZIERT = (
 )
 
 HYBRID = [
- # Startkarte in beiden Modi gleich: ganz weiß mit Rahmen, das Logo hinter der Büste dunkelblau
- ('.hero6 .h6-card', 'box-shadow:none; filter:none; background:transparent; background-image:none'),
- ('.hero6 .h6-card::before', 'border:1px solid #c3cfe4; box-shadow:none'),
- ('@dark .hero6 .h6-card::before', 'border-color:rgba(223,231,248,.45)'),
+ # Startbereich ohne Karte, direkt auf dem Seitengrund; das Logo hinter der Büste hell dunkelblau, dunkel fast weiß
+ ('.hero6 .h6-card', 'box-shadow:none; filter:none; background:transparent; background-image:none; border:0; padding-left:0; padding-right:0'),
+ ('.hero6 .h6-card.h6-card::before | .hero6 .h6-card.h6-card::after', 'display:none'),
  ('.hero6 .h6-bust::before | .hero6 .h6-bust::after', 'background-color:#012265'),
+ ('@dark .hero6 .h6-bust::before | @dark .hero6 .h6-bust::after', 'background-color:#dfe7f8'),
  ('.hero6 .h6-bust | @dark .hero6 .h6-bust', 'filter:none'),
  ('.hero6 .h6-copy h1', 'color:#012265; -webkit-text-fill-color:#012265'),
+ ('@dark .hero6 .h6-copy h1', 'color:#fff; -webkit-text-fill-color:#fff'),
  ('.hero6 .h6-copy .h6-tag | .hero6 .h6-copy .h6-tag *', 'background:transparent; border-color:transparent; color:#004d17; -webkit-text-fill-color:#004d17'),
  ('.hero6 .h6-copy .h6-tag', 'margin-top:-4px; justify-self:center'),
+ ('@dark .hero6 .h6-copy .h6-tag | @dark .hero6 .h6-copy .h6-tag *', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c'),
  ('.hero6 .h6-copy a.btn:first-of-type', 'background:#012265; border-color:#012265; color:#fff; -webkit-text-fill-color:#fff'),
  ('.hero6 .h6-copy a.btn:first-of-type *', 'background:transparent; color:#fff; -webkit-text-fill-color:#fff'),
  ('.hero6 .h6-copy a.btn:first-of-type svg | .hero6 .h6-copy a.btn:first-of-type svg *', 'color:#7fd39a; stroke:#7fd39a'),
@@ -411,14 +408,10 @@ HYBRID = [
  ('.div.contact-div', 'margin:44px 0; padding:0; width:100%; max-width:none; justify-self:stretch'),
  ('#contact-form', 'margin-top:0'),
  ('#contact-form div.full', 'display:flex; align-items:center; gap:16px'),
- # Kopfleiste der Startseite: am Anfang nur das Menü, Leiste mit Logo und Name fährt beim Scrollen herunter
- ('body.home-page .mast .mastnav.mastnav.mastnav.mastnav.mastnav', 'background:transparent; border-color:transparent'),
- ('body.home-page .mast', 'background:transparent'),
- ('body.home-page nav#mastnav::before', 'content:""; display:block; position:absolute; inset:0; box-sizing:border-box; z-index:-1; opacity:1; filter:none; transform:none; border-radius:0; box-shadow:none; background:var(--rb); border:0; border-bottom:1px solid var(--rl); translate:0 0; transform-origin:50% 50%; transition:transform .65s cubic-bezier(.2,.75,.25,1),opacity .45s ease,filter .55s ease'),
+ # Startseite: die Pille steht von Anfang an da, nur der Name kommt erst beim Scrollen aus dem Startbereich dazu
  ('body.home-page #wm | body.home-page #wmk | body.home-page .mastnav .pl', 'translate:0 0; transition:translate .45s cubic-bezier(.25,.8,.35,1),visibility 0s'),
- ('body.home-page.leiste-weg nav#mastnav::before', 'opacity:0; transform:scale(1.7); filter:blur(10px)'),
- ('body.home-page.name-weg #wm | body.home-page.name-weg #wmk | body.home-page.name-weg .mastnav .pl', 'translate:0 -90px; visibility:hidden; transition:translate .3s ease,visibility 0s .3s'),
- ('html.calm body.home-page nav#mastnav::before | html.calm body.home-page #wm | html.calm body.home-page #wmk', 'transition:none'),
+ ('body.home-page.name-weg #wm', 'visibility:hidden; transition:none'),
+ ('html.calm body.home-page #wm | html.calm body.home-page #wmk', 'transition:none'),
  # Kontakt und Fuß: ein ruhiger blauer Abschluss ohne Verlauf
  ('.sum.sum-kon', 'background:#0a1a46; margin-top:64px; padding-top:48px'),
  ('.sum-kon h2 | .sum-kon p:not(.eyebrow) | .sum-kon .kon-addr *', 'color:#fff; -webkit-text-fill-color:#fff'),
@@ -533,16 +526,11 @@ HYBRID = [
  ('.ka-flug', 'position:fixed; left:0; top:0; z-index:31; margin:0; padding:.2em 0; white-space:nowrap; font-family:Lora,Georgia,serif; font-weight:400; letter-spacing:-.01em; line-height:1.1; color:transparent; -webkit-text-fill-color:transparent; -webkit-background-clip:text; background-clip:text; pointer-events:none; transform-origin:50% 50%'),
  ('#wm | #wm .wm-in', 'font-family:Lora,Georgia,serif; font-weight:400; letter-spacing:-.01em'),
  ('body.home-page.flug-an.name-weg #wm', 'translate:0 0; visibility:hidden; transition:none'),
- ('@dark .mast .mastnav.mastnav.mastnav.mastnav', 'background:#0a1a46; border-color:transparent'),
- ('@dark body.home-page nav#mastnav::before', 'background:#0a1a46; border-bottom:0'),
- ('@dark body:not(.leiste-weg) .mast .mn-links > a | @dark body:not(.leiste-weg) .mast .mn-grp > a | @dark body:not(.leiste-weg) .mast .mn-cta | @dark body:not(.leiste-weg) .mast .mn-cta span | @dark body:not(.leiste-weg) .mast #wm | @dark body:not(.leiste-weg) .mast #wm .wm-in | @dark body:not(.leiste-weg) .mast .hb', 'color:#fff; -webkit-text-fill-color:#fff'),
- ('@dark body:not(.leiste-weg) .mast .hb span | @dark body:not(.leiste-weg) .mast .hb span::before | @dark body:not(.leiste-weg) .mast .hb span::after | @dark body:not(.leiste-weg) .mast #wmk > *', 'background-color:#fff'),
- ('@dark body:not(.leiste-weg) .mast .hb svg', 'color:#fff; stroke:#fff'),
- ('@dark body:not(.leiste-weg) .mast .hb', '--head:#fff'),
- ('@dark body:not(.leiste-weg) .mast .hb span', 'box-shadow:0 -7px 0 #fff,0 7px 0 #fff'),
  ('body:has(#navmenu.open) .ka-flug', 'display:none'),
  ('.hero6 .h6-bust img.h6-img', 'filter:drop-shadow(18px 10px 14px rgba(1,14,54,.34))'),
  ('.hero6 .h6-bust img.ka-sockel', 'transform-origin:48.9% 72.9%; clip-path:polygon(-15% 72.6%,26.5% 72.6%,26.5% 76.6%,73.5% 76.6%,73.5% 72.6%,115% 72.6%,115% 115%,-15% 115%); pointer-events:none'),
+ # die Sockel-Kopie ohne eigenen Schatten: abgeschnitten gäbe er eine harte Kante
+ ('.hero6 .h6-bust img.h6-img.ka-sockel', 'filter:none'),
  ('.hero6 .h6-bust img.h6-img-p:not(.ka-sockel)', 'clip-path:polygon(-20% -10%,120% -10%,120% 77.2%,-20% 77.2%)'),
  ('.zt-pop .zt-main small.zt-kat', 'color:#004d17; -webkit-text-fill-color:#004d17; font-weight:600; opacity:1'),
  ('@dark .zt-pop .zt-main small.zt-kat', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c'),
@@ -565,10 +553,7 @@ HYBRID = [
  ('.side .side-top .side-home', 'display:block; position:absolute; left:0; top:0; width:52px; height:52px; margin:0; transform:none; z-index:4; border-radius:50%'),
  ('.mast .mn-links > a | .mast .mn-grp > a | .mast .mn-cta | .mast .hb span | .mast #wmk > *', 'transition:color .4s ease,background-color .4s ease,box-shadow .4s ease,border-color .4s ease,-webkit-text-fill-color .4s ease'),
  # Logo zoomt mit der Leiste heran; Zeichen in der Zeitleiste unten rechts, im letzten Feld mittig hinter dem Text
- ('body.home-page #wmk | body.home-page .mastnav .pl', 'transition:opacity .45s ease,visibility 0s'),
- ('body.home-page.name-weg #wmk | body.home-page.name-weg .mastnav .pl', 'translate:0 0; opacity:0; transition:opacity .2s ease,visibility 0s .2s'),
  ('body.home-page #wmk > *', 'transition:scale .65s cubic-bezier(.2,.75,.25,1)'),
- ('body.home-page.name-weg #wmk > *', 'scale:1.6'),
  ('html.calm body.home-page #wmk > *', 'transition:none'),
  # Leiste: die Sanduhr macht beim Hereinkommen eine halbe Drehung nach links, Schrift und Monogramm stehen still
  ('body:not(.home-page) #wmk .lg-f', 'transform:none; transition:background-color .4s ease'),
@@ -591,8 +576,6 @@ HYBRID_KARTE_HOCH = [
  ('#ueber-mich .st-block .st-h', 'padding-top:12px'),
  # Porträt: mehr Luft zur Karte darüber und zur Begrüßung darunter
  ('.sum-hello .h7-portrait', 'margin-top:8px; margin-bottom:48px'),
- ('.hero6 .h6-card::before', 'background:#fff'),
- ('.hero6 .h6-card::after', 'background:none'),
 ]
 HYBRID_KARTE_QUER = [
  ('.sum.sum-lei', 'padding-top:104px'),
@@ -604,8 +587,6 @@ HYBRID_KARTE_QUER = [
  ('#ueber-mich .st-block', 'padding:16px 18px 18px; margin-left:14px'),
  ('#ueber-mich .about-tl-node', 'width:48px; height:48px; margin:-24px 0 0 -24px; background:var(--kb); border:1px solid var(--ra)'),
  ('#ueber-mich .about-tl-node:has(.wmk)', 'border-color:var(--kl); width:56px; height:56px; margin:-28px 0 0 -28px'),
- ('.hero6 .h6-card::before', 'background:#fff'),
- ('.hero6 .h6-card::after', 'background:none'),
  ('.hero6 .h6-copy .h6-tag', 'margin-top:4px'),
 ]
 # sehr schmale Handys: Knöpfe der Startkarte, damit „Behandlungen“ hineinpasst
@@ -875,8 +856,6 @@ HYBRID_TL_LOGO = [
 ]
 HYBRID_QUER = [
  ('.sum-lei .lei-sum > p', 'max-width:31ch; margin-left:auto; margin-right:auto; font-size:16.5px; line-height:2.05; text-wrap:balance'),
- ('.hero6 .h6-card', 'grid-template-columns:minmax(0,7fr) minmax(0,10fr)'),
- ('.hero6 .h6-copy', 'padding-left:12px; padding-right:16px'),
 ]
 # Querformat ab 900px: Ablaufseite und Kontakt zweispaltig, damit die Kästen die ganze Zeile füllen
 HYBRID_ZWEISPALTIG = [
@@ -894,9 +873,16 @@ HYBRID_ZWEISPALTIG = [
  ('#kontakt.sub-sec > .wrap.contact > .contact-div', 'display:none'),
  ('#kontakt.sub-sec > .wrap.contact > #contact-form', 'grid-column:2; grid-row:3 / span 2; width:auto; max-width:none; margin:22px 0 0'),
 ]
+# Nebeneinander: links der Name (so fliegt er ohne Umweg in die Leiste), rechts die Büste
+HYBRID_HERO_SEITE = [
+ ('.hero6 .h6-card.h6-card', 'grid-template-columns:minmax(0,10fr) minmax(0,7fr); column-gap:24px; align-items:center'),
+ ('.hero6 .h6-card.h6-card > .h6-copy', 'grid-column:1; grid-row:1; padding-left:0; padding-right:0; min-width:0'),
+ ('.hero6 .h6-card.h6-card > .h6-bust', 'grid-column:2; grid-row:1'),
+]
 HYBRID_SOCKEL = [
  ('.view-home > ul.ka-trust', 'display:flex; flex-direction:column; flex-wrap:nowrap; align-items:flex-start; gap:2px; padding:0; box-sizing:border-box; position:relative; z-index:4; isolation:isolate; background:none; border:0; box-shadow:none'),
- ('.view-home > ul.ka-trust::before', 'content:""; display:block; position:absolute; z-index:-1; inset:-10px -16px; filter:blur(10px); background:radial-gradient(ellipse at center,rgba(255,252,244,.9) 0,rgba(255,250,240,.78) 45%,rgba(255,250,240,0) 74%); pointer-events:none'),
+ ('.view-home > ul.ka-trust::before', 'content:""; display:block; position:absolute; z-index:-1; inset:-7px -12px; filter:blur(8px); background:radial-gradient(ellipse at center,rgba(255,253,248,.95) 0,rgba(255,251,244,.88) 50%,rgba(255,250,240,0) 72%); pointer-events:none'),
+ ('@dark .view-home > ul.ka-trust::before', 'inset:-7px -10px 4px; filter:blur(7px)'),
  ('.view-home > ul.ka-trust li', 'font-size:inherit; line-height:1.4; gap:.55em; white-space:nowrap; font-weight:500; color:#0b1a44; -webkit-text-fill-color:#0b1a44; text-shadow:0 0 6px rgba(255,255,255,.9),0 0 12px rgba(255,255,255,.7)'),
  ('.view-home > ul.ka-trust li svg', 'width:1.15em; height:1.15em'),
  # auf dem hellen Holz auch dunkel grün, wie am Handy
@@ -926,7 +912,7 @@ HYBRID_JS = r"""
       if(!e.classList.contains('kn-o')&&!e.classList.contains('kn-t')){
         e.classList.add('kn',e.matches(T)||/Termin\s*anfrag|request an appointment|appointment request|(pedir|solicitar) cita|solicitud de cita/i.test(e.textContent)?'kn-t':'kn-o');
         if(e.closest('.sum-kon'))e.classList.add('kn-d');
-        if(e.closest('.hero6,.chat-chips'))e.classList.add('kn-h');
+        if(e.closest('.chat-chips'))e.classList.add('kn-h');
       }
       var s=e.querySelector('svg');if(!s)return;
       if(!s.getAttribute('data-kab'))fuellung(s);
@@ -973,21 +959,24 @@ HYBRID_JS = r"""
     if(ruhig||!b.classList.contains('home-page')||h.offsetParent===null){f.style.display='none';h.style.visibility='';b.classList.remove('flug-an');return false}
     b.classList.add('flug-an');h.style.visibility='hidden';
     var r=mass(h),d=mass(w.querySelector('.wm-in')||w);
+    /* ganz oben steht die echte Überschrift: nichts liegt dann über dem Aufklappmenü, und die Farbe stimmt immer */
+    if(y<2){h.style.visibility='';f.style.display='none';b.classList.add('name-weg');b.classList.toggle('leiste-weg',window.innerWidth>700);return false}
     var zy=d.top+d.height/2,hy=r.top+r.height/2,p=Math.max(0,Math.min(1,y/Math.max(1,hy+y-zy)));
     b.classList.toggle('name-weg',p<1);
     b.classList.toggle('leiste-weg',window.innerWidth>700?y<8:p<.7);
     if(p>=1){f.style.display='none';return true}
     var e=Math.min(1,p*1.25);e=e*e*(3-2*e);
     var hx=r.left+r.width/2,cx=hx+(d.left+d.width/2-hx)*e,cy=Math.max(zy,hy),k=1+(d.width/r.width-1)*e;
-    f.style.display='';f.style.fontSize=getComputedStyle(h).fontSize;
+    f.style.display='';f.style.transform='';f.style.fontSize='100px';var fw=mass(f).width;if(fw)f.style.fontSize=(100*r.width/fw).toFixed(2)+'px';
     f.style.transform='translate('+(cx-f.offsetWidth/2).toFixed(1)+'px,'+(cy-f.offsetHeight/2).toFixed(1)+'px) scale('+k.toFixed(4)+')';
-    var kante=b.classList.contains('leiste-weg')||document.documentElement.getAttribute('data-theme')!=='dark'?0:57,n=(kante-(cy-f.offsetHeight*k/2))/k;
-    f.style.backgroundImage='linear-gradient(180deg,#fff '+n.toFixed(1)+'px,#012265 '+n.toFixed(1)+'px)';
-    /* unterwegs ein heller Schein, damit der Name auch über der Büste lesbar bleibt */
-    f.style.filter=p>.03&&n<=0?'drop-shadow(0 0 5px #fff) drop-shadow(0 0 12px rgba(255,255,255,.9))':'none';
+    var dunkel=document.documentElement.getAttribute('data-theme')==='dark',farbe=dunkel?'#fff':'#012265';
+    f.style.backgroundImage='linear-gradient('+farbe+','+farbe+')';
+    /* unterwegs ein feiner Schein, damit der Name auch über Text lesbar bleibt */
+    f.style.filter=p>.03?(dunkel?'drop-shadow(0 0 6px rgba(10,26,70,.95))':'drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px rgba(255,255,255,.9))'):'none';
     return true;
   };
   function los(){window.kaFlug();setTimeout(window.kaFlug,150)}
+  if(window.MutationObserver)new MutationObserver(los).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   ['ka-fit','load','hashchange','resize'].forEach(function(ev){window.addEventListener(ev,los)});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(los);
   los();setTimeout(los,700);
@@ -1038,27 +1027,46 @@ HYBRID_JS = r"""
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(legen);
   legen();setTimeout(legen,600);setTimeout(legen,1600);
 })();
-/* Praxisname in 90 % der Spaltenbreite; die Unterzeile ist klein, zart, weit gesperrt und nie breiter als der Name */
+/* Praxisname, Unterzeile und Knöpfe bilden eine Spalte und sind genau gleich breit. Die Unterzeile wird über den
+   Buchstabenabstand angepasst, nicht über die Größe. Gemessen wird immer das fertige Bild: so stimmt es auch,
+   wenn das Gerät die Schrift vergrößert (Android-Einstellung), denn dann meldet der Browser andere Größen zurück. */
 (function(){
   function breite(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width}
+  var sp=function(el,p,v){el.style.setProperty(p,v,'important')};
   function gross(){
-    var b=document.querySelector('.hero6 .h6-brand'),t=document.querySelector('.hero6 .h6-tag');
-    if(!b||!t||b.offsetParent===null)return;
-    var cp=b.closest('.h6-copy'),cs=getComputedStyle(cp),karte=b.closest('.h6-card'),av=cs.display==='contents'?karte.clientWidth-36:cp.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
-    var sp=function(el,p,v){el.style.setProperty(p,v,'important')};
-    var w=breite(b),f0=parseFloat(getComputedStyle(b).fontSize);if(!w||!av)return;
-    var gr=.9*Math.min(64,f0*av*.97/w);sp(b,'font-size',gr.toFixed(2)+'px');
-    var ziel=breite(b);
-    sp(t,'width','auto');sp(t,'margin-left','auto');sp(t,'margin-right','auto');sp(t,'padding-right','0');sp(t,'font-weight','400');
-    var n=t.textContent.trim().length,fs=Math.max(10,Math.min(15,gr*.29)),platz=ziel*.985;
-    sp(t,'letter-spacing','0px');sp(t,'padding-left','0px');sp(t,'font-size',fs+'px');
-    var tw=breite(t),eng=tw+.12*fs*(n-1);if(!tw||n<2)return;
-    if(eng>platz){fs*=platz/eng;tw*=platz/eng;sp(t,'font-size',fs.toFixed(2)+'px')}
-    var ls=Math.max(0,(platz-tw)/(n-1));
-    sp(t,'letter-spacing',ls.toFixed(2)+'px');sp(t,'padding-left',ls.toFixed(2)+'px');
+    var b=document.querySelector('.hero6 .h6-brand'),t=document.querySelector('.hero6 .h6-tag'),a=document.querySelector('.hero6 .h6-actions');
+    if(!b||!t||!b.closest('.h6-copy').parentNode.offsetParent)return;
+    var cp=b.closest('.h6-copy'),cs=getComputedStyle(cp),karte=b.closest('.h6-card');
+    var av=cs.display==='contents'?karte.clientWidth-36:cp.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    if(av<=0)return;
+    sp(b,'white-space','nowrap');sp(b,'padding-left','0');sp(b,'padding-right','0');sp(b,'font-size','100px');
+    var w=breite(b);if(!w)return;
+    var gr=100*av/w,i;
+    for(i=0;i<3;i++){sp(b,'font-size',gr.toFixed(2)+'px');w=breite(b);if(w<=av+.5&&w>=av-1.5)break;gr*=(av-.5)/w}
+    var n=t.textContent.trim().length;if(n<2)return;
+    ['display:block','white-space:nowrap','padding:0','box-sizing:content-box','font-weight:400','text-align:left','margin-left:auto','margin-right:auto','max-width:none','min-width:0','justify-self:center','letter-spacing:0px'].forEach(function(x){var k=x.split(':');sp(t,k[0],k[1])});
+    var fs=Math.max(10,Math.min(14,av*.027));sp(t,'width','max-content');sp(t,'font-size',fs.toFixed(2)+'px');
+    var w0=breite(t);if(!w0)return;
+    if(w0+(n-1)*fs*.08>w){fs*=w/(w0+(n-1)*fs*.08);sp(t,'font-size',fs.toFixed(2)+'px');w0=breite(t)}
+    sp(t,'letter-spacing','2px');var je=(breite(t)-w0)/2;/* so viel breiter je Pixel Abstand */
+    var ls=je?(w-w0)/(je*(n-1)/n):0;
+    sp(t,'letter-spacing',ls.toFixed(3)+'px');sp(t,'width',w.toFixed(2)+'px');
+    /* Unterzeile unter die Unterlängen: Grundlinie = 79 % der Schrifthöhe von Lora, darunter Platz für das „g“ */
+    sp(t,'line-height','1.2');sp(t,'margin-top','0px');
+    var rg=document.createRange();rg.selectNodeContents(b);var n1=rg.getBoundingClientRect();
+    sp(t,'margin-top',(n1.top+n1.height*1.05-t.getBoundingClientRect().top).toFixed(1)+'px');
+    if(a){
+      ['display:grid','grid-template-columns:minmax(0,1fr) minmax(0,1fr)','column-gap:12px','row-gap:10px','box-sizing:border-box','padding-left:0','padding-right:0','margin-left:auto','margin-right:auto','max-width:none','justify-self:center'].forEach(function(x){var k=x.split(':');sp(a,k[0],k[1])});
+      sp(a,'width',w.toFixed(2)+'px');
+      [].forEach.call(a.children,function(k){sp(k,'width','100%');sp(k,'min-width','0');sp(k,'margin-left','0');sp(k,'margin-right','0');sp(k,'justify-content','center');sp(k,'box-sizing','border-box')});
+    }
+    /* der wandernde Name rechnet sofort mit der fertigen Größe, sonst springt er kurz */
+    if(window.kaFlug)window.kaFlug();
   }
-  window.addEventListener('ka-fit',gross);window.addEventListener('resize',function(){setTimeout(gross,80)});gross();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(gross);
+  function spaeter(){setTimeout(gross,80)}
+  window.addEventListener('ka-fit',gross);window.addEventListener('resize',spaeter);window.addEventListener('load',gross);window.addEventListener('hashchange',spaeter);gross();
+  if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(gross);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',gross)}
+  var k=document.querySelector('.hero6 .h6-card');if(k&&window.ResizeObserver){var lw=0;new ResizeObserver(function(){if(k.clientWidth!==lw){lw=k.clientWidth;gross()}}).observe(k)}
 })();
 (function(){
   /* Zeitstrahl: je Symbol eine Füllfläche, sichtbar, sobald die Linie das Symbol erreicht */
@@ -1075,7 +1083,7 @@ HYBRID_JS = r"""
 
 if __name__ == '__main__':
     wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
+    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND, '(max-width:700px), (orientation:landscape) and (max-height:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
     kopf = '/* Erzeugt von uebergabe/hybrid_bauen.py. Dort ändern, nicht hier. */\n'
     for name, inhalt in (('hybrid.css', style), ('hybrid.js', JS + HYBRID_JS)):
         with open(os.path.join(wurzel, name), 'w', encoding='utf8') as aus:
