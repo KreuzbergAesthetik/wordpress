@@ -255,6 +255,41 @@ if(lon)items.push(lon);
   window.addEventListener('ka-fit',spaeter);window.addEventListener('resize',spaeter);window.addEventListener('load',spaeter);window.addEventListener('hashchange',spaeter);spaeter();setTimeout(gleich,800);
   if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(spaeter);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',spaeter)}
 })();
+/* Über mich: Zeitstrahl wie auf der Startseite. Die Linie läuft beim Scrollen nach unten mit, eine Station erscheint,
+   sobald die Linie ihr Symbol erreicht, und bleibt dann stehen. Nur die Punkte am Ende hängen am Scrollen. */
+(function(){
+  var box=document.querySelector('#ueber-mich .wrap.about');if(!box)return;
+  var st=[].slice.call(box.querySelectorAll('.st-block'));if(!st.length)return;
+  var linie=document.createElement('span'),punkte=document.createElement('span');
+  linie.className='ue-linie';punkte.className='ue-punkte';linie.setAttribute('aria-hidden','true');punkte.setAttribute('aria-hidden','true');
+  box.appendChild(linie);box.appendChild(punkte);
+  var ruhig=document.documentElement.classList,cur=0,max=0,raf=0,lt0=0;
+  function fill(){
+    if(box.offsetParent===null){raf=0;return}
+    var b=box.getBoundingClientRect(),k=st.map(function(s){return s.querySelector('.st-ico').getBoundingClientRect()});
+    var oben=k[0].top-b.top-k[0].height,unten=k[k.length-1].top+k[k.length-1].height/2-b.top,h=unten-oben,x=k[0].left+k[0].width/2-b.left;
+    linie.style.top=oben+'px';linie.style.height=h+'px';linie.style.left=(x-.5)+'px';
+    var ende=st[st.length-1].getBoundingClientRect().bottom;
+    punkte.style.top=(ende-b.top+8)+'px';punkte.style.left=(x-3.5)+'px';
+    var ziel=Math.min(1,Math.max(0,(kaVH()*.75-(b.top+oben))/h)),jetzt=performance.now();
+    ziel=Math.max(ziel,max);max=ziel;
+    if(ruhig.contains('calm'))cur=ziel;else{var s=raf?Math.min(50,jetzt-lt0)/1400:.012;cur=ziel-cur<=s?ziel:cur+s}
+    lt0=jetzt;if(raf)cancelAnimationFrame(raf);raf=cur!==ziel?requestAnimationFrame(fill):0;
+    linie.style.setProperty('--q',(cur*100).toFixed(1)+'%');
+    st.forEach(function(t,i){
+      if(t.classList.contains('ue-hit')||!(ruhig.contains('calm')||(cur>0&&oben+cur*h>=k[i].top-b.top-1)))return;
+      t.classList.add('ue-hit');
+      var dreh=i===st.length-1&&t.querySelector('.st-ico .lg-f');
+      if(dreh){dreh.style.transition='transform .9s ease';dreh.style.transform='rotate(-180deg)'}
+    });
+    var f=Math.min(1,Math.max(0,(kaVH()*.96-(ende+8))/(kaVH()*.22)));
+    punkte.style.clipPath='inset(0 0 '+Math.round((1-f)*100)+'% 0)';
+  }
+  window.addEventListener('scroll',fill,{passive:true});window.addEventListener('resize',fill);
+  window.addEventListener('hashchange',function(){setTimeout(fill,150)});window.addEventListener('load',fill);setTimeout(fill,350);
+  if(window.ResizeObserver)new ResizeObserver(fill).observe(box);
+  fill();
+})();
 /* Über mich: Antippen des Bilds einer Station zeigt es groß, dort lässt sich auch der Vergleich ziehen */
 (function(){
   var box=document.getElementById('ueber-mich');if(!box)return;

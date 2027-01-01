@@ -403,8 +403,6 @@ HYBRID = [
  ('.st-block .st-h', 'font-family:Lora,Georgia,serif; font-size:17px; font-weight:400; letter-spacing:0'),
  ('#philosophie > p | .phil-box > p', 'max-width:none; width:100%'),
  # Über mich: Das Bild der Station steht gleich rechts in der Karte, Antippen zeigt es groß
- ('#ueber-mich .st-block', 'position:relative; min-height:118px'),
- ('#ueber-mich .st-block > .st-back', 'display:block; position:absolute; z-index:4; top:-1px; right:-1px; bottom:-1px; width:clamp(150px,30%,300px); overflow:hidden; border-radius:0 15px 15px 0'),
  ('#ueber-mich .st-back > .tl-img | #ueber-mich .st-back > .tl-cmp | .st-gross .st-gross-bild > .tl-img | .st-gross .st-gross-bild > .tl-cmp', 'position:absolute; inset:0; width:100%; height:100%; margin:0'),
  ('#ueber-mich .st-back .tl-img | .st-gross .tl-img', 'background-size:cover'),
  ('#ueber-mich .st-back .cmp-bar i', 'display:none'),
@@ -916,8 +914,49 @@ HYBRID_UEBER += [
  ('#ueber-mich .pframe', 'grid-row:2 / 6; position:static; height:auto; min-height:0; margin:0 0 22px; justify-self:end'),
  ('#ueber-mich .pframe img.portrait', 'display:block; width:100%; height:auto; max-height:none; aspect-ratio:9/10; object-fit:cover; object-position:50% 92%; transform:none; margin:0'),
 ]
-HYBRID_UEBER_BILD = [
- ('#ueber-mich .st-block:has(> .st-back)', 'padding-right:calc(clamp(150px,30%,300px) + 18px)'),
+HYBRID_UEBER_STRAHL = [
+ ('#ueber-mich .wrap.about', 'position:relative'),
+ ('#ueber-mich .about-tl', 'display:none'),
+ ('#ueber-mich .st-block::before | #ueber-mich .st-block::after', 'content:none; display:none'),
+ ('#ueber-mich .wrap.about .st-block', 'display:grid; position:relative; cursor:default; grid-template-columns:48px minmax(0,1fr) 46%; grid-template-rows:1fr auto auto 1fr; column-gap:12px; row-gap:0; width:100%; max-width:660px; min-height:232px; margin:0 auto 22px; padding:0 0 0 12px; overflow:hidden; transition:background-color .5s ease, border-color .5s ease'),
+ ('#ueber-mich .wrap.about .st-block .st-ico', 'display:grid; place-items:center; grid-column:1; grid-row:1 / 5; align-self:center; position:relative; z-index:3; width:48px; height:48px; margin:0; padding:0; border-radius:50%; background:#fff; border:1px solid rgba(0,77,23,.22); color:#56617b; transition:background-color .35s ease, border-color .35s ease'),
+ ('#ueber-mich .wrap.about .st-block .st-ico svg | #ueber-mich .wrap.about .st-block .st-ico svg path', 'stroke:currentColor; color:inherit'),
+ ('#ueber-mich .wrap.about .st-block .st-ico > svg', 'width:21px; height:21px'),
+ ('#ueber-mich .wrap.about .st-block .st-ico svg path.fl', 'fill:currentColor; fill-opacity:.25; opacity:0; stroke:none; transition:opacity .35s ease'),
+ ('#ueber-mich .wrap.about .st-block.ue-hit .st-ico', 'border-color:#004d17; color:#004d17'),
+ ('#ueber-mich .wrap.about .st-block.ue-hit .st-ico svg path.fl', 'opacity:1'),
+ ('#ueber-mich .wrap.about .st-block .st-ico .wmk', 'position:relative; left:auto; top:auto; width:34px; height:34px; color:inherit'),
+ ('#ueber-mich .wrap.about .st-block .st-ico .wmk .lg-s | #ueber-mich .wrap.about .st-block .st-ico .wmk .lg-f', 'width:100%; height:100%; background-color:#93a6c8'),
+ ('#ueber-mich .wrap.about .st-block.st-last.ue-hit .st-ico', 'background:#004d17; border-color:#004d17'),
+ ('#ueber-mich .wrap.about .st-block.st-last.ue-hit .st-ico .wmk .lg-s | #ueber-mich .wrap.about .st-block.st-last.ue-hit .st-ico .wmk .lg-f', 'background-color:#fff'),
+ ('#ueber-mich .wrap.about .st-block .st-h | #ueber-mich .wrap.about .st-block.on .st-h', Q + '; display:block; grid-column:2; grid-row:2; min-height:0; margin:0 0 6px; padding:0; border:0; background:none; font-size:12.5px; font-weight:700; line-height:1.4; letter-spacing:.09em; text-transform:uppercase; text-align:left; color:#004d17; -webkit-text-fill-color:#004d17'),
+ ('#ueber-mich .wrap.about .st-block p', 'display:block; grid-column:2; grid-row:3; margin:0; padding:10px 0 12px; padding-top:0; font-size:13.5px; line-height:1.5; max-width:none'),
+ ('#ueber-mich .wrap.about .st-block p *', 'font-size:inherit; line-height:inherit; margin:0; padding:0'),
+ ('#ueber-mich .wrap.about .st-block.st-last', 'margin-bottom:112px'),
+ ('#ueber-mich .wrap.about .st-block > .st-back', 'display:block; position:relative; z-index:1; grid-column:3; grid-row:1 / 5; top:auto; right:auto; bottom:auto; width:auto; height:auto; min-height:230px; margin:0; overflow:hidden; border-radius:0'),
+ ('#ueber-mich .wrap.about .st-block > .st-um-knopf', 'position:absolute; z-index:6; top:0; right:0; bottom:0; left:auto; width:46%; height:auto; border-radius:0'),
+ ('#ueber-mich .st-block > .st-h | #ueber-mich .st-block > p | #ueber-mich .st-block > .st-back | #ueber-mich .st-block > .st-um-knopf', 'transition:opacity .5s ease'),
+ ('#ueber-mich .wrap.about .st-block:not(.ue-hit)', 'background:transparent; border-color:transparent'),
+ ('#ueber-mich .st-block:not(.ue-hit) > .st-h | #ueber-mich .st-block:not(.ue-hit) > p | #ueber-mich .st-block:not(.ue-hit) > .st-back | #ueber-mich .st-block:not(.ue-hit) > .st-um-knopf', 'opacity:0'),
+ ('#ueber-mich .ue-linie', 'display:block; position:absolute; z-index:2; width:1px; margin:0; pointer-events:none; background:linear-gradient(180deg,#004d17 var(--q,0%),rgba(0,77,23,.18) var(--q,0%)); -webkit-mask-image:linear-gradient(180deg,transparent,#000 56px); mask-image:linear-gradient(180deg,transparent,#000 56px)'),
+ ('#ueber-mich .ue-punkte', 'display:block; position:absolute; width:7px; height:100px; margin:0; pointer-events:none; background:radial-gradient(circle,#004d17 2.4px,transparent 3px) 50% 0/7px 18px repeat-y; -webkit-mask-image:linear-gradient(180deg,#000,transparent); mask-image:linear-gradient(180deg,#000,transparent)'),
+ ('@dark #ueber-mich .wrap.about .st-block .st-ico', 'background:#0a1a46; border-color:rgba(226,182,76,.34); color:#c0cae2'),
+ ('@dark #ueber-mich .wrap.about .st-block.ue-hit .st-ico', 'border-color:#e2b64c; color:#e2b64c'),
+ ('@dark #ueber-mich .wrap.about .st-block .st-ico .wmk .lg-s | @dark #ueber-mich .wrap.about .st-block .st-ico .wmk .lg-f', 'background-color:#5d73a3'),
+ ('@dark #ueber-mich .wrap.about .st-block.st-last.ue-hit .st-ico', 'background:#e2b64c; border-color:#e2b64c'),
+ ('@dark #ueber-mich .wrap.about .st-block.st-last.ue-hit .st-ico .wmk .lg-s | @dark #ueber-mich .wrap.about .st-block.st-last.ue-hit .st-ico .wmk .lg-f', 'background-color:#0a1a46'),
+ ('@dark #ueber-mich .wrap.about .st-block .st-h | @dark #ueber-mich .wrap.about .st-block.on .st-h', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c; background:none; border:0'),
+ ('@dark #ueber-mich .ue-linie', 'background:linear-gradient(180deg,#e2b64c var(--q,0%),rgba(226,182,76,.26) var(--q,0%))'),
+ ('@dark #ueber-mich .ue-punkte', 'background-image:radial-gradient(circle,#e2b64c 2.4px,transparent 3px)'),
+ ('html.calm #ueber-mich .st-block | html.calm #ueber-mich .st-block > *', 'transition:none'),
+]
+HYBRID_UEBER_STRAHL_SCHMAL = [
+ ('#ueber-mich .wrap.about .st-block', 'grid-template-columns:48px minmax(0,1fr); grid-template-rows:auto auto auto auto; min-height:0; padding:14px 12px 12px'),
+ ('#ueber-mich .wrap.about .st-block .st-ico', 'grid-row:1 / 4'),
+ ('#ueber-mich .wrap.about .st-block .st-h | #ueber-mich .wrap.about .st-block.on .st-h', 'grid-row:2'),
+ ('#ueber-mich .wrap.about .st-block p', 'padding:0'),
+ ('#ueber-mich .wrap.about .st-block > .st-back', 'grid-column:2; grid-row:4; height:240px; min-height:240px; margin:12px 0 0; border-radius:10px'),
+ ('#ueber-mich .wrap.about .st-block > .st-um-knopf', 'top:auto; right:12px; bottom:12px; width:calc(100% - 84px); height:240px; border-radius:10px'),
 ]
 HYBRID_UEBER_HOCH = [
  ('#ueber-mich .st-block:not(.st-last)::before', 'left:37.5px'),
@@ -927,10 +966,6 @@ HYBRID_UEBER_HOCH = [
  ('#ueber-mich .pframe', 'grid-column:2; width:230px'),
  ('#ueber-mich .about-head .about-h2', 'padding-top:34px'),
 ]
-HYBRID_UEBER_STREIFEN = [
- ('#ueber-mich .st-block > .st-back', 'position:relative; z-index:4; top:auto; right:auto; bottom:auto; grid-column:1 / -1; width:100%; height:128px; margin:12px 0 0; border-radius:10px'),
- ('#ueber-mich .st-um-knopf', 'top:auto; right:14px; bottom:16px; left:auto; width:calc(100% - 28px); height:128px; border-radius:10px'),
-]
 HYBRID_UEBER_SCHMAL = [
  ('#ueber-mich .pframe', 'width:36vw; margin-bottom:12px'),
  ('#ueber-mich .about-head .about-h2', 'padding-top:14px'),
@@ -938,13 +973,12 @@ HYBRID_UEBER_SCHMAL = [
  ('#ueber-mich .about-head ul.quals', 'grid-column:1 / -1; grid-row:6; margin:4px 0 20px'),
 ]
 HYBRID_UEBER_BREIT = [
- ('#ueber-mich .wrap.about', 'grid-template-columns:50px minmax(0,1fr) auto; grid-template-rows:auto auto auto auto 1fr'),
- ('#ueber-mich .wrap.about > div > *', 'grid-column:2 / 4'),
+ ('#ueber-mich .wrap.about', 'grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto auto auto 1fr'),
+ ('#ueber-mich .wrap.about > div > *', 'grid-column:1 / -1'),
  ('#ueber-mich .about-head .eyebrow', 'grid-column:1 / -1'),
- ('#ueber-mich .about-head .about-h2 | #ueber-mich .about-head .about-sub | #ueber-mich .about-head ul.quals', 'grid-column:1 / 3; padding-right:28px'),
+ ('#ueber-mich .about-head .about-h2 | #ueber-mich .about-head .about-sub | #ueber-mich .about-head ul.quals', 'grid-column:1; padding-right:28px'),
  ('#ueber-mich .about-head .about-h2', 'padding-top:calc(' + _PB + ' * .13)'),
- ('#ueber-mich .pframe', 'grid-column:3; width:' + _PB),
- ('#ueber-mich .about-tl', 'grid-column:1; grid-row:6 / span 24; align-self:stretch; justify-self:start; margin-left:25px'),
+ ('#ueber-mich .pframe', 'grid-column:2; width:' + _PB),
 ]
 # Nebeneinander: links der Name (so fliegt er ohne Umweg in die Leiste), rechts die Büste
 HYBRID_HERO_SEITE = [
@@ -1280,6 +1314,41 @@ HYBRID_JS = r"""
   window.addEventListener('ka-fit',spaeter);window.addEventListener('resize',spaeter);window.addEventListener('load',spaeter);window.addEventListener('hashchange',spaeter);spaeter();setTimeout(gleich,800);
   if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(spaeter);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',spaeter)}
 })();
+/* Über mich: Zeitstrahl wie auf der Startseite. Die Linie läuft beim Scrollen nach unten mit, eine Station erscheint,
+   sobald die Linie ihr Symbol erreicht, und bleibt dann stehen. Nur die Punkte am Ende hängen am Scrollen. */
+(function(){
+  var box=document.querySelector('#ueber-mich .wrap.about');if(!box)return;
+  var st=[].slice.call(box.querySelectorAll('.st-block'));if(!st.length)return;
+  var linie=document.createElement('span'),punkte=document.createElement('span');
+  linie.className='ue-linie';punkte.className='ue-punkte';linie.setAttribute('aria-hidden','true');punkte.setAttribute('aria-hidden','true');
+  box.appendChild(linie);box.appendChild(punkte);
+  var ruhig=document.documentElement.classList,cur=0,max=0,raf=0,lt0=0;
+  function fill(){
+    if(box.offsetParent===null){raf=0;return}
+    var b=box.getBoundingClientRect(),k=st.map(function(s){return s.querySelector('.st-ico').getBoundingClientRect()});
+    var oben=k[0].top-b.top-k[0].height,unten=k[k.length-1].top+k[k.length-1].height/2-b.top,h=unten-oben,x=k[0].left+k[0].width/2-b.left;
+    linie.style.top=oben+'px';linie.style.height=h+'px';linie.style.left=(x-.5)+'px';
+    var ende=st[st.length-1].getBoundingClientRect().bottom;
+    punkte.style.top=(ende-b.top+8)+'px';punkte.style.left=(x-3.5)+'px';
+    var ziel=Math.min(1,Math.max(0,(kaVH()*.75-(b.top+oben))/h)),jetzt=performance.now();
+    ziel=Math.max(ziel,max);max=ziel;
+    if(ruhig.contains('calm'))cur=ziel;else{var s=raf?Math.min(50,jetzt-lt0)/1400:.012;cur=ziel-cur<=s?ziel:cur+s}
+    lt0=jetzt;if(raf)cancelAnimationFrame(raf);raf=cur!==ziel?requestAnimationFrame(fill):0;
+    linie.style.setProperty('--q',(cur*100).toFixed(1)+'%');
+    st.forEach(function(t,i){
+      if(t.classList.contains('ue-hit')||!(ruhig.contains('calm')||(cur>0&&oben+cur*h>=k[i].top-b.top-1)))return;
+      t.classList.add('ue-hit');
+      var dreh=i===st.length-1&&t.querySelector('.st-ico .lg-f');
+      if(dreh){dreh.style.transition='transform .9s ease';dreh.style.transform='rotate(-180deg)'}
+    });
+    var f=Math.min(1,Math.max(0,(kaVH()*.96-(ende+8))/(kaVH()*.22)));
+    punkte.style.clipPath='inset(0 0 '+Math.round((1-f)*100)+'% 0)';
+  }
+  window.addEventListener('scroll',fill,{passive:true});window.addEventListener('resize',fill);
+  window.addEventListener('hashchange',function(){setTimeout(fill,150)});window.addEventListener('load',fill);setTimeout(fill,350);
+  if(window.ResizeObserver)new ResizeObserver(fill).observe(box);
+  fill();
+})();
 /* Über mich: Antippen des Bilds einer Station zeigt es groß, dort lässt sich auch der Vergleich ziehen */
 (function(){
   var box=document.getElementById('ueber-mich');if(!box)return;
@@ -1363,7 +1432,7 @@ HYBRID_JS = r"""
 
 if __name__ == '__main__':
     wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_ABL_KOPF, '(orientation:landscape) and (min-width:701px) and (min-height:500px)'), css(HYBRID_UEBER), css(HYBRID_UEBER_HOCH, '(max-width:700px)'), css(HYBRID_UEBER_BREIT, '(min-width:701px)'), css(HYBRID_UEBER_SCHMAL, '(max-width:500px)'), css(HYBRID_UEBER_STREIFEN, '(max-width:500px)'), css(HYBRID_UEBER_BILD, '(min-width:501px)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
+    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_ABL_KOPF, '(orientation:landscape) and (min-width:701px) and (min-height:500px)'), css(HYBRID_UEBER), css(HYBRID_UEBER_HOCH, '(max-width:700px)'), css(HYBRID_UEBER_BREIT, '(min-width:701px)'), css(HYBRID_UEBER_SCHMAL, '(max-width:500px)'), css(HYBRID_UEBER_STRAHL), css(HYBRID_UEBER_STRAHL_SCHMAL, '(max-width:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
     kopf = '/* Erzeugt von uebergabe/hybrid_bauen.py. Dort ändern, nicht hier. */\n'
     for name, inhalt in (('hybrid.css', style), ('hybrid.js', JS + HYBRID_JS)):
         with open(os.path.join(wurzel, name), 'w', encoding='utf8') as aus:
