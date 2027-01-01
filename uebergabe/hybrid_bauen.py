@@ -174,13 +174,8 @@ R = [
  ('#wa-float.wa svg', 'color:var(--rkf); stroke:var(--rkf)'),
 
  # --- Behandlungen: Reiter mit Linie ---
- ('.r-tabs', 'display:flex; gap:0; border-bottom:1px solid var(--rl); margin:0 0 22px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; position:relative'),
- ('.r-tabs button', 'flex:none; appearance:none; background:transparent; border:1px solid transparent; border-bottom:0; border-radius:8px 8px 0 0; padding:11px 15px 12px; margin:0; ' + Q + '; font-size:15px; font-weight:500; letter-spacing:.01em; color:var(--rm); -webkit-text-fill-color:var(--rm); cursor:pointer; box-shadow:none; white-space:nowrap; transition:color .25s ease'),
- ('.r-tabs button[aria-selected="true"]', 'border-color:var(--rl); background:var(--rb); color:var(--rf); -webkit-text-fill-color:var(--rf); box-shadow:0 1px 0 0 var(--rb)'),
- ('.r-tabs button:focus-visible', 'outline:2px solid var(--ra); outline-offset:-3px'),
  ('#leistungen .groups', 'display:block; columns:auto'),
  ('#leistungen .groups > .grp', FLAT + '; padding:0; margin:0; width:100%; display:block'),
- ('#leistungen .groups:not(.searching) > .grp:not(.r-on) | #leistungen .lon-services:not(.r-on) | #leistungen .groups.r-aus', 'display:none'),
  ('#leistungen .groups > .grp[hidden]', 'display:none'),
  ('#leistungen .lon-cta', 'border-color:var(--rl)'),
  ('#leistungen .grp-sym | #leistungen .lon-wm | #leistungen .grp .tag | #leistungen .lon-tag', 'display:none'),
@@ -295,7 +290,6 @@ PHONE = [
  ('.pframe', 'width:270px; margin:0 0 18px; height:300px; min-height:0'),
  ('main.view:not(.view-home)', 'padding-top:96px'),
  ('.sub-sec', 'padding-top:0'),
- ('.r-tabs', 'margin-left:-18px; margin-right:-18px; padding:0 18px'),
 ]
 
 DESK = [
@@ -309,9 +303,7 @@ DESK = [
  ('.sub-sec + .sub-sec', 'padding-top:72px'),
  ('.sum-kon', 'padding-top:80px; padding-bottom:56px'),
  ('.lei-sum', 'max-width:none; width:100%; margin:0'),
- ('#leistungen .grp.r-on', 'columns:2; column-gap:56px'),
  ('#leistungen .about-g', 'column-span:all'),
- ('.r-tabs button', 'padding:12px 22px 13px'),
  ('.view-process ol.steps | .check', 'max-width:720px; margin-left:0; margin-right:0'),
  ('#contact-form', 'max-width:640px'),
  ('.sum-abl .sand-weg', 'margin-left:0; margin-right:0'),
@@ -347,13 +339,9 @@ HYBRID = [
  ('.hero6 .h6-copy a.btn:last-of-type svg | .hero6 .h6-copy a.btn:last-of-type svg *', 'color:#004d17; stroke:#004d17'),
 
  # Karten: flach, feiner Rand, kein Schatten und kein Verlauf
- ('.lei-sum.lei-sum | .sum-abl.sum-abl .steps.steps li | .tl .tl-front | #leistungen .groups | #leistungen .lon-services | .chat-window | ul.quals | .view-process ol.steps li | .check | #contact-form', KARTE),
+ ('.lei-sum.lei-sum | .sum-abl.sum-abl .steps.steps li | .tl .tl-front | #leistungen .groups | .chat-window | ul.quals | .view-process ol.steps li | .check | #contact-form', KARTE),
  ('.chat-window', '--rb:var(--kb)'),
  ('.view-process #fragen.sub-sec', 'padding-top:56px'),
- ('#leistungen .groups | #leistungen .lon-services', 'border-top:0; border-radius:0 0 16px 16px; padding:22px 20px 6px'),
- ('.r-tabs button[aria-selected="true"]', 'background:var(--kb); border-color:var(--kl); box-shadow:0 1px 0 0 var(--kb)'),
- ('.r-tabs', 'border-color:var(--kl); margin-bottom:0'),
- ('#leistungen .groups.searching', 'border-top:1px solid var(--kl); border-radius:16px'),
  ('ul.quals', 'padding:18px 20px'),
  ('.view-process ol.steps li', 'padding:16px 18px; margin-bottom:22px'),
  # Zeitstrahl: Linie (Mitte 16 px), Kreise und Striche auf ganzen Punkten, alle exakt mittig
@@ -382,9 +370,6 @@ HYBRID = [
  ('.sum-abl ol.steps li h3 a.step-link | .sum-abl ol.steps li h3 a.step-link .sl-t | .sum-abl ol.steps li h3 a.step-link .sl-t *', 'font-weight:500'),
  ('.sum-abl ol.steps li h3 a.step-link .cta-link', 'margin-right:-22.4px'),
  # Behandlungen: Reiter und Gruppen in Lora, Beschreibungen in Quicksand, keine Linie unter dem offenen Reiter
- ('.r-tabs', 'border-bottom:0; background-image:linear-gradient(var(--kl),var(--kl)); background-size:100% 1px; background-position:0 100%; background-repeat:no-repeat'),
- ('.r-tabs button', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:15.5px'),
- ('.r-tabs button[aria-selected="true"]', 'box-shadow:none'),
  ('#leistungen .subgrp-h', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:13.5px; letter-spacing:.09em; text-transform:uppercase'),
  ('#leistungen .about-g | #leistungen .lon-services p | #leistungen .lon-services p span | #lei-note', Q + '; font-size:15px; line-height:1.6; letter-spacing:0'),
  ('#lei-note', 'text-align:left; margin:0 0 22px; padding:0; max-width:640px; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
@@ -436,10 +421,6 @@ HYBRID = [
  ('footer a', 'color:#dfe7f8; -webkit-text-fill-color:#dfe7f8'),
  # Behandlungen: Reiter wie Karteikarten. Die Linie läuft unter den geschlossenen Reitern,
  # der offene geht ohne Linie in die Karte darunter über; alle sichtbar, nichts zum Scrollen
- ('#preisliste .r-tabs', 'flex-wrap:nowrap; align-items:stretch; overflow:visible; gap:0; margin:0; padding:0; background:linear-gradient(var(--kl),var(--kl)) bottom / 100% 1px no-repeat; border:0; border-radius:0'),
- ('#preisliste .r-tabs button', 'border:1px solid transparent; border-radius:10px 10px 0 0; background:transparent; padding:12px 18px 13px'),
- ('#preisliste .r-tabs button[aria-selected="true"]', 'border-color:var(--kl); border-bottom-color:var(--kb); background:var(--kb); box-shadow:none; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
- ('#leistungen .groups:not(.searching) | #leistungen .lon-services', 'margin-top:0; padding-top:18px'),
  # Über mich: Stationen wie auf der Startseite, Karte mit umrandetem Kreis und Linie
  ('#ueber-mich .st-block', KARTE),
  # letzter Kreis: großes Logo in Blau (dunkel: Gold) wie auf der Startseite
@@ -497,20 +478,7 @@ HYBRID = [
  ('@dark .sum-abl.sum-abl.sum-abl .sand-weg .sd-hinten img.sd-tag', 'display:none'),
  ('@dark .sum-abl.sum-abl.sum-abl .sand-weg .sd-hinten img.sd-nacht', 'display:block; opacity:.8'),
  # Hochformat: Pakete als Zeile mit + und − unten in der Preiskarte
- ('#preisliste .r-tabs button.r-weg', 'display:none'),
- ('#leistungen .r-zk', 'display:none'),
- ('#leistungen .groups.r-hoch:not(.searching):not(.r-aus)', 'display:flex; flex-direction:column'),
- ('#leistungen .groups:not(.searching) > .grp.r-zeile.r-zeile:not([hidden])', 'display:block; order:9'),
- ('#leistungen .groups:not(.searching) > .grp.r-zeile.r-zeile > .r-zk', 'display:flex; align-items:center; justify-content:space-between; width:100%; margin:0; padding:15px 0 11px; min-height:48px; background:none; border:0; border-top:1px solid var(--kl); border-radius:0; box-shadow:none; font-family:Lora,Georgia,serif; font-weight:400; font-size:19px; letter-spacing:0; text-transform:none; text-align:left; color:var(--rf); -webkit-text-fill-color:var(--rf); -webkit-tap-highlight-color:transparent; cursor:pointer'),
- ('#leistungen .r-zeile > .r-zk::after', 'content:"+"; font-family:Quicksand,sans-serif; font-weight:400; font-size:26px; line-height:1'),
- ('#leistungen .r-zeile > .r-zk[aria-expanded="true"]::after', 'content:"\\2212"'),
- ('#leistungen .r-zeile.r-auf > .r-zk', 'margin-bottom:14px'),
- ('#leistungen .groups.r-hoch:not(.searching) > .grp.r-on:not(.r-zeile) .subgrp:last-child', 'margin-bottom:8px'),
- ('#leistungen .groups:not(.searching) > .grp.r-zeile.r-zeile:not(.r-auf) > :not(.r-zk)', 'display:none'),
  # Longevity: eigene Karte unter den Preisen
- ('#leistungen .lon-services.r-karte.r-karte', 'display:block; margin:24px 0 0; border:1px solid var(--kl); border-radius:16px; padding:20px 20px 22px'),
- ('#leistungen .lon-services.r-karte.r-karte > h3', 'display:block; margin:0 0 12px; padding:0; font-family:Lora,Georgia,serif; font-weight:400; font-size:22px; line-height:1.3; text-align:left; color:var(--rf); -webkit-text-fill-color:var(--rf); cursor:default; pointer-events:none'),
- ('#leistungen .groups.searching ~ .lon-services.r-karte.r-karte', 'display:none'),
  # grüne Abschnittsnamen etwas größer
  ('.eyebrow | a.eyebrow | p.eyebrow | .eyebrow a.eyebrow-link', 'font-size:18px; font-weight:400'),
  # Startseite: „Meine Werte“ als Überschrift wie „Hallo, ich bin Manuel!“, darunter die drei Werte als Karten
@@ -579,7 +547,6 @@ HYBRID_KARTE_HOCH = [
  ('.sum-hello figure.h7-portrait .h7-img', 'translate:8.5% 0'),
  ('.hero6 .h6-bust img.h6-img', 'filter:drop-shadow(12px 8px 10px rgba(1,14,54,.3))'),
  # fünf Reiter in einer Zeile: lange Namen brechen um
- ('#preisliste .r-tabs button', 'flex:1 1 auto; display:flex; align-items:center; justify-content:center; padding:9px 2px 10px; font-size:clamp(11px,3.2vw,13.5px); line-height:1.3; white-space:normal; text-align:center'),
  ('#ueber-mich .st-block', 'padding:16px 14px; margin:0 0 20px; grid-template-columns:48px minmax(0,1fr); column-gap:12px'),
  ('#ueber-mich .st-block .st-ico', 'width:48px; height:48px; border-radius:50%; background:var(--kb); border:1px solid var(--ra); position:relative; z-index:3'),
  ('#ueber-mich .st-block.st-last .st-ico', 'border-color:var(--kl); width:56px; height:56px; margin:-4px 0 0 -4px'),
@@ -664,6 +631,23 @@ HYBRID_WERTE = [
  ('#philosophie .vlist .vrow[open] > p', 'display:block; margin:0; padding:0 0 18px; max-width:none'),
  ('#philosophie .vlist .vrow:last-child[open] > p', 'padding:4px 16px 20px'),
  ('#philosophie .vpanel', 'display:none'),
+]
+# Behandlungen als Liste zum Aufklappen; Bezeichnungen und Preise nicht größer als der Einführungstext
+_LG = '#preisliste .groups'
+HYBRID_LISTE = [
+ (_LG, KARTE + '; display:flex; flex-direction:column; gap:0; row-gap:0; padding:0 18px; border-radius:16px; overflow:hidden; max-width:none'),
+ (_LG + ' > .r-acc.r-acc', FLAT + '; display:block; width:100%; max-width:none; box-sizing:border-box; margin:0; padding:0; border:0; border-bottom:1px solid var(--kl); border-radius:0'),
+ (_LG + ' > .r-acc.r-acc:last-child', 'border-bottom:0'),
+ (_LG + ' > .r-acc > .r-kopf', 'display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:54px; margin:0; padding:14px 0; background:none; border:0; border-radius:0; box-shadow:none; font-family:Lora,Georgia,serif; font-weight:400; font-size:16px; line-height:1.35; letter-spacing:0; text-transform:none; text-align:left; color:var(--rf); -webkit-text-fill-color:var(--rf); cursor:pointer'),
+ (_LG + ' > .r-acc > .r-kopf::after', 'content:""; flex:none; width:8px; height:8px; margin-right:5px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); transition:transform .25s ease'),
+ (_LG + ' > .r-acc.r-on > .r-kopf::after', 'transform:rotate(-135deg)'),
+ (_LG + ':not(.searching) > .r-acc.r-acc:not(.r-on) > :not(.r-kopf)', 'display:none'),
+ (_LG + ':not(.searching) > .r-acc.r-on:not([hidden])', 'padding-bottom:12px'),
+ (_LG + ' > .grp[hidden] | ' + _LG + '.searching > .r-acc > .r-kopf | ' + _LG + '.searching > .lon-services', 'display:none'),
+ ('#preisliste .groups td | #preisliste .groups td.pr | #preisliste .groups td *:not(svg):not(.tinfo-btn):not(path)', 'font-size:14px; line-height:1.5'),
+ ('#preisliste .groups tr.row-sub td | #preisliste .groups tr.row-sub td * | #preisliste .groups td s', 'font-size:13px'),
+ ('#preisliste .groups .subgrp-h', 'font-size:13px'),
+ ('#preisliste .groups.searching > .grp > h3', 'font-size:16px'),
 ]
 HYBRID_PHONE = [
  ('.lei-sum.lei-sum', 'padding:18px 18px 22px'),
@@ -800,9 +784,6 @@ HYBRID_FEIN_STEHEND = [
 # das i wird beim Öffnen gefüllt
 I_AUF = '.tinfo-btn.tinfo-btn' + '.kn' * 6 + '.kn-o'
 HYBRID_FEIN += [
- ('#leistungen .groups #grp-pakete.r-zeile', 'background:#e9eff9; margin:14px -20px -6px; width:calc(100% + 40px); max-width:none; box-sizing:border-box; padding:0 20px 6px; border-top:1px solid #9fb3d6; border-radius:0 0 15px 15px'),
- ('@dark #leistungen .groups #grp-pakete.r-zeile', 'background:#152a63; border-top-color:rgba(255,255,255,.34)'),
- ('#leistungen .groups #grp-pakete.r-zeile > .r-zk', 'border-top:0'),
  ('#leistungen p.pk-note', 'font-family:Lora,Georgia,serif; font-size:11.5px; font-weight:400; text-transform:uppercase; letter-spacing:.12em; color:#004d17; -webkit-text-fill-color:#004d17; opacity:1'),
  ('@dark #leistungen p.pk-note', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c'),
  (I_AUF + '[aria-expanded="true"] | ' + I_AUF + ':focus-visible', 'background:#012265; border-color:#012265; color:#fff; -webkit-text-fill-color:#fff'),
@@ -826,51 +807,32 @@ JS = r"""
   var I=['M4 11l8-7 8 7v9h-5v-6H9v6H4z','M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8zM19 16v4M17 18h4','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0','M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01','M4 6h16v12H4zM4 7l8 6 8-6'];
   [].forEach.call(document.querySelectorAll('#sidelinks > a, #sidelinks > .side-grp > a'),function(a,i){if(I[i])a.insertBefore(ic(I[i]),a.firstChild)});
 
-  /* Behandlungen: Reiter mit Linie statt Aufklapp-Karten */
+  /* Behandlungen: Liste zum Aufklappen, eine Zeile je Kategorie, immer nur eine offen */
   var wrap=document.querySelector('#leistungen .groups'),lon=document.querySelector('#leistungen .lon-services');if(!wrap)return;
   var items=[].slice.call(wrap.querySelectorAll('.grp'));
-if(lon)items.push(lon);
   /* feste Reihenfolge, unabhängig davon, wie die Karten am Computer umsortiert werden */
   var ORD=['grp-wave','grp-face','grp-leaf','grp-pakete'];
   items.sort(function(a,b){function n(x){var i=ORD.indexOf(x.id);return i<0?9:i}return n(a)-n(b)});
-  var bar=document.createElement('div'),btns=[],cur=0;bar.className='r-tabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label',{en:'Treatments',es:'Tratamientos'}[(document.documentElement.lang||'').slice(0,2)]||'Behandlungen');
-  /* Hybrid im Hochformat: die letzten zwei sind keine Reiter. Pakete ist eine Zeile zum Aufklappen
-     unten in der Karte, Longevity eine eigene Karte darunter */
-  var hyb=!!(lon&&lon.classList.contains('r-hyb')),mq=window.matchMedia('(min-width:701px), (orientation:landscape)'),pak=hyb?document.getElementById('grp-pakete'):null,zk=null;
-  function hoch(){return hyb&&!mq.matches}
-  function zahl(){return hoch()&&pak?items.length-2:items.length}
-  function auf(o){pak.classList.toggle('r-auf',o);zk.setAttribute('aria-expanded',o?'true':'false')}
-  if(pak){
-    zk=document.createElement('button');zk.type='button';zk.className='r-zk';zk.textContent=(pak.querySelector('h3').textContent||'').trim();zk.setAttribute('aria-expanded','false');
-    zk.addEventListener('click',function(){auf(!pak.classList.contains('r-auf'))});pak.insertBefore(zk,pak.firstChild);
-    var lh=lon.querySelector('h3');['role','tabindex','aria-expanded','aria-level'].forEach(function(a){lh.removeAttribute(a)});
-  }
-  function show(i,focus){
-    var n=zahl();if(i>=n){if(items[i]===pak)auf(true);i=cur<n?cur:0}
-    if(pak){var h=hoch();wrap.classList.toggle('r-hoch',h);pak.classList.toggle('r-zeile',h);lon.classList.toggle('r-karte',h);if(h){pak.classList.add('open');lon.classList.add('open')}}
-    btns.forEach(function(x,k){x.classList.toggle('r-weg',k>=n)});
-    cur=i;items.forEach(function(g,k){var on=k===i;g.classList.toggle('r-on',on);if(on)g.classList.add('open');btns[k].setAttribute('aria-selected',on?'true':'false');btns[k].tabIndex=on?0:-1});
-    wrap.classList.toggle('r-aus',items[i]===lon);
-    var b=btns[i];bar.scrollTo({left:b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2,behavior:'smooth'});if(focus)b.focus({preventScroll:true});
+  if(lon){items.push(lon);wrap.appendChild(lon)}
+  var koepfe=[],cur=0;
+  function show(i){
+    cur=i;items.forEach(function(g,k){var on=k===i;g.classList.toggle('r-on',on);if(on)g.classList.add('open');koepfe[k].setAttribute('aria-expanded',on?'true':'false')});
   }
   items.forEach(function(g,i){
-    var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=(g.querySelector('h3').textContent||'').trim();
-    if(!g.id)g.id='r-p'+i;b.setAttribute('aria-controls',g.id);g.setAttribute('role','tabpanel');g.setAttribute('aria-label',b.textContent);
-    b.addEventListener('click',function(){show(i)});
-    b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();show((i+d+zahl())%zahl(),true)});
-    btns.push(b);bar.appendChild(b);
+    var h=g.querySelector('h3'),b=document.createElement('button');b.type='button';b.className='r-kopf';b.textContent=(h.textContent||'').trim();
+    if(!g.id)g.id='r-p'+i;g.classList.add('r-acc');g.style.order=i;
+    if(g===lon)['role','tabindex','aria-expanded','aria-level'].forEach(function(a){h.removeAttribute(a)});
+    b.addEventListener('click',function(){show(g.classList.contains('r-on')?-1:i)});
+    koepfe.push(b);g.insertBefore(b,g.firstChild);
   });
-  wrap.parentNode.insertBefore(bar,wrap);show(0);
-  var q=document.getElementById('preissuche');
-  if(q)q.addEventListener('input',function(){var s=!!q.value.trim();bar.style.setProperty('display',s?'none':'flex','important');if(s){wrap.classList.remove('r-aus');items.forEach(function(g){if(g!==lon)g.classList.add('open')});if(lon)lon.classList.remove('r-on')}else show(cur)});
-  window.addEventListener('resize',function(){setTimeout(function(){if(!wrap.classList.contains('searching'))show(cur)},60)});
+  show(0);
   function hash(){var m=/(grp-[a-z]+)$/.exec(location.hash);if(!m)return;items.forEach(function(g,i){if(g.id===m[1])show(i)})}
   window.addEventListener('hashchange',hash);hash();
-  /* Sprung vom Preisschild: die Reiter bleiben unter der Kopfleiste sichtbar (nach dem Scrollen aus script.js) */
-  function unter(){if(!wrap.classList.contains('searching'))window.scrollTo(0,bar.getBoundingClientRect().top+(window.pageYOffset||0)-72)}
+  /* Sprung vom Preisschild: die gewählte Zeile bleibt unter der Kopfleiste sichtbar (nach dem Scrollen aus script.js) */
+  function unter(){if(!wrap.classList.contains('searching')&&cur>=0)window.scrollTo(0,koepfe[cur].getBoundingClientRect().top+(window.pageYOffset||0)-82)}
   if(/grp-[a-z]+$/.test(location.hash))window.addEventListener('load',function(){setTimeout(unter,560)});
   var sprung=false;window.addEventListener('hashchange',function(){if(sprung){sprung=false;setTimeout(unter,320)}});
-  /* Preisschild auf der Startseite angetippt: gleich den passenden Reiter zeigen */
+  /* Preisschild auf der Startseite angetippt: gleich die passende Kategorie öffnen */
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="grp-"]'),m=a&&/(grp-[a-z]+)$/.exec(a.getAttribute('href'));if(m){items.forEach(function(g,i){if(g.id===m[1])show(i)});sprung=true}},true);
 })();
 """
@@ -1439,7 +1401,7 @@ HYBRID_JS = r"""
 
 if __name__ == '__main__':
     wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_ABL_KOPF, '(orientation:landscape) and (min-width:701px) and (min-height:500px)'), css(HYBRID_UEBER), css(HYBRID_UEBER_HOCH, '(max-width:700px)'), css(HYBRID_UEBER_BREIT, '(min-width:701px)'), css(HYBRID_UEBER_SCHMAL, '(max-width:500px)'), css(HYBRID_WERTE, '(min-width:701px)'), css(HYBRID_UEBER_STRAHL), css(HYBRID_UEBER_STRAHL_SCHMAL, '(max-width:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
+    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_ABL_KOPF, '(orientation:landscape) and (min-width:701px) and (min-height:500px)'), css(HYBRID_UEBER), css(HYBRID_UEBER_HOCH, '(max-width:700px)'), css(HYBRID_UEBER_BREIT, '(min-width:701px)'), css(HYBRID_UEBER_SCHMAL, '(max-width:500px)'), css(HYBRID_WERTE, '(min-width:701px)'), css(HYBRID_LISTE), css(HYBRID_UEBER_STRAHL), css(HYBRID_UEBER_STRAHL_SCHMAL, '(max-width:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
     kopf = '/* Erzeugt von uebergabe/hybrid_bauen.py. Dort ändern, nicht hier. */\n'
     for name, inhalt in (('hybrid.css', style), ('hybrid.js', JS + HYBRID_JS)):
         with open(os.path.join(wurzel, name), 'w', encoding='utf8') as aus:

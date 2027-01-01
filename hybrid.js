@@ -6,51 +6,32 @@
   var I=['M4 11l8-7 8 7v9h-5v-6H9v6H4z','M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8zM19 16v4M17 18h4','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0','M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01','M4 6h16v12H4zM4 7l8 6 8-6'];
   [].forEach.call(document.querySelectorAll('#sidelinks > a, #sidelinks > .side-grp > a'),function(a,i){if(I[i])a.insertBefore(ic(I[i]),a.firstChild)});
 
-  /* Behandlungen: Reiter mit Linie statt Aufklapp-Karten */
+  /* Behandlungen: Liste zum Aufklappen, eine Zeile je Kategorie, immer nur eine offen */
   var wrap=document.querySelector('#leistungen .groups'),lon=document.querySelector('#leistungen .lon-services');if(!wrap)return;
   var items=[].slice.call(wrap.querySelectorAll('.grp'));
-if(lon)items.push(lon);
   /* feste Reihenfolge, unabhängig davon, wie die Karten am Computer umsortiert werden */
   var ORD=['grp-wave','grp-face','grp-leaf','grp-pakete'];
   items.sort(function(a,b){function n(x){var i=ORD.indexOf(x.id);return i<0?9:i}return n(a)-n(b)});
-  var bar=document.createElement('div'),btns=[],cur=0;bar.className='r-tabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label',{en:'Treatments',es:'Tratamientos'}[(document.documentElement.lang||'').slice(0,2)]||'Behandlungen');
-  /* Hybrid im Hochformat: die letzten zwei sind keine Reiter. Pakete ist eine Zeile zum Aufklappen
-     unten in der Karte, Longevity eine eigene Karte darunter */
-  var hyb=!!(lon&&lon.classList.contains('r-hyb')),mq=window.matchMedia('(min-width:701px), (orientation:landscape)'),pak=hyb?document.getElementById('grp-pakete'):null,zk=null;
-  function hoch(){return hyb&&!mq.matches}
-  function zahl(){return hoch()&&pak?items.length-2:items.length}
-  function auf(o){pak.classList.toggle('r-auf',o);zk.setAttribute('aria-expanded',o?'true':'false')}
-  if(pak){
-    zk=document.createElement('button');zk.type='button';zk.className='r-zk';zk.textContent=(pak.querySelector('h3').textContent||'').trim();zk.setAttribute('aria-expanded','false');
-    zk.addEventListener('click',function(){auf(!pak.classList.contains('r-auf'))});pak.insertBefore(zk,pak.firstChild);
-    var lh=lon.querySelector('h3');['role','tabindex','aria-expanded','aria-level'].forEach(function(a){lh.removeAttribute(a)});
-  }
-  function show(i,focus){
-    var n=zahl();if(i>=n){if(items[i]===pak)auf(true);i=cur<n?cur:0}
-    if(pak){var h=hoch();wrap.classList.toggle('r-hoch',h);pak.classList.toggle('r-zeile',h);lon.classList.toggle('r-karte',h);if(h){pak.classList.add('open');lon.classList.add('open')}}
-    btns.forEach(function(x,k){x.classList.toggle('r-weg',k>=n)});
-    cur=i;items.forEach(function(g,k){var on=k===i;g.classList.toggle('r-on',on);if(on)g.classList.add('open');btns[k].setAttribute('aria-selected',on?'true':'false');btns[k].tabIndex=on?0:-1});
-    wrap.classList.toggle('r-aus',items[i]===lon);
-    var b=btns[i];bar.scrollTo({left:b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2,behavior:'smooth'});if(focus)b.focus({preventScroll:true});
+  if(lon){items.push(lon);wrap.appendChild(lon)}
+  var koepfe=[],cur=0;
+  function show(i){
+    cur=i;items.forEach(function(g,k){var on=k===i;g.classList.toggle('r-on',on);if(on)g.classList.add('open');koepfe[k].setAttribute('aria-expanded',on?'true':'false')});
   }
   items.forEach(function(g,i){
-    var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=(g.querySelector('h3').textContent||'').trim();
-    if(!g.id)g.id='r-p'+i;b.setAttribute('aria-controls',g.id);g.setAttribute('role','tabpanel');g.setAttribute('aria-label',b.textContent);
-    b.addEventListener('click',function(){show(i)});
-    b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();show((i+d+zahl())%zahl(),true)});
-    btns.push(b);bar.appendChild(b);
+    var h=g.querySelector('h3'),b=document.createElement('button');b.type='button';b.className='r-kopf';b.textContent=(h.textContent||'').trim();
+    if(!g.id)g.id='r-p'+i;g.classList.add('r-acc');g.style.order=i;
+    if(g===lon)['role','tabindex','aria-expanded','aria-level'].forEach(function(a){h.removeAttribute(a)});
+    b.addEventListener('click',function(){show(g.classList.contains('r-on')?-1:i)});
+    koepfe.push(b);g.insertBefore(b,g.firstChild);
   });
-  wrap.parentNode.insertBefore(bar,wrap);show(0);
-  var q=document.getElementById('preissuche');
-  if(q)q.addEventListener('input',function(){var s=!!q.value.trim();bar.style.setProperty('display',s?'none':'flex','important');if(s){wrap.classList.remove('r-aus');items.forEach(function(g){if(g!==lon)g.classList.add('open')});if(lon)lon.classList.remove('r-on')}else show(cur)});
-  window.addEventListener('resize',function(){setTimeout(function(){if(!wrap.classList.contains('searching'))show(cur)},60)});
+  show(0);
   function hash(){var m=/(grp-[a-z]+)$/.exec(location.hash);if(!m)return;items.forEach(function(g,i){if(g.id===m[1])show(i)})}
   window.addEventListener('hashchange',hash);hash();
-  /* Sprung vom Preisschild: die Reiter bleiben unter der Kopfleiste sichtbar (nach dem Scrollen aus script.js) */
-  function unter(){if(!wrap.classList.contains('searching'))window.scrollTo(0,bar.getBoundingClientRect().top+(window.pageYOffset||0)-72)}
+  /* Sprung vom Preisschild: die gewählte Zeile bleibt unter der Kopfleiste sichtbar (nach dem Scrollen aus script.js) */
+  function unter(){if(!wrap.classList.contains('searching')&&cur>=0)window.scrollTo(0,koepfe[cur].getBoundingClientRect().top+(window.pageYOffset||0)-82)}
   if(/grp-[a-z]+$/.test(location.hash))window.addEventListener('load',function(){setTimeout(unter,560)});
   var sprung=false;window.addEventListener('hashchange',function(){if(sprung){sprung=false;setTimeout(unter,320)}});
-  /* Preisschild auf der Startseite angetippt: gleich den passenden Reiter zeigen */
+  /* Preisschild auf der Startseite angetippt: gleich die passende Kategorie öffnen */
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="grp-"]'),m=a&&/(grp-[a-z]+)$/.exec(a.getAttribute('href'));if(m){items.forEach(function(g,i){if(g.id===m[1])show(i)});sprung=true}},true);
 })();
 
