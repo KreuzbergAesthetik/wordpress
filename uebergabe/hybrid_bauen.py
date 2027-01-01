@@ -353,7 +353,7 @@ HYBRID = [
  ('.hero6 .h6-copy a.btn:last-of-type svg | .hero6 .h6-copy a.btn:last-of-type svg *', 'color:#004d17; stroke:#004d17'),
 
  # Karten: flach, feiner Rand, kein Schatten und kein Verlauf
- ('.lei-sum.lei-sum | .sum-abl.sum-abl .steps.steps li | .tl .tl-front | #leistungen .groups | #leistungen .lon-services | .chat-window | ul.quals | .view-process ol.steps li | .check | .faq | #contact-form', KARTE),
+ ('.lei-sum.lei-sum | .sum-abl.sum-abl .steps.steps li | .tl .tl-front | #leistungen .groups | #leistungen .lon-services | .chat-window | ul.quals | .view-process ol.steps li | .check | #contact-form', KARTE),
  ('.chat-window', '--rb:var(--kb)'),
  ('.view-process .sub-sec:has(.faq)', 'padding-top:56px'),
  ('#leistungen .groups | #leistungen .lon-services', 'border-top:0; border-radius:0 0 16px 16px; padding:22px 20px 6px'),
@@ -367,8 +367,8 @@ HYBRID = [
  ('.view-process ol.steps li h3', 'font-family:Lora,Georgia,serif; font-size:17px; font-weight:400'),
  ('.view-process ol.steps li p', Q + '; font-size:15px; line-height:1.6; letter-spacing:0'),
  ('.check', 'padding:24px 20px'),
- # Fragen und Antworten: eine Karte, darin Zeilen
- ('.faq', 'display:block; gap:0; padding:0 16px; overflow:hidden'),
+ # Fragen und Antworten: keine Karte, eine schlichte Liste direkt auf dem Seitengrund
+ ('.faq', FLAT + '; display:block; gap:0; padding:0; overflow:visible'),
  ('.faq details:last-child', 'border-bottom:0'),
  ('#contact-form', 'padding:22px 20px'),
  # Ablauf auf der Startseite: die Überschrift liegt auf der Sanduhr, die nach oben rasch ausblendet
