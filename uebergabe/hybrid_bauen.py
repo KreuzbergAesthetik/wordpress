@@ -362,6 +362,10 @@ HYBRID = [
  ('#leistungen .groups.searching', 'border-top:1px solid var(--kl); border-radius:16px'),
  ('ul.quals', 'padding:18px 20px'),
  ('.view-process ol.steps li', 'padding:16px 18px; margin-bottom:22px'),
+ # Zeitstrahl: Linie (Mitte 16 px), Kreise und Striche auf ganzen Punkten, alle exakt mittig
+ ('#ablauf ol.steps li', 'margin-left:42px; width:calc(100% - 42px)'),
+ ('#ablauf ol.steps li::before', 'left:-34px; top:20px; width:14px; height:14px'),
+ ('#ablauf ol.steps li::after', 'left:-26px; width:26px; top:26px; height:2px'),
  # Erstgespräch und Aufklärung & Behandlung gehören zusammen (gleicher Tag möglich): gemeinsamer Rahmen
  ('.view-process .sd-frame', 'display:block; border:1px dashed var(--ra); opacity:.65; border-radius:22px'),
  ('.view-process ol.steps li h3', 'font-family:Lora,Georgia,serif; font-size:17px; font-weight:400'),
@@ -492,6 +496,7 @@ HYBRID = [
  # Ablauf auf der Startseite: dünne Striche zu den Karten; hell ist der ganze Strahl dunkelblau,
  # dunkel läuft die Sanduhr mit orangem Sand, der Strahl hat dort die Sandfarbe
  ('.sum-abl .steps.steps li::after', 'height:1px'),
+ ('.sum-abl.sum-abl .steps.steps li::after', 'top:calc(50% - .5px)'),
  ('html:not([data-theme="dark"]) .sum-abl .steps.steps::before | html:not([data-theme="dark"]) .sum-abl .steps.steps li::after', 'background-color:#012265'),
  ('html:not([data-theme="dark"]) .sum-abl .steps.steps li::before', 'border-color:#012265'),
  ('html:not([data-theme="dark"]) .sum-abl .steps.steps li.st-hit::before', 'background-color:#012265'),
