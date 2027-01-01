@@ -449,7 +449,7 @@ function ka_story_blocks( $html, $tl ) {
 	$flush = function () use ( &$out, &$open, &$buf, &$newp, $tl ) {
 		if ( '' === $buf ) { return; }
 		if ( null === $open || $open < 0 ) { $out .= '<p>' . trim( $buf ) . '</p>'; }
-		else { $t = str_replace( ' / ', ' ', $tl[ $open ][0] ); $out .= '<div class="st-block' . ( $newp ? ' st-newp' : '' ) . '" data-st="' . (int) $open . '">' . ka_station_icon( (int) $open, count( $tl ) ) . '<h4 class="st-h" aria-level="2">' . esc_html( $t ) . '</h4><p>' . trim( $buf ) . '</p></div>'; }
+		else { $t = str_replace( ' / ', ' ', $tl[ $open ][0] ); $out .= '<div class="st-block' . ( $newp ? ' st-newp' : '' ) . '" data-st="' . (int) $open . '">' . ka_station_icon( (int) $open, count( $tl ) ) . '<h4 class="st-h" aria-level="2">' . esc_html( $t ) . '</h4><p>' . trim( $buf ) . '</p>' . ka_station_back( (int) $open, count( $tl ) ) . '</div>'; }
 		$buf = '';
 	};
 	foreach ( $groups as $g ) {
@@ -459,8 +459,21 @@ function ka_story_blocks( $html, $tl ) {
 	$flush();
 	/* Der erste Absatz (Haltung der Praxis) rückt ans Ende, auf die Höhe der letzten Station (Kreuzberg Ästhetik) – ohne Rahmen. */
 	$t = str_replace( ' / ', ' ', $tl[ $last ][0] );
-	$out .= '<div class="st-block st-last" data-st="' . (int) $last . '">' . ka_station_icon( $last, count( $tl ) ) . '<h4 class="st-h" aria-level="2">' . esc_html( $t ) . '</h4><p>' . trim( $m[1][0] ) . '</p></div>';
+	$out .= '<div class="st-block st-last" data-st="' . (int) $last . '">' . ka_station_icon( $last, count( $tl ) ) . '<h4 class="st-h" aria-level="2">' . esc_html( $t ) . '</h4><p>' . trim( $m[1][0] ) . '</p>' . ka_station_back( $last, count( $tl ) ) . '</div>';
 	return $out;
+}
+
+/* Rückseite einer Station: die Karte dreht sich und zeigt dasselbe Bild wie in der Zeitleiste der Startseite */
+function ka_station_back( $i, $n ) {
+	if ( 5 !== $n ) { return ''; }
+	$bg = static function ( $f, $pos, $size = '' ) { return esc_attr( 'background-image:url(' . esc_url( get_theme_file_uri( 'assets/' . $f ) ) . ');background-position:' . $pos . ( $size ? ';background-size:' . $size : '' ) ); };
+	$bild = static function ( $f, $pos, $text, $size = '' ) use ( $bg ) { return '<span class="tl-img" style="' . $bg( $f, $pos, $size ) . '"><em>' . esc_html( $text ) . '</em></span>'; };
+	if ( 0 === $i ) { $in = '<span class="tl-cmp" style="--x:50%"><span class="tl-img cmp-a" style="' . $bg( 'tl-wuerzburg.webp', '50% 42%' ) . '"><em class="cmp-l">Würzburg</em></span><span class="tl-img cmp-b" style="' . $bg( 'tl-muenchen.webp', '50% 30%' ) . '"><em class="cmp-r">München</em></span><span class="cmp-bar" aria-hidden="true"><i></i></span><input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="' . esc_attr( ka_t( 'Würzburg und München vergleichen' ) ) . '"></span>'; }
+	elseif ( 1 === $i ) { $in = $bild( 'tl-valencia.webp', '0% 50%', 'Valencia' ); }
+	elseif ( 2 === $i ) { $in = $bild( 'tl-pathologie.jpg', '0% 30%', ka_t( 'Pathologie' ), 'cover' ); }
+	elseif ( 3 === $i ) { $in = $bild( 'tl-aesthetik.jpg', '60% 72%', ka_t( 'Ästhetische Medizin' ), 'cover' ); }
+	else { $in = $bild( 'tl-kreuzberg.webp', '50% 60%', 'Berlin-Kreuzberg' ); }
+	return '<div class="st-back" hidden>' . $in . '</div><button type="button" class="st-um-knopf" aria-pressed="false" aria-label="' . esc_attr( ka_t( 'Bild zur Station zeigen' ) ) . '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg></button>';
 }
 
 /* Stationssymbol im Textabschnitt, nur am Handy sichtbar (ab 701 px steht der Zeitstrahl daneben) */

@@ -229,6 +229,49 @@ if(lon)items.push(lon);
   if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(gross);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',gross)}
   var k=document.querySelector('.hero6 .h6-card');if(k&&window.ResizeObserver){var lw=0;new ResizeObserver(function(){if(k.clientWidth!==lw){lw=k.clientWidth;gross()}}).observe(k)}
 })();
+/* Die Zeile „Ich lebe und arbeite …“ ist immer genau so breit wie „Hallo, ich bin Manuel!“ (Buchstabenabstand).
+   Ist sie von Natur aus breiter, wird sie erst etwas kleiner gesetzt. Gemessen wird das fertige Bild. */
+(function(){
+  var paare=[['.sum-hello .h7-name','.sum-hello .h7-sub'],['#ueber-mich .about-h2 span','#ueber-mich .about-sub span']];
+  function text(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect()}
+  var sp=function(el,p,v){el.style.setProperty(p,v,'important')};
+  function gleich(){
+    paare.forEach(function(x){
+      var h=document.querySelector(x[0]),s=document.querySelector(x[1]);if(!h||!s||!h.offsetParent)return;
+      ['font-size','letter-spacing','width','margin-left','margin-right','position','left','max-width','min-width'].forEach(function(p){s.style.removeProperty(p)});
+      var W=text(h).width;if(!W)return;
+      sp(s,'display','inline-block');sp(s,'white-space','nowrap');sp(s,'letter-spacing','0px');sp(s,'text-align','left');sp(s,'text-wrap','nowrap');sp(s,'max-width','none');
+      var w0=text(s).width,n=s.textContent.trim().length;if(!w0||n<2)return;
+      if(w0>W*.95){sp(s,'font-size','100px');var w1=text(s).width;sp(s,'font-size',(100*W*.95/w1).toFixed(2)+'px');w0=text(s).width}
+      sp(s,'letter-spacing','2px');var je=(text(s).width-w0)/2,ls=je?(W-w0)/(je*(n-1)/n):0;
+      sp(s,'letter-spacing',ls.toFixed(3)+'px');sp(s,'width',W.toFixed(2)+'px');
+      sp(s,'position','relative');sp(s,'left',(text(h).left-text(s).left).toFixed(1)+'px');
+    });
+  }
+  function spaeter(){setTimeout(gleich,90)}
+  window.addEventListener('ka-fit',spaeter);window.addEventListener('resize',spaeter);window.addEventListener('load',spaeter);window.addEventListener('hashchange',spaeter);spaeter();setTimeout(gleich,800);
+  if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(spaeter);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',spaeter)}
+})();
+/* Über mich: Tippen auf eine Station dreht die Karte um (Bild dahinter), noch einmal Tippen dreht sie zurück */
+(function(){
+  var box=document.getElementById('ueber-mich');if(!box)return;
+  var ruhig=document.documentElement.classList.contains('calm')||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches);
+  function tausch(k){
+    var um=k.classList.toggle('st-um'),b=k.querySelector('.st-um-knopf'),r=k.querySelector('.st-back');
+    if(r){if(um)r.removeAttribute('hidden');else r.setAttribute('hidden','')}
+    if(b)b.setAttribute('aria-pressed',um?'true':'false');
+    window.dispatchEvent(new Event('resize'));/* Symbole neben den Karten neu ausrichten */
+  }
+  box.addEventListener('click',function(e){
+    var k=e.target.closest&&e.target.closest('.st-block');if(!k||!k.querySelector('.st-back'))return;
+    if(e.target.closest('a,.ka-mehr,input'))return;
+    var cm=e.target.closest('.tl-cmp');if(cm&&cm._grab){cm._grab=false;return}
+    if(ruhig){tausch(k);return}
+    if(k.classList.contains('st-dreh'))return;
+    k.classList.add('st-dreh');
+    setTimeout(function(){tausch(k);k.classList.remove('st-dreh')},240);
+  });
+})();
 (function(){
   /* Zeitstrahl: je Symbol eine Füllfläche, sichtbar, sobald die Linie das Symbol erreicht */
   var fl=['M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5v-4.500L12 14z','M3 12l18-8-7 17-3-7z','M8 3h4l1 6H7zM16 9a4 4 0 0 1 0 8z','M11 4c-3.200.4-5 3.200-5 6.700 0 4.500 2.600 8.300 6 9.800 3.400-1.500 6-5.300 6-7.200V9z'];
