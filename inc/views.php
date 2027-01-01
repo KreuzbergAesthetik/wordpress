@@ -687,6 +687,7 @@ function ka_view_process() {
     <?php $st = ka_steps(); $kopf = static function ( $i ) use ( $st ) { if ( isset( $st[ $i ] ) ) { echo '<h3 class="abl-kopf" aria-level="2">' . esc_html( $st[ $i ][0] ) . '</h3><p class="abl-kopf">' . esc_html( $st[ $i ][1] ) . '</p>'; } }; ?>
     <div class="abl-d" id="abl-d-0">
       <?php $kopf( 0 ); ?>
+      <h3 class="abl-ptitel" aria-level="2"><?php echo esc_html( ka_t( 'Kontakt' ) ); ?></h3>
       <p class="kon-page-btns abl-btns">
         <a class="btn hero-main kon-wa" href="<?php echo esc_attr( ka_sms_href() ); ?>"><?php echo ka_icon( 'whatsapp', 'ico fillable' ); ?><span>WhatsApp</span></a>
         <a class="btn hero-main" href="<?php echo esc_attr( ka_mail_href() ); ?>"><?php echo ka_icon( 'mail', 'ico fillable' ); ?><span><?php echo esc_html( ka_t( 'E-Mail' ) ); ?></span></a>
@@ -714,12 +715,14 @@ function ka_view_process() {
     </div>
     <div class="abl-d" id="abl-d-2">
       <?php $kopf( 2 ); ?>
+      <h3 class="abl-ptitel" aria-level="2"><?php echo esc_html( ka_t( 'Behandlungen' ) ); ?></h3>
       <div class="faq abl-akk"><?php foreach ( ka_groups() as $g ) { ka_abl_group( $g ); } ?></div>
       <p class="abl-note"><?php echo ka( 'lei_note' ); ?></p>
       <p class="abl-mehr-link"><a href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><?php echo esc_html( ka_t( 'Alle Behandlungen ansehen' ) ); ?> &rarr;</a></p>
     </div>
     <div class="abl-d" id="abl-d-3">
       <?php $kopf( 3 ); ?>
+      <h3 class="abl-ptitel" aria-level="2"><?php echo esc_html( ka_t( 'Nachsorge' ) ); ?></h3>
       <p><?php echo esc_html( ka_t( 'Hier folgen die Hinweise zur Nachsorge für jede Behandlung zum Nachlesen und Herunterladen.' ) ); ?></p>
       <div class="abl-ns"><?php foreach ( ka_groups() as $g ) : if ( ! $g['rows'] || ka_is_pkg( $g['title'] ) ) { continue; } ?><div class="abl-nz"><span class="faq-ico" aria-hidden="true"><?php echo ka_icon( ka_group_icon( $g['title'] ), 'ico' ); ?></span><span class="abl-ns-t"><?php echo esc_html( $g['title'] ); ?></span><span class="abl-ns-s"><?php echo esc_html( ka_t( 'folgt' ) ); ?></span></div><?php endforeach; ?></div>
     </div>

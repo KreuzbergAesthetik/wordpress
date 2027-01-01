@@ -931,8 +931,9 @@ HYBRID_MENUE = [
 # Ablaufseite: Erklärtext, Zeitstrahl vor der Sanduhr in Blau, Einzelheiten je Schritt
 _AB = 'linear-gradient(180deg,{c} 0,{c} calc(100% - 110px),transparent 100%)'
 _MASKE = 'radial-gradient(ellipse 56% 52% at 52% 46%,#000 45%,rgba(0,0,0,.6) 75%,transparent 100%)'
+_KEGEL = 'linear-gradient(180deg,transparent 0,#000 9%,#000 40%,rgba(0,0,0,.45) 52%,transparent 70%)'
 HYBRID_ABLAUF = [
- ('#ablauf .abl-lead', 'margin:14px 0 0; max-width:660px; ' + Q + '; font-size:15.5px; line-height:1.65; letter-spacing:0; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
+ ('#ablauf .abl-lead', 'margin:14px 0 0; max-width:none; ' + Q + '; font-size:15.5px; line-height:1.65; letter-spacing:0; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
  ('#ablauf .abl-split', 'position:relative; scroll-margin-top:80px'),
  ('#ablauf .abl-links', 'position:relative; isolation:isolate'),
  ('#ablauf .abl-sd', 'display:block; position:absolute; z-index:-1; top:0; left:50%; height:min(100%,640px); aspect-ratio:700/1241; transform:translateX(-54.65%); pointer-events:none'),
@@ -988,36 +989,34 @@ HYBRID_ABLAUF = [
  ('#ablauf .abl-ns-t', 'flex:1; min-width:0; font-family:Lora,Georgia,serif; font-size:15px; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
  ('#ablauf .abl-ns-s', Q + '; font-size:12.5px; color:var(--rm); -webkit-text-fill-color:var(--rm)'),
  ('#ablauf .steps > li.abl-an .sico', 'display:none'),
- # Querformat: links der Überblick, rechts die Einzelheiten, beide immer gleich hoch
- ('#ablauf .abl-split.abl-quer', 'display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); column-gap:30px; margin-top:26px; height:620px'),
- ('#ablauf .abl-split.abl-quer', 'height:clamp(480px,calc(100svh - 110px),620px)'),
- ('#ablauf .abl-quer .abl-links', 'height:100%; min-height:0'),
- ('#ablauf .abl-quer .abl-sd', 'top:-3%; height:106%'),
- ('#ablauf .abl-quer ol.steps', 'display:flex; flex-direction:column; justify-content:space-around; height:100%; width:auto; max-width:none; margin:0; padding:0'),
- ('#ablauf .abl-quer ol.steps::before', 'left:calc(50% - 1px); top:4%; bottom:auto; height:92%; width:2px; margin:0'),
- ('#ablauf .abl-quer ol.steps > li', 'width:calc(50% - 28px); margin:0 auto 0 0; padding:13px 8px; min-height:0; text-align:center; cursor:pointer; background:rgba(255,255,255,.93)'),
- ('#ablauf .abl-quer ol.steps > li:nth-child(even)', 'margin:0 0 0 auto'),
- ('@dark #ablauf .abl-quer ol.steps > li', 'background:rgba(10,26,70,.9)'),
- ('#ablauf .abl-quer ol.steps > li::before', 'top:calc(50% - 7px); left:calc(100% + 22px); right:auto'),
- ('#ablauf .abl-quer ol.steps > li:nth-child(even)::before', 'left:auto; right:calc(100% + 22px)'),
- ('#ablauf .abl-quer ol.steps > li::after', 'top:calc(50% - 1px); left:100%; right:auto; width:22px'),
- ('#ablauf .abl-quer ol.steps > li:nth-child(even)::after', 'left:auto; right:100%'),
- ('#ablauf .abl-quer ol.steps > li.abl-an', 'border-color:#012265; box-shadow:0 0 0 1px #012265; background:#fff'),
- ('@dark #ablauf .abl-quer ol.steps > li.abl-an', 'border-color:#fff; box-shadow:0 0 0 1px #fff; background:#0a1a46'),
- ('#ablauf .abl-quer ol.steps > li > h3', 'margin:0; padding:0; text-align:center; white-space:nowrap; font-size:16px'),
- ('#ablauf .abl-quer ol.steps > li > p | #ablauf .abl-quer .sico | #ablauf .abl-quer .sd-i | #ablauf .abl-quer .sd-frame | #ablauf .abl-quer .abl-lang', 'display:none'),
- ('#ablauf .abl-quer .abl-kurz', 'display:inline'),
- ('#ablauf .abl-quer .abl-k', 'position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; opacity:0; z-index:3'),
+ ('#ablauf .abl-d h3.abl-ptitel', 'display:none'),
+ # Querformat (Manuels Skizze): links die vollen Karten am Strahl, darüber die Sanduhr, rechts nur das Zusätzliche.
+ # Die Höhe geben allein die Karten vor; das rechte Feld ist immer genau so hoch und scrollt innen.
+ ('#ablauf .abl-split.abl-quer', 'display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:40px; align-items:stretch; margin-top:12px'),
+ ('#ablauf .abl-quer .abl-links', 'padding-left:56px; min-width:0'),
+ ('#ablauf .abl-quer .abl-sd', 'top:0; left:72px; height:300px'),
+ ('#ablauf .abl-quer .abl-sd img', 'opacity:.85; -webkit-mask-image:' + _KEGEL + '; mask-image:' + _KEGEL),
+ ('@dark #ablauf .abl-quer .abl-sd img.sd-nacht', 'opacity:1'),
+ ('#ablauf .abl-quer ol.steps', 'display:flex; flex-direction:column; gap:12px; min-height:520px; width:auto; max-width:none; margin:120px 0 0; padding:0'),
+ ('#ablauf .abl-quer ol.steps::before', 'top:0; bottom:30px; height:auto'),
+ ('#ablauf .abl-quer ol.steps > li', 'flex:1 0 auto; margin-top:0; margin-bottom:0; cursor:pointer'),
+ ('#ablauf .abl-quer ol.steps > li.abl-an', 'border-color:#012265; box-shadow:0 0 0 1px #012265'),
+ ('@dark #ablauf .abl-quer ol.steps > li.abl-an', 'border-color:#ef9a0a; box-shadow:0 0 0 1px #ef9a0a'),
  ('#ablauf .abl-quer ol.steps > li:has(.abl-k:focus-visible)', 'outline:2px solid var(--rf); outline-offset:3px'),
- ('#ablauf .abl-quer .abl-panel', 'position:relative; min-height:0; overflow:hidden; border:1px solid var(--kl); border-radius:16px; background:var(--kb)'),
+ ('#ablauf .abl-quer .abl-k', 'position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; opacity:0; z-index:1'),
+ ('#ablauf .abl-quer ol.steps > li:first-child .abl-k', 'inset:auto; top:12px; right:16px; width:auto; height:auto; opacity:1; z-index:3'),
+ ('#ablauf .abl-quer .abl-k .abl-pf', 'transform:none'),
+ ('#ablauf .abl-quer .sd-i', 'z-index:3'),
+ ('#ablauf .abl-verb', 'display:none'),
+ ('#ablauf .abl-quer .abl-verb', 'display:block; position:absolute; height:1.5px; background:#012265; pointer-events:none'),
+ ('@dark #ablauf .abl-quer .abl-verb', 'background:#ef9a0a'),
+ ('#ablauf .abl-quer .abl-panel', 'position:relative; min-width:0; margin-top:120px; overflow:hidden; border:1px solid var(--kl); border-radius:16px; background:var(--kb)'),
  ('#ablauf .abl-quer .abl-panel::after', 'content:""; position:absolute; left:1px; right:1px; bottom:1px; height:30px; border-radius:0 0 16px 16px; background:linear-gradient(transparent,var(--kb)); pointer-events:none'),
  ('#ablauf .abl-quer .abl-scroll', 'position:absolute; inset:0; overflow:auto; overscroll-behavior:contain; padding:22px 22px 30px'),
  ('#ablauf .abl-quer .abl-d', 'margin:0; padding:0; border:0'),
- ('#ablauf .abl-quer .abl-d .abl-kopf | #ablauf .abl-quer .abl-d .abl-tag', 'display:block'),
- ('#ablauf .abl-quer .abl-d h3.abl-kopf', 'font-family:Lora,Georgia,serif; font-weight:400; font-size:20px; line-height:1.3; margin:0 0 8px; white-space:normal; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
- ('#ablauf .abl-quer .abl-d p.abl-kopf', 'margin:0 0 14px; font-size:15px'),
- ('#ablauf .abl-quer .abl-d p.abl-tag', 'margin:-6px 0 16px'),
- ('#ablauf .abl-quer .abl-d .check', 'margin:14px 0 0; padding:14px 0 0; border-top:1px solid var(--rl)'),
+ ('#ablauf .abl-quer .abl-d h3.abl-ptitel', 'display:block; font-family:Lora,Georgia,serif; font-weight:400; font-size:20px; line-height:1.3; margin:0 0 10px; color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ ('#ablauf .abl-quer .abl-d .check > h3', 'font-size:20px'),
+ ('#ablauf .abl-quer .ck-zeile label', 'padding:9px 0'),
  ('html.calm #ablauf .abl-pf', 'transition:none'),
 ]
 HYBRID_JS = r"""
@@ -1249,6 +1248,14 @@ HYBRID_JS = r"""
   if(!scroll||ds.some(function(d){return !d}))return;
   var mq=window.matchMedia('(orientation:landscape) and (min-width:701px) and (min-height:500px)'),wahl=0,offen=-1;
   function neu(){window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event('scroll'))}
+  /* Querformat: ein Strich führt von der gewählten Karte zum rechten Feld */
+  var verb=document.createElement('i');verb.className='abl-verb';verb.setAttribute('aria-hidden','true');split.appendChild(verb);
+  function strich(){
+    if(!mq.matches||!split.offsetParent)return;
+    var s=split.getBoundingClientRect(),l=lis[wahl].getBoundingClientRect(),p=split.querySelector('.abl-panel').getBoundingClientRect();
+    verb.style.left=(l.right-s.left)+'px';verb.style.width=Math.max(0,p.left-l.right)+'px';verb.style.top=(l.top+l.height/2-s.top-.75)+'px';
+  }
+  window.addEventListener('resize',strich);window.addEventListener('scroll',strich,{passive:true});
   function zeigen(){
     var quer=mq.matches,i=quer?wahl:offen;
     ds.forEach(function(d,j){d.hidden=j!==i});

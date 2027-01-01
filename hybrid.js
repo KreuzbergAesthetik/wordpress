@@ -282,6 +282,14 @@ if(lon)items.push(lon);
   if(!scroll||ds.some(function(d){return !d}))return;
   var mq=window.matchMedia('(orientation:landscape) and (min-width:701px) and (min-height:500px)'),wahl=0,offen=-1;
   function neu(){window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event('scroll'))}
+  /* Querformat: ein Strich führt von der gewählten Karte zum rechten Feld */
+  var verb=document.createElement('i');verb.className='abl-verb';verb.setAttribute('aria-hidden','true');split.appendChild(verb);
+  function strich(){
+    if(!mq.matches||!split.offsetParent)return;
+    var s=split.getBoundingClientRect(),l=lis[wahl].getBoundingClientRect(),p=split.querySelector('.abl-panel').getBoundingClientRect();
+    verb.style.left=(l.right-s.left)+'px';verb.style.width=Math.max(0,p.left-l.right)+'px';verb.style.top=(l.top+l.height/2-s.top-.75)+'px';
+  }
+  window.addEventListener('resize',strich);window.addEventListener('scroll',strich,{passive:true});
   function zeigen(){
     var quer=mq.matches,i=quer?wahl:offen;
     ds.forEach(function(d,j){d.hidden=j!==i});
