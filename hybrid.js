@@ -255,25 +255,24 @@ if(lon)items.push(lon);
   window.addEventListener('ka-fit',spaeter);window.addEventListener('resize',spaeter);window.addEventListener('load',spaeter);window.addEventListener('hashchange',spaeter);spaeter();setTimeout(gleich,800);
   if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(spaeter);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',spaeter)}
 })();
-/* Über mich: Tippen auf eine Station dreht die Karte um (Bild dahinter), noch einmal Tippen dreht sie zurück */
+/* Über mich: Antippen des Bilds einer Station zeigt es groß, dort lässt sich auch der Vergleich ziehen */
 (function(){
   var box=document.getElementById('ueber-mich');if(!box)return;
-  var ruhig=document.documentElement.classList.contains('calm')||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches);
-  function tausch(k){
-    var um=k.classList.toggle('st-um'),b=k.querySelector('.st-um-knopf'),r=k.querySelector('.st-back');
-    if(r){if(um)r.removeAttribute('hidden');else r.setAttribute('hidden','')}
-    if(b)b.setAttribute('aria-pressed',um?'true':'false');
-    window.dispatchEvent(new Event('resize'));/* Symbole neben den Karten neu ausrichten */
+  var d=null;
+  function auf(knopf){
+    var bild=knopf.parentNode.querySelector('.st-back');if(!bild)return;
+    if(!d){
+      d=document.createElement('dialog');d.className='st-gross';
+      d.innerHTML='<div class="st-gross-bild"></div><button type="button" class="st-gross-zu">×</button>';
+      box.appendChild(d);
+      d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.st-gross-zu'))d.close()});
+    }
+    d.querySelector('.st-gross-zu').setAttribute('aria-label',knopf.getAttribute('data-zu')||'');
+    d.querySelector('.st-gross-bild').innerHTML=bild.innerHTML;
+    if(d.showModal)d.showModal();else d.setAttribute('open','');
   }
-  box.addEventListener('click',function(e){
-    var k=e.target.closest&&e.target.closest('.st-block');if(!k||!k.querySelector('.st-back'))return;
-    if(e.target.closest('a,.ka-mehr,input'))return;
-    var cm=e.target.closest('.tl-cmp');if(cm&&cm._grab){cm._grab=false;return}
-    if(ruhig){tausch(k);return}
-    if(k.classList.contains('st-dreh'))return;
-    k.classList.add('st-dreh');
-    setTimeout(function(){tausch(k);k.classList.remove('st-dreh')},240);
-  });
+  box.addEventListener('click',function(e){var k=e.target.closest&&e.target.closest('.st-um-knopf');if(k)auf(k)});
+  window.addEventListener('hashchange',function(){if(d&&d.open)d.close()});
 })();
 /* Ablaufseite: Im Querformat zeigt die rechte Seite die Einzelheiten zum gewählten Schritt, hochkant klappen sie in der Karte auf */
 (function(){

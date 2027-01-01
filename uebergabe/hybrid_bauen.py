@@ -402,19 +402,19 @@ HYBRID = [
  # Über mich: Stationen in Lora, Beschreibung in Quicksand
  ('.st-block .st-h', 'font-family:Lora,Georgia,serif; font-size:17px; font-weight:400; letter-spacing:0'),
  ('#philosophie > p | .phil-box > p', 'max-width:none; width:100%'),
- # Über mich: Karte der Station dreht sich und zeigt das Bild dahinter
- ('#ueber-mich .st-block', 'position:relative; transition:transform .24s ease-out; cursor:pointer'),
- ('#ueber-mich .st-block.st-dreh', 'transform:perspective(900px) rotateY(90deg); transition:transform .24s ease-in'),
- ('#ueber-mich .st-block > .st-back', 'display:none'),
- ('#ueber-mich .st-block.st-um', 'min-height:210px'),
- ('#ueber-mich .st-block.st-um > .st-back', 'display:block; position:absolute; inset:0; z-index:5; overflow:hidden; border-radius:inherit'),
- ('#ueber-mich .st-back > .tl-img | #ueber-mich .st-back > .tl-cmp', 'position:absolute; inset:0; width:100%; height:100%'),
- ('#ueber-mich .st-back > .tl-img', 'background-size:cover'),
- ('#ueber-mich .st-um-knopf', 'position:absolute; right:8px; top:8px; z-index:6; width:30px; height:30px; display:grid; place-items:center; margin:0; padding:0; border:0; border-radius:50%; background:transparent; color:var(--rf); opacity:.45; cursor:pointer'),
- ('#ueber-mich .st-um-knopf svg', 'width:15px; height:15px; color:inherit; stroke:currentColor; fill:none'),
- ('#ueber-mich .st-block.st-um > .st-um-knopf', 'color:#fff; background:rgba(1,24,78,.5); opacity:1'),
- ('#ueber-mich .st-block > .st-h', 'padding-right:30px'),
- ('html.calm #ueber-mich .st-block', 'transition:none'),
+ # Über mich: Das Bild der Station steht gleich rechts in der Karte, Antippen zeigt es groß
+ ('#ueber-mich .st-block', 'position:relative; min-height:118px'),
+ ('#ueber-mich .st-block > .st-back', 'display:block; position:absolute; z-index:4; top:-1px; right:-1px; bottom:-1px; width:clamp(150px,30%,300px); overflow:hidden; border-radius:0 15px 15px 0'),
+ ('#ueber-mich .st-back > .tl-img | #ueber-mich .st-back > .tl-cmp | .st-gross .st-gross-bild > .tl-img | .st-gross .st-gross-bild > .tl-cmp', 'position:absolute; inset:0; width:100%; height:100%; margin:0'),
+ ('#ueber-mich .st-back .tl-img | .st-gross .tl-img', 'background-size:cover'),
+ ('#ueber-mich .st-back .cmp-bar i', 'display:none'),
+ ('#ueber-mich .st-block[data-st="2"] .st-back .tl-img', 'background-position:78% 30%'),
+ ('#ueber-mich .st-um-knopf', 'position:absolute; top:-1px; right:-1px; bottom:-1px; width:clamp(150px,30%,300px); z-index:6; display:flex; align-items:flex-start; justify-content:flex-end; margin:0; padding:7px; border:0; border-radius:0 15px 15px 0; background:transparent; box-shadow:none; cursor:zoom-in'),
+ ('#ueber-mich .st-um-knopf svg', 'width:26px; height:26px; box-sizing:border-box; padding:5px; border-radius:50%; background:rgba(1,24,78,.55); color:#fff; stroke:#fff; fill:none'),
+ ('.st-gross', 'position:fixed; inset:0; width:min(92vw,920px); height:min(76vh,660px); max-width:none; max-height:none; margin:auto; padding:0; border:0; border-radius:16px; overflow:hidden; background:#0a1a46'),
+ ('.st-gross::backdrop', 'background:rgba(4,12,38,.82)'),
+ ('.st-gross .st-gross-bild', 'position:absolute; inset:0'),
+ ('.st-gross .st-gross-zu', 'position:absolute; top:10px; right:10px; z-index:9; width:40px; height:40px; margin:0; padding:0; border:1px solid rgba(255,255,255,.7); border-radius:50%; background:rgba(1,24,78,.6); color:#fff; -webkit-text-fill-color:#fff; font:300 24px/1 ' + 'Lora,Georgia,serif' + '; cursor:pointer'),
  ('.st-block p | .st-block p *', Q + '; font-size:15px; line-height:1.65; letter-spacing:0'),
  # Werte-Liste: Pfeile ganz sichtbar und feiner, Regenbogen kräftig
  ('.vrow > summary i', 'width:8px; height:8px; border-right-width:1.5px; border-bottom-width:1.5px; margin-right:5px'),
@@ -902,7 +902,6 @@ HYBRID_ABL_KOPF = [
 HYBRID_UEBER = [
  ('#ueber-mich .div.about-div | .view-about .divwrap', 'display:none'),
  ('.view-about .hgi', 'display:none'),
- ('#ueber-mich .st-block.st-um', 'min-height:0'),
 ]
 _UE = '#ueber-mich .wrap.about > div:not(.pframe):not(.about-tl)'
 _PB = 'clamp(270px,29vw,340px)'
@@ -917,6 +916,9 @@ HYBRID_UEBER += [
  ('#ueber-mich .pframe', 'grid-row:2 / 6; position:static; height:auto; min-height:0; margin:0 0 22px; justify-self:end'),
  ('#ueber-mich .pframe img.portrait', 'display:block; width:100%; height:auto; max-height:none; aspect-ratio:9/10; object-fit:cover; object-position:50% 92%; transform:none; margin:0'),
 ]
+HYBRID_UEBER_BILD = [
+ ('#ueber-mich .st-block:has(> .st-back)', 'padding-right:calc(clamp(150px,30%,300px) + 18px)'),
+]
 HYBRID_UEBER_HOCH = [
  ('#ueber-mich .st-block:not(.st-last)::before', 'left:37.5px'),
  ('#ueber-mich .wrap.about', 'grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto auto auto 1fr'),
@@ -924,6 +926,10 @@ HYBRID_UEBER_HOCH = [
  ('#ueber-mich .about-head .about-h2 | #ueber-mich .about-head .about-sub | #ueber-mich .about-head ul.quals', 'grid-column:1; padding-right:10px'),
  ('#ueber-mich .pframe', 'grid-column:2; width:230px'),
  ('#ueber-mich .about-head .about-h2', 'padding-top:34px'),
+]
+HYBRID_UEBER_STREIFEN = [
+ ('#ueber-mich .st-block > .st-back', 'position:relative; z-index:4; top:auto; right:auto; bottom:auto; grid-column:1 / -1; width:100%; height:128px; margin:12px 0 0; border-radius:10px'),
+ ('#ueber-mich .st-um-knopf', 'top:auto; right:14px; bottom:16px; left:auto; width:calc(100% - 28px); height:128px; border-radius:10px'),
 ]
 HYBRID_UEBER_SCHMAL = [
  ('#ueber-mich .pframe', 'width:36vw; margin-bottom:12px'),
@@ -1274,25 +1280,24 @@ HYBRID_JS = r"""
   window.addEventListener('ka-fit',spaeter);window.addEventListener('resize',spaeter);window.addEventListener('load',spaeter);window.addEventListener('hashchange',spaeter);spaeter();setTimeout(gleich,800);
   if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(spaeter);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',spaeter)}
 })();
-/* Über mich: Tippen auf eine Station dreht die Karte um (Bild dahinter), noch einmal Tippen dreht sie zurück */
+/* Über mich: Antippen des Bilds einer Station zeigt es groß, dort lässt sich auch der Vergleich ziehen */
 (function(){
   var box=document.getElementById('ueber-mich');if(!box)return;
-  var ruhig=document.documentElement.classList.contains('calm')||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches);
-  function tausch(k){
-    var um=k.classList.toggle('st-um'),b=k.querySelector('.st-um-knopf'),r=k.querySelector('.st-back');
-    if(r){if(um)r.removeAttribute('hidden');else r.setAttribute('hidden','')}
-    if(b)b.setAttribute('aria-pressed',um?'true':'false');
-    window.dispatchEvent(new Event('resize'));/* Symbole neben den Karten neu ausrichten */
+  var d=null;
+  function auf(knopf){
+    var bild=knopf.parentNode.querySelector('.st-back');if(!bild)return;
+    if(!d){
+      d=document.createElement('dialog');d.className='st-gross';
+      d.innerHTML='<div class="st-gross-bild"></div><button type="button" class="st-gross-zu">×</button>';
+      box.appendChild(d);
+      d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.st-gross-zu'))d.close()});
+    }
+    d.querySelector('.st-gross-zu').setAttribute('aria-label',knopf.getAttribute('data-zu')||'');
+    d.querySelector('.st-gross-bild').innerHTML=bild.innerHTML;
+    if(d.showModal)d.showModal();else d.setAttribute('open','');
   }
-  box.addEventListener('click',function(e){
-    var k=e.target.closest&&e.target.closest('.st-block');if(!k||!k.querySelector('.st-back'))return;
-    if(e.target.closest('a,.ka-mehr,input'))return;
-    var cm=e.target.closest('.tl-cmp');if(cm&&cm._grab){cm._grab=false;return}
-    if(ruhig){tausch(k);return}
-    if(k.classList.contains('st-dreh'))return;
-    k.classList.add('st-dreh');
-    setTimeout(function(){tausch(k);k.classList.remove('st-dreh')},240);
-  });
+  box.addEventListener('click',function(e){var k=e.target.closest&&e.target.closest('.st-um-knopf');if(k)auf(k)});
+  window.addEventListener('hashchange',function(){if(d&&d.open)d.close()});
 })();
 /* Ablaufseite: Im Querformat zeigt die rechte Seite die Einzelheiten zum gewählten Schritt, hochkant klappen sie in der Karte auf */
 (function(){
@@ -1358,7 +1363,7 @@ HYBRID_JS = r"""
 
 if __name__ == '__main__':
     wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_ABL_KOPF, '(orientation:landscape) and (min-width:701px) and (min-height:500px)'), css(HYBRID_UEBER), css(HYBRID_UEBER_HOCH, '(max-width:700px)'), css(HYBRID_UEBER_BREIT, '(min-width:701px)'), css(HYBRID_UEBER_SCHMAL, '(max-width:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
+    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_ABL_KOPF, '(orientation:landscape) and (min-width:701px) and (min-height:500px)'), css(HYBRID_UEBER), css(HYBRID_UEBER_HOCH, '(max-width:700px)'), css(HYBRID_UEBER_BREIT, '(min-width:701px)'), css(HYBRID_UEBER_SCHMAL, '(max-width:500px)'), css(HYBRID_UEBER_STREIFEN, '(max-width:500px)'), css(HYBRID_UEBER_BILD, '(min-width:501px)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
     kopf = '/* Erzeugt von uebergabe/hybrid_bauen.py. Dort ändern, nicht hier. */\n'
     for name, inhalt in (('hybrid.css', style), ('hybrid.js', JS + HYBRID_JS)):
         with open(os.path.join(wurzel, name), 'w', encoding='utf8') as aus:

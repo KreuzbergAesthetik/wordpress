@@ -463,7 +463,7 @@ function ka_story_blocks( $html, $tl ) {
 	return $out;
 }
 
-/* Rückseite einer Station: die Karte dreht sich und zeigt dasselbe Bild wie in der Zeitleiste der Startseite */
+/* Bild einer Station (dasselbe wie in der Zeitleiste der Startseite): steht rechts in der Karte, Antippen vergrößert es */
 function ka_station_back( $i, $n ) {
 	if ( 5 !== $n ) { return ''; }
 	$bg = static function ( $f, $pos, $size = '' ) { return esc_attr( 'background-image:url(' . esc_url( get_theme_file_uri( 'assets/' . $f ) ) . ');background-position:' . $pos . ( $size ? ';background-size:' . $size : '' ) ); };
@@ -473,7 +473,7 @@ function ka_station_back( $i, $n ) {
 	elseif ( 2 === $i ) { $in = $bild( 'tl-pathologie.jpg', '0% 30%', ka_t( 'Pathologie' ), 'cover' ); }
 	elseif ( 3 === $i ) { $in = $bild( 'tl-aesthetik.jpg', '60% 72%', ka_t( 'Ästhetische Medizin' ), 'cover' ); }
 	else { $in = $bild( 'tl-kreuzberg.webp', '50% 60%', 'Berlin-Kreuzberg' ); }
-	return '<div class="st-back" hidden>' . $in . '</div><button type="button" class="st-um-knopf" aria-pressed="false" aria-label="' . esc_attr( ka_t( 'Bild zur Station zeigen' ) ) . '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg></button>';
+	return '<div class="st-back">' . $in . '</div><button type="button" class="st-um-knopf" data-zu="' . esc_attr( ka_t( 'Schließen' ) ) . '" aria-label="' . esc_attr( ka_t( 'Bild vergrößern' ) ) . '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>';
 }
 
 /* Stationssymbol im Textabschnitt, nur am Handy sichtbar (ab 701 px steht der Zeitstrahl daneben) */
