@@ -984,8 +984,8 @@ HYBRID_ABLAUF = [
  ('#ablauf .abl-kurz', 'display:none'),
  ('#ablauf .abl-k', 'display:inline-flex; align-items:center; gap:7px; position:relative; z-index:2; margin:10px 0 0; padding:4px 0; border:0; background:none; box-shadow:none; cursor:pointer; ' + Q + '; font-size:14.5px; font-weight:600; color:#012265; -webkit-text-fill-color:#012265'),
  ('@dark #ablauf .abl-k', 'color:#fff; -webkit-text-fill-color:#fff'),
- ('#ablauf .abl-pf', 'display:inline-block; transition:transform .25s'),
- ('#ablauf .abl-k[aria-expanded="true"] .abl-pf', 'transform:rotate(90deg)'),
+ ('#ablauf .abl-pf', 'display:inline-block; font-size:21px; font-weight:300; line-height:1; transition:transform .25s'),
+ ('#ablauf .abl-k[aria-expanded="true"] .abl-pf', 'transform:rotate(45deg)'),
  # Einzelheiten (hochkant klappen sie in der Karte auf)
  ('#ablauf .abl-d', 'position:relative; z-index:2; margin:12px 0 0; padding:14px 0 0; border-top:1px solid var(--rl); text-align:left; cursor:auto'),
  ('#ablauf .abl-d[hidden]', 'display:none'),
