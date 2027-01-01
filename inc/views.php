@@ -127,9 +127,9 @@ function ka_footer() {
       <option value="dark"><?php echo esc_html( ka_t( 'Dunkel' ) ); ?></option>
     </select>
     <div class="seg" role="radiogroup" aria-labelledby="ac-label">
-      <button type="button" role="radio" aria-checked="false" data-v="light"><?php echo ka_icon( 'sun' ); ?><span><?php echo esc_html( ka_t( 'Hell' ) ); ?></span></button>
-      <button type="button" role="radio" aria-checked="false" data-v="dark"><?php echo ka_icon( 'moon' ); ?><span><?php echo esc_html( ka_t( 'Dunkel' ) ); ?></span></button>
-      <button type="button" role="radio" aria-checked="false" data-v="auto"><?php echo ka_icon( 'device' ); ?><span><?php echo esc_html( ka_t( 'Gerät' ) ); ?></span></button>
+      <button type="button" role="radio" aria-checked="false" data-v="light" aria-label="<?php echo esc_attr( ka_t( 'Hell' ) ); ?>"><?php echo ka_icon( 'sun' ); ?><span><?php echo esc_html( ka_t( 'Hell' ) ); ?></span></button>
+      <button type="button" role="radio" aria-checked="false" data-v="dark" aria-label="<?php echo esc_attr( ka_t( 'Dunkel' ) ); ?>"><?php echo ka_icon( 'moon' ); ?><span><?php echo esc_html( ka_t( 'Dunkel' ) ); ?></span></button>
+      <button type="button" role="radio" aria-checked="false" data-v="auto" aria-label="<?php echo esc_attr( ka_t( 'Gerät' ) ); ?>"><?php echo ka_icon( 'device' ); ?><span><?php echo esc_html( ka_t( 'Gerät' ) ); ?></span></button>
     </div>
   </div>
   <div class="lang-control">
