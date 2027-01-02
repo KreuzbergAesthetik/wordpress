@@ -58,6 +58,7 @@
       }
       if(e.closest('.abl-split'))return;/* in der Ablauf-Übersicht bleiben die Symbole ungefüllt */
       var s=e.querySelector('svg');if(!s)return;
+      var kal=s.querySelector('path');if(kal&&(kal.getAttribute('d')||'').indexOf('M5 6h14')===0)return;/* das Kalender-Symbol bleibt ungefüllt */
       if(!s.getAttribute('data-kab'))fuellung(s);
       if(!e.getClientRects().length)return;
       var vh=window.innerHeight,y=window.pageYOffset||0,p;
@@ -97,25 +98,35 @@
   var ruhig=document.documentElement.classList.contains('calm')||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches);
   var f=document.createElement('span');f.className='ka-flug';f.setAttribute('aria-hidden','true');f.textContent=h.textContent.trim();b.appendChild(f);
   function mass(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect()}
+  /* Der Flug läuft nach Zeit, nicht Bild für Bild am Scrollen: nur verschieben und skalieren, deshalb ohne Ruckeln */
+  var oben=null,lauf=null,AB=24,DAUER=620;
+  function lage(x,y,k){return 'translate3d('+(x-f.offsetWidth/2).toFixed(2)+'px,'+(y-f.offsetHeight/2).toFixed(2)+'px,0) scale('+k.toFixed(5)+')'}
+  function mitte(q){return [q.left+q.width/2,q.top+q.height/2]}
+  function fertig(){
+    lauf=null;f.style.display='none';
+    if(oben){b.classList.remove('name-weg')}else{h.style.visibility=''}
+  }
   window.kaFlug=function(){
     var y=window.pageYOffset||0;
-    if(ruhig||!b.classList.contains('home-page')||h.offsetParent===null){f.style.display='none';h.style.visibility='';b.classList.remove('flug-an');return false}
-    b.classList.add('flug-an');h.style.visibility='hidden';
+    if(ruhig||!b.classList.contains('home-page')||h.offsetParent===null){if(lauf){lauf.cancel();lauf=null}oben=null;f.style.display='none';h.style.visibility='';b.classList.remove('flug-an');return false}
+    b.classList.add('flug-an');
+    var ziel=y>=AB;
+    b.classList.toggle('leiste-weg',window.innerWidth>700?y<8:!ziel);
+    if(ziel===oben){if(!lauf){h.style.visibility=ziel?'hidden':'';b.classList.toggle('name-weg',!ziel)}return true}
+    var erst=oben===null;oben=ziel;
+    if(erst||!f.animate){if(lauf){lauf.cancel();lauf=null}h.style.visibility=ziel?'hidden':'';b.classList.toggle('name-weg',!ziel);f.style.display='none';return true}
+    var start=lauf?f.getBoundingClientRect():null;if(lauf){lauf.cancel();lauf=null}
+    b.classList.add('name-weg');h.style.visibility='hidden';
     var r=mass(h),d=mass(w.querySelector('.wm-in')||w);
-    /* ganz oben steht die echte Überschrift: nichts liegt dann über dem Aufklappmenü, und die Farbe stimmt immer */
-    if(y<2){h.style.visibility='';f.style.display='none';b.classList.add('name-weg');b.classList.toggle('leiste-weg',window.innerWidth>700);return false}
-    var zy=d.top+d.height/2,hy=r.top+r.height/2,p=Math.max(0,Math.min(1,y/Math.max(1,hy+y-zy)));
-    b.classList.toggle('name-weg',p<1);
-    b.classList.toggle('leiste-weg',window.innerWidth>700?y<8:p<.7);
-    if(p>=1){f.style.display='none';return true}
-    var e=Math.min(1,p*1.25);e=e*e*(3-2*e);
-    var hx=r.left+r.width/2,cx=hx+(d.left+d.width/2-hx)*e,cy=Math.max(zy,hy),k=1+(d.width/r.width-1)*e;
-    f.style.display='';f.style.transform='';f.style.fontSize='100px';var fw=mass(f).width;if(fw)f.style.fontSize=(100*r.width/fw).toFixed(2)+'px';
-    f.style.transform='translate('+(cx-f.offsetWidth/2).toFixed(1)+'px,'+(cy-f.offsetHeight/2).toFixed(1)+'px) scale('+k.toFixed(4)+')';
+    f.style.display='';f.style.transform='';f.style.filter='none';f.style.fontSize='100px';var fw=mass(f).width;if(fw)f.style.fontSize=(100*r.width/fw).toFixed(2)+'px';
     var dunkel=document.documentElement.getAttribute('data-theme')==='dark',farbe=dunkel?'#fff':'#012265';
     f.style.backgroundImage='linear-gradient('+farbe+','+farbe+')';
-    /* unterwegs ein feiner Schein, damit der Name auch über Text lesbar bleibt */
-    f.style.filter=p>.03?(dunkel?'drop-shadow(0 0 6px rgba(10,26,70,.95))':'drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px rgba(255,255,255,.9))'):'none';
+    var hm=mitte(r),dm=mitte(d),kd=d.width/r.width;
+    var von=ziel?lage(hm[0],hm[1],1):lage(dm[0],dm[1],kd),nach=ziel?lage(dm[0],dm[1],kd):lage(hm[0],hm[1],1);
+    if(start&&start.width){var sm=mitte(start);von=lage(sm[0],sm[1],start.width/r.width)}
+    f.style.transform=nach;
+    lauf=f.animate([{transform:von},{transform:nach}],{duration:DAUER,easing:'cubic-bezier(.33,.08,.18,1)'});
+    lauf.onfinish=fertig;
     return true;
   };
   function los(){window.kaFlug();setTimeout(window.kaFlug,150)}
