@@ -649,8 +649,6 @@ HYBRID_LISTE_SPALTE = [
  ('.hero6 .h6-card.h6-card', 'align-items:start'),
  ('.hero6 .h6-card.h6-card > .h6-copy', 'align-self:start'),
  ('.hero6 .h6-card.h6-card > .h6-bust', 'align-self:start; height:auto; min-height:0; max-height:none; aspect-ratio:10/13'),
- ('.hero6 .h6-was .h6-was-ende', 'display:block; margin-top:.9em; font-style:italic; font-size:1.16em; line-height:1.5; color:#004d17; -webkit-text-fill-color:#004d17'),
- ('@dark .hero6 .h6-was .h6-was-ende', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c'),
 ]
 # Startseite ab 701 px: Zeitstrahl senkrecht wie am Handy, rechts daneben der Ablauf
 _P = '.sum-paar .sum-about ol.tl#tl'
