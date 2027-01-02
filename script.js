@@ -273,7 +273,7 @@ try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').m
   var tl=document.getElementById('tl');if(!tl)return;
   /* Die Linie läuft dem Scrollen höchstens in 1,4 s für die ganze Strecke nach; Schilder erscheinen so immer der Reihe nach */
   var cur=0,raf=0,lt0=0,calm=document.documentElement.classList;
-  function fill(){var r=tl.getBoundingClientRect(),vh=kaVH(),land=window.innerWidth>700&&vh<600,p=window.innerWidth>700?(vh*.92-r.top)/(vh*.4):(vh*.75-r.top)/(r.height||1);var ziel=Math.min(1,Math.max(0,p)),jetzt=performance.now();
+  function fill(){var r=tl.getBoundingClientRect(),vh=kaVH(),land=window.innerWidth>700&&vh<600,p=(vh*.75-r.top)/(r.height||1);var ziel=Math.min(1,Math.max(0,p)),jetzt=performance.now();
     if(calm.contains('calm'))cur=ziel;else{var st=raf?Math.min(50,jetzt-lt0)/1400:.012;cur=Math.abs(ziel-cur)<=st?ziel:cur+(ziel>cur?st:-st)}
     lt0=jetzt;raf=cur!==ziel?(raf&&cancelAnimationFrame(raf),requestAnimationFrame(fill)):(raf&&cancelAnimationFrame(raf),0);
     var q=cur;tl.style.setProperty('--tlp',(q*100).toFixed(1)+'%');var li=tl.children,n=li.length;
@@ -529,7 +529,9 @@ try{sessionStorage.setItem('ka_seen','1')}catch(e){}
       var lr=li.getBoundingClientRect();if(!lr.width)return;var cy=lr.top+lr.height/2;
       if(home){
         /* Startseite: Linie und Punkte hängen am selben Wert, ein Punkt füllt sich genau dann, wenn die Linie ihn erreicht */
-        var s=(end&&q>0)?1:Math.max(0,Math.min(1,(vh*.72-r.top)/(r.height+vh*.08)));
+        /* steht der Ablauf neben dem Zeitstrahl fest, zählt die Lage des Abschnitts, nicht die der stehenden Liste */
+        var wr=ol.closest('.wrap'),paar=window.innerWidth>700&&ol.closest('.sum-paar'),ot=paar&&wr?wr.parentNode.getBoundingClientRect().top+(r.top-wr.getBoundingClientRect().top):r.top;
+        var s=(end&&q>0)?1:Math.max(0,Math.min(1,(vh*.72-ot)/(r.height+vh*.08)));
         if(!idx)ol.parentNode.style.setProperty('--sand',s.toFixed(4));
         li.classList.toggle('st-hit',cy<=r.top-22+s*(r.height+26)+.5); /* die Linie ragt 22px über und 4px unter die Liste */
       }else li.classList.toggle('st-hit',cy<vh*.38||(end&&q>0));
@@ -1019,7 +1021,7 @@ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);u();set
     tick=false;
     if(!mq.matches){last.style.removeProperty('--dn');tl.style.removeProperty('--dn');return}
     var vh=window.innerHeight,y=window.pageYOffset||0;
-    if(!mw.matches){
+    if(true){ /* der Zeitstrahl steht überall senkrecht */
       /* Handy: ein Punkt je Scrollschritt, fest an die Lage der letzten Karte gekoppelt, vorwärts und rückwärts (nie per Zeit) */
       var m=Math.max(0,Math.min(N,Math.round((vh*.62-last.getBoundingClientRect().top)/(vh*.04))));
       last.style.setProperty('--dn',m);tl.style.setProperty('--dn',m);return

@@ -336,6 +336,7 @@ function ka_view_home() {
 </section>
 
 <?php echo $div; ?>
+<div class="sum-paar"><!-- ab 701 px: Zeitstrahl links, Ablauf rechts daneben -->
 <section class="sum sum-about" aria-labelledby="sum-about-h">
   <div class="wrap">
     <div class="intro">
@@ -404,9 +405,9 @@ function ka_view_home() {
       <?php endforeach; ?>
     </ol>
     </div>
-    <?php ka_home_faq(); ?>
   </div>
 </section>
+</div>
 
 <?php ka_contact_band(); ?>
 <?php
@@ -755,24 +756,6 @@ function ka_faq_item( $i, $qa, $name, $open = false ) {
 	$ic = array( 'question', 'shield', 'clipboard', 'heart', 'bubble', 'leaf' );
 	?>
       <details name="<?php echo esc_attr( $name ); ?>"<?php echo $open ? ' open' : ''; ?>><summary><span class="faq-ico" aria-hidden="true"><?php echo ka_icon( $ic[ $i % 6 ], 'ico fillable' ); ?></span><span class="faq-q"><?php echo esc_html( $qa[0] ); ?></span></summary><p><?php echo ka_mark( esc_html( $qa[1] ) ); ?></p></details>
-<?php
-}
-
-/** Startseite: neben dem Ablauf ein paar Fragen aus der Ablaufseite, mit dem Verweis auf alle. */
-function ka_home_faq() {
-	$wahl = array( 'Wie bekomme ich einen Termin?', 'Was passiert im Erstgespräch?', 'Wird direkt behandelt?', 'Übernimmt die Krankenkasse die Kosten?' );
-	// Die Auswahl hängt an den deutschen Fragen; die Übersetzungen haben dieselbe Reihenfolge.
-	$vorher = isset( $GLOBALS['ka_lang'] ) ? $GLOBALS['ka_lang'] : null;
-	$GLOBALS['ka_lang'] = 'de';
-	$nr = array();
-	foreach ( ka_faq() as $i => $qa ) { if ( in_array( $qa[0], $wahl, true ) ) { $nr[] = $i; } }
-	if ( null === $vorher ) { unset( $GLOBALS['ka_lang'] ); } else { $GLOBALS['ka_lang'] = $vorher; }
-	$fragen = ka_faq();
-	if ( ! $nr ) { $nr = array_slice( array_keys( $fragen ), 0, 4 ); }
-	?>
-    <div class="r-faq"><h3><?php echo esc_html( ka_t( 'Gut zu wissen' ) ); ?></h3><div class="faq">
-      <?php foreach ( $nr as $i ) { if ( isset( $fragen[ $i ] ) ) { ka_faq_item( $i, $fragen[ $i ], 'ka-faq-start' ); } } ?>
-    </div><p class="r-faq-mehr"><a href="<?php echo esc_url( ka_url( 'ablauf' ) . '#fragen' ); ?>"><?php echo esc_html( ka_t( 'Alle Fragen ansehen' ) ); ?></a></p></div>
 <?php
 }
 

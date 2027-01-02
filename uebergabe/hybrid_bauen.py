@@ -652,6 +652,30 @@ HYBRID_LISTE_SPALTE = [
  ('.hero6 .h6-was .h6-was-ende', 'display:block; margin-top:.9em; font-style:italic; font-size:1.16em; line-height:1.5; color:#004d17; -webkit-text-fill-color:#004d17'),
  ('@dark .hero6 .h6-was .h6-was-ende', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c'),
 ]
+# Startseite ab 701 px: Zeitstrahl senkrecht wie am Handy, rechts daneben der Ablauf
+_P = '.sum-paar .sum-about ol.tl#tl'
+HYBRID_LISTE_PAAR = [
+ ('.sum-paar', 'display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:16px; align-items:stretch; max-width:1160px; margin:0 auto'),
+ ('.sum-paar > section.sum', 'min-width:0; width:auto; margin-left:0; margin-right:0'),
+ ('.sum-paar .sum-abl > .wrap', 'display:block; position:sticky; top:84px'),
+ ('.sum-paar > section.sum-abl', 'overflow:visible'),
+ ('.sum-paar .sum-abl > .wrap > .intro', 'display:block'),
+ ('.sum-paar .sum-abl > .wrap > .intro > h2', 'position:static; margin:0; white-space:normal; text-align:center; text-shadow:none'),
+ ('.sum-paar .sum-abl .sand-weg', 'margin-top:176px'),
+ (_P, 'display:flex; flex-direction:column; row-gap:14px; width:auto; height:auto; margin:24px 0 0; padding:0'),
+ (_P + '::before', 'top:-14px; bottom:116px; left:36.5px; right:auto; width:1px; height:auto; margin:0 0 0 -.5px; background-image:linear-gradient(180deg,#004d17 var(--tlp,0%),rgba(0,77,23,.18) var(--tlp,0%)); -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40px); mask-image:linear-gradient(180deg,transparent 0,#000 40px)'),
+ ('@dark ' + _P + '::before', 'background-image:linear-gradient(180deg,#e2b64c var(--tlp,0%),rgba(226,182,76,.26) var(--tlp,0%))'),
+ (_P + '::after', 'display:none'),
+ (_P + ' > li', 'display:grid; grid-template-columns:minmax(0,1fr); position:relative; top:auto; left:auto; width:auto; height:auto; min-height:220px; margin:0; padding:0; align-items:start; align-self:stretch; justify-self:stretch; justify-items:stretch; text-align:left; transform:none'),
+ (_P + ' > li:not(:last-child)::after', 'display:none'),
+ (_P + ' > li:last-child::after', 'display:block; position:absolute; top:142px; bottom:auto; left:38px; right:auto; width:6px; height:48px; margin:0 0 0 -3px; background-color:transparent; background-image:radial-gradient(circle,#004d17 1.8px,transparent 2.4px); background-size:6px 16px; background-repeat:repeat-y; background-position:50% 0'),
+ ('@dark ' + _P + ' > li:last-child::after', 'background-color:transparent; background-image:radial-gradient(circle,#e2b64c 1.8px,transparent 2.4px)'),
+ (_P + ' > li > .node', 'grid-area:1 / 1; position:relative; top:auto; left:auto; right:auto; bottom:auto; align-self:start; justify-self:start; margin:80px 0 0 13px; z-index:6'),
+ (_P + ' > li:last-child > .node', 'margin:76px 0 0 13px'),
+ (_P + ' > li > .tl-front | ' + _P + ' > li > .tl-back', 'grid-area:1 / 1; position:relative; top:auto; left:auto; right:auto; bottom:auto; width:auto; height:208px; margin:0'),
+ (_P + ' > li > .tl-front', 'padding:16px 10px 16px 71px; border-radius:16px'),
+ (_P + ' > li:last-child > .tl-front', 'padding-left:75px'),
+]
 _LG = '#preisliste .groups'
 HYBRID_LISTE = [
  (_LG, KARTE + '; display:flex; flex-direction:column; gap:0; row-gap:0; padding:0 18px; border-radius:16px; overflow:hidden; max-width:none'),
@@ -1498,7 +1522,7 @@ HYBRID_JS = r"""
 
 if __name__ == '__main__':
     wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_ABL_KOPF, '(orientation:landscape) and (min-width:701px) and (min-height:500px)'), css(HYBRID_UEBER), css(HYBRID_UEBER_HOCH, '(max-width:700px)'), css(HYBRID_UEBER_BREIT, '(min-width:701px)'), css(HYBRID_UEBER_SCHMAL, '(max-width:500px)'), css(HYBRID_WERTE, '(min-width:701px)'), css(HYBRID_LISTE), css(HYBRID_LISTE_WERTE), css(HYBRID_LISTE_SOCKEL), css(HYBRID_LISTE_SOCKEL_HOCH, '(max-width:700px)'), css(HYBRID_LISTE_SPALTE, '(min-width:701px)'), css(HYBRID_UEBER_STRAHL), css(HYBRID_UEBER_STRAHL_SCHMAL, '(max-width:500px)'), css(HYBRID_UEBER_DREH, '(orientation:portrait)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
+    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_ABL_KOPF, '(orientation:landscape) and (min-width:701px) and (min-height:500px)'), css(HYBRID_UEBER), css(HYBRID_UEBER_HOCH, '(max-width:700px)'), css(HYBRID_UEBER_BREIT, '(min-width:701px)'), css(HYBRID_UEBER_SCHMAL, '(max-width:500px)'), css(HYBRID_WERTE, '(min-width:701px)'), css(HYBRID_LISTE), css(HYBRID_LISTE_WERTE), css(HYBRID_LISTE_SOCKEL), css(HYBRID_LISTE_SOCKEL_HOCH, '(max-width:700px)'), css(HYBRID_LISTE_SPALTE, '(min-width:701px)'), css(HYBRID_LISTE_PAAR, '(min-width:701px)'), css(HYBRID_UEBER_STRAHL), css(HYBRID_UEBER_STRAHL_SCHMAL, '(max-width:500px)'), css(HYBRID_UEBER_DREH, '(orientation:portrait)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
     kopf = '/* Erzeugt von uebergabe/hybrid_bauen.py. Dort ändern, nicht hier. */\n'
     for name, inhalt in (('hybrid.css', style), ('hybrid.js', JS + HYBRID_JS)):
         with open(os.path.join(wurzel, name), 'w', encoding='utf8') as aus:
