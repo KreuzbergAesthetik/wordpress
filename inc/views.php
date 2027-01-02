@@ -284,9 +284,6 @@ function ka_view_home() {
   </div></div>
 </div>
 
-<ul class="ka-trust">
-  <?php foreach ( array( 'Approbierter Arzt seit 2018', 'Hintergrund Pathologie', 'Abrechnung nach GOÄ, Preis vorab' ) as $tr ) : ?><li><?php echo ka_icon( 'shield' ); ?><?php echo esc_html( ka_t( $tr ) ); ?></li><?php endforeach; ?>
-</ul>
 <div class="wrap hello-eb"><p class="eyebrow"><a class="eyebrow-link" href="<?php echo esc_url( ka_url( 'ueber-mich' ) ); ?>"><?php echo ka( 'about_eyebrow' ); ?></a></p></div>
 <section class="sum-hello" aria-labelledby="hello-h">
   <div class="h7">
@@ -305,6 +302,7 @@ function ka_view_home() {
     </div>
     <figure class="h7-portrait">
       <img class="h7-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/portrait-hero-natuerlich.webp' ) ); ?>" width="2652" height="3750" alt="<?php echo esc_attr( ka_raw( 'portrait_alt' ) ); ?>" loading="lazy">
+      <figcaption class="h7-cap"><?php echo esc_html( ka_t( 'Arzt seit 2018' ) ); ?></figcaption>
     </figure>
   </div>
 </section>
