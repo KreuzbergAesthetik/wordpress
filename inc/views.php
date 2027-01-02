@@ -326,7 +326,7 @@ function ka_view_home() {
     <div class="lei-sum glow">
       <?php ka_zone_plate(); ?>
       <span class="lei-ico lei-ico-b"><?php echo ka_icon( 'bubble' ); ?></span>
-      <p><?php echo ka( 'home_lei_intro' ); ?> <?php echo esc_html( ka_t( 'Bist Du unsicher, was zu Dir passt? Im interaktiven Chat tippst Du ein paar Antworten an und siehst, was für Dich in Frage kommt.' ) ); ?></p>
+      <p><span class="lei-lead"><?php echo ka( 'home_lei_intro' ); ?></span> <?php echo esc_html( ka_t( 'Bist Du unsicher, was zu Dir passt? Im interaktiven Chat tippst Du ein paar Antworten an und siehst, was für Dich in Frage kommt.' ) ); ?></p>
       <div class="lei-btns">
         <a class="btn lei-btn lei-btn-main" href="<?php echo esc_url( ka_url( 'leistungen' ) ); ?>"><?php echo ka_icon( 'list', 'ico fillable' ); ?><span><?php echo esc_html( ka_t( 'Zur Liste' ) ); ?></span></a>
         <a class="btn lei-btn lei-btn-line" href="<?php echo esc_url( ka_url( 'leistungen' ) . '#chat-hilfe' ); ?>"><?php echo ka_icon( 'bubble' ); ?><span><?php echo esc_html( ka_t( 'Zum Chat' ) ); ?></span></a>
