@@ -306,6 +306,8 @@
   var a=document.createElement('a');a.className='hv-link';a.href=h.getAttribute('href');
   var s=document.createElement('span');s.textContent=h.textContent.trim();a.appendChild(s);li.appendChild(a);u.appendChild(li);
 })();
+/* Behandlungskarte: leise Trennlinie zwischen Büste und Text */
+(function(){var k=document.querySelector('.sum-lei .lei-sum');if(!k)return;var i=document.createElement('i');i.className='lei-strich';i.setAttribute('aria-hidden','true');k.appendChild(i)})();
 /* Überschriften ohne Verlinkung bekommen ebenfalls die Pille */
 [].forEach.call(document.querySelectorAll('.eyebrow'),function(e){
   if(e.children.length||e.classList.contains('phil-pill')||!e.textContent.trim())return;
