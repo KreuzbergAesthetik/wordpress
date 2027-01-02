@@ -303,7 +303,6 @@ function ka_view_home() {
     </div>
     <figure class="h7-portrait">
       <img class="h7-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/portrait-hero-natuerlich.webp' ) ); ?>" width="2652" height="3750" alt="<?php echo esc_attr( ka_raw( 'portrait_alt' ) ); ?>" loading="lazy">
-      <figcaption class="h7-cap"><?php echo esc_html( ka_t( 'Arzt seit 2018' ) ); ?></figcaption>
     </figure>
   </div>
 </section>
