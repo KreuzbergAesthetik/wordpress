@@ -270,6 +270,11 @@
   var k=document.querySelector('.hero6 .h6-card');if(k&&window.ResizeObserver){var lw=0;new ResizeObserver(function(){if(k.clientWidth!==lw){lw=k.clientWidth;spaeter()}}).observe(k)}
   spaeter();setTimeout(fuellen,900);
 })();
+/* Überschriften ohne Verlinkung bekommen ebenfalls die Pille */
+[].forEach.call(document.querySelectorAll('.eyebrow'),function(e){
+  if(e.children.length||e.classList.contains('phil-pill')||!e.textContent.trim())return;
+  var s=document.createElement('span');s.className='ka-pill';s.textContent=e.textContent.trim();e.textContent='';e.appendChild(s);
+});
 /* Die Zeile „Ich lebe und arbeite …“ ist immer genau so breit wie „Hallo, ich bin Manuel!“ (Buchstabenabstand).
    Ist sie von Natur aus breiter, wird sie erst etwas kleiner gesetzt. Gemessen wird das fertige Bild. */
 (function(){
