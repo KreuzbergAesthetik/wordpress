@@ -775,7 +775,7 @@ HYBRID_LISTE_GRUEN_BREIT = [
 HYBRID_LISTE_REGLER = [
  ('#ueber-mich .wrap.about.about .st-block[data-st="0"] > .st-um-knopf', 'top:0; right:0; bottom:auto; left:auto; width:44px; height:44px; padding:8px; border-radius:50%'),
 ]
-# Behandlungsseite: Liste als eine Tabelle, Pillen „Preisliste“ und „Chat“, Kopf und Fuß des Chats in drei Fassungen
+# Behandlungsseite: Liste als eine Tabelle, Pillen „Preisliste“ und „Chat“, Kopf und Fuß des Chats wie die Tabelle
 HYBRID_LISTE_TAFEL = [
  ('#leistungen #preisliste .search', 'position:relative; top:auto; right:auto; left:auto; box-sizing:border-box; width:100%; max-width:none; display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-end; column-gap:10px; min-height:46px; margin:0 0 10px; padding:0'),
  ('#leistungen #preisliste .search > .eyebrow', 'order:-1; flex:1 1 0; min-width:0; width:auto; margin:0; justify-content:flex-start'),
@@ -806,31 +806,7 @@ HYBRID_LISTE_FASSUNG = [
  (_fad('a', ' .chat-top .chat-home'), 'filter:none'),
  (_fa('a', ' .chat-input'), 'background:var(--kb); border-top:1px solid var(--kl)'),
  (_fa('a', ' .chat-chips'), 'background:transparent; box-shadow:none'),
- ('#leistungen[data-chat="a"] .chat-window .chat-top::after | #leistungen[data-chat="c"] .chat-window .chat-top::after', 'display:none'),
- # B: schmale dunkelblaue Leiste oben, heller Fuß
- (_fa('b', ''), KARTE + '; padding:0'),
- (_fa('b', ' .chat-top'), 'background:#012265; box-shadow:none; border:0; padding:9px 16px; min-height:0; gap:12px'),
- (_fa('b', ' .chat-top .cav'), 'width:40px; height:40px; flex:none; border-width:1px'),
- (_fa('b', ' .chat-top .chat-who small'), 'display:none'),
- (_fa('b', ' .chat-top .chat-home'), 'zoom:.55'),
- (_fa('b', ' .chat-auto'), 'display:none'),
- (_fa('b', ' .chat-input'), 'background:#e9eef9; border-top:1px solid var(--kl)'),
- (_fad('b', ' .chat-input'), 'background:#0c276d'),
- # C: Name mittig, Antworten unten als Tabellenzeilen
- (_fa('c', ''), KARTE + '; padding:0'),
- (_fa('c', ' .chat-top'), 'background:var(--kb); box-shadow:none; border-bottom:1px solid var(--kl); flex-direction:column; justify-content:center; text-align:center; gap:4px; height:auto; min-height:0; padding:12px 16px'),
- (_fa('c', ' .chat-top .cav'), 'width:52px; height:52px; flex:none'),
- (_fa('c', ' .chat-top .chat-who small'), 'display:none'),
- (_fa('c', ' .chat-top .chat-who, .chat-top .chat-who *'), 'color:var(--rf); -webkit-text-fill-color:var(--rf); text-align:center'),
- (_fa('c', ' .chat-top > .chat-who'), 'flex:none; height:auto; min-height:0'),
- (_fa('c', ' .chat-top .chat-home, .chat-auto, .chip-arr, .chat-ph'), 'display:none'),
- (_fa('c', ' .chat-input'), 'background:var(--kb); border-top:1px solid var(--kl); padding:0; display:block'),
- (_fa('c', ' .chat-chips'), 'display:block; padding:0; overflow:visible; -webkit-mask:none; mask:none'),
- (_fa('c', ' .cchips'), 'display:grid; grid-template-columns:1fr 1fr; gap:0; overflow:visible; transform:none; padding:0; width:100%'),
- (_fa('c', ' .cchips > .cchip' + '.kn' * 6 + '.kn-o'), 'width:100%; justify-content:flex-start; border:0; border-bottom:1px solid var(--kl); border-radius:0; margin:0; padding:8px 14px; min-height:42px; background:transparent; white-space:normal; text-align:left'),
- (_fa('c', ' .cchips > .cchip:nth-child(odd)' + '.kn' * 6), 'border-right:1px solid var(--kl)'),
- (_fa('c', ' .cchips > .cchip:last-child:nth-child(odd)' + '.kn' * 6), 'grid-column:1 / -1; border-right:0'),
- (_fa('c', ' .chat-input > .chat-book' + '.kn' * 6), 'position:static; display:flex; flex-direction:row; gap:8px; align-items:center; justify-content:center; width:calc(100% - 36px); height:40px; min-height:40px; margin:10px 18px; border-radius:999px'),
+ ('#leistungen[data-chat="a"] .chat-window .chat-top::after', 'display:none'),
 ]
 # Über mich quer: das Porträt steht neben dem Zeitstrahl und läuft beim Scrollen mit, die Karten reichen bis zum Rand
 _UB = '#ueber-mich .wrap.about.about'
