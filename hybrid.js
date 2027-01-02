@@ -271,7 +271,8 @@
   if(window.ResizeObserver)new ResizeObserver(fill).observe(box);
   fill();
 })();
-/* Über mich: Antippen des Bilds einer Station zeigt es groß, dort lässt sich auch der Vergleich ziehen */
+/* Über mich: quer zeigt Antippen des Bilds es groß (dort lässt sich auch der Vergleich ziehen),
+   hochkant dreht Antippen die Karte um und erst dann erscheint das Bild */
 (function(){
   var box=document.getElementById('ueber-mich');if(!box)return;
   var d=null;
@@ -287,7 +288,31 @@
     d.querySelector('.st-gross-bild').innerHTML=bild.innerHTML;
     if(d.showModal)d.showModal();else d.setAttribute('open','');
   }
-  box.addEventListener('click',function(e){var k=e.target.closest&&e.target.closest('.st-um-knopf');if(k)auf(k)});
+  var hoch=window.matchMedia('(orientation:portrait)'),ruhig=document.documentElement.classList;
+  var PF={quer:'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5',hoch:'M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4'},knoepfe=[].slice.call(box.querySelectorAll('.st-um-knopf'));
+  knoepfe.forEach(function(k){k.setAttribute('data-gross',k.getAttribute('aria-label'))});
+  function art(){
+    knoepfe.forEach(function(k){
+      k.querySelector('path').setAttribute('d',hoch.matches?PF.hoch:PF.quer);
+      k.setAttribute('aria-label',hoch.matches?k.getAttribute('data-dreh')||k.getAttribute('data-gross'):k.getAttribute('data-gross'));
+      if(hoch.matches)k.setAttribute('aria-pressed',k.parentNode.classList.contains('st-um')?'true':'false');else k.removeAttribute('aria-pressed');
+      if(!hoch.matches)k.parentNode.classList.remove('st-um');
+    });
+    if(hoch.matches&&d&&d.open)d.close();
+  }
+  function tausch(k){k.classList.toggle('st-um');var b=k.querySelector('.st-um-knopf');if(b)b.setAttribute('aria-pressed',k.classList.contains('st-um')?'true':'false')}
+  box.addEventListener('click',function(e){
+    if(e.target.closest('dialog'))return;
+    var knopf=e.target.closest('.st-um-knopf');
+    if(!hoch.matches){if(knopf)auf(knopf);return}
+    var k=e.target.closest('.st-block');if(!k||!k.querySelector('.st-back')||e.target.closest('a,.ka-mehr,input'))return;
+    var cm=e.target.closest('.tl-cmp');if(cm&&cm._grab){cm._grab=false;return}
+    if(ruhig.contains('calm')){tausch(k);return}
+    if(k.classList.contains('st-dreh'))return;
+    k.classList.add('st-dreh');setTimeout(function(){tausch(k);k.classList.remove('st-dreh')},240);
+  });
+  if(hoch.addEventListener)hoch.addEventListener('change',art);else hoch.addListener(art);
+  art();
   window.addEventListener('hashchange',function(){if(d&&d.open)d.close()});
 })();
 /* Ablaufseite: Im Querformat zeigt die rechte Seite die Einzelheiten zum gewählten Schritt, hochkant klappen sie in der Karte auf */

@@ -927,6 +927,21 @@ HYBRID_UEBER_STRAHL_SCHMAL = [
  ('#ueber-mich .wrap.about .st-block > .st-back', 'grid-column:2; grid-row:4; height:240px; min-height:240px; margin:12px 0 0; border-radius:10px'),
  ('#ueber-mich .wrap.about .st-block > .st-um-knopf', 'top:auto; right:12px; bottom:12px; width:calc(100% - 84px); height:240px; border-radius:10px'),
 ]
+# Hochkant: Das Bild liegt auf der Rückseite der Karte, Antippen dreht sie um (Größe bleibt gleich)
+HYBRID_UEBER_DREH = [
+ ('#ueber-mich .wrap.about .st-block', 'grid-template-columns:48px minmax(0,1fr); grid-template-rows:1fr auto auto 1fr; min-height:230px; padding:16px 38px 16px 12px; cursor:pointer; transition:transform .24s ease-out, background-color .5s ease, border-color .5s ease'),
+ ('#ueber-mich .wrap.about .st-block.st-dreh', 'transform:perspective(900px) rotateY(90deg); transition:transform .24s ease-in'),
+ ('#ueber-mich .wrap.about .st-block .st-ico', 'grid-row:1 / 5'),
+ ('#ueber-mich .wrap.about .st-block .st-h | #ueber-mich .wrap.about .st-block.on .st-h', 'grid-row:2'),
+ ('#ueber-mich .wrap.about .st-block p', 'grid-row:3; padding:0'),
+ ('#ueber-mich .wrap.about .st-block > .st-back', 'display:none'),
+ ('#ueber-mich .wrap.about .st-block.st-um > .st-back', 'display:block; position:absolute; grid-column:auto; grid-row:auto; z-index:4; top:0; right:0; bottom:0; left:0; width:auto; height:auto; min-height:0; margin:0; border-radius:0'),
+ ('#ueber-mich .wrap.about .st-block > .st-um-knopf', 'top:6px; right:6px; bottom:auto; left:auto; width:34px; height:34px; padding:0; align-items:center; justify-content:center; border-radius:50%; cursor:pointer'),
+ ('#ueber-mich .wrap.about .st-block > .st-um-knopf svg', 'width:17px; height:17px; padding:0; background:transparent; color:#8a93ad; stroke:currentColor'),
+ ('#ueber-mich .wrap.about .st-block.st-um > .st-um-knopf', 'background:rgba(1,24,78,.55)'),
+ ('#ueber-mich .wrap.about .st-block.st-um > .st-um-knopf svg', 'color:#fff; stroke:#fff'),
+ ('html.calm #ueber-mich .wrap.about .st-block', 'transition:none'),
+]
 HYBRID_UEBER_HOCH = [
  ('#ueber-mich .st-block:not(.st-last)::before', 'left:37.5px'),
  ('#ueber-mich .wrap.about', 'grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto auto auto 1fr'),
@@ -1318,7 +1333,8 @@ HYBRID_JS = r"""
   if(window.ResizeObserver)new ResizeObserver(fill).observe(box);
   fill();
 })();
-/* Über mich: Antippen des Bilds einer Station zeigt es groß, dort lässt sich auch der Vergleich ziehen */
+/* Über mich: quer zeigt Antippen des Bilds es groß (dort lässt sich auch der Vergleich ziehen),
+   hochkant dreht Antippen die Karte um und erst dann erscheint das Bild */
 (function(){
   var box=document.getElementById('ueber-mich');if(!box)return;
   var d=null;
@@ -1334,7 +1350,31 @@ HYBRID_JS = r"""
     d.querySelector('.st-gross-bild').innerHTML=bild.innerHTML;
     if(d.showModal)d.showModal();else d.setAttribute('open','');
   }
-  box.addEventListener('click',function(e){var k=e.target.closest&&e.target.closest('.st-um-knopf');if(k)auf(k)});
+  var hoch=window.matchMedia('(orientation:portrait)'),ruhig=document.documentElement.classList;
+  var PF={quer:'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5',hoch:'M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4'},knoepfe=[].slice.call(box.querySelectorAll('.st-um-knopf'));
+  knoepfe.forEach(function(k){k.setAttribute('data-gross',k.getAttribute('aria-label'))});
+  function art(){
+    knoepfe.forEach(function(k){
+      k.querySelector('path').setAttribute('d',hoch.matches?PF.hoch:PF.quer);
+      k.setAttribute('aria-label',hoch.matches?k.getAttribute('data-dreh')||k.getAttribute('data-gross'):k.getAttribute('data-gross'));
+      if(hoch.matches)k.setAttribute('aria-pressed',k.parentNode.classList.contains('st-um')?'true':'false');else k.removeAttribute('aria-pressed');
+      if(!hoch.matches)k.parentNode.classList.remove('st-um');
+    });
+    if(hoch.matches&&d&&d.open)d.close();
+  }
+  function tausch(k){k.classList.toggle('st-um');var b=k.querySelector('.st-um-knopf');if(b)b.setAttribute('aria-pressed',k.classList.contains('st-um')?'true':'false')}
+  box.addEventListener('click',function(e){
+    if(e.target.closest('dialog'))return;
+    var knopf=e.target.closest('.st-um-knopf');
+    if(!hoch.matches){if(knopf)auf(knopf);return}
+    var k=e.target.closest('.st-block');if(!k||!k.querySelector('.st-back')||e.target.closest('a,.ka-mehr,input'))return;
+    var cm=e.target.closest('.tl-cmp');if(cm&&cm._grab){cm._grab=false;return}
+    if(ruhig.contains('calm')){tausch(k);return}
+    if(k.classList.contains('st-dreh'))return;
+    k.classList.add('st-dreh');setTimeout(function(){tausch(k);k.classList.remove('st-dreh')},240);
+  });
+  if(hoch.addEventListener)hoch.addEventListener('change',art);else hoch.addListener(art);
+  art();
   window.addEventListener('hashchange',function(){if(d&&d.open)d.close()});
 })();
 /* Ablaufseite: Im Querformat zeigt die rechte Seite die Einzelheiten zum gewählten Schritt, hochkant klappen sie in der Karte auf */
@@ -1401,7 +1441,7 @@ HYBRID_JS = r"""
 
 if __name__ == '__main__':
     wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_ABL_KOPF, '(orientation:landscape) and (min-width:701px) and (min-height:500px)'), css(HYBRID_UEBER), css(HYBRID_UEBER_HOCH, '(max-width:700px)'), css(HYBRID_UEBER_BREIT, '(min-width:701px)'), css(HYBRID_UEBER_SCHMAL, '(max-width:500px)'), css(HYBRID_WERTE, '(min-width:701px)'), css(HYBRID_LISTE), css(HYBRID_UEBER_STRAHL), css(HYBRID_UEBER_STRAHL_SCHMAL, '(max-width:500px)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
+    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_ABL_KOPF, '(orientation:landscape) and (min-width:701px) and (min-height:500px)'), css(HYBRID_UEBER), css(HYBRID_UEBER_HOCH, '(max-width:700px)'), css(HYBRID_UEBER_BREIT, '(min-width:701px)'), css(HYBRID_UEBER_SCHMAL, '(max-width:500px)'), css(HYBRID_WERTE, '(min-width:701px)'), css(HYBRID_LISTE), css(HYBRID_UEBER_STRAHL), css(HYBRID_UEBER_STRAHL_SCHMAL, '(max-width:500px)'), css(HYBRID_UEBER_DREH, '(orientation:portrait)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
     kopf = '/* Erzeugt von uebergabe/hybrid_bauen.py. Dort ändern, nicht hier. */\n'
     for name, inhalt in (('hybrid.css', style), ('hybrid.js', JS + HYBRID_JS)):
         with open(os.path.join(wurzel, name), 'w', encoding='utf8') as aus:
