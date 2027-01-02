@@ -127,10 +127,9 @@
     if(sofort||!nav.animate){b.classList.toggle('ka-ohne-leiste',!an);return}
     var fern={scale:'1.75',opacity:0,filter:'blur(9px)'},nah={scale:'1',opacity:1,filter:'blur(0px)'};
     var uhr=document.getElementById('wmk');
-    function mit(ab,zu,o){ /* die Sanduhr fliegt um dieselbe Mitte wie die Leiste */
+    function mit(ab,zu,o){ /* die Sanduhr wird nur ein- oder ausgeblendet: ihre Lage setzt das Seitenskript, sie darf nicht verschoben werden */
       if(!uhr||!uhr.animate||nav.contains(uhr))return;
-      var n=nav.getBoundingClientRect(),q=uhr.getBoundingClientRect(),m=(n.left+n.width/2-(q.left+q.width/2)).toFixed(1)+'px 50%';
-      ab=Object.assign({transformOrigin:m},ab);zu=Object.assign({transformOrigin:m},zu);uhr.animate([ab,zu],o);
+      uhr.animate([{opacity:ab.opacity,filter:ab.filter},{opacity:zu.opacity,filter:zu.filter}],o);
     }
     if(an){b.classList.remove('ka-ohne-leiste');var o={duration:950,easing:'cubic-bezier(.22,.7,.2,1)'};mit(fern,nah,o);bahn=nav.animate([fern,nah],o)}
     else{mit(nah,fern,{duration:520,easing:'cubic-bezier(.5,0,.75,.4)'});bahn=nav.animate([nah,fern],{duration:520,easing:'cubic-bezier(.5,0,.75,.4)',fill:'forwards'});bahn.onfinish=function(){b.classList.add('ka-ohne-leiste');bahn.cancel();bahn=null}}
