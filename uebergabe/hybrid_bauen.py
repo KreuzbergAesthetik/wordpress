@@ -707,8 +707,8 @@ HYBRID_LISTE = [
 _RA = _LG + ' > .r-acc.r-acc'
 _RK = _LG + ' > .r-acc > .r-kopf'
 HYBRID_LISTE_KOPF = [
- ('#leistungen .groups', 'background:transparent; border:0; padding:0; overflow:visible; display:flex; flex-direction:column; gap:12px'),
- (_RA + ' | ' + _RA + ':last-child', KARTE + '; position:relative; overflow:hidden; padding:0 18px'),
+ ('#leistungen .groups', KARTE + '; padding:0; overflow:hidden; display:flex; flex-direction:column; gap:0'),
+ (_RA + ' | ' + _RA + ':last-child', 'background:transparent; border:0; border-top:1px solid var(--kl); border-radius:0; box-shadow:none; margin:0; position:relative; overflow:hidden; padding:0 18px'),
  (_RK, 'display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; align-items:center; align-content:center; row-gap:5px; min-height:78px; position:relative; z-index:1'),
  (_RK + ' > .r-kw', 'grid-column:1; grid-row:1; font-family:Quicksand,sans-serif; font-weight:600; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:#004d17; -webkit-text-fill-color:#004d17'),
  ('@dark ' + _RK + ' > .r-kw', 'color:#e2b64c; -webkit-text-fill-color:#e2b64c'),
@@ -752,7 +752,7 @@ HYBRID_LISTE_SCHILD_HANDY = [
 # Grüne Abschnittsüberschriften (auch „Kontakt“) stehen in einer Pille
 _PI = '.eyebrow > a.eyebrow-link | .eyebrow > span.ka-pill'
 HYBRID_LISTE_PILLE = [
- (_PI, 'display:inline-block; flex:none; position:relative; padding:3px 16px 4px; border:1px solid var(--kl); border-radius:999px; background:var(--kb); line-height:1.5'),
+ (_PI, 'display:inline-block; flex:none; position:relative; padding:3px 16px 4px; border:1px solid var(--kl); border-radius:999px; background:transparent; line-height:1.5'),
  ('.sum-kon .eyebrow > a.eyebrow-link | .sum-kon .eyebrow > span.ka-pill | #kontakt.sum .eyebrow > a.eyebrow-link', 'background:transparent; border-color:rgba(255,255,255,.5)'),
  ('@dark .sum-kon .eyebrow > a.eyebrow-link | @dark .sum-kon .eyebrow > span.ka-pill', 'background:transparent; border-color:rgba(226,182,76,.55)'),
 ]
@@ -765,7 +765,7 @@ HYBRID_LISTE_ZART = [
 # Grüne Überschriften in Lora; Zeitstrahl über die volle Breite mit größerem Text
 HYBRID_LISTE_GRUEN = [
  ('#ueber-mich .wrap.about.about .st-block.st-block .st-h', 'font-family:Lora,Georgia,serif; font-weight:500; font-size:14px; letter-spacing:.07em'),
- ('.eyebrow > a.eyebrow-link | .eyebrow > span.ka-pill', 'font-family:Lora,Georgia,serif'),
+ ('.eyebrow > a.eyebrow-link | .eyebrow > span.ka-pill', 'font-family:Quicksand,sans-serif'),
 ]
 HYBRID_LISTE_GRUEN_BREIT = [
  ('#ueber-mich .wrap.about.about .st-block.st-block .st-h', 'font-size:15.5px; margin-bottom:10px'),
@@ -775,6 +775,73 @@ HYBRID_LISTE_GRUEN_BREIT = [
 HYBRID_LISTE_REGLER = [
  ('#ueber-mich .wrap.about.about .st-block[data-st="0"] > .st-um-knopf', 'top:0; right:0; bottom:auto; left:auto; width:44px; height:44px; padding:8px; border-radius:50%'),
 ]
+# Behandlungsseite: Liste als eine Tabelle, Pillen „Preisliste“ und „Chat“, Kopf und Fuß des Chats in drei Fassungen
+HYBRID_LISTE_TAFEL = [
+ ('#leistungen #preisliste .search', 'position:relative; top:auto; right:auto; left:auto; box-sizing:border-box; width:100%; max-width:none; display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-end; column-gap:10px; min-height:46px; margin:0 0 10px; padding:0'),
+ ('#leistungen #preisliste .search > .eyebrow', 'order:-1; flex:1 1 0; min-width:0; width:auto; margin:0; justify-content:flex-start'),
+ ('#leistungen #preisliste .search > .search-toggle', 'position:static; flex:none; margin:0'),
+ ('#leistungen .chat-help > .eyebrow', 'min-height:46px; margin:0 0 10px'),
+ ('#leistungen #preisliste > summary', 'display:block; height:0; min-height:0; margin:0; padding:0; border:0; overflow:hidden'),
+ ('#leistungen #preisliste .search:not(.open) > input', 'position:absolute; right:0; top:0'),
+ ('#leistungen #preisliste .search.open > input', 'position:static; flex:0 0 100%; width:100%; box-sizing:border-box; margin:8px 0 0'),
+ ('#leistungen > .wrap > .intro > p > .all-info' + '.kn' * 6, 'display:inline-flex; position:static; align-items:center; justify-content:center; box-sizing:border-box; width:20px; height:20px; min-width:20px; min-height:0; padding:0; vertical-align:middle; margin:0 0 3px 7px; font-family:Lora,Georgia,serif; font-size:13px; line-height:1; text-indent:0; text-transform:none'),
+ ('#leistungen > .wrap > .intro > #lei-note', 'margin:8px 0 0'),
+]
+HYBRID_LISTE_TAFEL_QUER = [
+ ('#leistungen .chat-help > .chat-h', 'position:absolute; width:1px; height:1px; min-height:0; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%)'),
+]
+def _fa(v, sel):
+    return ' | '.join('#leistungen[data-chat="%s"] .chat-window%s' % (v, x) for x in sel.split(','))
+def _fad(v, sel):
+    return ' | '.join('@dark ' + x for x in _fa(v, sel).split(' | '))
+HYBRID_LISTE_FASSUNG = [
+ # A: wie die Tabelle – weiß, feine Linien, grüne Zeile über dem Namen
+ (_fa('a', ''), KARTE + '; padding:0'),
+ (_fa('a', ' .chat-top'), 'background:var(--kb); border-bottom:1px solid var(--kl); box-shadow:none; padding:14px 18px; min-height:78px'),
+ (_fa('a', ' .chat-top .chat-who, .chat-top .chat-who *'), 'color:var(--rf); -webkit-text-fill-color:var(--rf)'),
+ (_fa('a', ' .chat-top .chat-who small'), 'color:#004d17; -webkit-text-fill-color:#004d17; font-size:11.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase'),
+ (_fad('a', ' .chat-top .chat-who small'), 'color:#e2b64c; -webkit-text-fill-color:#e2b64c'),
+ (_fa('a', ' .chat-top .chat-name b'), 'font-family:Lora,Georgia,serif; font-weight:400'),
+ (_fa('a', ' .chat-top .chat-home'), 'filter:brightness(0) invert(11%) sepia(70%) saturate(2600%) hue-rotate(208deg); opacity:.28'),
+ (_fad('a', ' .chat-top .chat-home'), 'filter:none'),
+ (_fa('a', ' .chat-input'), 'background:var(--kb); border-top:1px solid var(--kl)'),
+ (_fa('a', ' .chat-chips'), 'background:transparent; box-shadow:none'),
+ ('#leistungen[data-chat="a"] .chat-window .chat-top::after | #leistungen[data-chat="c"] .chat-window .chat-top::after', 'display:none'),
+ # B: schmale dunkelblaue Leiste oben, heller Fuß
+ (_fa('b', ''), KARTE + '; padding:0'),
+ (_fa('b', ' .chat-top'), 'background:#012265; box-shadow:none; border:0; padding:9px 16px; min-height:0; gap:12px'),
+ (_fa('b', ' .chat-top .cav'), 'width:40px; height:40px; flex:none; border-width:1px'),
+ (_fa('b', ' .chat-top .chat-who small'), 'display:none'),
+ (_fa('b', ' .chat-top .chat-home'), 'zoom:.55'),
+ (_fa('b', ' .chat-auto'), 'display:none'),
+ (_fa('b', ' .chat-input'), 'background:#e9eef9; border-top:1px solid var(--kl)'),
+ (_fad('b', ' .chat-input'), 'background:#0c276d'),
+ # C: Name mittig, Antworten unten als Tabellenzeilen
+ (_fa('c', ''), KARTE + '; padding:0'),
+ (_fa('c', ' .chat-top'), 'background:var(--kb); box-shadow:none; border-bottom:1px solid var(--kl); flex-direction:column; justify-content:center; text-align:center; gap:4px; height:auto; min-height:0; padding:12px 16px'),
+ (_fa('c', ' .chat-top .cav'), 'width:52px; height:52px; flex:none'),
+ (_fa('c', ' .chat-top .chat-who small'), 'display:none'),
+ (_fa('c', ' .chat-top .chat-who, .chat-top .chat-who *'), 'color:var(--rf); -webkit-text-fill-color:var(--rf); text-align:center'),
+ (_fa('c', ' .chat-top > .chat-who'), 'flex:none; height:auto; min-height:0'),
+ (_fa('c', ' .chat-top .chat-home, .chat-auto, .chip-arr, .chat-ph'), 'display:none'),
+ (_fa('c', ' .chat-input'), 'background:var(--kb); border-top:1px solid var(--kl); padding:0; display:block'),
+ (_fa('c', ' .chat-chips'), 'display:block; padding:0; overflow:visible; -webkit-mask:none; mask:none'),
+ (_fa('c', ' .cchips'), 'display:grid; grid-template-columns:1fr 1fr; gap:0; overflow:visible; transform:none; padding:0; width:100%'),
+ (_fa('c', ' .cchips > .cchip' + '.kn' * 6 + '.kn-o'), 'width:100%; justify-content:flex-start; border:0; border-bottom:1px solid var(--kl); border-radius:0; margin:0; padding:8px 14px; min-height:42px; background:transparent; white-space:normal; text-align:left'),
+ (_fa('c', ' .cchips > .cchip:nth-child(odd)' + '.kn' * 6), 'border-right:1px solid var(--kl)'),
+ (_fa('c', ' .cchips > .cchip:last-child:nth-child(odd)' + '.kn' * 6), 'grid-column:1 / -1; border-right:0'),
+ (_fa('c', ' .chat-input > .chat-book' + '.kn' * 6), 'position:static; display:flex; flex-direction:row; gap:8px; align-items:center; justify-content:center; width:calc(100% - 36px); height:40px; min-height:40px; margin:10px 18px; border-radius:999px'),
+]
+# Über mich quer: das Porträt steht neben dem Zeitstrahl und läuft beim Scrollen mit, die Karten reichen bis zum Rand
+_UB = '#ueber-mich .wrap.about.about'
+HYBRID_LISTE_PORTRAET = [
+ (_UB + ' .st-block.st-block > .st-h', 'margin-top:18px'),
+ (_UB + ' .st-block.st-block > p', 'margin-bottom:18px'),
+ (_UB, 'grid-template-columns:clamp(180px,24%,300px) minmax(0,1fr); column-gap:14px'),
+ (_UB + ' .about-head > *:not(.div)', 'grid-column:1 / -1'),
+ (_UB + ' > .pframe', 'grid-column:1; grid-row:8 / span 5; position:sticky; top:88px; align-self:start; justify-self:stretch; width:100%; max-width:none; height:auto; margin:0'),
+ (_UB + ' > .pframe > img.portrait', 'display:block; width:100%; height:auto; max-width:100%'),
+] + [(_UB + ' .st-block[data-st="%d"]' % n, 'grid-column:2; grid-row:%d' % (8 + n)) for n in range(5)]
 HYBRID_PHONE = [
  ('.lei-sum.lei-sum', 'padding:18px 18px 22px'),
  ('.vlist', KARTE + '; padding:0 16px; overflow:hidden'),
@@ -1458,6 +1525,18 @@ HYBRID_JS = r"""
   var k=document.querySelector('.hero6 .h6-card');if(k&&window.ResizeObserver){var lw=0;new ResizeObserver(function(){if(k.clientWidth!==lw){lw=k.clientWidth;spaeter()}}).observe(k)}
   spaeter();setTimeout(fuellen,900);
 })();
+/* Behandlungsseite: Info-Zeichen hinter den Einleitungssatz, Pillen über Liste und Chat */
+(function(){
+  var sec=document.getElementById('leistungen');if(!sec)return;
+  var p=sec.querySelector('.wrap > .intro > p:not(.eyebrow)'),i=sec.querySelector('.all-info'),n=document.getElementById('lei-note');
+  if(p&&i){p.appendChild(i);if(n)p.parentNode.insertBefore(n,p.nextSibling)}
+  var l=(document.documentElement.lang||'de').slice(0,2);
+  function pille(t){var e=document.createElement('p');e.className='eyebrow';var s=document.createElement('span');s.className='ka-pill';s.textContent=t;e.appendChild(s);return e}
+  var su=sec.querySelector('#preisliste .search'),ch=sec.querySelector('.chat-help');
+  if(su)su.insertBefore(pille(l==='en'?'Price list':l==='es'?'Lista de precios':'Preisliste'),su.firstChild);
+  if(ch)ch.insertBefore(pille('Chat'),ch.firstChild);
+  sec.setAttribute('data-chat','a');
+})();
 /* Überschriften ohne Verlinkung bekommen ebenfalls die Pille */
 [].forEach.call(document.querySelectorAll('.eyebrow'),function(e){
   if(e.children.length||e.classList.contains('phil-pill')||!e.textContent.trim())return;
@@ -1629,7 +1708,7 @@ HYBRID_JS = r"""
 
 if __name__ == '__main__':
     wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_ABL_KOPF, '(orientation:landscape) and (min-width:701px) and (min-height:500px)'), css(HYBRID_UEBER), css(HYBRID_UEBER_HOCH, '(max-width:700px)'), css(HYBRID_UEBER_BREIT, '(min-width:701px)'), css(HYBRID_UEBER_SCHMAL, '(max-width:500px)'), css(HYBRID_WERTE, '(min-width:701px)'), css(HYBRID_LISTE), css(HYBRID_LISTE_WERTE), css(HYBRID_LISTE_SOCKEL), css(HYBRID_LISTE_SOCKEL_HOCH, '(max-width:700px)'), css(HYBRID_LISTE_SPALTE, '(min-width:701px)'), css(HYBRID_LISTE_PAAR, '(min-width:701px)'), css(HYBRID_LISTE_KARTE), css(HYBRID_LISTE_KARTE_BREIT, '(min-width:701px)'), css(HYBRID_LISTE_KARTE_HANDY, '(max-width:700px)'), css(HYBRID_LISTE_ZART), css(HYBRID_LISTE_PILLE), css(HYBRID_LISTE_GRUEN), css(HYBRID_LISTE_REGLER, '(orientation:landscape)'), css(HYBRID_LISTE_GRUEN_BREIT, '(min-width:701px)'), css(HYBRID_LISTE_SCHILD), css(HYBRID_LISTE_SCHILD_HANDY, '(max-width:700px)'), css(HYBRID_LISTE_KOPF), css(HYBRID_LISTE_CHAT, '(orientation:landscape) and (min-width:701px)'), css(HYBRID_LISTE_CHAT_SCHMAL, '(orientation:landscape) and (min-width:701px) and (max-width:1099px)'), css(HYBRID_UEBER_STRAHL), css(HYBRID_UEBER_STRAHL_SCHMAL, '(max-width:500px)'), css(HYBRID_UEBER_DREH, '(orientation:portrait)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
+    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_ABL_KOPF, '(orientation:landscape) and (min-width:701px) and (min-height:500px)'), css(HYBRID_UEBER), css(HYBRID_UEBER_HOCH, '(max-width:700px)'), css(HYBRID_UEBER_BREIT, '(min-width:701px)'), css(HYBRID_UEBER_SCHMAL, '(max-width:500px)'), css(HYBRID_WERTE, '(min-width:701px)'), css(HYBRID_LISTE), css(HYBRID_LISTE_WERTE), css(HYBRID_LISTE_SOCKEL), css(HYBRID_LISTE_SOCKEL_HOCH, '(max-width:700px)'), css(HYBRID_LISTE_SPALTE, '(min-width:701px)'), css(HYBRID_LISTE_PAAR, '(min-width:701px)'), css(HYBRID_LISTE_KARTE), css(HYBRID_LISTE_KARTE_BREIT, '(min-width:701px)'), css(HYBRID_LISTE_KARTE_HANDY, '(max-width:700px)'), css(HYBRID_LISTE_ZART), css(HYBRID_LISTE_PILLE), css(HYBRID_LISTE_GRUEN), css(HYBRID_LISTE_REGLER, '(orientation:landscape)'), css(HYBRID_LISTE_GRUEN_BREIT, '(min-width:701px)'), css(HYBRID_LISTE_SCHILD), css(HYBRID_LISTE_TAFEL), css(HYBRID_LISTE_TAFEL_QUER, '(orientation:landscape) and (min-width:701px)'), css(HYBRID_LISTE_FASSUNG), css(HYBRID_LISTE_PORTRAET, '(orientation:landscape) and (min-width:760px)'), css([(_UB + ' .st-block.st-block', 'grid-template-columns:48px minmax(0,1fr) 40%')], '(orientation:landscape) and (min-width:760px) and (max-width:980px)'), css(HYBRID_LISTE_SCHILD_HANDY, '(max-width:700px)'), css(HYBRID_LISTE_KOPF), css(HYBRID_LISTE_CHAT, '(orientation:landscape) and (min-width:701px)'), css(HYBRID_LISTE_CHAT_SCHMAL, '(orientation:landscape) and (min-width:701px) and (max-width:1099px)'), css(HYBRID_UEBER_STRAHL), css(HYBRID_UEBER_STRAHL_SCHMAL, '(max-width:500px)'), css(HYBRID_UEBER_DREH, '(orientation:portrait)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
     kopf = '/* Erzeugt von uebergabe/hybrid_bauen.py. Dort ändern, nicht hier. */\n'
     for name, inhalt in (('hybrid.css', style), ('hybrid.js', JS + HYBRID_JS)):
         with open(os.path.join(wurzel, name), 'w', encoding='utf8') as aus:

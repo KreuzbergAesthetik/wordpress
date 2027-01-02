@@ -270,6 +270,18 @@
   var k=document.querySelector('.hero6 .h6-card');if(k&&window.ResizeObserver){var lw=0;new ResizeObserver(function(){if(k.clientWidth!==lw){lw=k.clientWidth;spaeter()}}).observe(k)}
   spaeter();setTimeout(fuellen,900);
 })();
+/* Behandlungsseite: Info-Zeichen hinter den Einleitungssatz, Pillen über Liste und Chat */
+(function(){
+  var sec=document.getElementById('leistungen');if(!sec)return;
+  var p=sec.querySelector('.wrap > .intro > p:not(.eyebrow)'),i=sec.querySelector('.all-info'),n=document.getElementById('lei-note');
+  if(p&&i){p.appendChild(i);if(n)p.parentNode.insertBefore(n,p.nextSibling)}
+  var l=(document.documentElement.lang||'de').slice(0,2);
+  function pille(t){var e=document.createElement('p');e.className='eyebrow';var s=document.createElement('span');s.className='ka-pill';s.textContent=t;e.appendChild(s);return e}
+  var su=sec.querySelector('#preisliste .search'),ch=sec.querySelector('.chat-help');
+  if(su)su.insertBefore(pille(l==='en'?'Price list':l==='es'?'Lista de precios':'Preisliste'),su.firstChild);
+  if(ch)ch.insertBefore(pille('Chat'),ch.firstChild);
+  sec.setAttribute('data-chat','a');
+})();
 /* Überschriften ohne Verlinkung bekommen ebenfalls die Pille */
 [].forEach.call(document.querySelectorAll('.eyebrow'),function(e){
   if(e.children.length||e.classList.contains('phil-pill')||!e.textContent.trim())return;
