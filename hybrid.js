@@ -118,7 +118,23 @@
   var f=document.createElement('span');f.className='ka-flug';f.setAttribute('aria-hidden','true');f.textContent=h.textContent.trim();b.appendChild(f);
   function mass(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect()}
   /* Der Flug läuft nach Zeit, nicht Bild für Bild am Scrollen: nur verschieben und skalieren, deshalb ohne Ruckeln */
-  var oben=null,lauf=null,AB=24,DAUER=620;
+  var oben=null,lauf=null,AB=60,DAUER=1100;
+  /* Die Pillenleiste samt Sanduhr zoomt von vorn herein und setzt sich auf der Seite ab; ganz oben ist nur das Menü-Symbol da */
+  var nav=document.getElementById('mastnav'),bahn=null,da=true;
+  function leiste(an,sofort){
+    if(!nav||an===da)return;da=an;
+    if(bahn){bahn.cancel();bahn=null}
+    if(sofort||!nav.animate){b.classList.toggle('ka-ohne-leiste',!an);return}
+    var fern={scale:'1.75',opacity:0,filter:'blur(9px)'},nah={scale:'1',opacity:1,filter:'blur(0px)'};
+    var uhr=document.getElementById('wmk');
+    function mit(ab,zu,o){ /* die Sanduhr fliegt um dieselbe Mitte wie die Leiste */
+      if(!uhr||!uhr.animate||nav.contains(uhr))return;
+      var n=nav.getBoundingClientRect(),q=uhr.getBoundingClientRect(),m=(n.left+n.width/2-(q.left+q.width/2)).toFixed(1)+'px 50%';
+      ab=Object.assign({transformOrigin:m},ab);zu=Object.assign({transformOrigin:m},zu);uhr.animate([ab,zu],o);
+    }
+    if(an){b.classList.remove('ka-ohne-leiste');var o={duration:950,easing:'cubic-bezier(.22,.7,.2,1)'};mit(fern,nah,o);bahn=nav.animate([fern,nah],o)}
+    else{mit(nah,fern,{duration:520,easing:'cubic-bezier(.5,0,.75,.4)'});bahn=nav.animate([nah,fern],{duration:520,easing:'cubic-bezier(.5,0,.75,.4)',fill:'forwards'});bahn.onfinish=function(){b.classList.add('ka-ohne-leiste');bahn.cancel();bahn=null}}
+  }
   function lage(x,y,k){return 'translate3d('+(x-f.offsetWidth/2).toFixed(2)+'px,'+(y-f.offsetHeight/2).toFixed(2)+'px,0) scale('+k.toFixed(5)+')'}
   function mitte(q){return [q.left+q.width/2,q.top+q.height/2]}
   function fertig(){
@@ -127,13 +143,13 @@
   }
   window.kaFlug=function(){
     var y=window.pageYOffset||0;
-    if(ruhig||!b.classList.contains('home-page')||h.offsetParent===null){if(lauf){lauf.cancel();lauf=null}oben=null;f.style.display='none';h.style.visibility='';b.classList.remove('flug-an');return false}
+    if(ruhig||!b.classList.contains('home-page')||h.offsetParent===null){if(lauf){lauf.cancel();lauf=null}oben=null;f.style.display='none';h.style.visibility='';b.classList.remove('flug-an');leiste(true,true);return false}
     b.classList.add('flug-an');
     var ziel=y>=AB;
     b.classList.toggle('leiste-weg',window.innerWidth>700?y<8:!ziel);
-    if(ziel===oben){if(!lauf){h.style.visibility=ziel?'hidden':'';b.classList.toggle('name-weg',!ziel)}return true}
+    if(ziel===oben){if(!lauf&&!bahn){leiste(ziel,true)}if(!lauf){h.style.visibility=ziel?'hidden':'';b.classList.toggle('name-weg',!ziel)}return true}
     var erst=oben===null;oben=ziel;
-    if(erst||!f.animate){if(lauf){lauf.cancel();lauf=null}h.style.visibility=ziel?'hidden':'';b.classList.toggle('name-weg',!ziel);f.style.display='none';return true}
+    if(erst||!f.animate){leiste(ziel,true);if(lauf){lauf.cancel();lauf=null}h.style.visibility=ziel?'hidden':'';b.classList.toggle('name-weg',!ziel);f.style.display='none';return true}
     var start=lauf?f.getBoundingClientRect():null;if(lauf){lauf.cancel();lauf=null}
     b.classList.add('name-weg');h.style.visibility='hidden';
     var r=mass(h),d=mass(w.querySelector('.wm-in')||w);
@@ -144,7 +160,8 @@
     var von=ziel?lage(hm[0],hm[1],1):lage(dm[0],dm[1],kd),nach=ziel?lage(dm[0],dm[1],kd):lage(hm[0],hm[1],1);
     if(start&&start.width){var sm=mitte(start);von=lage(sm[0],sm[1],start.width/r.width)}
     f.style.transform=nach;
-    lauf=f.animate([{transform:von},{transform:nach}],{duration:DAUER,easing:'cubic-bezier(.33,.08,.18,1)'});
+    leiste(ziel,false); /* erst nach dem Messen, damit das Flugziel stimmt */
+    lauf=f.animate([{transform:von},{transform:nach}],{duration:DAUER,easing:'cubic-bezier(.45,.05,.25,1)'});
     lauf.onfinish=fertig;
     return true;
   };

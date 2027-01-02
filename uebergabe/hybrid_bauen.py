@@ -846,6 +846,15 @@ HYBRID_LISTE_ABLAUF_QUER = [
  ('#ablauf .abl-split > .abl-panel.abl-panel', 'border:1.5px solid #012265'),
  ('@dark #ablauf .abl-split > .abl-panel.abl-panel', 'border-color:rgba(223,231,248,.45)'),
 ]
+# Startseite ganz oben: noch keine Pillenleiste und kein Logo, nur das Menü-Symbol
+_OL = 'body.home-page.ka-ohne-leiste .mast .mastnav.mastnav'
+HYBRID_LISTE_OHNE = [
+ (_OL, 'background:transparent; border-color:transparent; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none'),
+ (_OL + '::before | ' + _OL + '::after', 'opacity:0'),
+ (_OL + ' > .pl | ' + _OL + ' > .mn-links | ' + _OL + ' > .mn-cta | ' + _OL + ' > .logo-btn', 'visibility:hidden; pointer-events:none'),
+ ('.mast .mastnav', 'transform-origin:50% 50%'),
+ ('body.home-page.ka-ohne-leiste #wmk#wmk', 'visibility:hidden; pointer-events:none'),
+]
 HYBRID_PHONE = [
  ('.lei-sum.lei-sum', 'padding:18px 18px 22px'),
  ('.vlist', KARTE + '; padding:0 16px; overflow:hidden'),
@@ -1377,7 +1386,23 @@ HYBRID_JS = r"""
   var f=document.createElement('span');f.className='ka-flug';f.setAttribute('aria-hidden','true');f.textContent=h.textContent.trim();b.appendChild(f);
   function mass(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect()}
   /* Der Flug läuft nach Zeit, nicht Bild für Bild am Scrollen: nur verschieben und skalieren, deshalb ohne Ruckeln */
-  var oben=null,lauf=null,AB=24,DAUER=620;
+  var oben=null,lauf=null,AB=60,DAUER=1100;
+  /* Die Pillenleiste samt Sanduhr zoomt von vorn herein und setzt sich auf der Seite ab; ganz oben ist nur das Menü-Symbol da */
+  var nav=document.getElementById('mastnav'),bahn=null,da=true;
+  function leiste(an,sofort){
+    if(!nav||an===da)return;da=an;
+    if(bahn){bahn.cancel();bahn=null}
+    if(sofort||!nav.animate){b.classList.toggle('ka-ohne-leiste',!an);return}
+    var fern={scale:'1.75',opacity:0,filter:'blur(9px)'},nah={scale:'1',opacity:1,filter:'blur(0px)'};
+    var uhr=document.getElementById('wmk');
+    function mit(ab,zu,o){ /* die Sanduhr fliegt um dieselbe Mitte wie die Leiste */
+      if(!uhr||!uhr.animate||nav.contains(uhr))return;
+      var n=nav.getBoundingClientRect(),q=uhr.getBoundingClientRect(),m=(n.left+n.width/2-(q.left+q.width/2)).toFixed(1)+'px 50%';
+      ab=Object.assign({transformOrigin:m},ab);zu=Object.assign({transformOrigin:m},zu);uhr.animate([ab,zu],o);
+    }
+    if(an){b.classList.remove('ka-ohne-leiste');var o={duration:950,easing:'cubic-bezier(.22,.7,.2,1)'};mit(fern,nah,o);bahn=nav.animate([fern,nah],o)}
+    else{mit(nah,fern,{duration:520,easing:'cubic-bezier(.5,0,.75,.4)'});bahn=nav.animate([nah,fern],{duration:520,easing:'cubic-bezier(.5,0,.75,.4)',fill:'forwards'});bahn.onfinish=function(){b.classList.add('ka-ohne-leiste');bahn.cancel();bahn=null}}
+  }
   function lage(x,y,k){return 'translate3d('+(x-f.offsetWidth/2).toFixed(2)+'px,'+(y-f.offsetHeight/2).toFixed(2)+'px,0) scale('+k.toFixed(5)+')'}
   function mitte(q){return [q.left+q.width/2,q.top+q.height/2]}
   function fertig(){
@@ -1386,13 +1411,13 @@ HYBRID_JS = r"""
   }
   window.kaFlug=function(){
     var y=window.pageYOffset||0;
-    if(ruhig||!b.classList.contains('home-page')||h.offsetParent===null){if(lauf){lauf.cancel();lauf=null}oben=null;f.style.display='none';h.style.visibility='';b.classList.remove('flug-an');return false}
+    if(ruhig||!b.classList.contains('home-page')||h.offsetParent===null){if(lauf){lauf.cancel();lauf=null}oben=null;f.style.display='none';h.style.visibility='';b.classList.remove('flug-an');leiste(true,true);return false}
     b.classList.add('flug-an');
     var ziel=y>=AB;
     b.classList.toggle('leiste-weg',window.innerWidth>700?y<8:!ziel);
-    if(ziel===oben){if(!lauf){h.style.visibility=ziel?'hidden':'';b.classList.toggle('name-weg',!ziel)}return true}
+    if(ziel===oben){if(!lauf&&!bahn){leiste(ziel,true)}if(!lauf){h.style.visibility=ziel?'hidden':'';b.classList.toggle('name-weg',!ziel)}return true}
     var erst=oben===null;oben=ziel;
-    if(erst||!f.animate){if(lauf){lauf.cancel();lauf=null}h.style.visibility=ziel?'hidden':'';b.classList.toggle('name-weg',!ziel);f.style.display='none';return true}
+    if(erst||!f.animate){leiste(ziel,true);if(lauf){lauf.cancel();lauf=null}h.style.visibility=ziel?'hidden':'';b.classList.toggle('name-weg',!ziel);f.style.display='none';return true}
     var start=lauf?f.getBoundingClientRect():null;if(lauf){lauf.cancel();lauf=null}
     b.classList.add('name-weg');h.style.visibility='hidden';
     var r=mass(h),d=mass(w.querySelector('.wm-in')||w);
@@ -1403,7 +1428,8 @@ HYBRID_JS = r"""
     var von=ziel?lage(hm[0],hm[1],1):lage(dm[0],dm[1],kd),nach=ziel?lage(dm[0],dm[1],kd):lage(hm[0],hm[1],1);
     if(start&&start.width){var sm=mitte(start);von=lage(sm[0],sm[1],start.width/r.width)}
     f.style.transform=nach;
-    lauf=f.animate([{transform:von},{transform:nach}],{duration:DAUER,easing:'cubic-bezier(.33,.08,.18,1)'});
+    leiste(ziel,false); /* erst nach dem Messen, damit das Flugziel stimmt */
+    lauf=f.animate([{transform:von},{transform:nach}],{duration:DAUER,easing:'cubic-bezier(.45,.05,.25,1)'});
     lauf.onfinish=fertig;
     return true;
   };
@@ -1719,7 +1745,7 @@ HYBRID_JS = r"""
 
 if __name__ == '__main__':
     wurzel = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_ABL_KOPF, '(orientation:landscape) and (min-width:701px) and (min-height:500px)'), css(HYBRID_UEBER), css(HYBRID_UEBER_HOCH, '(max-width:700px)'), css(HYBRID_UEBER_BREIT, '(min-width:701px)'), css(HYBRID_UEBER_SCHMAL, '(max-width:500px)'), css(HYBRID_WERTE, '(min-width:701px)'), css(HYBRID_LISTE), css(HYBRID_LISTE_WERTE), css(HYBRID_LISTE_SOCKEL), css(HYBRID_LISTE_SOCKEL_HOCH, '(max-width:700px)'), css(HYBRID_LISTE_SPALTE, '(min-width:701px)'), css(HYBRID_LISTE_PAAR, '(min-width:701px)'), css(HYBRID_LISTE_KARTE), css(HYBRID_LISTE_KARTE_BREIT, '(min-width:701px)'), css(HYBRID_LISTE_KARTE_HANDY, '(max-width:700px)'), css(HYBRID_LISTE_ZART), css(HYBRID_LISTE_PILLE), css(HYBRID_LISTE_GRUEN), css(HYBRID_LISTE_REGLER, '(orientation:landscape)'), css(HYBRID_LISTE_GRUEN_BREIT, '(min-width:701px)'), css(HYBRID_LISTE_SCHILD), css(HYBRID_LISTE_ABLAUF), css(HYBRID_LISTE_ABLAUF_QUER, '(orientation:landscape) and (min-width:701px) and (min-height:500px)'), css(HYBRID_LISTE_WERTE), css(HYBRID_LISTE_WERTE_HANDY, '(max-width:700px)'), css(HYBRID_LISTE_TAFEL), css(HYBRID_LISTE_TAFEL_QUER, '(orientation:landscape) and (min-width:701px)'), css(HYBRID_LISTE_FASSUNG), css(HYBRID_LISTE_PORTRAET, '(orientation:landscape) and (min-width:760px)'), css([(_UB + ' .st-block.st-block', 'grid-template-columns:48px minmax(0,1fr) 40%')], '(orientation:landscape) and (min-width:760px) and (max-width:980px)'), css(HYBRID_LISTE_SCHILD_HANDY, '(max-width:700px)'), css(HYBRID_LISTE_KOPF), css(HYBRID_LISTE_CHAT, '(orientation:landscape) and (min-width:701px)'), css(HYBRID_LISTE_CHAT_SCHMAL, '(orientation:landscape) and (min-width:701px) and (max-width:1099px)'), css(HYBRID_UEBER_STRAHL), css(HYBRID_UEBER_STRAHL_SCHMAL, '(max-width:500px)'), css(HYBRID_UEBER_DREH, '(orientation:portrait)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
+    style = '\n'.join([ROOT + HYBRID_ROOT, css(ohne(R)), css(ohne(TL_HOCH), '(max-width:700px)'), css(ohne(TL_QUER), '(min-width:701px)'), css(ohne(PHONE), '(max-width:899px)'), css(ohne(DESK), '(min-width:900px)'), css(HYBRID), css(HYBRID_KARTE_HOCH, '(max-width:700px)'), css(HYBRID_KARTE_QUER, '(min-width:701px)'), css(HYBRID_TABLET, '(min-width:701px) and (max-width:859px)'), css(HYBRID_ZWEI, '(min-width:820px)'), css(HYBRID_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_TL_HOCH, '(max-width:700px)'), css(HYBRID_TL_QUER, '(min-width:701px)'), css(HYBRID_PHONE, '(max-width:899px)'), css(HYBRID_DESK, '(min-width:900px)'), css(HYBRID_QUER, '(min-width:701px) and (orientation:landscape)'), css(HYBRID_TL_LOGO, '(min-width:701px)'), css(HYBRID_SCHMAL, '(max-width:819px)'), css(HYBRID_ENG, '(max-width:374px)'), css(HYBRID_FEIN), css(HYBRID_FEIN_ENG, '(max-width:374px)'), css(HYBRID_FEIN_HOCH, '(max-width:700px)'), css(HYBRID_FEIN_BREIT, '(min-width:701px)'), css(HYBRID_FEIN_LINKS, '(min-width:701px), (orientation:landscape)'), css(HYBRID_FEIN_STEHEND, '(orientation:portrait) and (max-width:819px)'), css(HYBRID_KNOPF), css(HYBRID_FEIN_MAUS, '(hover:hover)'), css(HYBRID_RUND), css(HYBRID_MENUE, '(min-width:701px) and (min-height:501px)'), css(HYBRID_ABLAUF), css(HYBRID_WAS), css(HYBRID_ABL_KOPF, '(orientation:landscape) and (min-width:701px) and (min-height:500px)'), css(HYBRID_UEBER), css(HYBRID_UEBER_HOCH, '(max-width:700px)'), css(HYBRID_UEBER_BREIT, '(min-width:701px)'), css(HYBRID_UEBER_SCHMAL, '(max-width:500px)'), css(HYBRID_WERTE, '(min-width:701px)'), css(HYBRID_LISTE), css(HYBRID_LISTE_WERTE), css(HYBRID_LISTE_SOCKEL), css(HYBRID_LISTE_SOCKEL_HOCH, '(max-width:700px)'), css(HYBRID_LISTE_SPALTE, '(min-width:701px)'), css(HYBRID_LISTE_PAAR, '(min-width:701px)'), css(HYBRID_LISTE_KARTE), css(HYBRID_LISTE_KARTE_BREIT, '(min-width:701px)'), css(HYBRID_LISTE_KARTE_HANDY, '(max-width:700px)'), css(HYBRID_LISTE_ZART), css(HYBRID_LISTE_PILLE), css(HYBRID_LISTE_GRUEN), css(HYBRID_LISTE_REGLER, '(orientation:landscape)'), css(HYBRID_LISTE_GRUEN_BREIT, '(min-width:701px)'), css(HYBRID_LISTE_SCHILD), css(HYBRID_LISTE_OHNE), css(HYBRID_LISTE_ABLAUF), css(HYBRID_LISTE_ABLAUF_QUER, '(orientation:landscape) and (min-width:701px) and (min-height:500px)'), css(HYBRID_LISTE_WERTE), css(HYBRID_LISTE_WERTE_HANDY, '(max-width:700px)'), css(HYBRID_LISTE_TAFEL), css(HYBRID_LISTE_TAFEL_QUER, '(orientation:landscape) and (min-width:701px)'), css(HYBRID_LISTE_FASSUNG), css(HYBRID_LISTE_PORTRAET, '(orientation:landscape) and (min-width:760px)'), css([(_UB + ' .st-block.st-block', 'grid-template-columns:48px minmax(0,1fr) 40%')], '(orientation:landscape) and (min-width:760px) and (max-width:980px)'), css(HYBRID_LISTE_SCHILD_HANDY, '(max-width:700px)'), css(HYBRID_LISTE_KOPF), css(HYBRID_LISTE_CHAT, '(orientation:landscape) and (min-width:701px)'), css(HYBRID_LISTE_CHAT_SCHMAL, '(orientation:landscape) and (min-width:701px) and (max-width:1099px)'), css(HYBRID_UEBER_STRAHL), css(HYBRID_UEBER_STRAHL_SCHMAL, '(max-width:500px)'), css(HYBRID_UEBER_DREH, '(orientation:portrait)'), css(HYBRID_SOCKEL, '(min-width:701px)'), css(HYBRID_HERO_SEITE, '(min-width:701px)'), css(HYBRID_STRICH, '(min-width:701px)'), css(HYBRID_ZWEISPALTIG, '(min-width:900px) and (orientation:landscape)')])
     kopf = '/* Erzeugt von uebergabe/hybrid_bauen.py. Dort ändern, nicht hier. */\n'
     for name, inhalt in (('hybrid.css', style), ('hybrid.js', JS + HYBRID_JS)):
         with open(os.path.join(wurzel, name), 'w', encoding='utf8') as aus:
