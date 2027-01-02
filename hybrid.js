@@ -298,13 +298,6 @@
   if(ch)ch.insertBefore(pille('Chat'),ch.firstChild);
   sec.setAttribute('data-chat','a');
 })();
-/* Startseite: die Überschrift „Meine Werte“ wird zur vierten, dunkelblauen Karte */
-(function(){
-  var h=document.querySelector('.sum-hello .h7-phil-h a'),u=document.querySelector('.sum-hello .h7-vals');if(!h||!u)return;
-  var li=document.createElement('li');li.className='hv-titel';
-  var a=document.createElement('a');a.className='hv-link';a.href=h.getAttribute('href');
-  var s=document.createElement('span');s.textContent=h.textContent.trim();a.appendChild(s);li.appendChild(a);u.appendChild(li);
-})();
 /* Behandlungskarte: leise Trennlinie zwischen Büste und Text */
 (function(){var k=document.querySelector('.sum-lei .lei-sum');if(!k)return;var i=document.createElement('i');i.className='lei-strich';i.setAttribute('aria-hidden','true');k.appendChild(i)})();
 /* Überschriften ohne Verlinkung bekommen ebenfalls die Pille */
