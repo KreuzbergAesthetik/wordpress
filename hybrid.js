@@ -213,6 +213,33 @@
   if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(gross);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',gross)}
   var k=document.querySelector('.hero6 .h6-card');if(k&&window.ResizeObserver){var lw=0;new ResizeObserver(function(){if(k.clientWidth!==lw){lw=k.clientWidth;gross()}}).observe(k)}
 })();
+/* Startkarte ab 701px: linke Spalte von der Oberkante des Rings bis zum Ende des Sockels. Erst wächst die Schrift des
+   Erklärtexts, der Rest verteilt sich auf die Abstände */
+(function(){
+  var copy=document.querySelector('.hero6 .h6-copy'),was=document.querySelector('.hero6 .h6-was'),akt=document.querySelector('.hero6 .h6-actions'),
+      marke=document.querySelector('.hero6 .h6-brand'),img=document.querySelector('.h6-bust .h6-img-p:not(.ka-sockel)');
+  if(!copy||!was||!akt||!marke||!img)return;
+  var mq=window.matchMedia('(min-width:701px)'),an=false;
+  var sp=function(el,p,v){el.style.setProperty(p,v,'important')};
+  function fuellen(){
+    if(an){['padding-top'].forEach(function(p){copy.style.removeProperty(p)});akt.style.removeProperty('margin-top');['margin-top','font-size','line-height'].forEach(function(p){was.style.removeProperty(p)});an=false}
+    if(!mq.matches||!copy.offsetParent||!img.offsetHeight)return;
+    an=true;
+    var i=img.getBoundingClientRect(),ring=i.top+i.height*.05,ende=i.top+i.height*.885;
+    sp(copy,'padding-top','0px');
+    sp(copy,'padding-top',Math.max(0,ring-marke.getBoundingClientRect().top).toFixed(1)+'px');
+    var fs;
+    for(fs=19;fs>=14;fs-=.5){sp(was,'font-size',fs+'px');sp(was,'line-height','1.75');if(was.getBoundingClientRect().bottom<=ende-36)break}
+    var rest=ende-was.getBoundingClientRect().bottom;if(rest<=0)return;
+    var a=parseFloat(getComputedStyle(akt).marginTop)||0,w=parseFloat(getComputedStyle(was).marginTop)||0;
+    sp(akt,'margin-top',(a+rest*.5).toFixed(1)+'px');sp(was,'margin-top',(w+rest*.5).toFixed(1)+'px');
+  }
+  function spaeter(){setTimeout(fuellen,200)}
+  ['ka-fit','load','resize','hashchange'].forEach(function(ev){window.addEventListener(ev,spaeter)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(spaeter);
+  var k=document.querySelector('.hero6 .h6-card');if(k&&window.ResizeObserver){var lw=0;new ResizeObserver(function(){if(k.clientWidth!==lw){lw=k.clientWidth;spaeter()}}).observe(k)}
+  spaeter();setTimeout(fuellen,900);
+})();
 /* Die Zeile „Ich lebe und arbeite …“ ist immer genau so breit wie „Hallo, ich bin Manuel!“ (Buchstabenabstand).
    Ist sie von Natur aus breiter, wird sie erst etwas kleiner gesetzt. Gemessen wird das fertige Bild. */
 (function(){
